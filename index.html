@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BNBU DS4023 Machine Learning · 期末交互复习总览</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-mid: #2563eb;
+      --accent: #4f46e5;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(30, 58, 138, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 40px 42px 36px;
+      box-shadow: 0 16px 36px rgba(30, 58, 138, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .hero-sub {
+      margin: 0 0 24px;
+      font-size: 16px;
+      opacity: 0.92;
+      max-width: 780px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 13px 16px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .stat-lbl {
+      font-size: 12.5px;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .section-head span {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .lec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .lec-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .lec-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 11px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: linear-gradient(90deg, #1e3a8a, #2563eb);
+    }
+    .lec-pill.unsup {
+      background: linear-gradient(90deg, #0f766e, #059669);
+    }
+    .slide-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e0e7ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .lec-card h3 {
+      margin: 0 0 3px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .lec-en {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .lec-desc {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-mid);
+    }
+    .lec-card:hover .card-footer {
+      color: var(--primary);
+    }
+    .meta-mini {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .roadmap-box {
+      margin-top: 34px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .roadmap-box h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--primary);
+    }
+    .roadmap-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--primary-mid);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero { padding: 28px 22px; }
+      .hero h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="hero">
+      <div class="kicker">BNBU · DS4023 MACHINE LEARNING · 2026–2027 FALL</div>
+      <h1>Machine Learning 期末交互式复习精讲</h1>
+      <p class="hero-sub">
+        覆盖 Lecture 2–8 全部 906 页课程课件（逐页对应原 PPT 页码，零跳页）。采用吴恩达（Andrew Ng）直觉先行风格，每讲均为单文件自包含交互网页，内置 KaTeX 数学排版、原理 SVG、原生 JS 交互实验室与自测辨析题。
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val">7 讲</div>
+          <div class="stat-lbl">Lecture 2 – Lecture 8</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">906 页</div>
+          <div class="stat-lbl">100% 逐页覆盖无跳页</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">41 个</div>
+          <div class="stat-lbl">原生 JS Canvas 交互实验室</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">54 题</div>
+          <div class="stat-lbl">吴恩达式直觉自测解析</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2>Part I · 统计基础、有监督学习与深度学习（Lec 2 – Lec 5）</h2>
+      <span>从数学地基 → 经典线性/核/集成模型 → 反向传播与深度架构</span>
+    </div>
+
+    <div class="cards-grid">
+      <a class="lec-card" href="Lec2_Statistical_Learning.html">
+        <div class="card-top">
+          <span class="lec-pill">LECTURE 2</span>
+          <span class="slide-pill">Slide 1–118</span>
+        </div>
+        <h3>统计学习理论与基础范式</h3>
+        <div class="lec-en">Statistical Learning</div>
+        <p class="lec-desc">
+          搭建整门课的数学骨架：ML 四要素、ERM/SRM 与矩阵求导、多项式拟合与正则化、概率采样与朴素贝叶斯文本分类、PR/ROC/AUC/Lift 评估体系、MLE/MAP 统一视角、偏差-方差分解与 PAC 学习。
+        </p>
+        <div class="tag-row">
+          <span class="chip">GD / SGD 仿真</span>
+          <span class="chip">多项式 M/λ/N 拟合</span>
+          <span class="chip">PR/ROC/Lift 利润</span>
+          <span class="chip">偏差-方差打靶</span>
+        </div>
+        <div class="card-footer">
+          <span class="meta-mini">6 交互实验 · 6 SVG · 8 自测题</span>
+          <span>进入精讲 →</span>
+        </div>
+      </a>
+
+      <a class="lec-card" href="Lec3_Supervised_Learning.html">
+        <div class="card-top">
+          <span class="lec-pill">LECTURE 3</span>
+          <span class="slide-pill">Slide 1–124</span>
+        </div>
+        <h3>监督学习三大支柱</h3>
+        <div class="lec-en">Supervised Learning</div>
+        <p class="lec-desc">
+          系统拆解经典有监督三大主力：逻辑回归（Sigmoid、凸对数损失、One-vs-All 与 L2 正则化）、支持向量机（最大间隔、拉格朗日对偶/KKT、软间隔 ξ 与核技巧）、集成学习（Bagging 63.2%、随机森林与 AdaBoost 10 点推演）。
+        </p>
+        <div class="tag-row">
+          <span class="chip">圆形决策边界</span>
+          <span class="chip">纯 JS SMO 软间隔</span>
+          <span class="chip">2D→3D 核抬升</span>
+          <span class="chip">AdaBoost 10 点步进</span>
+        </div>
+        <div class="card-footer">
+          <span class="meta-mini">6 交互实验 · 7 SVG · 8 自测题</span>
+          <span>进入精讲 →</span>
+        </div>
+      </a>
+
+      <a class="lec-card" href="Lec4_Neural_Networks.html">
+        <div class="card-top">
+          <span class="lec-pill">LECTURE 4</span>
+          <span class="slide-pill">Slide 1–119</span>
+        </div>
+        <h3>神经网络与反向传播</h3>
+        <div class="lec-en">Neural Networks</div>
+        <p class="lec-desc">
+          从生物神经元与七大激活函数（Sigmoid 饱和与 Zig-Zag、Dead ReLU、GeLU）出发，深入前馈网络与万能近似、分母布局矩阵 BP 推导、CS231n 标量/门电路/向量/矩阵反传全实战、自动微分与梯度消失难题。
+        </p>
+        <div class="tag-row">
+          <span class="chip">激活函数导数全景</span>
+          <span class="chip">Zig-Zag 路径模拟</span>
+          <span class="chip">CS231n 计算图解剖</span>
+          <span class="chip">矩阵反传匹配器</span>
+        </div>
+        <div class="card-footer">
+          <span class="meta-mini">6 交互实验 · 7 SVG · 8 自测题</span>
+          <span>进入精讲 →</span>
+        </div>
+      </a>
+
+      <a class="lec-card" href="Lec5_Deep_Learning.html">
+        <div class="card-top">
+          <span class="lec-pill">LECTURE 5</span>
+          <span class="slide-pill">Slide 1–182</span>
+        </div>
+        <h3>深度学习：CNN 与 RNN</h3>
+        <div class="lec-en">Deep Learning</div>
+        <p class="lec-desc">
+          前半程贯通卷积神经网络（1D/2D 滑窗维度、多通道映射、感受野与汇聚层、空洞/转置卷积、LeNet→AlexNet→Inception→ResNet 残差高速路、TextCNN）；后半程吃透循环网络（序列范式、BPTT 奇异值判据、LSTM/GRU 门控与深度应用）。
+        </p>
+        <div class="tag-row">
+          <span class="chip">2D 卷积滑窗</span>
+          <span class="chip">空洞卷积感受野</span>
+          <span class="chip">BPTT 梯度模拟</span>
+          <span class="chip">LSTM 四门阀门</span>
+        </div>
+        <div class="card-footer">
+          <span class="meta-mini">6 交互实验 · 7 SVG · 8 自测题</span>
+          <span>进入精讲 →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <h2>Part II · 无监督学习三部曲（Lec 6 – Lec 8）</h2>
+      <span>从硬聚类与图谱分解 → 概率密度估计与 EM/GMM → 线性降维与非线性流形</span>
+    </div>
+
+    <div class="cards-grid">
+      <a class="lec-card" href="Lec6_Clustering.html">
+        <div class="card-top">
+          <span class="lec-pill unsup">LECTURE 6</span>
+          <span class="slide-pill">Slide 1–93</span>
+        </div>
+        <h3>聚类分析与谱图划分</h3>
+        <div class="lec-en">Clustering</div>
+        <p class="lec-desc">
+          迈入无监督学习：K-means 流程/SSE/磁盘版与五大局限、凝聚与分裂式层次聚类及四大 Linkage（含单链效应）、Minkowski/SMC/Jaccard 距离与 MAD Z-score 标准化、Entropy/Purity 评估，以及归一化割与 6 节点谱聚类 Fiedler 向量完整推演。
+        </p>
+        <div class="tag-row">
+          <span class="chip">K-means 4 缺陷诊断</span>
+          <span class="chip">Dendrogram 联动切割</span>
+          <span class="chip">Entropy/Purity 沙盒</span>
+          <span class="chip">6 节点谱聚类求解器</span>
+        </div>
+        <div class="card-footer">
+          <span class="meta-mini">5 交互实验 · 6 SVG · 7 自测题</span>
+          <span>进入精讲 →</span>
+        </div>
+      </a>
+
+      <a class="lec-card" href="Lec7_Density_Estimation.html">
+        <div class="card-top">
+          <span class="lec-pill unsup">LECTURE 7</span>
+          <span class="slide-pill">Slide 1–104</span>
+        </div>
+        <h3>密度估计与概率生成建模</h3>
+        <div class="lec-en">Density Estimation</div>
+        <p class="lec-desc">
+          从硬划分跃迁到概率密度视角：参数 MLE 与非参数直方图/KDE/KNN、Mean-Shift 密度爬山寻峰与吸引域图像分割、EM 算法成绩案例与 ELBO/KL 理论证明、GMM 三种协方差形态与 Duda-Hart 经典实验，以及自组织映射 SOM（选修）。
+        </p>
+        <div class="tag-row">
+          <span class="chip">直方图与 KDE 带宽</span>
+          <span class="chip">Mean-Shift 寻峰</span>
+          <span class="chip">成绩 EM 步进</span>
+          <span class="chip">GMM-EM &amp; SOM 网格</span>
+        </div>
+        <div class="card-footer">
+          <span class="meta-mini">6 交互实验 · 6 SVG · 7 自测题</span>
+          <span>进入精讲 →</span>
+        </div>
+      </a>
+
+      <a class="lec-card" href="Lec8_Dimensionality_Reduction.html">
+        <div class="card-top">
+          <span class="lec-pill unsup">LECTURE 8</span>
+          <span class="slide-pill">Slide 1–166</span>
+        </div>
+        <h3>降维与流形学习</h3>
+        <div class="lec-en">Dimensionality Reduction</div>
+        <p class="lec-desc">
+          全课压轴六大降维家族全打通：PCA 最大方差/最小重构误差与特征脸（Eigenfaces）、有监督 LDA/Fisherfaces 与 PCA vs LDA 辩证、NMF 非负部件分解、古典/Sammon/非度量 MDS、Isomap 测地距离（短路/断路），以及 LLE、Laplacian Eigenmaps 与 SNE/t-SNE 重尾破拥挤。
+        </p>
+        <div class="tag-row">
+          <span class="chip">PCA 10 点勾股旋转</span>
+          <span class="chip">PCA vs LDA 投影</span>
+          <span class="chip">MDS 距离还原地图</span>
+          <span class="chip">Isomap &amp; t-SNE 重尾</span>
+        </div>
+        <div class="card-footer">
+          <span class="meta-mini">6 交互实验 · 6 SVG · 8 自测题</span>
+          <span>进入精讲 →</span>
+        </div>
+      </a>
+    </div>
+
+    <section class="roadmap-box">
+      <h3>使用提示</h3>
+      <p>
+        每份复习页面均支持<strong>左侧目录实时搜索（可直接输入关键字或页码如 <code>Slide 42</code>）</strong>、阅读进度追踪与移动端折叠抽屉；公式由 KaTeX 渲染，全部 41 个 Canvas 交互实验室与 SVG 图解均采用纯原生 HTML/CSS/JS 实现，离线下载后亦可直接双击浏览器打开。
+      </p>
+    </section>
+
+    <footer>
+      DS4023 Machine Learning Final Review · Hosted on <a href="https://github.com/ZOIL1122/BNBU-Machine-Learning-Final-Review-Html" target="_blank" rel="noopener">GitHub (ZOIL1122)</a>
+    </footer>
+  </div>
+</body>
+</html>

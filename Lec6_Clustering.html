@@ -1,0 +1,3870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS4023 Lecture 6: Clustering 交互式精讲复习指南 (Slide 1–93)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
+  <style>
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --surface: #f1f5f9;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --primary: #1e3a8a;
+  --primary-mid: #2563eb;
+  --primary-light: #dbeafe;
+  --accent: #4f46e5;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --intuition-bg: #eff6ff;
+  --intuition-border: #2563eb;
+  --intuition-title: #1d4ed8;
+
+  --math-bg: #f5f3ff;
+  --math-border: #7c3aed;
+  --math-title: #6d28d9;
+
+  --example-bg: #ecfdf5;
+  --example-border: #059669;
+  --example-title: #047857;
+
+  --pitfall-bg: #fff7ed;
+  --pitfall-border: #ea580c;
+  --pitfall-title: #c2410c;
+
+  --sidebar-w: 300px;
+  --radius: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Reading Progress Bar */
+#progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(226, 232, 240, 0.65);
+  z-index: 1000;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+  transition: width 0.08s linear;
+}
+
+/* Mobile Header Toggle */
+#mobile-topbar {
+  display: none;
+  position: fixed;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 900;
+}
+#menu-toggle {
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#mobile-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 10px;
+}
+
+/* Sidebar Navigation */
+#sidebar {
+  position: fixed;
+  top: 4px;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: #ffffff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 800;
+  transition: transform 0.25s ease;
+}
+.sidebar-header {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+.course-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-mid);
+  background: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.sidebar-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.3;
+}
+.sidebar-sub {
+  margin: 4px 0 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+#toc-search {
+  width: 100%;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8fafc;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+#toc-search:focus {
+  border-color: var(--primary-mid);
+  background: #ffffff;
+}
+.toc-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px 24px;
+}
+.toc-group {
+  margin-bottom: 14px;
+}
+.toc-group-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.38;
+  transition: background 0.15s, color 0.15s;
+  border-left: 3px solid transparent;
+}
+.toc-link:hover {
+  background: var(--surface);
+  color: var(--primary);
+}
+.toc-link.active {
+  background: var(--intuition-bg);
+  color: var(--primary);
+  font-weight: 700;
+  border-left-color: var(--primary-mid);
+}
+.toc-slide-pill {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.toc-link.active .toc-slide-pill {
+  background: #dbeafe;
+  color: var(--primary);
+}
+.sidebar-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+}
+
+/* Main Content Layout */
+#main {
+  margin-left: var(--sidebar-w);
+  padding: 36px 40px 96px;
+}
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #4f46e5 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 34px 36px 30px;
+  box-shadow: 0 12px 30px rgba(30, 58, 138, 0.18);
+  margin-bottom: 26px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.hero-en {
+  font-size: 15.5px;
+  opacity: 0.9;
+  margin: 0 0 18px;
+  font-weight: 500;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-chip {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Positioning Card */
+.position-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-sm);
+}
+.position-card h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+.pipe-node {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.pipe-node.active {
+  background: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.22);
+}
+.pipe-arrow {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+/* Section Divider Banner */
+.section-divider {
+  margin: 44px 0 22px;
+  padding: 16px 22px;
+  background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+  border-left: 5px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+}
+.section-divider .sec-code {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.section-divider h2 {
+  margin: 3px 0 4px;
+  font-size: 23px;
+  color: var(--primary);
+  line-height: 1.3;
+}
+.section-divider p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+/* Topic Knowledge Card */
+.topic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 24px;
+}
+.topic-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--surface);
+}
+.topic-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.slide-badge {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #e0e7ff;
+  border: 1px solid #c7d2fe;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.opt-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9a3412;
+  background: #ffedd5;
+  border: 1px solid #fed7aa;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.topic-card p {
+  margin: 0 0 13px;
+  color: var(--ink-soft);
+}
+.topic-card ul, .topic-card ol {
+  margin: 6px 0 14px;
+  padding-left: 22px;
+  color: var(--ink-soft);
+}
+.topic-card li {
+  margin-bottom: 6px;
+}
+.topic-card strong {
+  color: var(--ink);
+}
+.term {
+  font-style: italic;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 4 Semantic Callout Boxes */
+.callout {
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin: 15px 0;
+  border-left: 4px solid;
+}
+.callout-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.callout p:last-child, .callout ul:last-child, .callout ol:last-child {
+  margin-bottom: 0;
+}
+.callout-intuition {
+  background: var(--intuition-bg);
+  border-left-color: var(--intuition-border);
+}
+.callout-intuition .callout-title { color: var(--intuition-title); }
+
+.callout-math {
+  background: var(--math-bg);
+  border-left-color: var(--math-border);
+}
+.callout-math .callout-title { color: var(--math-title); }
+
+.callout-example {
+  background: var(--example-bg);
+  border-left-color: var(--example-border);
+}
+.callout-example .callout-title { color: var(--example-title); }
+
+.callout-pitfall {
+  background: var(--pitfall-bg);
+  border-left-color: var(--pitfall-border);
+}
+.callout-pitfall .callout-title { color: var(--pitfall-title); }
+
+/* Collapsible Derivations */
+details.derivation {
+  margin: 12px 0;
+  border: 1px solid #ddd6fe;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+details.derivation summary {
+  padding: 11px 16px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--math-title);
+  background: #faf5ff;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.derivation summary::-webkit-details-marker { display: none; }
+details.derivation summary::after {
+  content: "展开推导 ▾";
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+details.derivation[open] summary::after {
+  content: "收起推导 ▴";
+}
+.derivation-body {
+  padding: 14px 18px;
+  border-top: 1px solid #ede9fe;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.data-table th {
+  background: #f1f5f9;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border-strong);
+}
+.data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: #fafbfd; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* SVG Figure Box */
+.svg-figure {
+  margin: 18px 0;
+  padding: 16px;
+  background: #fafbfd;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+.svg-figure svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.svg-caption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Interactive Demo Lab */
+.demo-box {
+  margin: 20px 0;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.demo-header {
+  background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.demo-header h4 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.demo-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.demo-body {
+  padding: 18px 20px;
+}
+.demo-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.control-item input[type="range"] {
+  accent-color: var(--primary-mid);
+  cursor: pointer;
+}
+.demo-btn {
+  border: 1px solid var(--primary-mid);
+  background: #ffffff;
+  color: var(--primary-mid);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.demo-btn:hover, .demo-btn.active {
+  background: var(--primary-mid);
+  color: #ffffff;
+}
+.demo-btn.primary {
+  background: var(--primary-mid);
+  color: #ffffff;
+}
+.demo-btn.primary:hover {
+  background: var(--primary);
+}
+.demo-stage {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: auto;
+}
+.demo-stage canvas {
+  max-width: 100%;
+  border-radius: 6px;
+}
+.demo-readout {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.65;
+}
+
+/* Quick Check Interactive Quiz */
+.quiz-section {
+  margin-top: 40px;
+}
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.quiz-q {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.quiz-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.quiz-opt-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 9px;
+  background: #fafbfd;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.quiz-opt-btn:hover {
+  border-color: var(--primary-mid);
+  background: #eff6ff;
+}
+.quiz-opt-btn.correct {
+  border-color: #059669;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+}
+.quiz-opt-btn.wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+.quiz-toggle {
+  border: none;
+  background: #e0e7ff;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.quiz-toggle:hover {
+  background: #c7d2fe;
+}
+.quiz-answer {
+  display: none;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: #f0fdf4;
+  border-left: 4px solid #059669;
+  border-radius: 8px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.quiz-answer.open {
+  display: block;
+}
+
+/* Formula display scroll safeguard */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+}
+
+/* Inline code */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* Back to Top */
+#back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 850;
+}
+#back-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+#back-top:hover { transform: translateY(-2px); }
+
+/* Responsive Mobile Drawer */
+#sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  z-index: 750;
+}
+@media (max-width: 1024px) {
+  #mobile-topbar { display: flex; }
+  #sidebar {
+    top: 56px;
+    transform: translateX(-100%);
+  }
+  #sidebar.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 28px rgba(15, 23, 42, 0.18);
+  }
+  #sidebar-overlay.open { display: block; }
+  #main {
+    margin-left: 0;
+    padding: 76px 18px 80px;
+  }
+  .hero { padding: 24px 20px; }
+  .hero h1 { font-size: 24px; }
+  .topic-card { padding: 20px 18px; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="progress-track"><div id="progress-bar"></div></div>
+
+  <header id="mobile-topbar">
+    <button id="menu-toggle" type="button">☰ 目录</button>
+    <div id="mobile-title">Chapter 6: Clustering</div>
+  </header>
+  <div id="sidebar-overlay"></div>
+
+  <aside id="sidebar" aria-label="课程目录">
+    <div class="sidebar-header">
+      <div class="course-tag">DS4023 · Lecture 6</div>
+      <h1 class="sidebar-title">Chapter 6: Clustering</h1>
+      <div class="sidebar-sub">聚类分析全 93 页逐页精讲 + 5 大交互实验室</div>
+      <input id="toc-search" type="search" placeholder="筛选知识点或页码 (如 Slide 42)..." aria-label="筛选目录">
+    </div>
+    <nav class="toc-scroll">
+<div class="toc-group">
+  <div class="toc-group-title">6.0 无监督学习与聚类直觉</div>
+  <a class="toc-link" href="#sec-6-0-intro"><span>从监督学习到无监督学习</span><span class="toc-slide-pill">S1–5</span></a>
+  <a class="toc-link" href="#sec-6-0-unsupervised"><span>无监督三大任务与本质对比</span><span class="toc-slide-pill">S6–7</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">6.1 K-means 聚类</div>
+  <a class="toc-link" href="#sec-6-1-what"><span>聚类定义、应用场景与格式塔</span><span class="toc-slide-pill">S8–14</span></a>
+  <a class="toc-link" href="#sec-6-1-aspects"><span>聚类三支柱与划分/层次范式</span><span class="toc-slide-pill">S15</span></a>
+  <a class="toc-link" href="#sec-6-1-algo"><span>K-means 流程、SSE 与收敛判据</span><span class="toc-slide-pill">S16–19</span></a>
+  <a class="toc-link" href="#sec-6-1-walkthrough"><span>K-means 迭代演练与均值公式</span><span class="toc-slide-pill">S20–22</span></a>
+  <a class="toc-link" href="#sec-6-1-disk-strengths"><span>磁盘版 K-means 与复杂度优势</span><span class="toc-slide-pill">S23–25</span></a>
+  <a class="toc-link" href="#sec-6-1-weaknesses"><span>五大局限、离群点对策与调参 ⚡</span><span class="toc-slide-pill">S26–33</span></a>
+  <a class="toc-link" href="#sec-6-1-represent"><span>簇的表达方式与任意形状权衡</span><span class="toc-slide-pill">S34–37</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">6.2 层次聚类</div>
+  <a class="toc-link" href="#sec-6-2-hier"><span>Dendrogram、凝聚式与分裂式</span><span class="toc-slide-pill">S38–43</span></a>
+  <a class="toc-link" href="#sec-6-2-example"><span>5 点演练与层次聚类优缺点</span><span class="toc-slide-pill">S44–45</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">6.3 距离度量、标准化与评估</div>
+  <a class="toc-link" href="#sec-6-3-linkage"><span>四种 Linkage、链式效应与复杂度 ⚡</span><span class="toc-slide-pill">S46–51</span></a>
+  <a class="toc-link" href="#sec-6-3-numeric"><span>Minkowski 家族与切比雪夫距离</span><span class="toc-slide-pill">S52–55</span></a>
+  <a class="toc-link" href="#sec-6-3-binary"><span>二元 SMC/Jaccard、标称与文本 ⚡</span><span class="toc-slide-pill">S56–61</span></a>
+  <a class="toc-link" href="#sec-6-3-std"><span>数据标准化：Range、MAD Z-score 与编码</span><span class="toc-slide-pill">S62–68</span></a>
+  <a class="toc-link" href="#sec-6-3-mixed"><span>混合属性距离整合与算法选择</span><span class="toc-slide-pill">S69–74</span></a>
+  <a class="toc-link" href="#sec-6-3-eval"><span>聚类评估：Entropy、Purity 与三类指标 ⚡</span><span class="toc-slide-pill">S75–82</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">6.4 归一化割与谱聚类</div>
+  <a class="toc-link" href="#sec-6-4-ncut"><span>图划分直觉与 Normalized Cut</span><span class="toc-slide-pill">S83–86</span></a>
+  <a class="toc-link" href="#sec-6-4-spectrum"><span>谱图理论：Ax 含义与三阶段框架</span><span class="toc-slide-pill">S87–89</span></a>
+  <a class="toc-link" href="#sec-6-4-walkthrough"><span>6 节点 Laplacian 与 Fiedler 演练 ⚡</span><span class="toc-slide-pill">S90–93</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">章末自测</div>
+  <a class="toc-link" href="#sec-quick-check"><span>7 道吴恩达式直觉辨析题</span><span class="toc-slide-pill">Quiz</span></a>
+</div>
+    </nav>
+    <div class="sidebar-footer">
+      <span>全覆盖 1–93 页</span>
+      <span>Andrew Ng 风格精讲</span>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="container">
+
+<style>
+.pseudo-box {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.72;
+  overflow-x: auto;
+  border: 1px solid #334155;
+}
+.pseudo-box .kw { color: #93c5fd; font-weight: 700; }
+.pseudo-box .cm { color: #94a3b8; font-style: italic; }
+.pseudo-box .fn { color: #fcd34d; font-weight: 700; }
+.dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+.mini-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 14px 16px;
+}
+.mini-card h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--primary);
+}
+.cm-input {
+  width: 66px;
+  padding: 5px 6px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  background: #ffffff;
+}
+.cm-input:focus {
+  outline: none;
+  border-color: var(--primary-mid);
+  background: #eff6ff;
+}
+.bit-btn {
+  width: 34px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1.5px solid #cbd5e1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.bit-btn.v1 { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+.bit-btn.v0 { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.matrix-tbl {
+  border-collapse: collapse;
+  margin: 10px auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+.matrix-tbl th, .matrix-tbl td {
+  border: 1px solid #cbd5e1;
+  padding: 5px 10px;
+  text-align: center;
+}
+.matrix-tbl th {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+.matrix-tbl td.diag { background: #eff6ff; font-weight: 800; color: #1d4ed8; }
+.matrix-tbl td.neg { background: #fef2f2; font-weight: 700; color: #b91c1c; }
+.stage-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+}
+</style>
+
+<header class="hero">
+  <div class="hero-kicker">DS4023 Machine Learning · 2026–2027 Fall · 全页精讲复习指南</div>
+  <h1>Chapter 6：聚类分析（Clustering）</h1>
+  <p class="hero-en">From Unsupervised Discovery to K-means, Hierarchical Clustering, Distance Geometry, Evaluation &amp; Spectral Graph Cuts</p>
+  <div class="hero-meta">
+    <span class="hero-chip">覆盖 Slide 1–93（零跳页）</span>
+    <span class="hero-chip">5 个原生 JS 交互实验室</span>
+    <span class="hero-chip">5 幅内联原理 SVG</span>
+    <span class="hero-chip">7 道吴恩达式自测题</span>
+  </div>
+</header>
+
+<section class="position-card">
+  <h2>🧭 本讲定位：从“有老师批作业”跨入“自己探索数据结构”</h2>
+  <p>在前面第 1–5 讲（线性模型、统计学习、决策树/SVM、神经网络与深度学习）里，我们一直处在<span class="term">监督学习 (Supervised Learning)</span> 的舒适区：每条数据都有标准答案标签 $y$，模型只需要拼命拟合映射 $f: \mathbf{x} \to y$。从 <strong>Chapter 6（聚类）</strong>开始，我们正式踏入课程的后半程——<span class="term">无监督学习 (Unsupervised Learning)</span>！现在数据集里<strong>完全没有标签 $y$</strong>，我们要靠算法自己“悟出”数据背后隐藏的群体结构、概率密度或低维流形。</p>
+
+  <div class="pipeline-strip">
+    <span class="pipe-node">Lec 1–5 监督学习 (f: x→y)</span>
+    <span class="pipe-arrow">→</span>
+    <span class="pipe-node active">Lec 6 聚类 Clustering（本讲）</span>
+    <span class="pipe-arrow">→</span>
+    <span class="pipe-node">Lec 7 密度估计 (GMM / KDE / Mean-Shift)</span>
+    <span class="pipe-arrow">→</span>
+    <span class="pipe-node">Lec 8 降维 (PCA / t-SNE)</span>
+  </div>
+
+  <p style="margin-bottom:10px;"><strong>前后衔接视角：</strong>本讲的 <strong>K-means</strong> 是“硬聚类”（每个点非黑即白地归入 1 个簇），而下一讲（Lec 7）的高斯混合模型 <strong>GMM / EM 算法</strong>正是 K-means 的概率软化升级版；本讲结尾的 <strong>谱聚类 (Spectral Clustering)</strong> 用拉普拉斯矩阵特征向量把图压到低维空间，又直接呼应了 Lec 8 的 <strong>降维 (Dimensionality Reduction)</strong> 思想！</p>
+
+  <div class="svg-figure" style="margin-bottom:0;">
+    <svg viewBox="0 0 860 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chapter 6 知识路线图">
+      <defs>
+        <marker id="arr-road" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+      </defs>
+      <!-- 5 milestone boxes -->
+      <rect x="8" y="24" width="142" height="96" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="79" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">6.0 无监督导论</text>
+      <text x="79" y="68" text-anchor="middle" font-size="11.5" fill="#334155">监督 vs 无监督</text>
+      <text x="79" y="85" text-anchor="middle" font-size="11.5" fill="#334155">聚类 / 降维 / 密度</text>
+      <text x="79" y="106" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1e3a8a">Slide 1–7</text>
+
+      <line x1="150" y1="72" x2="176" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr-road)"/>
+
+      <rect x="180" y="24" width="152" height="96" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="256" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">6.1 K-means 聚类</text>
+      <text x="256" y="68" text-anchor="middle" font-size="11.5" fill="#334155">SSE · 磁盘版 · 复杂度</text>
+      <text x="256" y="85" text-anchor="middle" font-size="11.5" fill="#334155">5 大缺陷 · 簇表达</text>
+      <text x="256" y="106" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#3730a3">Slide 8–37</text>
+
+      <line x1="332" y1="72" x2="358" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr-road)"/>
+
+      <rect x="362" y="24" width="142" height="96" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="433" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">6.2 层次聚类</text>
+      <text x="433" y="68" text-anchor="middle" font-size="11.5" fill="#334155">Dendrogram 树状图</text>
+      <text x="433" y="85" text-anchor="middle" font-size="11.5" fill="#334155">凝聚式 vs 分裂式</text>
+      <text x="433" y="106" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#6d28d9">Slide 38–45</text>
+
+      <line x1="504" y1="72" x2="530" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr-road)"/>
+
+      <rect x="534" y="24" width="154" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="611" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">6.3 距离·标准化·评估</text>
+      <text x="611" y="68" text-anchor="middle" font-size="11.5" fill="#334155">Linkage · Lh · SMC/Jaccard</text>
+      <text x="611" y="85" text-anchor="middle" font-size="11.5" fill="#334155">标准化 · Entropy/Purity</text>
+      <text x="611" y="106" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#047857">Slide 46–82</text>
+
+      <line x1="688" y1="72" x2="714" y2="72" stroke="#64748b" stroke-width="2" marker-end="url(#arr-road)"/>
+
+      <rect x="718" y="24" width="134" height="96" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="785" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">6.4 谱聚类</text>
+      <text x="785" y="68" text-anchor="middle" font-size="11.5" fill="#334155">Normalized Cut</text>
+      <text x="785" y="85" text-anchor="middle" font-size="11.5" fill="#334155">L=D-A · Fiedler</text>
+      <text x="785" y="106" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#c2410c">Slide 83–93</text>
+
+      <text x="430" y="144" text-anchor="middle" font-size="12" fill="#64748b">全讲贯穿一条主线：几何距离驱动划分 → 层次树结构 → 度量与评估体系 → 图论谱分解突破非球形限制</text>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ==================== PART 6.0 ==================== -->
+<div class="section-divider">
+  <div class="sec-code">Part 6.0 · Unsupervised Learning Paradigm</div>
+  <h2>无监督学习与聚类直觉</h2>
+  <p>先彻底搞懂“没有标签 $y$ 时，机器学习到底在学什么？”（Slide 1–7）</p>
+</div>
+
+<article class="topic-card" id="sec-6-0-intro" data-slides="1-5">
+  <div class="topic-header">
+    <h3>课程导览：从监督学习迈向无监督学习</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 1–5</span></div>
+  </div>
+  <p>欢迎来到 <strong>DS4023 Machine Learning</strong> 第六章：<strong>聚类（Clustering）</strong>（<code>Slide 1–2</code>）。先看一眼本讲的 5 大核心主题大纲（<code>Slide 3</code>）：</p>
+  <ol>
+    <li><strong>K-means</strong>：最经典、最高效的划分式聚类算法。</li>
+    <li><strong>Hierarchical Clustering（层次聚类）</strong>：不预设簇数、构建嵌套树状结构的聚类方法。</li>
+    <li><strong>Distance Measure（距离度量）</strong>：如何量度不同类型样本（数值、二元、标称、文本、混合）与簇之间的远近，外加标准化与聚类评估。</li>
+    <li><strong>Normalized Cuts（归一化割）</strong>：把聚类看成图论里的“切图”优化问题。</li>
+    <li><strong>Spectral Clustering（谱聚类）</strong>：借助拉普拉斯矩阵特征值与特征向量优雅求解非凸聚类。</li>
+  </ol>
+  <p>在正式开讲前，课件用两页非常生动的对比帮我们切换思维频道（<code>Slide 4–5</code>）：在<strong>典型监督学习（Typical Supervised Learning）</strong>中，无论是拟合连续曲线的<span class="term">回归 (Regression)</span>，还是画出决策边界区分红绿点的<span class="term">分类 (Classification)</span>，我们手里都有成对的数据 $(\mathbf{x}, y)$，核心任务是构建从输入到输出的映射 $f: \mathbf{x} \to y$。</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：机器人分水果漫画的深意（Slide 5）</div>
+    <p>原课件第 5 页画了一组经典漫画，特别值得细品：</p>
+    <ul>
+      <li><strong>监督学习</strong>就像老师举着苹果卡片考机器人：“这是香蕉吗？”“不是…”“这是苹果吗？”“对啦！”——每一步都有外部标准答案纠偏。</li>
+      <li><strong>无监督学习（Unsupervised Learning）</strong>则是把一大堆苹果和香蕉直接倒在机器人桌上，老师一言不发地走开。机器人只能一边挠头一边自己归纳：“唔，这些圆圆的是一类，那些弯弯的是另一类……这样分对吗？”（旁边响起一阵蟋蟀声 <em>*crickets*</em> —— 没人告诉你对不对！）</li>
+    </ul>
+    <p>这恰恰道出了无监督学习的核心定义：<strong>Learn some useful patterns from unlabeled data sets（从无标签数据集中发现有用的内在模式）</strong>，也埋下了后面 <code>Slide 75</code> “聚类极难评估”的伏笔。</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-0-unsupervised" data-slides="6-7">
+  <div class="topic-header">
+    <h3>无监督学习三大典型任务与监督 vs 无监督本质对比</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 6–7</span></div>
+  </div>
+  <p>没有标签 $y$，我们能从一堆原始数据 $\mathbf{X}$ 里挖出什么宝贝？<code>Slide 6</code> 给出了无监督学习的<strong>三驾马车</strong>（它们正好对应本课程的 Lec 6、Lec 7、Lec 8！）：</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>无监督学习任务</th>
+          <th>核心目标</th>
+          <th>直观画面（Slide 6）</th>
+          <th>对应课程章节</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>聚类（Clustering）</strong></td>
+          <td>把相似样本抱团分组，发现离散的子群体</td>
+          <td>用圆圈把散落的点圈成若干自然群落</td>
+          <td><strong>Lec 6（本讲）</strong></td>
+        </tr>
+        <tr>
+          <td><strong>降维（Dimension Reduction）</strong></td>
+          <td>把高维数据（如手写数字像素）压缩到低维流形，保留主要结构</td>
+          <td>把 0–9 手写数字图像投影到 2D 彩色星团</td>
+          <td>Lec 8（PCA / LDA 等）</td>
+        </tr>
+        <tr>
+          <td><strong>密度估计（Density Estimation）</strong></td>
+          <td>估计数据点背后的连续概率分布 $p(\mathbf{x})$，找出高密度峰和低密度异常</td>
+          <td>热力等高线图高亮数据最密集的红黄双峰</td>
+          <td>Lec 7（GMM / KDE / Mean-Shift）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><code>Slide 7</code> 进一步从<strong>数据属性与目的</strong>的角度，给监督学习与无监督学习做了精准定性：</p>
+  <ul>
+    <li><strong>监督学习（Supervised Learning）</strong>：寻找数据特征属性与<strong>目标/类别属性（target / class attribute）</strong>之间的关系模式，并用这些模式去<strong>预测（predict）</strong>未来新样本的目标值。</li>
+    <li><strong>无监督学习（Unsupervised Learning）</strong>：数据中根本没有目标属性；我们的目的是<strong>探索数据，发掘其中固有的内在结构（intrinsic structures）</strong>。</li>
+  </ul>
+</article>
+
+<!-- ==================== PART 6.1 ==================== -->
+<div class="section-divider">
+  <div class="sec-code">Part 6.1 · K-means Clustering</div>
+  <h2>K-means 聚类：从直觉、公式到五大痛点与簇表达</h2>
+  <p>最流行、最直观的划分式聚类算法：理解它的简洁之美，更要摸透它的每一个弱点（Slide 8–37）</p>
+</div>
+
+<article class="topic-card" id="sec-6-1-what" data-slides="8-14">
+  <div class="topic-header">
+    <h3>什么是聚类？真实世界应用与格式塔心理学直觉</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 8–14</span></div>
+  </div>
+  <p>正式进入 <strong>Chapter 6.1: K-means Clustering</strong>（<code>Slide 8</code>）。首先给出聚类的教科书定义（<code>Slide 9</code>）：<span class="term">聚类 (Clustering)</span> 是在数据中寻找相似性分组（称为<span class="term">簇, clusters</span>）的技术——核心原则只有一句大白话：<strong>“物以类聚，把彼此相似（近）的样本放进同一个簇，把差异很大（远）的样本分到不同簇”</strong>。</p>
+  <p>由于历史原因，人们常把“聚类”当作“无监督学习”的同义词，但 <code>Slide 9</code> 专门提醒了一句：其实<span class="term">关联规则挖掘 (Association Rule Mining)</span>（比如经典的“啤酒与尿布”）也是无监督学习，聚类只是无监督中最具代表性的分支之一。</p>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 真实世界里聚类都在干什么？（Slide 10–14 全景扫描）</div>
+    <p>如果二维平面上天然有三团分开的点（<code>Slide 10</code>），人眼一秒就能圈出 3 个自然簇。但放到真实商业与科研场景中，聚类的威力远不止画圈：</p>
+    <ul>
+      <li><strong>例 1 · T 恤尺码设计（Slide 11）</strong>：给每个顾客量体裁衣（tailor-made）成本太高，只做一个均码（one-size-fits-all）又没人合身。把顾客按身高体型聚成 <code>XS / S / M / L / XL / XXL</code> 或 <code>S / M / L</code> 几个簇，就是工业标准化的经济学最优解！</li>
+      <li><strong>例 2 · 精准营销（Slide 11）</strong>：把消费者按消费习惯分成不同客群（customer segmentation），针对不同群体推送差异化策略。</li>
+      <li><strong>例 3 · 文本主题组织与医学影像分割（Slide 12）</strong>：把海量在线文档按内容相似度聚成主题层级（topic hierarchy）；或者如 Slide 12 左下角的脑部 MRI 图像所示，通过 <em>Fuzzy C-Means Clustering</em> 把肿瘤区域与正常脑组织自动分割出来。聚类已渗透到医学、心理学、植物学、社会学、考古学、保险与图书馆等几乎所有学科。</li>
+      <li><strong>例 4 · 云层分类思考题（Cloud Clustering, Slide 13）</strong>：气象学中的 ISCCP 云图以<strong>云顶气压（Cloud top pressure）</strong>为纵轴、<strong>光学厚度（Optical thickness $\tau$）</strong>为横轴，划分出卷云（Cirrus）、积云（Cumulus）、层云（Stratus）等 9 类云。Slide 13 甩出一个大问号：<em>这是监督还是无监督学习？</em><br>
+      💡 <strong>吴恩达式拆解</strong>：如果你先请气象专家把每张卫星云图标好这 9 种云名再训练模型，它是<strong>监督学习</strong>；但如果你手里只有气压与光学厚度的原始观测点、不带任何气象标签，直接让算法把相似物理特性的云自动聚成若干类再去命名，那就是<strong>无监督聚类</strong>！很多真实问题取决于“手头有没有先验标签”。</li>
+      <li><strong>例 5 · 格式塔心理学（Automatic Clustering in Gestalt Psychology, Slide 14）</strong>：看 Slide 14 那三张经典错觉图——黑白斑点里的斑点狗、鸭兔双关图、少女与老妇图。人脑在没有任何标注的情况下，本能地利用邻近性、相似性、连续性自动把零散像素“聚类”成有意义的整体图形，说明聚类其实是人类视觉智能的底层本能！</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-1-aspects" data-slides="15">
+  <div class="topic-header">
+    <h3>聚类的三大核心支柱与划分式 vs 层次式范式</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 15</span></div>
+  </div>
+  <p>不管将来你遇到多花哨的聚类论文，<code>Slide 15</code> 告诉你，任何聚类问题都绕不开<strong>三大基本要素（Aspects of Clustering）</strong>：</p>
+  <ol>
+    <li><strong>聚类算法（A clustering algorithm）</strong>：主要分为两大阵营——<span class="term">划分式聚类 (Partitional Clustering)</span>（如 K-means，直接把平面切分成互不重叠的 $k$ 块）和<span class="term">层次式聚类 (Hierarchical Clustering)</span>（层层嵌套、生成一棵树状图）。</li>
+    <li><strong>距离 / 相似度函数（A distance / similarity / dissimilarity function）</strong>：决定“谁跟谁算近”的尺子（将在 6.3 节彻底拆解）。</li>
+    <li><strong>聚类质量准则（Clustering quality）</strong>：用最简洁的两句话概括就是——<strong>类间距离最大化（Inter-cluster distance $\Rightarrow$ maximized）</strong>，<strong>类内距离最小化（Intra-cluster distance $\Rightarrow$ minimized）</strong>。</li>
+  </ol>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="聚类质量目标与两大范式对比">
+      <defs>
+        <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+        <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+      </defs>
+      <!-- Left panel: Inter vs Intra -->
+      <rect x="10" y="10" width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="200" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">聚类质量黄金准则：类内紧、类间远</text>
+      <!-- Cluster A -->
+      <ellipse cx="105" cy="135" rx="56" ry="48" fill="#dbeafe" fill-opacity="0.6" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+      <circle cx="85" cy="122" r="5" fill="#1d4ed8"/>
+      <circle cx="112" cy="114" r="5" fill="#1d4ed8"/>
+      <circle cx="128" cy="140" r="5" fill="#1d4ed8"/>
+      <circle cx="94" cy="154" r="5" fill="#1d4ed8"/>
+      <circle cx="105" cy="133" r="4" fill="#0f172a"/>
+      <line x1="85" y1="122" x2="128" y2="140" stroke="#2563eb" stroke-width="1.8" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+      <text x="105" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">类内距离 (Intra) ↓ 最小化</text>
+      <!-- Cluster B -->
+      <ellipse cx="305" cy="130" rx="54" ry="46" fill="#dcfce7" fill-opacity="0.65" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
+      <circle cx="290" cy="112" r="5" fill="#047857"/>
+      <circle cx="322" cy="118" r="5" fill="#047857"/>
+      <circle cx="315" cy="148" r="5" fill="#047857"/>
+      <circle cx="282" cy="142" r="5" fill="#047857"/>
+      <circle cx="304" cy="130" r="4" fill="#0f172a"/>
+      <!-- Inter arrow -->
+      <line x1="164" y1="132" x2="248" y2="132" stroke="#dc2626" stroke-width="2.2" marker-start="url(#arr-r)" marker-end="url(#arr-r)"/>
+      <rect x="168" y="96" width="80" height="24" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+      <text x="208" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">类间距离 ↑</text>
+      <text x="295" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">类间距离 (Inter) ↑ 最大化</text>
+
+      <!-- Right panel: Partitional vs Hierarchical -->
+      <rect x="410" y="10" width="400" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="610" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">两大算法范式（Slide 15）</text>
+      <!-- Partitional -->
+      <text x="505" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4f46e5">划分式 (Partitional)</text>
+      <ellipse cx="472" cy="105" rx="34" ry="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <text x="472" y="109" text-anchor="middle" font-size="12" fill="#312e81">★ C1</text>
+      <ellipse cx="545" cy="118" rx="32" ry="26" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+      <text x="545" y="122" text-anchor="middle" font-size="12" fill="#065f46">★ C2</text>
+      <ellipse cx="492" cy="166" rx="40" ry="22" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="492" y="170" text-anchor="middle" font-size="12" fill="#9a3412">★ C3</text>
+      <text x="505" y="218" text-anchor="middle" font-size="11.5" fill="#64748b">一步切分成 k 个互不相交簇</text>
+
+      <line x1="605" y1="50" x2="605" y2="225" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+      <!-- Hierarchical -->
+      <text x="708" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">层次式 (Hierarchical)</text>
+      <!-- Mini dendrogram -->
+      <line x1="650" y1="190" x2="650" y2="148" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="680" y1="190" x2="680" y2="148" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="650" y1="148" x2="680" y2="148" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="665" y1="148" x2="665" y2="112" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="712" y1="190" x2="712" y2="112" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="665" y1="112" x2="712" y2="112" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="688" y1="112" x2="688" y2="82" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="744" y1="190" x2="744" y2="136" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="774" y1="190" x2="774" y2="136" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="744" y1="136" x2="774" y2="136" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="759" y1="136" x2="759" y2="82" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="688" y1="82" x2="759" y2="82" stroke="#6d28d9" stroke-width="2"/>
+      <text x="650" y="204" text-anchor="middle" font-size="11" fill="#334155">A</text>
+      <text x="680" y="204" text-anchor="middle" font-size="11" fill="#334155">B</text>
+      <text x="712" y="204" text-anchor="middle" font-size="11" fill="#334155">C</text>
+      <text x="744" y="204" text-anchor="middle" font-size="11" fill="#334155">D</text>
+      <text x="774" y="204" text-anchor="middle" font-size="11" fill="#334155">E</text>
+      <text x="708" y="220" text-anchor="middle" font-size="11.5" fill="#64748b">嵌套树状图，按高度切割</text>
+    </svg>
+    <div class="svg-caption">图 6.1：聚类的核心优化方向（左）与划分式 / 层次式两大范式直观对比（右）。记住 Slide 15 的结论：聚类结果的好坏同时取决于<strong>算法、距离函数和具体应用场景</strong>。</div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-1-algo" data-slides="16-19">
+  <div class="topic-header">
+    <h3>K-means 算法流程、SSE 目标函数与收敛判据</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 16–19</span></div>
+  </div>
+  <p>先建立严谨的数学记号（<code>Slide 16</code>）：设数据集 $D = \{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\}$，其中每个样本点 $\mathbf{x}_i = (x_{i1}, x_{i2}, \dots, x_{ir}) \in \mathbb{R}^r$ 是 $r$ 维实数空间里的向量（$r$ 是特征/属性维度）。<span class="term">K-means</span> 是一种划分式算法：由用户预先指定簇的个数 $k$，算法把 $D$ 划分成 $k$ 个簇，每个簇由它的中心——<span class="term">质心 (Centroid)</span> 来代表。</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：“鸡生蛋、蛋生鸡”的优雅两步舞（Slide 17–18）</div>
+    <p>如果我知道每个簇的中心在哪儿，我立刻能把每个点分给离它最近的中心；反过来，如果我知道每个点属于哪个簇，我也能立刻算出每个簇的中心在哪儿！可现在两件事我都不知道怎么办？K-means 的天才之处在于<strong>“先瞎猜，再交替迭代”</strong>（<code>Slide 17</code> 的四格图）：</p>
+    <ol>
+      <li><strong>随机撒种子</strong>：随机挑 $k$ 个点作为初始均值/质心。</li>
+      <li><strong>按最近中心站队（Assign）</strong>：把每个样本点归入离它最近的质心——在几何上，这一步恰好把空间切成了 $k$ 块<span class="term">沃罗诺伊图 (Voronoi Diagram)</span> 区域！</li>
+      <li><strong>重新计算质心（Update）</strong>：把每个簇里所有点的坐标取平均，质心挪到新重心。</li>
+      <li><strong>循环往复</strong>：不断重复第 2、3 步，直到触发收敛停止条件。</li>
+    </ol>
+  </div>
+
+  <div class="pseudo-box">
+<span class="fn">Algorithm k-means(k, D)</span>   <span class="cm">// Slide 18 完整伪代码</span>
+1  Choose k data points as the initial centroids (cluster centers);
+2  <span class="kw">repeat</span>
+3      <span class="kw">for</span> each data point x ∈ D <span class="kw">do</span>
+4          compute the distance from x to each centroid;
+5          assign x to the closest centroid    <span class="cm">// a centroid represents a cluster</span>
+6      <span class="kw">endfor</span>
+7      re-compute the centroids using the current cluster memberships;
+8  <span class="kw">until</span> the stopping criterion is met
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 公式符号拆解：SSE 目标函数与三大收敛判据（Slide 19）</div>
+    <p>什么时候算“收敛”可以停下来？<code>Slide 19</code> 列出了三个等价或常用的停止准则（Stopping / convergence criterion）：</p>
+    <ol>
+      <li><strong>无（或极少）样本点重新分配</strong>到别的簇；</li>
+      <li><strong>质心位置不再（或几乎不再）变化</strong>；</li>
+      <li><strong>误差平方和（Sum of Squared Error, SSE）的下降量小于阈值</strong>：</li>
+    </ol>
+    $$\text{SSE} = \sum_{j=1}^{k} \sum_{\mathbf{x} \in C_j} \text{dist}(\mathbf{x}, \mathbf{m}_j)^2 \tag{1}$$
+    <p>初看双层求和别慌，我们把它逐项拆开：</p>
+    <ul>
+      <li>外层 $\sum_{j=1}^{k}$：把第 $1$ 个簇到第 $k$ 个簇的误差加起来；</li>
+      <li>内层 $\sum_{\mathbf{x} \in C_j}$：遍历第 $j$ 个簇 $C_j$ 里的每一个样本点 $\mathbf{x}$；</li>
+      <li>$\mathbf{m}_j$：簇 $C_j$ 的质心（该簇内所有样本点的均值向量）；</li>
+      <li>$\text{dist}(\mathbf{x}, \mathbf{m}_j)^2$：样本点到其所属质心距离的平方。SSE 越小，说明每个点离自己的“老大”越紧贴，簇越紧凑！</li>
+    </ul>
+    <details class="derivation">
+      <summary>为什么质心恰好取“均值向量”才能让 SSE 最小？（一键展开求导证明）</summary>
+      <div class="derivation-body">
+        <p>固定簇划分 $C_j$ 后，把欧氏距离平方 $\text{dist}(\mathbf{x}, \mathbf{m}_j)^2 = \|\mathbf{x} - \mathbf{m}_j\|_2^2$ 对质心 $\mathbf{m}_j$ 求梯度并令其为零：</p>
+        $$\nabla_{\mathbf{m}_j} \sum_{\mathbf{x} \in C_j} \|\mathbf{x} - \mathbf{m}_j\|_2^2 = \sum_{\mathbf{x} \in C_j} -2(\mathbf{x} - \mathbf{m}_j) = \mathbf{0}$$
+        <p>移项立刻得到：</p>
+        $$|C_j|\,\mathbf{m}_j = \sum_{\mathbf{x} \in C_j} \mathbf{x} \implies \mathbf{m}_j = \frac{1}{|C_j|} \sum_{\mathbf{x} \in C_j} \mathbf{x}$$
+        <p>而且在 Assign 步中，把每个点分给最近的质心必然使 SSE 不增；在 Update 步中，用均值更新质心也必然使 SSE 不增。由于有限个点只存在有限种划分方式，SSE 单调不增且有下界 $0$，这就从数学上保证了 <strong>K-means 必然在有限步内收敛</strong>（尽管不一定到全局最优）！</p>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-1-walkthrough" data-slides="20-22">
+  <div class="topic-header">
+    <h3>K-means 迭代手算全过程与欧氏均值公式</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 20–22</span></div>
+  </div>
+  <p><code>Slide 20–21</code> 展示了一个经典的二维两簇手绘迭代过程：图 (A) 随机选出 2 个初始 <code>+</code> 质心；<strong>Iteration 1</strong> 的 (B) 按最近质心把点圈成左右两团、(C) 将两个 <code>+</code> 挪到各自的新均值中心；接着 <strong>Iteration 2</strong> 的 (D)(E) 和 <strong>Iteration 3</strong> 的 (F)(G) 继续微调边界，直到两团点与质心完全不再变化！</p>
+  <p><code>Slide 22</code> 正式写出在欧氏空间（Euclidean space）下，K-means 每一步依赖的两个核心公式：</p>
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 质心均值与欧氏距离公式（Slide 22 Eq. 2 &amp; Eq. 3）</div>
+    $$\mathbf{m}_j = \frac{1}{|C_j|} \sum_{\mathbf{x}_i \in C_j} \mathbf{x}_i \tag{2}$$
+    $$\text{dist}(\mathbf{x}_i, \mathbf{m}_j) = \|\mathbf{x}_i - \mathbf{m}_j\| = \sqrt{(x_{i1} - m_{j1})^2 + (x_{i2} - m_{j2})^2 + \dots + (x_{ir} - m_{jr})^2} \tag{3}$$
+    <p>其中 $|C_j|$ 是簇 $C_j$ 中的样本总数。请注意 <code>Slide 22</code> 的第一句话：<em>K-means 可以用于任何“均值（mean）”有定义且可计算的数据集</em>——如果特征不是数值型（比如颜色、血型），没法算均值，那就得换别的算法。</p>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 极简手算玩具例：4 个二维点跑一轮 K-means（k = 2）</div>
+    <p>假设有 4 个点：$A(1,1),\; B(2,1),\; C(4,3),\; D(5,4)$。初始随机选 $\mathbf{m}_1 = A(1,1)$，$\mathbf{m}_2 = B(2,1)$（故意选一对挨得很近的差种子，看它怎么自救！）：</p>
+    <ol>
+      <li><strong>Iteration 1 · Assign（算平方距离）</strong>：
+        <ul>
+          <li>$A(1,1)$：到 $\mathbf{m}_1$ 为 $0$，到 $\mathbf{m}_2$ 为 $1 \implies C_1$</li>
+          <li>$B(2,1)$：到 $\mathbf{m}_1$ 为 $1$，到 $\mathbf{m}_2$ 为 $0 \implies C_2$</li>
+          <li>$C(4,3)$：到 $\mathbf{m}_1$ 为 $3^2+2^2=13$，到 $\mathbf{m}_2$ 为 $2^2+2^2=8 \implies C_2$</li>
+          <li>$D(5,4)$：到 $\mathbf{m}_1$ 为 $4^2+3^2=25$，到 $\mathbf{m}_2$ 为 $3^2+3^2=18 \implies C_2$</li>
+        </ul>
+        此时 $C_1=\{A\}$，$C_2=\{B, C, D\}$，当前 $\text{SSE} = 0 + 0 + 8 + 18 = 26$。
+      </li>
+      <li><strong>Iteration 1 · Update（更新质心）</strong>：
+        $\mathbf{m}_1^{\text{new}} = (1,1)$；$\mathbf{m}_2^{\text{new}} = \left(\frac{2+4+5}{3}, \frac{1+3+4}{3}\right) = (3.67, 2.67)$。
+      </li>
+      <li><strong>Iteration 2 · Assign</strong>：检查 $B(2,1)$：到 $\mathbf{m}_1(1,1)$ 距离平方为 $1$，到 $\mathbf{m}_2(3.67,2.67)$ 为 $1.67^2+1.67^2 \approx 5.56 \implies$ $B$ 跳槽去 $C_1$！现在 $C_1=\{A,B\}$，$C_2=\{C,D\}$。</li>
+      <li><strong>Iteration 2 · Update</strong>：$\mathbf{m}_1 = (1.5, 1.0)$，$\mathbf{m}_2 = (4.5, 3.5)$，新 $\text{SSE} = 0.25+0.25+0.5+0.5 = 1.5$！下一轮不再变化，完美收敛！</li>
+    </ol>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-1-disk-strengths" data-slides="23-25">
+  <div class="topic-header">
+    <h3>磁盘版 K-means（海量数据）、时间复杂度与核心优势</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 23–25</span></div>
+  </div>
+  <p>如果数据集大到内存根本装不下（比如几十亿条用户日志放在硬盘上），K-means 还能跑吗？<code>Slide 23–24</code> 给出了一个非常漂亮的工程方案——<strong>磁盘版 K-means（Disk Version of K-means）</strong>！</p>
+  <p>核心秘密在于：<strong>质心（均值）是可以增量式累加计算的（computed incrementally）</strong>。算法不需要把整个数据集 $D$ 一次性读进内存，每一轮只需顺次扫描磁盘一遍：每读进一条样本 $\mathbf{x}$，找到最近的质心 $j$，立刻把 $\mathbf{x}$ 加到累加向量 $\mathbf{s}_j$ 上、计数器 $n_j$ 加 1，然后就可以把 $\mathbf{x}$ 丢掉！扫完一遍硬盘，用 $\mathbf{m}_j = \mathbf{s}_j / n_j$ 即可得到全部新质心。</p>
+
+  <div class="pseudo-box">
+<span class="fn">Algorithm disk-k-means(k, D)</span>   <span class="cm">// Slide 24 磁盘增量版伪代码，内存仅需 O(k·r)</span>
+1   Choose k data points as the initial centroids m_j, j = 1, ..., k;
+2   <span class="kw">repeat</span>
+3       initialize s_j = 0, j = 1, ..., k;    <span class="cm">// 0 is a vector with all 0's</span>
+4       initialize n_j = 0, j = 1, ..., k;    <span class="cm">// n_j is the number of points in cluster j</span>
+5       <span class="kw">for</span> each data point x ∈ D <span class="kw">do</span>         <span class="cm">// 流式扫描磁盘一次</span>
+6           j = arg min_j dist(x, m_j);
+7           assign x to the cluster j;
+8           s_j = s_j + x;
+9           n_j = n_j + 1;
+10      <span class="kw">endfor</span>
+11      m_i = s_i / n_i, i = 1, ..., k;
+12  <span class="kw">until</span> the stopping criterion is met
+  </div>
+  <p>因为每次磁盘 I/O 扫描成本高，实践中要严格控制迭代上限（<code>Slide 23</code>：通常设为 $t \lt 50$ 次）。当然它并非大数据聚类的唯一解，还有专门的扩展算法如 <strong>BIRCH</strong>（Balanced Iterative Reducing and Clustering using Hierarchies）。</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 K-means 的两大王牌优势与隐藏前提（Slide 25）</div>
+    <ul>
+      <li><strong>极简（Simple）</strong>：直觉清晰、代码寥寥十几行即可手写。</li>
+      <li><strong>极快（Efficient）</strong>：时间复杂度为 $O(tkn)$（若计入维度 $r$ 则为 $O(tknr)$），其中 $n$ 是样本数、$k$ 是簇数、$t$ 是迭代次数。由于 $k$ 和 $t$ 通常远小于 $n$，K-means 被视为<strong>线性时间算法</strong>，这也是它成为工业界最流行聚类算法的根本原因。</li>
+    </ul>
+  </div>
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 必背考点：局部最优 vs 全局最优（Slide 25）</div>
+    <p>使用 SSE 目标函数时，K-means <strong>只能保证收敛到局部最优解（local optimum）</strong>！寻找全局最优（global optimum）是一个 NP-hard 组合优化问题，在大规模数据上计算复杂度过高，因此工程上常靠“多次随机初始化取 SSE 最小”来逼近全局最优。</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-1-weaknesses" data-slides="26-33">
+  <div class="topic-header">
+    <h3>K-means 五大局限、离群点对策与超参数选择</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 26–33</span></div>
+  </div>
+  <p>吴恩达常说，真正懂一个算法，不是背出它有多好，而是清楚知道<strong>它什么时候会翻车</strong>。<code>Slide 26–32</code> 系统解剖了 K-means 的五大软肋与工程对策：</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>局限（Slide）</th>
+          <th>为什么会翻车？</th>
+          <th>课件给出的应对策略</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 要求均值有定义</strong><br>（<code>Slide 26</code>）</td>
+          <td>非数值/类别型数据（如“红/绿/蓝”）无法求算术平均。</td>
+          <td>改用 <span class="term">K-mode</span>：用每维<strong>最频繁出现的值（众数）</strong>代替均值作为质心。</td>
+        </tr>
+        <tr>
+          <td><strong>2. 必须人工指定 $k$</strong><br>（<code>Slide 26, 32</code>）</td>
+          <td>无监督场景下事先根本不知道真实有几个簇。</td>
+          <td>用<strong>肘部法则（Elbow Method）</strong>：画“加权平均半径（或 SSE）vs 聚类簇数目 $k$”曲线（<code>Slide 32</code> 图），选下降突然变缓的拐点作为最佳簇数。</td>
+        </tr>
+        <tr>
+          <td><strong>3. 对离群点极敏感</strong><br>（<code>Slide 26–28</code>）</td>
+          <td>因为 SSE 把距离<strong>平方</strong>，一个极远的离群点（Outlier，如 <code>Slide 28</code> 数轴上 1–5 抱团而 9.5 孤悬在外）会像磁铁一样把均值质心严重拽偏（<code>Slide 27</code> 图 A vs 图 B）。</td>
+          <td><strong>法 1（迭代监控剔除）</strong>：在迭代中持续监控远离所有质心的可疑点，连续几轮确认后再移除；<br><strong>法 2（随机抽样）</strong>：先抽一小部分子集跑 K-means（抽中离群点概率极低），再把其余点按距离或分类器指派进簇（<code>Slide 28</code>）。</td>
+        </tr>
+        <tr>
+          <td><strong>4. 对初始种子敏感</strong><br>（<code>Slide 29–30, 32</code>）</td>
+          <td>初始质心落位不好（如 <code>Slide 29</code> 把两个种子横着上下摆在两团中间），算法会卡在很烂的局部最优；换一组种子（<code>Slide 30</code>）则立刻完美。</td>
+          <td><code>Slide 32</code> 给出三种初始化策略：① 满足<strong>最小间距约束</strong>的随机采样点；② 挑选彼此<strong>距离最远</strong>的 $k$ 个样本点（类似 K-means++ 思想）；③ 选取 $k$ 个<strong>等距网格点</strong>。</td>
+        </tr>
+        <tr>
+          <td><strong>5. 只擅长超球/超椭球形簇</strong><br>（<code>Slide 31</code>）</td>
+          <td>由于 Voronoi 划分本质上是线性中垂线切割，面对半月形、环形、嵌套形等<strong>非超椭球（non-hyper-ellipsoidal / non-spherical）</strong>分布（<code>Slide 31</code> 图 A vs 图 B），K-means 会硬生生把两个自然弧形腰斩重组！</td>
+          <td>改用 Single-Link 层次聚类、DBSCAN 或本讲 6.4 节的<strong>谱聚类（Spectral Clustering）</strong>。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>最后 <code>Slide 33</code> 给出了极有智慧的 <strong>K-means 总结</strong>：尽管有这么多缺点，K-means 依然是头号明星算法——因为<strong>其他任何聚类算法也都有各自的一长串缺点</strong>，并没有证据表明存在某个“放之四海而皆准”的通用最强聚类算法。由于我们不知道真实簇长什么样，横向比较不同聚类算法本身就是一件非常困难的事。</p>
+
+  <!-- INTERACTIVE LAB 1 -->
+  <div class="demo-box" id="lab-kmeans">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 1：K-means 单步迭代 &amp; 四大经典场景诊断仪</h4>
+      <span class="demo-tag">Slide 17–32 联动</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">亲手点击 <strong>“下一步 (Assign / Update)”</strong> 观察沃罗诺伊划分、质心移动与实时 SSE 下降曲线！切换 4 个预设场景，亲眼验证 <code>Slide 20–31</code> 的正常收敛、坏初始种子卡局部最优、离群点拉偏质心，以及双月牙非球形失败。</p>
+      <div class="demo-controls">
+        <button class="demo-btn active" data-km-preset="normal">正常三簇 (S20)</button>
+        <button class="demo-btn" data-km-preset="badseed">坏初始种子 (S29)</button>
+        <button class="demo-btn" data-km-preset="outlier">离群点拉偏 (S27)</button>
+        <button class="demo-btn" data-km-preset="moons">双月牙非球形 (S31)</button>
+        <span style="width:1px;height:20px;background:#cbd5e1;"></span>
+        <button class="demo-btn primary" id="km-step-btn">▶ 下一步</button>
+        <button class="demo-btn" id="km-run-btn">⏩ 运行至收敛</button>
+        <button class="demo-btn" id="km-reset-btn">↺ 重置</button>
+      </div>
+      <div class="demo-stage">
+        <div class="stage-flex">
+          <canvas id="km-canvas" width="460" height="320"></canvas>
+          <canvas id="km-sse-canvas" width="260" height="320"></canvas>
+        </div>
+      </div>
+      <div class="demo-readout" id="km-readout">准备就绪：点击「▶ 下一步」开始执行 Assign（站队）与 Update（移质心）。</div>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-1-represent" data-slides="34-37">
+  <div class="topic-header">
+    <h3>簇的四种表达方式与任意形状簇的实用权衡</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 34–37</span></div>
+  </div>
+  <p>好不容易聚完类了，怎么向业务方或下游系统<strong>简洁地描述（Represent）</strong>每个簇长什么样？<code>Slide 34–37</code> 梳理了四种实战表达方式：</p>
+
+  <div class="dual-grid">
+    <div class="mini-card">
+      <h4>1. 质心 + 半径 / 标准差（Slide 34）</h4>
+      <p style="margin-bottom:0;">用每个簇的质心 $\mathbf{m}_j$ 搭配各维度的半径（radius）与标准差（standard deviation）来描述它的中心与离散度。对<strong>超球形簇</strong>极其管用，但遇到拉长形或奇形怪状的簇就不够用了。</p>
+    </div>
+    <div class="mini-card">
+      <h4>2. 借用分类模型生成规则（Slide 35）</h4>
+      <p style="margin-bottom:0;">把每个簇的编号（Cluster ID）当成类别标签，反向训练一个监督分类器（如<strong>决策树</strong>）来解释边界！原课件 <code>Slide 35</code> 给出的经典规则示例：<br>
+      <code>x &le; 2 &rarr; cluster 1</code><br>
+      <code>x &gt; 2, y &gt; 1.5 &rarr; cluster 2</code><br>
+      <code>x &gt; 2, y &le; 1.5 &rarr; cluster 3</code></p>
+    </div>
+    <div class="mini-card">
+      <h4>3. 高频属性值 / 高频词（Slide 36）</h4>
+      <p style="margin-bottom:0;">专门用于类别型数据（如 <em>K-mode</em>）和<strong>文本聚类</strong>：挑出每个簇里最高频的若干关键词（例如 Slide 36 的三维词球里 <em>airlines / airports / routing</em> 聚成航空主题，<em>rail / train / operators</em> 聚成铁路主题）就能让人一眼看懂簇的语义！</p>
+    </div>
+    <div class="mini-card">
+      <h4>4. 任意形状簇的实用反思（Slide 37）</h4>
+      <p style="margin-bottom:0;"><code>Slide 37</code> 提出了一个非常反直觉但极其深刻的工程观点：不规则/任意形状的簇虽然在几何上很美，但<strong>极难简洁表达，有时在业务上反而不如 K-means 切出的规则簇实用</strong>！比如我们要做两种尺码的 T 恤，把两个交错的月牙直接用 K-means 上下切成两个紧凑区块（图下），反而比奇形怪状的边界更好定尺码标准！</p>
+    </div>
+  </div>
+</article>
+
+<!-- ==================== PART 6.2 ==================== -->
+<div class="section-divider">
+  <div class="sec-code">Part 6.2 · Hierarchical Clustering</div>
+  <h2>层次聚类：树状图 Dendrogram、凝聚式与分裂式</h2>
+  <p>不想提前猜 $k$？把所有可能粒度的聚类嵌套成一棵族谱树，随时一刀切出你想要的簇数（Slide 38–45）</p>
+</div>
+
+<article class="topic-card" id="sec-6-2-hier" data-slides="38-43">
+  <div class="topic-header">
+    <h3>树状图 Dendrogram 与凝聚式 (Agglomerative) vs 分裂式 (Divisive)</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 38–43</span></div>
+  </div>
+  <p>进入 <strong>Chapter 6.2: Hierarchical Clustering</strong>（<code>Slide 38</code>）。和 K-means 必须一开始就拍板“我要分 $k$ 组”不同，<span class="term">层次聚类 (Hierarchical Clustering)</span> 会生成一系列层层嵌套的簇，画出来就是一棵像生物进化树一样的<span class="term">树状图 (Dendrogram)</span>（<code>Slide 39</code>）。比如 <code>Slide 39</code> 右下的树状图里，节点 <code>1, 2</code> 先合并成 <code>6</code>，<code>4, 5</code> 合并成 <code>6</code>，接着 <code>{1,2}</code> 又吸纳 <code>3</code> 变成 <code>8</code>，最后整合成根节点 <code>9</code>——只要在树的不同高度横切一刀，就能立刻得到不同数量的聚类结果！</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：自底向上“滚雪球” vs 自顶向下“切蛋糕”（Slide 40）</div>
+    <p>造一棵树有两种完全相反的方向（<code>Slide 40</code>）：</p>
+    <ul>
+      <li><strong>凝聚式 / 自底向上（Agglomerative, bottom-up）</strong>：一开始<strong>每个样本点自立门户成为 1 个单点簇</strong>，每一步找出距离最近的一对簇合并成更大的簇，直到所有样本合体成一个大根节点。工程和考试里最常用的是这一种！</li>
+      <li><strong>分裂式 / 自顶向下（Divisive, top-down）</strong>：一开始把<strong>所有样本装进同一个根簇</strong>，然后递归地把当前簇一分为二，直到每个叶子只剩单个样本点为止。</li>
+    </ul>
+  </div>
+
+  <div class="dual-grid">
+    <div class="mini-card">
+      <h4>聚合（Agglomerative）步骤（Slide 41–42）</h4>
+      <ol style="margin-bottom:0;font-size:14.5px;">
+        <li>将每个样本分到单独的类，计算两两样本间的初始距离矩阵。</li>
+        <li>不断迭代直至只剩 1 个簇（或满足停止条件）：</li>
+        <li>找出当前距离最近的两个类簇 $c_1$ 和 $c_2$，合并为新类簇 $c$；</li>
+        <li>重新计算新类簇 $c$ 与其他所有类簇的距离（更新距离矩阵）。</li>
+      </ol>
+    </div>
+    <div class="mini-card">
+      <h4>分裂（Divisive）步骤（Slide 43）</h4>
+      <ol style="margin-bottom:0;font-size:14.5px;">
+        <li>将所有样本划分到同一个根类簇。</li>
+        <li>不断迭代直至满足终止条件：</li>
+        <li>在同一个类簇 $c$ 中计算两两样本的距离，找出<strong>距离最远的两个样本 $a, b$</strong>，分别放入不同新类簇 $c_1, c_2$；</li>
+        <li>对簇 $c$ 中其余每个样本 $x$，若 $\text{dist}(x, a) \lt \text{dist}(x, b)$ 则归入 $c_1$，否则归入 $c_2$。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="pseudo-box">
+<span class="fn">Algorithm Agglomerative(D)</span>   <span class="cm">// Slide 42 标准凝聚式层次聚类伪代码</span>
+1  Make each data point in the data set D a cluster;
+2  Compute all pair-wise distances of x_1, x_2, ..., x_n ∈ D;
+3  <span class="kw">repeat</span>
+4      find two clusters that are nearest to each other;
+5      merge the two clusters to form a new cluster c;
+6      compute the distance from c to all other clusters;
+7  <span class="kw">until</span> there is only one cluster left
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-2-example" data-slides="44-45">
+  <div class="topic-header">
+    <h3>凝聚式 5 点完整演练与层次聚类优缺点剖析</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 44–45</span></div>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 原课件 5 点演练复盘（Slide 44：Nested Clusters ↔ Dendrogram）</div>
+    <p>对照 <code>Slide 44</code> 的 (A) 嵌套圈图和 (B) 树状图，我们一步步追踪 5 个点 $\{p_1, p_2, p_3, p_4, p_5\}$ 的“合体史”：</p>
+    <ol>
+      <li><strong>Step 1</strong>：$p_1$ 与 $p_2$ 距离最近 $\implies$ 合并成新簇 <strong>①</strong> $= \{p_1, p_2\}$（对应树状图最低的桥接高度 1）。</li>
+      <li><strong>Step 2</strong>：接着 $p_4$ 与 $p_5$ 距离次近 $\implies$ 合并成新簇 <strong>②</strong> $= \{p_4, p_5\}$。</li>
+      <li><strong>Step 3</strong>：单独的点 $p_3$ 离簇 ① 比离簇 ② 更近 $\implies$ 将 ① 与 $p_3$ 合并成大簇 <strong>③</strong> $= \{p_1, p_2, p_3\}$。</li>
+      <li><strong>Step 4</strong>：最后把剩下的两大阵营 ③ 与 ② 合并成包含全部 5 个点的根节点 <strong>④</strong> $= \{p_1, p_2, p_3, p_4, p_5\}$，算法结束！</li>
+    </ol>
+    <p>树状图上每条水平连线的<strong>纵坐标高度</strong>代表合并时的簇间距离：横切在高度 2 与 3 之间，得到 3 个簇 $\{p_1,p_2\}, \{p_3\}, \{p_4,p_5\}$；横切在高度 3 与 4 之间，就得到 2 个自然大簇 $\{p_1,p_2,p_3\}$ 和 $\{p_4,p_5\}$！</p>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 层次聚类的优缺点清单（Slide 45 必考！）</div>
+    <ul>
+      <li><strong>✅ 优点</strong>：实现简单、直观易懂（Simple to implement and easy to understand），且无需预先指定 $k$，树状图提供了完整的多尺度视图。</li>
+      <li><strong>❌ 缺点 1 · 合并/分裂阈值难选</strong>：最后到底在树状图的哪一高度下刀（selection of merge/split points），并不容易确定。</li>
+      <li><strong>❌ 缺点 2 · 贪心操作不可撤回（Cannot be undone）</strong>：一旦早期不小心把两个点错合在了一起（或者错拆开了），后续步骤永远没有“反悔”机会——不像 K-means 每轮还能重新站队！</li>
+      <li><strong>❌ 缺点 3 · 不适合大规模数据，效率低</strong>：<code>Slide 45</code> 明确标注复杂度为 $O(T N^2)$（其中 $T$ 为迭代轮数，$N$ 为样本数；因为每轮需要扫描距离矩阵，通常 $T = N - 1$，朴素实现可达 $O(N^3)$，优化后至少 $O(N^2)$ 级，详见 Slide 51）。</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ==================== PART 6.3 ==================== -->
+<div class="section-divider">
+  <div class="sec-code">Part 6.3 · Distance Measures, Standardization &amp; Evaluation</div>
+  <h2>距离度量、数据标准化与聚类评估体系</h2>
+  <p>聚类成败的半壁江山都在“怎么定义远近”与“怎么量化好坏”（Slide 46–82）</p>
+</div>
+
+<article class="topic-card" id="sec-6-3-linkage" data-slides="46-51">
+  <div class="topic-header">
+    <h3>簇间距离度量（Linkage）、链式效应与时间复杂度</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 46–51</span></div>
+  </div>
+  <p>正式进入 <strong>Chapter 6.3: Distance Measure</strong>（<code>Slide 46</code>）。先接住上一节留下的悬念：在凝聚式层次聚类中，两个“单点”之间的距离好算，但一旦两个簇 $T$ 和 $Q$ 里各有好几个点，<strong>两个簇之间的距离 $d(T, Q)$ 怎么算？</strong><code>Slide 47–50</code> 给出了四种经典定义（统称 <span class="term">Linkage 方法</span>）：</p>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Linkage 方法（Slide）</th>
+          <th>数学定义</th>
+          <th>几何性格 &amp; 优点</th>
+          <th>致命缺陷</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>单链 Single Link</strong><br>（<code>Slide 48</code>）</td>
+          <td>$$d_{\text{SL}}(T, Q) = \min_{\mathbf{x}\in T,\;\mathbf{y}\in Q} \text{dist}(\mathbf{x}, \mathbf{y})$$</td>
+          <td>看两簇中<strong>最近的一对点</strong>；擅长发现<strong>任意非球形</strong>（如月牙、长带）簇。</td>
+          <td><strong>链式效应（Chain Effect）</strong>：哪怕两团自然簇之间只夹了几个噪声点搭桥，Single Link 也会顺着噪声桥把两团生生粘成一条长链（<code>Slide 48</code> 图）！</td>
+        </tr>
+        <tr>
+          <td><strong>全链 Complete Link</strong><br>（<code>Slide 49</code>）</td>
+          <td>$$d_{\text{CL}}(T, Q) = \max_{\mathbf{x}\in T,\;\mathbf{y}\in Q} \text{dist}(\mathbf{x}, \mathbf{y})$$</td>
+          <td>看两簇中<strong>最远的一对点</strong>；倾向于合并出紧凑、球形的簇，彻底免疫链式效应。</td>
+          <td><strong>对离群点敏感</strong>：只要簇里混进一个远方离群点，最大距离立刻飙升，阻止本该合并的簇合体。</td>
+        </tr>
+        <tr>
+          <td><strong>平均链 Average Link</strong><br>（<code>Slide 50</code>）</td>
+          <td>$$d_{\text{AL}}(T, Q) = \frac{1}{|T|\,|Q|} \sum_{\mathbf{x}\in T}\sum_{\mathbf{y}\in Q} \text{dist}(\mathbf{x}, \mathbf{y})$$</td>
+          <td>所有跨簇点对距离的平均值；完美<strong>折中</strong> Complete Link 对离群点的敏感与 Single Link 的链式效应！</td>
+          <td>仍偏爱较紧凑的球形簇，计算量高于 Single Link。</td>
+        </tr>
+        <tr>
+          <td><strong>质心法 Centroid</strong><br>（<code>Slide 50</code>）</td>
+          <td>$$d_{\text{Cen}}(T, Q) = \text{dist}(\mathbf{m}_T, \mathbf{m}_Q)$$</td>
+          <td>直接算两个簇质心之间的距离，直观、计算快。</td>
+          <td>合并后的质心可能漂移导致树状图出现“高度倒置（Inversion）”，且同样要求均值有定义。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 840 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四种 Linkage 与单链效应示意图">
+      <!-- Box 1: Single Link -->
+      <rect x="8" y="10" width="196" height="225" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="106" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Single Link (最近点)</text>
+      <ellipse cx="62" cy="108" rx="34" ry="44" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.5"/>
+      <ellipse cx="152" cy="108" rx="34" ry="44" fill="#dcfce7" fill-opacity="0.55" stroke="#059669" stroke-width="1.5"/>
+      <circle cx="48" cy="88" r="4.5" fill="#1d4ed8"/><circle cx="56" cy="126" r="4.5" fill="#1d4ed8"/><circle cx="84" cy="108" r="5.5" fill="#dc2626"/>
+      <circle cx="128" cy="108" r="5.5" fill="#dc2626"/><circle cx="162" cy="88" r="4.5" fill="#047857"/><circle cx="158" cy="130" r="4.5" fill="#047857"/>
+      <line x1="89" y1="108" x2="123" y2="108" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="106" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">min dist(x, y)</text>
+      <text x="106" y="196" text-anchor="middle" font-size="11" fill="#475569">能找任意形状</text>
+      <text x="106" y="213" text-anchor="middle" font-size="11" fill="#c2410c">⚠ 易受噪点“链式效应”</text>
+
+      <!-- Box 2: Complete Link -->
+      <rect x="216" y="10" width="196" height="225" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="314" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Complete Link (最远点)</text>
+      <ellipse cx="270" cy="108" rx="34" ry="44" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.5"/>
+      <ellipse cx="360" cy="108" rx="34" ry="44" fill="#dcfce7" fill-opacity="0.55" stroke="#059669" stroke-width="1.5"/>
+      <circle cx="246" cy="86" r="5.5" fill="#dc2626"/><circle cx="268" cy="128" r="4.5" fill="#1d4ed8"/><circle cx="290" cy="108" r="4.5" fill="#1d4ed8"/>
+      <circle cx="338" cy="108" r="4.5" fill="#047857"/><circle cx="366" cy="86" r="4.5" fill="#047857"/><circle cx="382" cy="130" r="5.5" fill="#dc2626"/>
+      <line x1="250" y1="89" x2="378" y2="127" stroke="#dc2626" stroke-width="2.5"/>
+      <text x="314" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">max dist(x, y)</text>
+      <text x="314" y="196" text-anchor="middle" font-size="11" fill="#475569">簇更紧凑、无链式效应</text>
+      <text x="314" y="213" text-anchor="middle" font-size="11" fill="#c2410c">⚠ 对离群点非常敏感</text>
+
+      <!-- Box 3: Average & Centroid -->
+      <rect x="424" y="10" width="196" height="225" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="522" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">Average / Centroid</text>
+      <ellipse cx="478" cy="108" rx="34" ry="44" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.5"/>
+      <ellipse cx="568" cy="108" rx="34" ry="44" fill="#dcfce7" fill-opacity="0.55" stroke="#059669" stroke-width="1.5"/>
+      <line x1="464" y1="88" x2="554" y2="92" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="464" y1="88" x2="574" y2="126" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="484" y1="126" x2="554" y2="92" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="484" y1="126" x2="574" y2="126" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+      <circle cx="464" cy="88" r="4" fill="#1d4ed8"/><circle cx="484" cy="126" r="4" fill="#1d4ed8"/>
+      <circle cx="554" cy="92" r="4" fill="#047857"/><circle cx="574" cy="126" r="4" fill="#047857"/>
+      <line x1="478" y1="108" x2="568" y2="108" stroke="#7c3aed" stroke-width="2.5"/>
+      <text x="478" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#6d28d9">+</text>
+      <text x="568" y="112" text-anchor="middle" font-size="12" font-weight="900" fill="#6d28d9">+</text>
+      <text x="522" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6d28d9">全点对均值 / 质心距</text>
+      <text x="522" y="196" text-anchor="middle" font-size="11" fill="#475569">兼顾紧凑与抗噪的折中方案</text>
+      <text x="522" y="213" text-anchor="middle" font-size="11" fill="#047857">✓ 实践中 Average Link 稳健</text>
+
+      <!-- Box 4: Chain effect diagram (Slide 48) -->
+      <rect x="632" y="10" width="200" height="225" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+      <text x="732" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">Single Link 链式效应 (S48)</text>
+      <ellipse cx="732" cy="112" rx="84" ry="38" fill="#fed7aa" fill-opacity="0.4" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,3"/>
+      <!-- Left cluster -->
+      <circle cx="670" cy="100" r="4.5" fill="#1e3a8a"/><circle cx="684" cy="94" r="4.5" fill="#1e3a8a"/>
+      <circle cx="668" cy="120" r="4.5" fill="#1e3a8a"/><circle cx="684" cy="124" r="4.5" fill="#1e3a8a"/>
+      <!-- Noise bridge -->
+      <circle cx="708" cy="112" r="5" fill="#dc2626"/>
+      <circle cx="732" cy="112" r="5" fill="#dc2626"/>
+      <circle cx="756" cy="112" r="5" fill="#dc2626"/>
+      <line x1="684" y1="112" x2="778" y2="112" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+      <!-- Right cluster -->
+      <circle cx="780" cy="98" r="4.5" fill="#1e3a8a"/><circle cx="796" cy="104" r="4.5" fill="#1e3a8a"/>
+      <circle cx="782" cy="124" r="4.5" fill="#1e3a8a"/><circle cx="798" cy="120" r="4.5" fill="#1e3a8a"/>
+      <text x="732" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">中间 3 个红色噪点“搭桥”</text>
+      <text x="732" y="196" text-anchor="middle" font-size="11" fill="#475569">把两个天然分开的圆团</text>
+      <text x="732" y="213" text-anchor="middle" font-size="11" fill="#475569">错误粘成一整个香肠簇！</text>
+    </svg>
+    <div class="svg-caption">图 6.2：四种簇间距离（Linkage）对比及 Single Link 的链式效应陷阱（对应 <code>Slide 47–50</code>）。注意 <code>Slide 50</code> 右下角的 6 点对比图：同一组点用 4 种 Linkage 得到的合并顺序完全不同！</div>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 层次聚类的算法复杂度与大规模应对（Slide 51 必记！）</div>
+    <ul>
+      <li>所有层次聚类算法的时间复杂度都<strong>至少为 $O(n^2)$</strong>（因为光算完所有两两样本距离就需要 $\frac{n(n-1)}{2}$ 次！）。</li>
+      <li><strong>Single Link</strong>：可借最小生成树（Prim / SLINK 算法）做到 <strong>$O(n^2)$</strong>。</li>
+      <li><strong>Complete Link 与 Average Link</strong>：使用堆（优先队列）优化可做到 <strong>$O(n^2 \log n)$</strong>。</li>
+      <li>面对海量数据集跑不动怎么办？两大对策：① <strong>抽样（Sampling）</strong>；② <strong>扩展算法（Scale-up methods，例如 BIRCH）</strong>。</li>
+    </ul>
+  </div>
+
+  <!-- INTERACTIVE LAB 2 -->
+  <div class="demo-box" id="lab-hier">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 2：凝聚式层次聚类 &amp; Dendrogram 实时切割器</h4>
+      <span class="demo-tag">Slide 39–50 联动</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">切换 <strong>Single / Complete / Average Link</strong>，再拖动右侧的<strong>“树状图切割高度”滑块</strong>，观察红色水平切割线如何实时决定左图中的分簇数量！试试点击<strong>“噪点搭桥 (链式效应)”</strong>，对比 Single Link 与 Complete Link 的天壤之别！</p>
+      <div class="demo-controls">
+        <button class="demo-btn active" data-hl-link="single">Single Link</button>
+        <button class="demo-btn" data-hl-link="complete">Complete Link</button>
+        <button class="demo-btn" data-hl-link="average">Average Link</button>
+        <span style="width:1px;height:20px;background:#cbd5e1;"></span>
+        <button class="demo-btn active" data-hl-data="bridge">噪点搭桥 (S48 链式效应)</button>
+        <button class="demo-btn" data-hl-data="ppt6">三团分布 (S50 对比)</button>
+        <label class="control-item">
+          切割高度: <input type="range" id="hl-cut-slider" min="5" max="98" value="48" style="width:130px;">
+          <span id="hl-cut-val">48%</span>
+        </label>
+      </div>
+      <div class="demo-stage">
+        <div class="stage-flex">
+          <canvas id="hl-scatter" width="360" height="300"></canvas>
+          <canvas id="hl-dendro" width="380" height="300"></canvas>
+        </div>
+      </div>
+      <div class="demo-readout" id="hl-readout">正在初始化层次聚类与树状图...</div>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-3-numeric" data-slides="52-55">
+  <div class="topic-header">
+    <h3>数值型点对点距离：Minkowski 家族与切比雪夫距离</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 52–55</span></div>
+  </div>
+  <p>前面讨论的“簇间距离”都建立在最底层的<strong>点对点距离函数（Distance Function）</strong>之上（<code>Slide 52</code>，文献中也常叫相似度 <em>similarity</em> 或相异度 <em>dissimilarity</em>）。不同数据类型必须配不同的尺子！先看<strong>数值型属性（Numeric Attributes）</strong>（<code>Slide 53–55</code>）：</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 闵可夫斯基距离（Minkowski Distance）一统江湖（Slide 53–55）</div>
+    <p>对于两个 $r$ 维数值向量 $\mathbf{x}_i = (x_{i1}, \dots, x_{ir})$ 和 $\mathbf{x}_j = (x_{j1}, \dots, x_{jr})$，当参数 $h$ 为正整数时，<strong>闵可夫斯基距离</strong>（<code>Slide 53</code>）定义为：</p>
+    $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \left( |x_{i1} - x_{j1}|^h + |x_{i2} - x_{j2}|^h + \dots + |x_{ir} - x_{jr}|^h \right)^{\frac{1}{h}}$$
+    <p style="font-size:13.5px;color:#64748b;margin-top:-6px;">（注：原课件 Slide 53 记法未显式写出绝对值号而直接写 $(x_{ik}-x_{jk})^h$，但对奇数 $h$ 如 $h=1$ 时必须加绝对值保证非负！）</p>
+    <p>给 $h$ 代入不同取值，就变出了我们最熟悉的距离家族（<code>Slide 54–55</code>）：</p>
+    <ul>
+      <li><strong>$h = 1$ · 曼哈顿距离 / 城市街区距离（Manhattan / City-block Distance）</strong>：
+        $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = |x_{i1}-x_{j1}| + |x_{i2}-x_{j2}| + \dots + |x_{ir}-x_{jr}|$$
+        就像在曼哈顿棋盘式街道里开出租车，只能横平竖直沿着街区走（<code>Slide 54</code> 右图：红、蓝、黄折线总长都是 12 格！）。</li>
+      <li><strong>$h = 2$ · 欧几里得距离（Euclidean Distance）</strong>：
+        $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \sqrt{(x_{i1}-x_{j1})^2 + (x_{i2}-x_{j2})^2 + \dots + (x_{ir}-x_{jr})^2}$$
+        两点之间直线最短。</li>
+      <li><strong>加权欧氏距离（Weighted Euclidean Distance，Slide 54）</strong>：当不同特征重要度不同时，给每维乘上权重 $w_k \ge 0$：
+        $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \sqrt{w_1(x_{i1}-x_{j1})^2 + w_2(x_{i2}-x_{j2})^2 + \dots + w_r(x_{ir}-x_{jr})^2}$$</li>
+      <li><strong>平方欧氏距离（Squared Euclidean Distance，Slide 55）</strong>：去掉根号：
+        $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = (x_{i1}-x_{j1})^2 + (x_{i2}-x_{j2})^2 + \dots + (x_{ir}-x_{jr})^2$$
+        目的：对相距更远的点施加<strong>越来越重的惩罚权重</strong>（也省去开根号开销）。</li>
+      <li><strong>$h \to \infty$ · 切比雪夫距离（Chebychev Distance，Slide 55）</strong>：
+        $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \max\left(|x_{i1}-x_{j1}|,\; |x_{i2}-x_{j2}|,\; \dots,\; |x_{ir}-x_{jr}|\right)$$
+        <strong>吴恩达式直觉</strong>：什么时候用它？当你认为“只要在<strong>任意一个属性</strong>上差别很大，这两个样本就算很不同”时！<code>Slide 55</code> 给出了绝妙的<strong>国际象棋国王（King）步数类比</strong>：因为国王可以斜走一步同时改变行和列，所以棋盘上任意格子到 <code>f6</code> 的最少步数，恰好就是横纵坐标差的<strong>最大值</strong>——即切比雪夫距离！</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-3-binary" data-slides="56-61">
+  <div class="topic-header">
+    <h3>二元属性 (SMC vs Jaccard)、标称属性与文本距离</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 56–61</span></div>
+  </div>
+  <p>现实数据远不只是身高体重之类的连续数字！还有是非题（二元属性）、多选题（标称属性）和文章（文本数据）。<code>Slide 56–61</code> 逐一给出了它们的距离定义。</p>
+
+  <p><strong>1. 二元属性与 2×2 混淆矩阵（Slide 56–57）</strong>：<span class="term">二元属性 (Binary Attribute)</span> 只有 <code>0</code> 和 <code>1</code> 两种无序状态（例如性别：男/女）。比较两个二元向量 $\mathbf{x}_i, \mathbf{x}_j$ 时，我们先把所有 $r$ 个属性的匹配情况统计成 4 个格子（<code>Slide 57</code> Eq. 10）：</p>
+  <div class="table-wrap">
+    <table class="data-table" style="max-width:520px;margin:12px auto;">
+      <thead>
+        <tr>
+          <th>样本 $\mathbf{x}_i \;\backslash\; \mathbf{x}_j$</th>
+          <th>$\mathbf{x}_j = 1$</th>
+          <th>$\mathbf{x}_j = 0$</th>
+          <th>行合计</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>$\mathbf{x}_i = 1$</strong></td>
+          <td><strong>$a$</strong>（同为 1）</td>
+          <td><strong>$b$</strong>（$i$ 为 1，$j$ 为 0）</td>
+          <td>$a + b$</td>
+        </tr>
+        <tr>
+          <td><strong>$\mathbf{x}_i = 0$</strong></td>
+          <td><strong>$c$</strong>（$i$ 为 0，$j$ 为 1）</td>
+          <td><strong>$d$</strong>（同为 0）</td>
+          <td>$c + d$</td>
+        </tr>
+        <tr>
+          <td><strong>列合计</strong></td>
+          <td>$a + c$</td>
+          <td>$b + d$</td>
+          <td>$r = a+b+c+d$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 对称二元 SMC vs 非对称二元 Jaccard（Slide 58–59 核心考点！）</div>
+    <ul>
+      <li><strong>对称二元属性（Symmetric Binary，Slide 58）</strong>：<code>0</code> 和 <code>1</code> <strong>同等重要</strong>（如性别：男和女同样常见、权重相同）。使用<strong>简单匹配系数（Simple Matching Coefficient, SMC）</strong>距离——即不匹配的比例：
+        $$\text{dist}_{\text{SMC}}(\mathbf{x}_i, \mathbf{x}_j) = \frac{b + c}{a + b + c + d}$$</li>
+      <li><strong>非对称二元属性（Asymmetric Binary，Slide 59）</strong>：两种状态重要性不对等！按惯例把<strong>更重要、更稀有的正状态记为 <code>1</code></strong>（例如：HIV/Covid 阳性检测、超市买了某件商品、读了某本书）。如果两个人都“没得某种罕见病”或“没买 9998 种商品”（海量 <code>0–0</code> 匹配 $d$），这根本不代表他们相似！所以必须把分母里的 $d$ 彻底踢掉，得到<strong>杰卡德距离（Jaccard Distance）</strong>：
+        $$\text{dist}_{\text{Jaccard}}(\mathbf{x}_i, \mathbf{x}_j) = \frac{b + c}{a + b + c} = 1 - \frac{a}{a + b + c}$$
+        其中 $J(A, B) = \frac{|A \cap B|}{|A \cup B|} = \frac{a}{a+b+c}$ 就是著名的<strong>Jaccard 相似系数</strong>。<code>Slide 59</code> 也指出可以衍生出加权变体（例如给共同命中 $a$ 或差异 $b+c$ 赋权，如 $\frac{b+c}{2a+b+c}$ 或 $\frac{2(b+c)}{a+2(b+c)}$）。</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 原课件两大经典手算例（Slide 58 &amp; Slide 59）</div>
+    <p><strong>例 A · 对称二元 SMC（Slide 58）</strong>：$\mathbf{x}_1 = [1,1,1,0,1,0,0]$，$\mathbf{x}_2 = [0,1,1,0,0,1,0]$。<br>
+    逐位清点：同为 1 有第 2,3 位 $\implies a=2$；$(1,0)$ 有第 1,5 位 $\implies b=2$；$(0,1)$ 有第 6 位 $\implies c=1$；同为 0 有第 4,7 位 $\implies d=2$。<br>
+    因此 SMC 距离为 $\text{dist}_{\text{SMC}} = \frac{2+1}{2+2+1+2} = \frac{3}{7} \approx 0.429$！（如果误用 Jaccard 踢掉 $d=2$，则会变成 $\frac{3}{5} = 0.600$！）</p>
+    <p><strong>例 B · 非对称 Jaccard 读书记账（Slide 59）</strong>：3 位读者读过的书分别是：User1 $= \{B_1,B_2,B_3,B_4\}$，User2 $= \{B_1,B_3,A_1,A_4\}$，User3 $= \{A_1,A_2,A_3,B_4\}$。<br>
+    User1 与 User2 共同读过 2 本（$B_1, B_3$），并集共 6 本 $\implies J(\text{User1, User2}) = \frac{2}{6} = 33.33\%$（距离 $4/6$）；<br>
+    User2 与 User3、User1 与 User3 都只共同读过 1 本，并集共 7 本 $\implies J = \frac{1}{7} = 14.28\%$！全图书馆里千万本大家都没读过的书（$d$）完全不干扰计算。</p>
+  </div>
+
+  <p><strong>2. 标称属性（Nominal Attributes，Slide 60）</strong>：当类别状态超过 2 种且无大小顺序时（例如发色 <code>{auburn, black, blond, brown, grey, red, white}</code>、婚姻状态、邮编），仍沿用简单匹配思想：设共有 $r$ 个标称属性，其中两样本取值相同的属性有 $q$ 个，则距离为：</p>
+  $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \frac{r - q}{r}$$
+  <p><strong>3. 文本文档距离（Text Documents，Slide 61）</strong>：一篇文章由句子和词序组成，但在文档聚类中通常简化为<span class="term">词袋模型 (Bag of Words, BoW)</span>——<strong>忽略词序和位置</strong>，先滤掉 <code>for / is / of / the / to</code> 等停用词（Stopword List），再把文章写成高维词频/存在向量（如 <code>Slide 61</code> 的 Doc1 <em>"The quick brown fox jumped over the lazy dog's back."</em> 与 Doc2 <em>"Now is the time for all good men to come to the aid of their party."</em> 构成 14 维 0/1 向量）。由于文本向量极度稀疏且长短不一，业界通常不用欧氏距离，而是用<span class="term">余弦相似度 (Cosine Similarity)</span> $\cos(\theta) = \frac{\mathbf{x}_i \cdot \mathbf{x}_j}{\|\mathbf{x}_i\|\,\|\mathbf{x}_j\|}$ 衡量两篇文章的方向夹角！</p>
+
+  <!-- INTERACTIVE LAB 3 -->
+  <div class="demo-box" id="lab-dist">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 3：Minkowski $L_h$ 等距圆变形器 &amp; SMC / Jaccard 对比器</h4>
+      <span class="demo-tag">Slide 53–59 联动</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc"><strong>左侧</strong>拖动参数 $h$，实时观察单位等距圆 $\{ (x,y) : (|x|^h + |y|^h)^{1/h} = 1 \}$ 从凹星形（$h=0.5$）→ 菱形曼哈顿（$h=1$）→ 经典欧氏圆（$h=2$）→ 方形切比雪夫（$h\to\infty$）的几何演变！<strong>右侧</strong>点击 <code>0/1</code> 按钮修改原课件 <code>Slide 58</code> 的 7 位二元向量，实时对比 SMC 与 Jaccard 对“同为 0 ($d$)”的处理差异。</p>
+      <div class="demo-controls">
+        <label class="control-item">
+          Minkowski 参数 h:
+          <input type="range" id="lh-slider" min="0" max="5" step="1" value="2" style="width:150px;">
+          <strong id="lh-val-label" style="color:#1d4ed8;min-width:95px;">h = 2 (欧氏)</strong>
+        </label>
+        <button class="demo-btn" id="bit-reset-ppt">还原 Slide 58 原例</button>
+        <button class="demo-btn" id="bit-sparse-demo">模拟稀疏病历 (多 0-0)</button>
+      </div>
+      <div class="demo-stage">
+        <div class="stage-flex" style="align-items:center;">
+          <canvas id="lh-canvas" width="290" height="270"></canvas>
+          <div style="flex:1;min-width:300px;max-width:440px;">
+            <div style="font-size:13.5px;font-weight:700;color:#1e3a8a;margin-bottom:8px;">点击下方格子切换 0 / 1（共 7 个二元属性）：</div>
+            <table class="data-table" style="margin:0 0 10px;text-align:center;">
+              <thead>
+                <tr><th>向量</th><th>f1</th><th>f2</th><th>f3</th><th>f4</th><th>f5</th><th>f6</th><th>f7</th></tr>
+              </thead>
+              <tbody id="bit-tbody"></tbody>
+            </table>
+            <div class="demo-readout" id="bit-readout" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-readout" id="lh-readout"></div>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-3-std" data-slides="62-68">
+  <div class="topic-header">
+    <h3>数据标准化：区间标度 (Range/MAD Z-score)、比率、标称与序数转换</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 62–68</span></div>
+  </div>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：为什么不标准化就会让一个特征“独裁”？（Slide 62）</div>
+    <p>来看 <code>Slide 62</code> 给出的震撼对比：假设有两个样本点 $\mathbf{x}_i = (0.1,\; 20)$ 和 $\mathbf{x}_j = (0.9,\; 720)$（比如第 1 维是转化率 0–1，第 2 维是年消费额 0–1000）。直接套欧氏距离会算出什么？</p>
+    $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \sqrt{(0.9 - 0.1)^2 + (720 - 20)^2} = \sqrt{0.64 + 490000} = 700.000457$$
+    <p>你看！第 1 维明明几乎从最小值 0.1 飙到了最大值 0.9（跨度高达 80%），但在总距离里只贡献了区区 <code>0.000457</code>，几乎被第 2 维的 <code>700</code> 完全碾压！所以<strong>在欧氏空间聚类前，必须对属性做标准化（Standardization），强制所有属性落入可比的数值尺度</strong>。</p>
+  </div>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="标准化前后特征尺度扭曲对比图">
+      <defs>
+        <marker id="arr-std" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <!-- Left: Unscaled -->
+      <rect x="10" y="10" width="355" height="200" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+      <text x="187" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">标准化前：大尺度特征“霸屏” (Slide 62)</text>
+      <!-- Axes -->
+      <line x1="55" y1="175" x2="335" y2="175" stroke="#64748b" stroke-width="1.6"/>
+      <line x1="55" y1="175" x2="55" y2="52" stroke="#64748b" stroke-width="1.6"/>
+      <text x="195" y="196" text-anchor="middle" font-size="11.5" fill="#475569">特征 f2：取值 20 ~ 720（跨度 700）</text>
+      <text x="32" y="116" text-anchor="middle" font-size="11.5" fill="#475569" transform="rotate(-90 32 116)">f1 (0.1~0.9)</text>
+      <!-- Extreme elongated ellipse -->
+      <ellipse cx="195" cy="118" rx="115" ry="12" fill="#fed7aa" fill-opacity="0.65" stroke="#ea580c" stroke-width="2"/>
+      <circle cx="88" cy="124" r="5" fill="#1e3a8a"/>
+      <text x="95" y="148" font-size="11" font-weight="700" fill="#1e3a8a">xi (0.1, 20)</text>
+      <circle cx="302" cy="112" r="5" fill="#dc2626"/>
+      <text x="235" y="96" font-size="11" font-weight="700" fill="#b91c1c">xj (0.9, 720)</text>
+      <text x="195" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">dist = 700.000457（f1 被彻底淹没）</text>
+
+      <!-- Middle Arrow -->
+      <line x1="376" y1="110" x2="438" y2="110" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-std)"/>
+      <text x="407" y="94" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">标准化</text>
+      <text x="407" y="130" text-anchor="middle" font-size="10.5" fill="#475569">Range / Z-score</text>
+
+      <!-- Right: Standardized -->
+      <rect x="452" y="10" width="358" height="200" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+      <text x="631" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">标准化后：双维度平等话语权 [0, 1]</text>
+      <line x1="510" y1="175" x2="770" y2="175" stroke="#64748b" stroke-width="1.6"/>
+      <line x1="510" y1="175" x2="510" y2="52" stroke="#64748b" stroke-width="1.6"/>
+      <text x="640" y="196" text-anchor="middle" font-size="11.5" fill="#475569">标准化 f2' ∈ [0, 1]</text>
+      <text x="488" y="116" text-anchor="middle" font-size="11.5" fill="#475569" transform="rotate(-90 488 116)">f1' ∈ [0, 1]</text>
+      <!-- Balanced circle -->
+      <circle cx="635" cy="115" r="50" fill="#a7f3d0" fill-opacity="0.45" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+      <circle cx="595" cy="148" r="5" fill="#1e3a8a"/>
+      <text x="530" y="160" font-size="11" font-weight="700" fill="#1e3a8a">xi' (0.0, 0.0)</text>
+      <circle cx="675" cy="82" r="5" fill="#dc2626"/>
+      <text x="684" y="84" font-size="11" font-weight="700" fill="#b91c1c">xj' (1.0, 1.0)</text>
+      <line x1="595" y1="148" x2="675" y2="82" stroke="#047857" stroke-width="2"/>
+      <text x="720" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">各维权重均衡</text>
+    </svg>
+    <div class="svg-caption">图 6.3：未标准化的数据在欧氏空间中被拉扁成“细针”，K-means 实际只在按大尺度特征切分；标准化后恢复各向同性的公平几何空间。</div>
+  </div>
+
+  <p>课件 <code>Slide 63–68</code> 按统计学中的<strong>四种测量尺度（Nominal / Ordinal / Interval / Ratio）</strong>，给出了每一类属性的标准变换方法：</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 1. 区间标度属性（Interval-scaled Attributes，Slide 63–64）</div>
+    <p>实数线性刻度（例如年龄 10→20 与 40→50 差值意义等价）。两种核心标准化方法（设 $f$ 为当前属性）：</p>
+    <ul>
+      <li><strong>方法 A · 极差归一化（Range / Min-Max，Slide 63）</strong>：把值压缩到 $[0, 1]$：
+        $$\text{range}(x_{if}) = \frac{x_{if} - \min(f)}{\max(f) - \min(f)}$$</li>
+      <li><strong>方法 B · Z-score 标准化（Slide 64）</strong>：把均值归零、平均绝对偏差归一：
+        $$m_f = \frac{1}{n}(x_{1f} + x_{2f} + \dots + x_{nf})$$
+        $$s_f = \frac{1}{n}\left(|x_{1f} - m_f| + |x_{2f} - m_f| + \dots + |x_{nf} - m_f|\right)$$
+        $$z(x_{if}) = \frac{x_{if} - m_f}{s_f}$$</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 超级高频考场防坑：Slide 64 的 Z-score 用的是 MAD $s_f$，不是标准差 $\sigma_f$！</div>
+    <p>仔细看 <code>Slide 64</code> 原文！平时统计课学的 Z-score 分母往往是标准差 $\sigma_f = \sqrt{\frac{1}{n}\sum (x_{kf}-m_f)^2}$，但在本课程课件（源自数据挖掘经典教材）中，分母 $s_f$ 明确定义为<strong>平均绝对偏差（Mean Absolute Deviation, MAD）</strong>：$s_f = \frac{1}{n}\sum_{k=1}^n |x_{kf} - m_f|$！原因在于 MAD 没有对大偏差做平方，因此<strong>对离群点（Outliers）更加稳健</strong>。期中/期末手算题务必按课件的 MAD $s_f$ 计算！</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>属性类型（Slide）</th>
+          <th>核心特征</th>
+          <th>课件标准预处理方法</th>
+          <th>原课件具体例子</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>比率标度 Ratio-scaled</strong><br>（<code>Slide 65</code>）</td>
+          <td>数值呈<strong>指数级尺度</strong>（如微生物随时间演化 $A e^{Bt}$，存在绝对零点且跨多个数量级）。</td>
+          <td>先做<strong>对数变换 $\log(x_{if})$</strong> 拉回线性尺度，再当作区间标度属性做 Range 或 Z-score！</td>
+          <td>微生物数量 $Ae^{Bt} \xrightarrow{\log} \ln A + Bt$（变成关于 $t$ 的线性量！）</td>
+        </tr>
+        <tr>
+          <td><strong>标称属性 Nominal</strong><br>（<code>Slide 66–67</code>）</td>
+          <td>$v$ 个无序类别，想转成数值属性给欧氏距离用。</td>
+          <td>构造 $v$ 个二元属性（即 <strong>One-Hot 独热编码</strong>）：命中该类别置 <code>1</code>，其余全置 <code>0</code>，再当作数值 <code>0/1</code> 使用。</td>
+          <td><code>fruit ∈ {Apple, Orange, Pear}</code> ($v=3$)：<br><code>Apple</code> $\to (1, 0, 0)$；<code>Orange</code> $\to (0, 1, 0)$；<code>Pear</code> $\to (0, 0, 1)$。</td>
+        </tr>
+        <tr>
+          <td><strong>序数属性 Ordinal</strong><br>（<code>Slide 68</code>）</td>
+          <td>类似标称，但取值有明确<strong>先后等级顺序</strong>（相邻间隔大小未必精确相等）。</td>
+          <td>映射到有序数值（如 $1, 2, \dots, M$ 或 $(r-1)/(M-1)$），直接当作<strong>区间标度属性</strong>做标准化。</td>
+          <td><code>Age ∈ {Young, MiddleAge, Old}</code>；辣椒辣度 <code>{Hot, Hotter, Hottest}</code>。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-3-mixed" data-slides="69-74">
+  <div class="topic-header">
+    <h3>混合属性距离整合策略与聚类算法选择之道</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 69–74</span></div>
+  </div>
+  <p>真实数据库的一张表里，不可能全是纯数值或纯二元列——它往往同时混杂了前面提到的 <strong>6 种属性</strong>（区间标度、对称二元、非对称二元、比率标度、序数、标称，<code>Slide 69</code>）。怎么给包含“年龄 + 性别 + 是否患罕见病 + 水果偏好”的样本算距离？<code>Slide 70–72</code> 给出了两大实战流派：</p>
+
+  <div class="dual-grid">
+    <div class="mini-card">
+      <h4>流派 1：全部转换为单一主导类型（Slide 70–71）</h4>
+      <ul style="margin-bottom:0;font-size:14px;">
+        <li>先确定数据集里的<strong>主导属性类型</strong>（比如多数列都是区间标度数值）。</li>
+        <li>把<strong>序数</strong>、<strong>比率标度</strong>（先 $\log$）、以及<strong>对称二元</strong>属性都直接转为区间标度数值。</li>
+        <li><strong>特别提醒（Slide 71）</strong>：把<strong>标称</strong>或<strong>非对称二元</strong>强行映射成区间数值在数学上其实不太合理，但工程上有时仍会借助某种隐藏顺序（如按水果单价赋值），或者更稳妥地把标称拆成一组（对称）二元 0/1 属性再当作数值处理。</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>流派 2：分属性单算距离再加权平均（Slide 72，Gower 思想）</h4>
+      <p style="font-size:14px;margin-bottom:6px;">保留每种属性的原生距离 $d_{ij}^{(f)} \in [0, 1]$，再按有效属性求均值！这是理论最干净的方法：</p>
+      $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \frac{\sum_{f=1}^{r} \delta_{ij}^{(f)}\, d_{ij}^{(f)}}{\sum_{f=1}^{r} \delta_{ij}^{(f)}}$$
+      <p style="font-size:13.5px;margin-bottom:0;">总距离天然落在 $[0, 1]$ 之间！</p>
+    </div>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 拆解混合属性距离公式的指示符 $\delta_{ij}^{(f)}$ 与单维距离 $d_{ij}^{(f)}$（Slide 72 必考！）</div>
+    <ul>
+      <li><strong>指示变量 $\delta_{ij}^{(f)} \in \{0, 1\}$</strong>：当且仅当样本 $i$ 和 $j$ 在属性 $f$ 上<strong>均非缺失</strong>时 $\delta_{ij}^{(f)} = 1$，否则为 $0$。<strong>关键特例</strong>：如果属性 $f$ 是<strong>非对称二元属性</strong>且两样本正好都是 <code>0–0</code> 匹配，也强制置 $\delta_{ij}^{(f)} = 0$（完美继承 Jaccard 剔除 $d$ 的原则！）。若所有属性 $\delta_{ij}^{(f)}$ 全为 0，则无法计算，需设默认值或删去样本。</li>
+      <li><strong>单维归一化距离 $d_{ij}^{(f)} \in [0, 1]$</strong>：
+        <ul>
+          <li>二元/标称属性：取值相等为 $0$，不等为 $1$；</li>
+          <li>区间标度属性：$|x_{if} - x_{jf}| / (\max(f) - \min(f))$；</li>
+          <li>序数/比率属性：先按 <code>Slide 65/68</code> 变换为区间标度，再按极差归一化到 $[0, 1]$。</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 极简手算例：混合属性样本距离计算</div>
+    <p>比较两位患者 $\mathbf{x}_1$ 和 $\mathbf{x}_2$ 的 4 个属性：① 年龄（区间，范围 20–60）：30 vs 50；② 性别（对称二元）：男(1) vs 男(1)；③ 罕见病检测（非对称二元）：阴性(0) vs 阴性(0)；④ 血型（标称）：A vs B。</p>
+    <ul>
+      <li>$f_1$（年龄）：非缺失 $\delta^{(1)}=1$，$d^{(1)} = \frac{|30-50|}{60-20} = 0.5$；</li>
+      <li>$f_2$（性别）：对称二元且非缺失 $\delta^{(2)}=1$，同为 1 故 $d^{(2)} = 0$；</li>
+      <li>$f_3$（罕见病）：<strong>非对称二元且为 0–0 匹配 $\implies \delta^{(3)} = 0$</strong>（不计入分子分母！）；</li>
+      <li>$f_4$（血型）：标称且非缺失 $\delta^{(4)}=1$，A $\neq$ B 故 $d^{(4)} = 1$。</li>
+    </ul>
+    <p>代入公式：$\text{dist}(\mathbf{x}_1, \mathbf{x}_2) = \frac{1\times 0.5 + 1\times 0 + 0 + 1\times 1}{1 + 1 + 0 + 1} = \frac{1.5}{3} = 0.5$！看，缺失值和非对称 0–0 在一个公式里被彻底优雅解决！</p>
+  </div>
+
+  <p><strong>如何挑选聚类算法？（Slide 73–74）</strong>：学了这么多算法、距离函数和标准化方法，真实项目里怎么挑“最好”的那个？<code>Slide 73–74</code> 非常诚实地告诉你：<strong>没有一步到位的捷径</strong>！因为我们往往根本不知道真实业务数据的分布是否满足某个算法的“理想假设”（如球形、密度均匀）。因此工业界的标准实践是：<strong>用多种算法 + 不同距离函数 + 多组超参数同时试跑，再结合对原始业务数据的领域洞察（domain insight）和算法机制去细致对比解读</strong>——聚类高度依赖具体应用，并且天生带有一定的主观性（subjective）。</p>
+</article>
+
+<article class="topic-card" id="sec-6-3-eval" data-slides="75-82">
+  <div class="topic-header">
+    <h3>聚类质量评估体系：外部真值 (Entropy &amp; Purity)、内部指标与间接评估</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 75–82</span></div>
+  </div>
+  <p>回忆第 5 页那张漫画——机器人分完水果问“这样对吗？”，旁边只有蟋蟀在叫。<code>Slide 75</code> 再次点破痛点：<strong>聚类评估是一个极难的问题（Cluster Evaluation: hard problem）</strong>，因为真实无监督场景根本没有标准答案！那我们怎么判断聚得好不好？<code>Slide 75–82</code> 总结了<strong>四大评估途径</strong>：</p>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 830 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="聚类评估四大方法全景分类图">
+      <rect x="295" y="10" width="240" height="38" rx="10" fill="#1e3a8a"/>
+      <text x="415" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">聚类评估方法体系 (Slide 75–82)</text>
+      <!-- Lines -->
+      <line x1="415" y1="48" x2="415" y2="66" stroke="#64748b" stroke-width="2"/>
+      <line x1="104" y1="66" x2="726" y2="66" stroke="#64748b" stroke-width="2"/>
+      <line x1="104" y1="66" x2="104" y2="82" stroke="#64748b" stroke-width="2"/>
+      <line x1="311" y1="66" x2="311" y2="82" stroke="#64748b" stroke-width="2"/>
+      <line x1="518" y1="66" x2="518" y2="82" stroke="#64748b" stroke-width="2"/>
+      <line x1="726" y1="66" x2="726" y2="82" stroke="#64748b" stroke-width="2"/>
+
+      <!-- 1. User Inspection -->
+      <rect x="10" y="82" width="188" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="104" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">1. 人工检视 (S75)</text>
+      <text x="104" y="124" text-anchor="middle" font-size="11.5" fill="#334155">• 观察质心与离散度</text>
+      <text x="104" y="142" text-anchor="middle" font-size="11.5" fill="#334155">• 读决策树解释规则</text>
+      <text x="104" y="160" text-anchor="middle" font-size="11.5" fill="#334155">• 抽读文本簇内文档</text>
+      <text x="104" y="182" text-anchor="middle" font-size="10.5" fill="#64748b">最依赖领域专家直觉</text>
+
+      <!-- 2. External / Ground Truth -->
+      <rect x="217" y="82" width="188" height="114" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+      <text x="311" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9">2. 外部真值 (S76–80)</text>
+      <text x="311" y="124" text-anchor="middle" font-size="11.5" fill="#334155">• 借带标签分类数据集</text>
+      <text x="311" y="142" text-anchor="middle" font-size="11.5" fill="#334155">• 构造混淆矩阵算指标：</text>
+      <text x="311" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6d28d9">Entropy ↓ / Purity ↑</text>
+      <text x="311" y="182" text-anchor="middle" font-size="10.5" fill="#64748b">（还有 Precision/Recall/F1）</text>
+
+      <!-- 3. Internal Info -->
+      <rect x="424" y="82" width="188" height="114" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="518" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">3. 内部几何 (S81)</text>
+      <text x="518" y="124" text-anchor="middle" font-size="11.5" fill="#334155">• 类内凝聚度 Cohesion</text>
+      <text x="518" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">（常用 SSE 越小越好）</text>
+      <text x="518" y="160" text-anchor="middle" font-size="11.5" fill="#334155">• 类间分离度 Separation</text>
+      <text x="518" y="182" text-anchor="middle" font-size="10.5" fill="#64748b">（簇质心越远越好）</text>
+
+      <!-- 4. Indirect -->
+      <rect x="632" y="82" width="188" height="114" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+      <text x="726" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">4. 间接评估 (S82)</text>
+      <text x="726" y="124" text-anchor="middle" font-size="11.5" fill="#334155">• 聚类作为上游特征</text>
+      <text x="726" y="142" text-anchor="middle" font-size="11.5" fill="#334155">• 用下游主任务效果衡量</text>
+      <text x="726" y="160" text-anchor="middle" font-size="11.5" fill="#334155">例：图书聚类提升</text>
+      <text x="726" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">在线买书推荐准确率</text>
+    </svg>
+    <div class="svg-caption">图 6.4：从人工抽查、外部真值基准、内部几何紧凑/分离度，到下游业务间接评估的完整四维评估框架。</div>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 外部真值评估：熵 (Entropy) 与 纯度 (Purity) 精确公式（Slide 76–78 必考！）</div>
+    <p>借用一份带真实类别标签 $C = \{c_1, c_2, \dots, c_k\}$ 的数据集 $D$，<strong>先藏起标签跑聚类</strong>得到 $k$ 个互不相交的簇 $D_1, D_2, \dots, D_k$，再翻开标签统计每个簇里各真实类别的占比 $\text{Pr}_i(c_j) = \frac{|D_i \cap c_j|}{|D_i|}$：</p>
+    <ul>
+      <li><strong>单簇熵与总熵（Entropy，Slide 77 Eq. 29–30）</strong>——衡量簇内“混乱程度”，<strong>越小越好（理想为 0）</strong>：
+        $$\text{entropy}(D_i) = -\sum_{j=1}^{k} \text{Pr}_i(c_j)\,\log_2 \text{Pr}_i(c_j) \tag{29}$$
+        $$\text{entropy}_{\text{total}}(D) = \sum_{i=1}^{k} \frac{|D_i|}{|D|} \times \text{entropy}(D_i) \tag{30}$$</li>
+      <li><strong>单簇纯度与总纯度（Purity，Slide 78 Eq. 31–32）</strong>——衡量簇内“最大单一类别的占比”，<strong>越大越好（理想为 1）</strong>：
+        $$\text{purity}(D_i) = \max_{j} \left(\text{Pr}_i(c_j)\right) \tag{31}$$
+        $$\text{purity}_{\text{total}}(D) = \sum_{i=1}^{k} \frac{|D_i|}{|D|} \times \text{purity}(D_i) \tag{32}$$</li>
+    </ul>
+    <p>💡 <strong>超实用速算技巧</strong>：展开 Eq. (32) 你会发现 $|D_i|$ 恰好和分母消掉：$\text{purity}_{\text{total}}(D) = \frac{1}{|D|}\sum_{i=1}^k \max_j |D_i \cap c_j|$，也就是<strong>“把每一行最大的那个格子加起来，除以总样本数 $|D|$”</strong>！</p>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 原课件 Example 14 逐行手算验算（Slide 79：900 篇文档三主题聚类）</div>
+    <p>数据集 $D$ 有 900 篇文档，涵盖 Science、Sports、Politics 三个主题各 300 篇。藏起标签聚成 3 簇后得到如下混淆矩阵（与 <code>Slide 79</code> 完全一致）：</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Cluster</th><th>Science</th><th>Sports</th><th>Politics</th><th>簇大小 $|D_i|$</th><th>$\text{entropy}(D_i)$</th><th>$\text{purity}(D_i)$</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td><strong>250</strong></td><td>20</td><td>10</td><td>280</td><td>0.589</td><td>$250/280 = 0.893$</td></tr>
+          <tr><td><strong>2</strong></td><td>20</td><td><strong>180</strong></td><td>80</td><td>280</td><td>1.198</td><td>$180/280 = 0.643$</td></tr>
+          <tr><td><strong>3</strong></td><td>30</td><td>100</td><td><strong>210</strong></td><td>340</td><td>1.257</td><td>$210/340 \approx 0.618$ (PPT 记 0.617)</td></tr>
+          <tr><td><strong>Total</strong></td><td>300</td><td>300</td><td>300</td><td>900</td><td><strong>1.031</strong></td><td><strong>$(250+180+210)/900 = 0.711$</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>以 Cluster 1 为例验算单簇熵：$\text{Pr}_1 = (\frac{250}{280}, \frac{20}{280}, \frac{10}{280}) = (0.8929, 0.0714, 0.0357)$，代入 Eq. (29)：</p>
+    $$\text{entropy}(D_1) = -\left(0.8929\log_2 0.8929 + 0.0714\log_2 0.0714 + 0.0357\log_2 0.0357\right) \approx 0.146 + 0.272 + 0.172 = 0.589$$
+    <p>再按簇大小加权汇总总熵（Eq. 30）：$\frac{280}{900}(0.589) + \frac{280}{900}(1.198) + \frac{340}{900}(1.257) = 0.183 + 0.373 + 0.475 = \mathbf{1.031}$！</p>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 评估体系的三大清醒认知（Slide 80–82）</div>
+    <ul>
+      <li><strong>外部真值不能打包票（Slide 80）</strong>：在带标签基准数据集上 Entropy 低、Purity 高，只给我们对算法的信心，并不保证它在你真正没有标签的业务数据上也一定最好。</li>
+      <li><strong>内部指标也要防退化（Slide 81）</strong>：单看类内凝聚度（Cohesion, SSE）只要疯狂增大 $k$ 就能降到 0；所以必须同时看类间分离度（Separation）以及专家业务判断。</li>
+      <li><strong>间接评估的前提（Slide 82）</strong>：比如把图书聚类送进推荐系统，通过推荐点击率/购买率来反推哪种聚类更好——前提是下游主任务本身必须能被可靠地评估。</li>
+    </ul>
+  </div>
+
+  <!-- INTERACTIVE LAB 4 -->
+  <div class="demo-box" id="lab-eval">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 4：聚类评估 Entropy &amp; Purity 实时计算沙盒</h4>
+      <span class="demo-tag">Slide 77–79 联动</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">直接修改下方混淆矩阵里的任意数字（已预填 <code>Slide 79</code> 的 900 篇文档原例），实时查看每个簇的 Entropy、Purity 与全局加权总分！也可以点击预设按钮观察“完美聚类”和“完全均匀乱分”两个极端。</p>
+      <div class="demo-controls">
+        <button class="demo-btn active" data-ev-preset="ppt">PPT Example 14 (900 篇)</button>
+        <button class="demo-btn" data-ev-preset="perfect">完美纯簇 (Entropy=0, Purity=1)</button>
+        <button class="demo-btn" data-ev-preset="uniform">完全均匀乱分 (最大熵 log₂3)</button>
+        <button class="demo-btn" data-ev-preset="imbalanced">极度不均大簇</button>
+      </div>
+      <div class="demo-stage">
+        <div class="table-wrap" style="max-width:740px;">
+          <table class="data-table" style="text-align:center;">
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>Science</th>
+                <th>Sports</th>
+                <th>Politics</th>
+                <th>|Dᵢ|</th>
+                <th>Entropy(Dᵢ) ↓</th>
+                <th>Purity(Dᵢ) ↑</th>
+              </tr>
+            </thead>
+            <tbody id="ev-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="demo-readout" id="ev-readout"></div>
+    </div>
+  </div>
+</article>
+
+<!-- ==================== PART 6.4 ==================== -->
+<div class="section-divider">
+  <div class="sec-code">Part 6.4 · Normalized Cuts &amp; Spectral Clustering</div>
+  <h2>归一化割与谱聚类：用图论和特征向量征服任意形状</h2>
+  <p>抛开“求均值、画球体”的思维定式，把数据连成一张图，用拉普拉斯矩阵的谱特征漂亮切开！（Slide 83–93）</p>
+</div>
+
+<article class="topic-card" id="sec-6-4-ncut" data-slides="83-86">
+  <div class="topic-header">
+    <h3>图划分直觉与 Normalized Cut (Shi-Malik '97) 准则</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 83–86</span></div>
+  </div>
+  <p>来到本章最惊艳的压轴章节 <strong>Chapter 6.4: Normalized cuts &amp; Spectral clustering</strong>（<code>Slide 83</code>）！记得前面 K-means 面对“双月牙 / 同心圆”束手无策吗？谱聚类换了一个完全不同的视角：<strong>不再把数据看成欧氏空间里孤零零的点，而是把相似的样本连成边，构成一张无向图（Undirected Graph）$G(V, E)$</strong>（<code>Slide 84</code>）！</p>
+  <p>现在聚类变成了一个清晰的<strong>图二分任务（Bi-partitioning Task，Slide 84–85）</strong>：把顶点集 $V$ 拆成两个互不相交的群组 $A$ 和 $B$。什么样的切法才算好？（<code>Slide 85</code>）：</p>
+  <ul>
+    <li><strong>组内连接尽量多</strong>（Maximize within-group connections）；</li>
+    <li><strong>组间跨边尽量少</strong>（Minimize between-group connections）。</li>
+  </ul>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：为什么不能直接最小化跨边数 $\text{cut}(A, B)$？（Slide 86）</div>
+    <p>你可能会说：“那我直接最小化被剪断的边数 $\text{cut}(A, B)$（即 <em>Minimum Cut</em>）不就行了吗？”<br>
+    千万小心！如果图边缘挂着一个只连了 1 条边的孤僻小节点，Min-Cut 会偷懒把这 1 个节点单独剪下来当 $A$、其余 999 个点全归 $B$——跨边数才 1，但它根本不是有意义的聚类！为了防止算法偷懒“切边角料”，<strong>Shi &amp; Malik (1997)</strong> 提出了大名鼎鼎的<span class="term">归一化割 (Normalized Cut, NCut)</span>：</p>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 Normalized Cut 公式拆解（Slide 86 核心！）</div>
+    $$\text{ncut}(A, B) = \frac{\text{cut}(A, B)}{\text{vol}(A)} + \frac{\text{cut}(A, B)}{\text{vol}(B)}$$
+    <ul>
+      <li>$\text{cut}(A, B) = \sum_{i \in A,\, j \in B} w_{ij}$：集合 $A$ 与集合 $B$ 之间所有跨组边的总权重（无权图里就是被剪断的边数）。</li>
+      <li>$\text{vol}(A) = \sum_{i \in A} k_i$：集合 $A$ 的“体积（Volume）”——即 $A$ 中所有顶点的度数之和（至少有一个端点落在 $A$ 里的边的总权重）。</li>
+    </ul>
+    <p><strong>为什么它能逼出均衡切割？（Slide 86）</strong>：如果你偷懒只切下 1 个孤立点，分母 $\text{vol}(A) = 1$ 极小，分数 $\frac{\text{cut}(A,B)}{\text{vol}(A)}$ 会瞬间爆炸到 $1$ 以上！只有当被剪断的跨边少、<strong>同时两边体积 $\text{vol}(A), \text{vol}(B)$ 都比较饱满</strong>时，$\text{ncut}$ 才会小——这大幅降低了偏向超大簇/切碎小簇的偏差！</p>
+    <p><strong>算力瓶颈</strong>：精确求解最优 Normalized Cut 同样是 <strong>NP-hard</strong> 问题！所以我们需要引入线性代数的松弛魔法——<strong>谱图理论（Spectral Graph Partitioning）</strong>。</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-6-4-spectrum" data-slides="87-89">
+  <div class="topic-header">
+    <h3>谱图理论直觉：$A\mathbf{x}$ 的物理含义与谱聚类三阶段框架</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 87–89</span></div>
+  </div>
+  <p>看到“矩阵特征值、特征向量、图谱（Spectrum）”，很多同学心里先发怵。别怕，<code>Slide 87–88</code> 用了一个极接地气的视角把矩阵乘法 $A\mathbf{x}$ 讲得明明白白！</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：$A\mathbf{x}$ 到底在图上干了什么？（Slide 87–88）</div>
+    <p>设 $A$ 是无向图 $G$ 的<span class="term">邻接矩阵 (Adjacency Matrix)</span>：$A_{ij} = 1$ 当且仅当 $(i, j) \in E$ 之间有边，否则 $A_{ij} = 0$。再把向量 $\mathbf{x} = (x_1, x_2, \dots, x_n)^T \in \mathbb{R}^n$ 想象成<strong>贴在每个节点上的一个数值/标签</strong>（比如温度或观点值）。现在算 $\mathbf{y} = A\mathbf{x}$，看它的第 $i$ 个分量：</p>
+    $$y_i = \sum_{j=1}^{n} A_{ij}\, x_j = \sum_{(i, j) \in E} x_j$$
+    <p>太直观了！<strong>$(A\mathbf{x})_i$ 就是节点 $i$ 的所有邻居标签值之和</strong>，然后把它作为节点 $i$ 的新值！而特征方程 $A\mathbf{x} = \lambda \mathbf{x}$ 找的正是那些在“邻居求和扩散”下<strong>整体分布形状不变、只按比例 $\lambda$ 缩放</strong>的固有振动模式！把这些特征值按大小排序 $\Lambda = \{\lambda_1 \le \lambda_2 \le \dots \le \lambda_n\}$ 及对应的特征向量集合，就称为图的<span class="term">谱 (Spectrum)</span>（<code>Slide 88</code>）。</p>
+  </div>
+
+  <p>基于图的谱性质，<code>Slide 89</code> 总结了所有<span class="term">谱聚类算法 (Spectral Clustering Algorithms)</span> 统一的<strong>三大基本阶段</strong>：</p>
+  <ol>
+    <li><strong>Stage 1 · 预处理（Pre-processing）</strong>：构建表示图的矩阵（例如拉普拉斯矩阵 $L = D - A$）。</li>
+    <li><strong>Stage 2 · 谱分解（Decomposition）</strong>：求解该矩阵的特征值 $\lambda$ 和特征向量 $\mathbf{x}$，用其中的一个或多个特征向量把每个图节点映射到<strong>低维表示空间</strong>。</li>
+    <li><strong>Stage 3 · 分组（Grouping）</strong>：在新的低维表示上（如 1D 实数轴上按阈值切分，或对多维特征向量跑 K-means），把节点划分成两个或多个簇。</li>
+  </ol>
+</article>
+
+<article class="topic-card" id="sec-6-4-walkthrough" data-slides="90-93">
+  <div class="topic-header">
+    <h3>谱划分算法 6 节点完整手算演练：Laplacian $L=D-A$、Fiedler 向量与优缺点</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 90–93</span></div>
+  </div>
+  <p>下面我们紧扣 <code>Slide 90–92</code>，把原课件里那个著名的 <strong>6 节点双三角图</strong>从头到尾完整跑一遍！图中有 6 个节点 $\{1,2,3,4,5,6\}$ 和 8 条边：左侧三角 $(1,2),(1,3),(2,3)$，右侧三角 $(4,5),(4,6),(5,6)$，中间由两条桥边 $(1,5)$ 和 $(3,4)$ 相连。</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 Stage 1（Slide 90）：构建拉普拉斯矩阵 $L = D - A$</div>
+    <p>定义<span class="term">度矩阵 (Degree Matrix)</span> $D$ 为对角矩阵（$D_{ii} = \text{deg}(i)$，此处各节点度为 $3,2,3,3,3,2$），<span class="term">拉普拉斯矩阵 (Laplacian Matrix)</span> 定义为 $L = D - A$：<strong>对角线放节点度数，有边相连处放 $-1$，无边放 $0$</strong>（每一行之和必然等于 $0$！）：</p>
+    <div class="table-wrap">
+      <table class="matrix-tbl">
+        <thead><tr><th>$L = D - A$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="diag">3</td><td class="neg">-1</td><td class="neg">-1</td><td>0</td><td class="neg">-1</td><td>0</td></tr>
+          <tr><th>2</th><td class="neg">-1</td><td class="diag">2</td><td class="neg">-1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><th>3</th><td class="neg">-1</td><td class="neg">-1</td><td class="diag">3</td><td class="neg">-1</td><td>0</td><td>0</td></tr>
+          <tr><th>4</th><td>0</td><td>0</td><td class="neg">-1</td><td class="diag">3</td><td class="neg">-1</td><td class="neg">-1</td></tr>
+          <tr><th>5</th><td class="neg">-1</td><td>0</td><td>0</td><td class="neg">-1</td><td class="diag">3</td><td class="neg">-1</td></tr>
+          <tr><th>6</th><td>0</td><td>0</td><td>0</td><td class="neg">-1</td><td class="neg">-1</td><td class="diag">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="derivation">
+      <summary>灵魂推导：为什么最小化拉普拉斯二次型 $\mathbf{x}^T L \mathbf{x}$ 就等价于“找割边最少的图划分”？</summary>
+      <div class="derivation-body">
+        <p>把 $\mathbf{x}^T L \mathbf{x} = \mathbf{x}^T D \mathbf{x} - \mathbf{x}^T A \mathbf{x}$ 展开，你会被它的对称美惊艳到：</p>
+        $$\mathbf{x}^T L \mathbf{x} = \sum_{i=1}^{n} d_i x_i^2 - \sum_{i=1}^{n}\sum_{j=1}^{n} A_{ij} x_i x_j = \frac{1}{2}\sum_{i,j} A_{ij}(x_i^2 - 2x_i x_j + x_j^2) = \sum_{(i,j)\in E} (x_i - x_j)^2$$
+        <p>看！这就是图上的“能量函数”：</p>
+        <ol>
+          <li>因为平方和恒非负，所以 $L$ 永远半正定（所有特征值 $\lambda_i \ge 0$）。</li>
+          <li>取常数向量 $\mathbf{x} = (c, c, \dots, c)^T$ 时，所有边上 $x_i - x_j = 0$，立刻得到<strong>最小特征值永远是 $\lambda_1 = 0$</strong>！但所有节点标成同一个数没法切图（无意义平凡解）。</li>
+          <li>于是我们强制 $\mathbf{x} \perp \mathbf{1}$（即 $\sum x_i = 0$，既有正数又有负数！）且 $\|\mathbf{x}\|_2 = 1$，在此约束下最小化 $\sum_{(i,j)\in E}(x_i - x_j)^2$——由 Rayleigh 商定理，它的精确最优解就是<strong>第二小特征值 $\lambda_2$（Fiedler Value）对应的特征向量 $\mathbf{v}_2$（Fiedler Vector）</strong>！它自动把紧密相连的节点映射到相近的实数坐标上，只在稀疏桥边处允许坐标跨过 0 发生跳变！</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 Stage 2 &amp; Stage 3（Slide 91–92）：特征分解与 1D 投影切割全过程</div>
+    <p><strong>Stage 2 · 特征分解（Slide 91）</strong>：解 $L\mathbf{x} = \lambda \mathbf{x}$ 得到 6 个特征值（从小到大）：$\lambda = \{0.0,\; \mathbf{1.0},\; 3.0,\; 3.0,\; 4.0,\; 5.0\}$。</p>
+    <ul>
+      <li>$\lambda_1 = 0.0$：对应常向量 $\frac{1}{\sqrt{6}}(1,1,1,1,1,1)^T \approx (0.4, 0.4, 0.4, 0.4, 0.4, 0.4)^T$（无分割信息）。</li>
+      <li><strong>$\lambda_2 = 1.0$（Fiedler 值）</strong>：对应单位 Fiedler 特征向量为 $\frac{1}{2\sqrt{3}}(1, 2, 1, -1, -1, -2)^T \approx \mathbf{(0.29,\; 0.58,\; 0.29,\; -0.29,\; -0.29,\; -0.58)^T}$，四舍五入一位小数正是 <code>Slide 91</code> 标出的 <code>(0.3, 0.6, 0.3, -0.3, -0.3, -0.6)</code>！</li>
+    </ul>
+    <p><strong>Stage 3 · 1D 排序与分组（Slide 92）</strong>：将 6 个节点按 Fiedler 分量映射并排序：节点 2 (<code>+0.6</code>)、节点 1 (<code>+0.3</code>)、节点 3 (<code>+0.3</code>) | 节点 4 (<code>-0.3</code>)、节点 5 (<code>-0.3</code>)、节点 6 (<code>-0.6</code>)。如何选切割点？<code>Slide 92</code> 给出两类策略：</p>
+    <ul>
+      <li><strong>朴素法（Naïve）</strong>：直接以 <strong>0 为界</strong>（正数归 $A$、负数归 $B$），或按<strong>中位数（median）</strong>切开 $\implies$ 立刻得到完美划分 <strong>$A = \{1, 2, 3\}$，$B = \{4, 5, 6\}$</strong>！此时 $\text{cut}(A,B) = 2$，$\text{vol}(A) = 3+2+3 = 8$，$\text{vol}(B) = 3+3+2 = 8$，$\text{NCut} = \frac{2}{8} + \frac{2}{8} = 0.50$！</li>
+      <li><strong>精细扫描法（Sweep）</strong>：沿着 Fiedler 排序后的 $n-1$ 个间隙逐一计算 1D Normalized Cut，挑出使 $\text{ncut}$ 最小的精确切口（计算更贵但适应非对称图）。</li>
+    </ul>
+  </div>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 840 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6 节点图到拉普拉斯矩阵与 Fiedler 1D 切割全流程">
+      <defs>
+        <marker id="arr-sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+        </marker>
+      </defs>
+      <!-- Stage 1: 6-node graph -->
+      <rect x="8" y="12" width="235" height="210" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="125" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">① 原始 6 节点图 G(V,E)</text>
+      <!-- Edges -->
+      <line x1="48" y1="118" x2="96" y2="76" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="48" y1="118" x2="96" y2="160" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="96" y1="76" x2="96" y2="160" stroke="#2563eb" stroke-width="2.5"/>
+      <!-- Bridge cut edges -->
+      <line x1="96" y1="76" x2="156" y2="76" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+      <line x1="96" y1="160" x2="156" y2="160" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+      <!-- Right triangle -->
+      <line x1="156" y1="76" x2="204" y2="118" stroke="#059669" stroke-width="2.5"/>
+      <line x1="156" y1="160" x2="204" y2="118" stroke="#059669" stroke-width="2.5"/>
+      <line x1="156" y1="76" x2="156" y2="160" stroke="#059669" stroke-width="2.5"/>
+      <!-- Cut line -->
+      <line x1="126" y1="52" x2="126" y2="188" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,3"/>
+      <!-- Nodes -->
+      <circle cx="48" cy="118" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="48" y="123" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">2</text>
+      <circle cx="96" cy="76" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="96" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">1</text>
+      <circle cx="96" cy="160" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="96" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">3</text>
+      <circle cx="156" cy="76" r="14" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="156" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">5</text>
+      <circle cx="156" cy="160" r="14" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="156" y="165" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">4</text>
+      <circle cx="204" cy="118" r="14" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="204" y="123" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">6</text>
+      <text x="125" y="206" text-anchor="middle" font-size="11" fill="#b91c1c">红虚线 = 仅 2 条跨组桥边 (1-5, 3-4)</text>
+
+      <!-- Arrow 1 -->
+      <line x1="246" y1="116" x2="274" y2="116" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-sp)"/>
+
+      <!-- Stage 2: Laplacian + Eigen -->
+      <rect x="278" y="12" width="232" height="210" rx="12" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="394" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9">② 构造 L=D-A 并谱分解</text>
+      <rect x="296" y="48" width="196" height="58" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+      <text x="394" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">特征值 λ = [0, 1, 3, 3, 4, 5]</text>
+      <text x="394" y="92" text-anchor="middle" font-size="11.5" fill="#6d28d9">跳过 λ₁=0，取 Fiedler 值 λ₂=1.0</text>
+      <rect x="296" y="118" width="196" height="84" rx="8" fill="#ffffff" stroke="#ddd6fe"/>
+      <text x="394" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4f46e5">Fiedler 特征向量 v₂：</text>
+      <text x="394" y="158" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#1d4ed8">v(1)=+0.3  v(2)=+0.6  v(3)=+0.3</text>
+      <text x="394" y="178" text-anchor="middle" font-size="11.5" font-family="monospace" fill="#047857">v(4)=-0.3  v(5)=-0.3  v(6)=-0.6</text>
+      <text x="394" y="195" text-anchor="middle" font-size="10.5" fill="#64748b">天然符号一正一负自动站队！</text>
+
+      <!-- Arrow 2 -->
+      <line x1="513" y1="116" x2="541" y2="116" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-sp)"/>
+
+      <!-- Stage 3: 1D Projection & Split -->
+      <rect x="545" y="12" width="286" height="210" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="688" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">③ 1D 轴映射并按 0 切割</text>
+      <!-- Axis -->
+      <line x1="568" y1="120" x2="808" y2="120" stroke="#334155" stroke-width="2"/>
+      <!-- Split at 0 -->
+      <line x1="688" y1="58" x2="688" y2="178" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <rect x="656" y="52" width="64" height="20" rx="5" fill="#fef2f2" stroke="#fca5a5"/>
+      <text x="688" y="66" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">Split = 0</text>
+      <!-- Negative cluster B -->
+      <circle cx="585" cy="120" r="12" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="585" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">6</text>
+      <circle cx="640" cy="108" r="12" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="640" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">4</text>
+      <circle cx="640" cy="134" r="12" fill="#dcfce7" stroke="#059669" stroke-width="2"/><text x="640" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">5</text>
+      <text x="585" y="158" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#047857">-0.6</text>
+      <text x="640" y="158" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#047857">-0.3</text>
+      <text x="622" y="184" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Cluster B = {4,5,6}</text>
+      <!-- Positive cluster A -->
+      <circle cx="736" cy="108" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="736" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">1</text>
+      <circle cx="736" cy="134" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="736" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">3</text>
+      <circle cx="791" cy="120" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="791" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">2</text>
+      <text x="736" y="158" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1d4ed8">+0.3</text>
+      <text x="791" y="158" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1d4ed8">+0.6</text>
+      <text x="756" y="184" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">Cluster A = {1,2,3}</text>
+      <text x="688" y="206" text-anchor="middle" font-size="11" fill="#475569">NCut(A,B) = 2/8 + 2/8 = 0.50</text>
+    </svg>
+    <div class="svg-caption">图 6.5：原课件 <code>Slide 90–92</code> 谱划分算法全流程可视化——把复杂的离散图切分优雅地化约为 1 维实数轴上的线性切割！</div>
+  </div>
+
+  <!-- INTERACTIVE LAB 5 -->
+  <div class="demo-box" id="lab-spectral">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 5：6 节点谱聚类 (Laplacian &amp; Fiedler Vector) 实时求解器</h4>
+      <span class="demo-tag">Slide 84–92 联动</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc"><strong>直接点击图中的任意两个节点（或点击下方预设）即可增删边！</strong>本实验室用纯 JS 实现对称矩阵 Jacobi 特征分解引擎，实时重算 $L = D - A$、全部 6 个特征值与 Fiedler 向量 $\mathbf{v}_2$，并让你拖动 1D 投影切割阈值观察 <code>cut(A,B)</code> 与 <code>NCut(A,B)</code> 的变化！</p>
+      <div class="demo-controls">
+        <button class="demo-btn active" data-sp-preset="ppt">PPT 原图 (双三角双桥)</button>
+        <button class="demo-btn" data-sp-preset="singlebridge">砍断 (3,4) 仅留单桥</button>
+        <button class="demo-btn" data-sp-preset="disconnected">砍断双桥 (λ₂ = 0!)</button>
+        <button class="demo-btn" data-sp-preset="dense">增加跨组强连接</button>
+        <label class="control-item">
+          1D 切割阈值 τ:
+          <input type="range" id="sp-thresh" min="-0.75" max="0.75" step="0.05" value="0" style="width:130px;">
+          <strong id="sp-thresh-val" style="color:#dc2626;min-width:44px;">0.00</strong>
+        </label>
+      </div>
+      <div class="demo-stage">
+        <div class="stage-flex" style="align-items:center;">
+          <canvas id="sp-graph-canvas" width="350" height="270" style="cursor:pointer;"></canvas>
+          <canvas id="sp-1d-canvas" width="370" height="270"></canvas>
+        </div>
+        <div id="sp-laplacian-wrap" style="margin-top:10px;width:100%;overflow-x:auto;"></div>
+      </div>
+      <div class="demo-readout" id="sp-readout">正在运行 Jacobi 特征值分解...</div>
+    </div>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 谱聚类的优缺点与真实应用场景（Slide 93 收官总结）</div>
+    <div class="dual-grid" style="margin:6px 0 0;">
+      <div class="mini-card" style="background:#ffffff;">
+        <h4>✅ 优势（Pros）</h4>
+        <ul style="margin-bottom:0;font-size:14px;">
+          <li><strong>高度通用框架</strong>：几乎兼容任何特征和任意亲和度/相似度矩阵（Affinity formulation），轻松搞定非凸、月牙、流形结构。</li>
+          <li><strong>产出规整区域</strong>（Provides regular segments），比如 <code>Slide 93</code> 右图用谱分割把棒球手照片切分成整洁的超像素块！</li>
+        </ul>
+      </div>
+      <div class="mini-card" style="background:#ffffff;">
+        <h4>❌ 劣势（Cons）&amp; 🎯 典型应用（Usage）</h4>
+        <ul style="margin-bottom:0;font-size:14px;">
+          <li><strong>缺点</strong>：① 仍需预先指定分割簇数 $k$；② <strong>存储（$O(n^2)$ 矩阵）与时间复杂度（特征分解可达 $O(n^3)$）极高</strong>；③ 天生偏向把图切成大小相近的均衡块（bias towards equal segments）。</li>
+          <li><strong>应用</strong>：图像分割（Image segmentation）、社交网络社区发现（Community detection）、超大规模集成电路布线划分（VLSI design）、机器学习数据聚类。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ==================== QUICK CHECK ==================== -->
+<section class="quiz-section" id="sec-quick-check">
+  <div class="section-divider">
+    <div class="sec-code">Quick Check · Self-Assessment</div>
+    <h2>章末直觉自测（7 道吴恩达式概念辨析题）</h2>
+    <p>别急着合上笔记！点击选项测试你是否真的抓住了本讲的底层直觉与考场防坑点。</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q1</span> 关于 K-means 算法与 SSE 目标函数，以下哪项陈述是<strong>准确</strong>的？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 只要迭代次数足够多，K-means 一定能找到使 SSE 最小的全局最优解。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. K-means 在欧氏距离下每轮都使 SSE 单调不增，因此必定有限步收敛，但只能保证收敛到局部最优解，且结果强烈依赖初始种子。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. K-means 可以直接用于纯标称（类别型）数据而无需修改质心计算方式。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 把两个互相嵌套的同心圆交给标准 K-means（k=2），它能完美分出内圆和外环。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <code>Slide 19, 25–31</code>）。<br>
+      K-means 的 Assign 与 Update 两步分别让 SSE 单调下降，但 SSE 优化是非凸组合问题，容易卡在<strong>局部最优（local optimum）</strong>，因此极度依赖初始质心位置。类别型数据无均值概念，需改用 <strong>K-mode</strong>（众数）；同心圆/双月牙属于非超球形簇，标准 K-means 的线性 Voronoi 边界无法切分。
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q2</span> 在凝聚式层次聚类中，如果你的数据包含两个天然分开的紧密团块，但中间散落了几个噪声点连成细桥，使用哪种 Linkage 最容易发生<strong>“链式效应（Chain Effect）”</strong>？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="true">A. Single Link（单链 / 最近点距离）</button>
+      <button class="quiz-opt-btn" data-correct="false">B. Complete Link（全链 / 最远点距离）</button>
+      <button class="quiz-opt-btn" data-correct="false">C. Average Link（平均链距离）</button>
+      <button class="quiz-opt-btn" data-correct="false">D. Centroid Method（质心距离）</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：A</strong>（对应 <code>Slide 48–50</code>）。<br>
+      Single Link 只盯着两簇之间<strong>最近的一对点</strong>，所以只要中间有一串噪点像垫脚石一样搭桥，它就会顺藤摸瓜把两大天然团块合并成一条畸形长链！相反，Complete Link 盯着最远点，不怕链式效应但怕离群点；Average Link 则是二者的稳健折中。
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q3</span> 医院记录了 1000 名体检者的 50 项<strong>罕见遗传病检测结果</strong>（1 表示阳性患病，0 表示阴性未患病，绝大多数格子都是 0）。为了衡量两位体检者的病史相似度，为什么应该选用 <strong>Jaccard</strong> 而不是 <strong>SMC</strong>？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 因为 Jaccard 的计算速度比 SMC 快得多。</button>
+      <button class="quiz-opt-btn" data-correct="false">B. 因为 SMC 不能处理超过 10 个属性的向量。</button>
+      <button class="quiz-opt-btn" data-correct="true">C. 因为罕见病检测是非对称二元属性，海量“同为阴性（0–0，即 d）”并不代表两人相似；Jaccard 将 d 从分母剔除，避免相似度虚高。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 因为 Jaccard 允许属性值取负数，而 SMC 只允许 0 和 1。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：C</strong>（对应 <code>Slide 57–59</code>）。<br>
+      假设张三只得了病 A，李四只得了病 B，其余 48 种罕见病两人都没得（$a=0, b=1, c=1, d=48$）。如果误用对称的 SMC，距离只有 $\frac{2}{50} = 0.04$，算法会误以为两人“96% 极其相似”！而 Jaccard 剔除 $d$ 后距离为 $\frac{2}{0+1+1} = 1.0$（毫无共同病史），精准反映真实业务含义！
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q4</span> 对照本课程 <code>Slide 62–64</code>，关于区间标度属性标准化与 Z-score，下列说法哪项<strong>正确</strong>？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 欧氏距离具有尺度不变性，所以 (0.1, 20) 和 (0.9, 720) 不标准化也不会影响聚类结果。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. 本课件中 Z-score 的分母 $s_f$ 是平均绝对偏差（MAD）$\frac{1}{n}\sum |x_{kf} - m_f|$，相比标准差 $\sigma_f$ 对离群点更稳健。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. 比率标度属性（如指数增长的微生物数量 $Ae^{Bt}$）应直接用 Min-Max Range 归一化，绝不能取对数。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 标称属性 <code>{Apple, Orange, Pear}</code> 转为数值的标准做法是直接赋值 1, 2, 3 并假装 Pear 比 Apple 大两倍。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <code>Slide 62–67</code>）。<br>
+      记住三个考场关键点：① 未标准化时 700 会彻底淹没 0.8（<code>700.000457</code>）；② 本课件 <code>Slide 64</code> 明确用平均绝对偏差 MAD $s_f$ 作 Z-score 分母；③ 指数级比率属性先 $\log$ 再标准化（<code>Slide 65</code>），无序标称属性应拆成 $v$ 个 0/1 二元属性即 One-Hot（<code>Slide 66–67</code>）。
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q5</span> 在混合属性距离整合公式 $\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \frac{\sum_{f=1}^r \delta_{ij}^{(f)} d_{ij}^{(f)}}{\sum_{f=1}^r \delta_{ij}^{(f)}}$ 中，除了“某一方属性缺失”之外，还有哪种情况必须把指示符 $\delta_{ij}^{(f)}$ 设为 <strong>0</strong>？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 当属性 $f$ 是区间标度属性且两个样本取值完全相等时。</button>
+      <button class="quiz-opt-btn" data-correct="false">B. 当属性 $f$ 是对称二元属性且两样本均为 0 时。</button>
+      <button class="quiz-opt-btn" data-correct="true">C. 当属性 $f$ 是非对称二元属性且两样本恰好构成 0–0 匹配时。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 当属性 $f$ 是标称属性且两样本取值不同时。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：C</strong>（对应 <code>Slide 72</code>）。<br>
+      这是混合属性距离公式最精妙的统一设计！对于非对称二元属性，0–0 匹配没有信息量，将 $\delta_{ij}^{(f)} = 0$ 就等价于同时从分子和分母中排除这一项——这与 Jaccard 剔除 $d$ 的思想一脉相承！而对称二元 0–0 匹配是有意义的相似，所以 $\delta_{ij}^{(f)} = 1$ 且 $d_{ij}^{(f)} = 0$。
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q6</span> 某同学在带真值标签的 900 篇文档上做聚类评估，他偷懒把<strong>每一篇文档单独划成一个簇</strong>（总共 $k=900$ 个簇）。此时他的总 Entropy 和总 Purity 会变成多少？这说明了什么？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="true">A. Total Entropy = 0，Total Purity = 1.0（满分！），说明单纯追求低熵高纯度而不限制簇数 k 会导致退化作弊。</button>
+      <button class="quiz-opt-btn" data-correct="false">B. Total Entropy = 1.585，Total Purity = 0.333（最差！）。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. Total Entropy = 0，Total Purity = 0。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 无法计算，因为单样本簇没有对数定义。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：A</strong>（对应 <code>Slide 77–81</code>）。<br>
+      每个簇里只有 1 篇文档，自然 100% 属于同一类别：$\text{purity}(D_i) = 1$，$\text{entropy}(D_i) = -1\log_2 1 = 0$！同理内部指标 SSE 也会降到 0！这告诉我们：无论是外部指标（Entropy/Purity）还是内部指标（SSE），都<strong>只能在相同的簇数 $k$（或加惩罚项）下横向对比不同算法</strong>，否则把每个点拆成单簇永远拿满分却毫无意义。
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q7</span> 在拉普拉斯矩阵 $L = D - A$ 的谱二分聚类中，为什么我们<strong>跳过最小特征值 $\lambda_1 = 0$</strong>，而专门用<strong>第二小特征值 $\lambda_2$（Fiedler 值）</strong>对应的特征向量来切分图？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 因为 $\lambda_1 = 0$ 对应的特征向量总是全零向量 $\mathbf{0}$，没法排序。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. 因为连通图的 $\lambda_1 = 0$ 对应的是所有分量完全相等的常向量 $\mathbf{1}$（把所有节点扔进同一个组）；与它正交的 $\lambda_2$ 特征向量（Fiedler 向量）有正有负，给出了使割边惩罚最小的最平滑非平凡 1D 划分。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. 因为 $\lambda_2$ 总是所有特征值中最大的那个，代表图的主成分方向。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 因为只有 $\lambda_2$ 对应的特征向量保证是整数向量。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <code>Slide 90–92</code>）。<br>
+      由于 $L$ 每行之和为 0，$L\mathbf{1} = \mathbf{0} = 0\cdot \mathbf{1}$，所以最小特征值恒为 $\lambda_1 = 0$，其单位特征向量是常向量 $(\frac{1}{\sqrt{n}},\dots,\frac{1}{\sqrt{n}})^T$——每个节点坐标一模一样，根本切不开！为了得到真正的二分，我们要求 $\mathbf{x} \perp \mathbf{1}$（正负平衡）并最小化 $\mathbf{x}^T L \mathbf{x} = \sum_{(i,j)\in E}(x_i - x_j)^2$，这恰好落在第二小特征值 $\lambda_2$ 的 Fiedler 向量上！而且如果图原本就断成了两个不连通块，你会看到 $\lambda_2$ 直接变成 $0$（在上面实验室 5 点击“砍断双桥”试试看！）。
+    </div>
+  </div>
+</section>
+
+    </div>
+  </main>
+
+  <button id="back-top" type="button" title="回到顶部">↑</button>
+
+  <script>
+
+// --- KaTeX auto-render ---
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false,
+      strict: false,
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAllMath();
+  setTimeout(renderAllMath, 500);
+  setTimeout(renderAllMath, 1500);
+
+  // Reading Progress Bar & Back-to-Top
+  const progressBar = document.getElementById('progress-bar');
+  const backTop = document.getElementById('back-top');
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+    if (backTop) backTop.classList.toggle('visible', scrollTop > 420);
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+  if (backTop) {
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // Mobile Drawer
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const menuBtn = document.getElementById('menu-toggle');
+  function closeDrawer() {
+    sidebar && sidebar.classList.remove('open');
+    overlay && overlay.classList.remove('open');
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+  }
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+
+  // TOC Search Filter
+  const searchInput = document.getElementById('toc-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('.toc-group').forEach(group => {
+        let anyVisible = false;
+        group.querySelectorAll('.toc-link').forEach(link => {
+          const text = link.textContent.toLowerCase();
+          const show = !q || text.includes(q);
+          link.style.display = show ? 'flex' : 'none';
+          if (show) anyVisible = true;
+        });
+        group.style.display = anyVisible ? 'block' : 'none';
+      });
+    });
+  }
+
+  // ScrollSpy for Sidebar TOC
+  const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+  const targetMap = new Map();
+  tocLinks.forEach(link => {
+    const id = link.getAttribute('href')?.replace(/^#/, '');
+    const el = id ? document.getElementById(id) : null;
+    if (el) targetMap.set(el, link);
+    link.addEventListener('click', closeDrawer);
+  });
+
+  if ('IntersectionObserver' in window && targetMap.size > 0) {
+    let activeLink = null;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length > 0) {
+        const link = targetMap.get(visible[0].target);
+        if (link && link !== activeLink) {
+          if (activeLink) activeLink.classList.remove('active');
+          link.classList.add('active');
+          activeLink = link;
+          link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+    }, { rootMargin: '-8% 0px -75% 0px', threshold: 0.01 });
+    targetMap.forEach((_, el) => observer.observe(el));
+  }
+
+  // Interactive Quiz Handlers
+  document.querySelectorAll('.quiz-card').forEach(card => {
+    const toggleBtn = card.querySelector('.quiz-toggle');
+    const ansBox = card.querySelector('.quiz-answer');
+    const optBtns = card.querySelectorAll('.quiz-opt-btn');
+
+    optBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isCorrect = btn.dataset.correct === 'true';
+        optBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+        btn.classList.add(isCorrect ? 'correct' : 'wrong');
+        if (!isCorrect) {
+          optBtns.forEach(b => {
+            if (b.dataset.correct === 'true') b.classList.add('correct');
+          });
+        }
+        if (ansBox) ansBox.classList.add('open');
+        if (toggleBtn) toggleBtn.textContent = '收起吴恩达式解析';
+      });
+    });
+
+    if (toggleBtn && ansBox) {
+      toggleBtn.addEventListener('click', () => {
+        const open = ansBox.classList.toggle('open');
+        toggleBtn.textContent = open ? '收起吴恩达式解析' : '查看吴恩达式解析';
+      });
+    }
+  });
+});
+
+// Helper for HiDPI Canvas
+function setupHiDPICanvas(canvas, cssW, cssH) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+
+  </script>
+  <script>
+
+(function() {
+  const PALETTE = ['#2563eb', '#059669', '#ea580c', '#7c3aed', '#db2777', '#0891b2'];
+  const PALETTE_LIGHT = [
+    'rgba(37, 99, 235, 0.12)',
+    'rgba(5, 150, 105, 0.12)',
+    'rgba(234, 88, 12, 0.12)',
+    'rgba(124, 58, 237, 0.12)',
+    'rgba(219, 39, 119, 0.12)',
+    'rgba(8, 145, 178, 0.12)'
+  ];
+
+  // =========================================================================
+  // LAB 1: K-means Step-by-Step & 4 Diagnostic Presets
+  // =========================================================================
+  function initKMeansLab() {
+    const canvas = document.getElementById('km-canvas');
+    const sseCanvas = document.getElementById('km-sse-canvas');
+    const readout = document.getElementById('km-readout');
+    if (!canvas || !sseCanvas) return;
+
+    const W = 460, H = 320;
+    const SW = 260, SH = 320;
+    const ctx = setupHiDPICanvas(canvas, W, H);
+    const sctx = setupHiDPICanvas(sseCanvas, SW, SH);
+
+    function seededRng(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    }
+    function gauss(rng) {
+      const u1 = Math.max(1e-6, rng());
+      const u2 = rng();
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    }
+
+    function buildPreset(name) {
+      const rng = seededRng(name === 'normal' ? 42 : name === 'badseed' ? 108 : name === 'outlier' ? 77 : 99);
+      const pts = [];
+      let centroids = [];
+      let desc = '';
+
+      if (name === 'normal') {
+        const centers = [[2.2, 7.2], [7.8, 7.4], [5.0, 2.6]];
+        centers.forEach(([cx, cy]) => {
+          for (let i = 0; i < 16; i++) {
+            pts.push({ x: cx + gauss(rng) * 0.72, y: cy + gauss(rng) * 0.72, c: -1 });
+          }
+        });
+        centroids = [{ x: 3.4, y: 5.3 }, { x: 6.4, y: 5.5 }, { x: 5.1, y: 4.4 }];
+        desc = '正常三簇：3 个自然球形簇，观察 Voronoi 边界如何快速对齐。';
+      } else if (name === 'badseed') {
+        const centers = [[2.1, 7.5], [2.2, 2.5], [7.8, 5.0]];
+        centers.forEach(([cx, cy]) => {
+          for (let i = 0; i < 15; i++) {
+            pts.push({ x: cx + gauss(rng) * 0.58, y: cy + gauss(rng) * 0.58, c: -1 });
+          }
+        });
+        // Place 2 seeds inside the single right cluster, 1 seed midway between the 2 left clusters -> trapped!
+        centroids = [{ x: 2.2, y: 5.0 }, { x: 7.7, y: 5.6 }, { x: 7.9, y: 4.3 }];
+        desc = '坏初始种子 (Slide 29)：右侧 1 个大簇挤进了 2 颗种子，左侧 2 个簇只分到 1 颗种子，最终卡死在高 SSE 局部最优！';
+      } else if (name === 'outlier') {
+        const centers = [[1.9, 5.0], [4.5, 5.0]];
+        centers.forEach(([cx, cy]) => {
+          for (let i = 0; i < 16; i++) {
+            pts.push({ x: cx + gauss(rng) * 0.45, y: cy + gauss(rng) * 0.8, c: -1 });
+          }
+        });
+        // Add 2 extreme outliers on far right
+        pts.push({ x: 9.5, y: 5.1, c: -1, isOutlier: true });
+        pts.push({ x: 9.2, y: 4.8, c: -1, isOutlier: true });
+        centroids = [{ x: 2.0, y: 5.8 }, { x: 5.2, y: 4.6 }];
+        desc = '离群点拉偏 (Slide 27)：右侧极远处的 2 个离群点因距离平方效应把绿色质心狠狠拽向右方，破坏了原本对称的两簇！';
+      } else {
+        // Two intertwined crescents / moons
+        for (let i = 0; i < 26; i++) {
+          const a = (Math.PI * i) / 25;
+          pts.push({ x: 3.6 + 2.4 * Math.cos(a) + gauss(rng) * 0.16, y: 4.6 + 2.1 * Math.sin(a) + gauss(rng) * 0.16, c: -1 });
+        }
+        for (let i = 0; i < 26; i++) {
+          const a = (Math.PI * i) / 25;
+          pts.push({ x: 6.0 - 2.4 * Math.cos(a) + gauss(rng) * 0.16, y: 5.2 - 2.1 * Math.sin(a) + gauss(rng) * 0.16, c: -1 });
+        }
+        centroids = [{ x: 3.0, y: 6.2 }, { x: 6.8, y: 3.5 }];
+        desc = '双月牙非球形分布 (Slide 31)：K-means 只能画一条直线中垂线切分平面，把两个交错的月牙硬生生腰斩重组！';
+      }
+      return {
+        name, pts, centroids,
+        trails: centroids.map(c => [{ x: c.x, y: c.y }]),
+        phase: 'assign', // alternates 'assign' -> 'update'
+        iter: 0,
+        sseHistory: [],
+        converged: false,
+        desc
+      };
+    }
+
+    let state = buildPreset('normal');
+
+    function toPx(x, y) {
+      return [34 + (x / 10) * (W - 56), H - 30 - (y / 10) * (H - 52)];
+    }
+
+    function computeSSE() {
+      let sse = 0;
+      for (const p of state.pts) {
+        if (p.c < 0) return null;
+        const m = state.centroids[p.c];
+        const dx = p.x - m.x, dy = p.y - m.y;
+        sse += dx * dx + dy * dy;
+      }
+      return sse;
+    }
+
+    function doStep() {
+      if (state.converged) return;
+      if (state.phase === 'assign') {
+        let changed = 0;
+        for (const p of state.pts) {
+          let best = 0, bestD = Infinity;
+          for (let j = 0; j < state.centroids.length; j++) {
+            const dx = p.x - state.centroids[j].x;
+            const dy = p.y - state.centroids[j].y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < bestD) { bestD = d2; best = j; }
+          }
+          if (p.c !== best) changed++;
+          p.c = best;
+        }
+        const sse = computeSSE();
+        state.sseHistory.push({ label: `A${state.iter + 1}`, sse });
+        state.phase = 'update';
+        if (state.iter > 0 && changed === 0) {
+          state.converged = true;
+        }
+      } else {
+        let maxMove = 0;
+        for (let j = 0; j < state.centroids.length; j++) {
+          let sx = 0, sy = 0, cnt = 0;
+          for (const p of state.pts) {
+            if (p.c === j) { sx += p.x; sy += p.y; cnt++; }
+          }
+          if (cnt > 0) {
+            const nx = sx / cnt, ny = sy / cnt;
+            maxMove = Math.max(maxMove, Math.hypot(nx - state.centroids[j].x, ny - state.centroids[j].y));
+            state.centroids[j] = { x: nx, y: ny };
+            state.trails[j].push({ x: nx, y: ny });
+          }
+        }
+        state.iter += 1;
+        const sse = computeSSE();
+        state.sseHistory.push({ label: `U${state.iter}`, sse });
+        state.phase = 'assign';
+        if (maxMove < 1e-3 || state.iter >= 15) {
+          state.converged = true;
+        }
+      }
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Voronoi background shading once assigned or always from centroids
+      const step = 6;
+      for (let py = 22; py < H - 30; py += step) {
+        for (let px = 34; px < W - 22; px += step) {
+          const x = ((px - 34) / (W - 56)) * 10;
+          const y = ((H - 30 - py) / (H - 52)) * 10;
+          let best = 0, bestD = Infinity;
+          for (let j = 0; j < state.centroids.length; j++) {
+            const dx = x - state.centroids[j].x, dy = y - state.centroids[j].y;
+            const d = dx * dx + dy * dy;
+            if (d < bestD) { bestD = d; best = j; }
+          }
+          ctx.fillStyle = PALETTE_LIGHT[best % PALETTE_LIGHT.length];
+          ctx.fillRect(px, py, step, step);
+        }
+      }
+
+      // Axes
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(34, 22); ctx.lineTo(34, H - 30); ctx.lineTo(W - 22, H - 30);
+      ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px sans-serif';
+      ctx.fillText('x₁', W - 18, H - 26);
+      ctx.fillText('x₂', 22, 18);
+
+      // Points
+      for (const p of state.pts) {
+        const [px, py] = toPx(p.x, p.y);
+        ctx.beginPath();
+        ctx.arc(px, py, p.isOutlier ? 6.5 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.c >= 0 ? PALETTE[p.c % PALETTE.length] : '#64748b';
+        ctx.fill();
+        if (p.isOutlier) {
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.fillStyle = '#dc2626';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.fillText('Outlier!', px - 22, py - 10);
+        } else {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      // Centroid trails & markers
+      state.trails.forEach((tr, j) => {
+        if (tr.length > 1) {
+          ctx.strokeStyle = PALETTE[j % PALETTE.length];
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          tr.forEach((pt, idx) => {
+            const [px, py] = toPx(pt.x, pt.y);
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        const cur = state.centroids[j];
+        const [cx, cy] = toPx(cur.x, cur.y);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = PALETTE[j % PALETTE.length];
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - 5, cy - 5); ctx.lineTo(cx + 5, cy + 5);
+        ctx.moveTo(cx + 5, cy - 5); ctx.lineTo(cx - 5, cy + 5);
+        ctx.stroke();
+      });
+
+      // Draw SSE chart
+      sctx.clearRect(0, 0, SW, SH);
+      sctx.fillStyle = '#fafbfd';
+      sctx.fillRect(0, 0, SW, SH);
+      sctx.fillStyle = '#1e3a8a';
+      sctx.font = 'bold 13px sans-serif';
+      sctx.fillText('实时 SSE 下降曲线', 68, 24);
+
+      const padL = 42, padR = 16, padT = 40, padB = 34;
+      sctx.strokeStyle = '#94a3b8';
+      sctx.lineWidth = 1.2;
+      sctx.beginPath();
+      sctx.moveTo(padL, padT); sctx.lineTo(padL, SH - padB); sctx.lineTo(SW - padR, SH - padB);
+      sctx.stroke();
+
+      if (state.sseHistory.length > 0) {
+        const maxSse = Math.max(...state.sseHistory.map(d => d.sse), 1) * 1.12;
+        const n = state.sseHistory.length;
+        sctx.strokeStyle = '#2563eb';
+        sctx.lineWidth = 2.4;
+        sctx.beginPath();
+        state.sseHistory.forEach((d, idx) => {
+          const px = padL + (n === 1 ? (SW - padL - padR) / 2 : (idx / (n - 1)) * (SW - padL - padR));
+          const py = SH - padB - (d.sse / maxSse) * (SH - padT - padB);
+          if (idx === 0) sctx.moveTo(px, py); else sctx.lineTo(px, py);
+        });
+        sctx.stroke();
+        state.sseHistory.forEach((d, idx) => {
+          const px = padL + (n === 1 ? (SW - padL - padR) / 2 : (idx / (n - 1)) * (SW - padL - padR));
+          const py = SH - padB - (d.sse / maxSse) * (SH - padT - padB);
+          sctx.fillStyle = d.label.startsWith('A') ? '#2563eb' : '#059669';
+          sctx.beginPath(); sctx.arc(px, py, 4, 0, Math.PI * 2); sctx.fill();
+          if (idx === n - 1 || idx === 0) {
+            sctx.fillStyle = '#334155';
+            sctx.font = '10px monospace';
+            sctx.fillText(d.sse.toFixed(1), Math.min(px - 10, SW - 46), py - 8);
+          }
+        });
+        sctx.fillStyle = '#64748b';
+        sctx.font = '10.5px sans-serif';
+        sctx.fillText('蓝点=Assign  绿点=Update', 52, SH - 10);
+      } else {
+        sctx.fillStyle = '#94a3b8';
+        sctx.font = '12px sans-serif';
+        sctx.fillText('点击「▶ 下一步」绘制 SSE', 54, SH / 2);
+      }
+
+      const curSse = computeSSE();
+      const nextHint = state.converged
+        ? '✅ 已收敛（质心与簇归属不再变化）'
+        : (state.phase === 'assign' ? '下一步：Assign（按最近质心重新站队）' : '下一步：Update（将质心移至簇内均值）');
+      readout.innerHTML =
+        `<div><strong>场景说明：</strong>${state.desc}</div>` +
+        `<div>已完成迭代轮数：<strong>${state.iter}</strong> ｜ 当前 SSE：<strong>${curSse === null ? '待首次 Assign' : curSse.toFixed(2)}</strong> ｜ 状态：<strong>${nextHint}</strong></div>`;
+    }
+
+    document.querySelectorAll('[data-km-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-km-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state = buildPreset(btn.dataset.kmPreset);
+        draw();
+      });
+    });
+    document.getElementById('km-step-btn').addEventListener('click', doStep);
+    document.getElementById('km-run-btn').addEventListener('click', () => {
+      let guard = 0;
+      while (!state.converged && guard++ < 40) doStep();
+    });
+    document.getElementById('km-reset-btn').addEventListener('click', () => {
+      state = buildPreset(state.name);
+      draw();
+    });
+
+    draw();
+  }
+
+  // =========================================================================
+  // LAB 2: Agglomerative Hierarchical Clustering & Dendrogram Cut-Line
+  // =========================================================================
+  function initHierLab() {
+    const scCanvas = document.getElementById('hl-scatter');
+    const dnCanvas = document.getElementById('hl-dendro');
+    const slider = document.getElementById('hl-cut-slider');
+    const cutValEl = document.getElementById('hl-cut-val');
+    const readout = document.getElementById('hl-readout');
+    if (!scCanvas || !dnCanvas) return;
+
+    const SW = 360, SH = 300, DW = 380, DH = 300;
+    const sctx = setupHiDPICanvas(scCanvas, SW, SH);
+    const dctx = setupHiDPICanvas(dnCanvas, DW, DH);
+
+    const DATASETS = {
+      bridge: [
+        { id: 1, x: 1.5, y: 6.2 }, { id: 2, x: 2.1, y: 7.0 }, { id: 3, x: 1.8, y: 4.8 }, { id: 4, x: 2.6, y: 5.5 },
+        { id: 5, x: 3.9, y: 5.6, bridge: true }, { id: 6, x: 5.1, y: 5.6, bridge: true }, { id: 7, x: 6.3, y: 5.6, bridge: true },
+        { id: 8, x: 7.6, y: 6.2 }, { id: 9, x: 8.3, y: 6.8 }, { id: 10, x: 8.0, y: 4.8 }, { id: 11, x: 8.7, y: 5.5 }
+      ],
+      ppt6: [
+        { id: 1, x: 1.8, y: 7.8 }, { id: 2, x: 2.5, y: 8.2 }, { id: 3, x: 2.2, y: 6.8 },
+        { id: 4, x: 7.4, y: 7.9 }, { id: 5, x: 8.2, y: 7.4 }, { id: 6, x: 7.7, y: 6.6 },
+        { id: 7, x: 4.6, y: 2.6 }, { id: 8, x: 5.4, y: 2.2 }, { id: 9, x: 5.0, y: 3.5 }, { id: 10, x: 6.1, y: 2.9 }
+      ]
+    };
+
+    let curLink = 'single';
+    let curDataKey = 'bridge';
+    let tree = null;
+
+    function euclid(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+    function clusterDist(c1, c2, pts, mode) {
+      let best = mode === 'single' ? Infinity : mode === 'complete' ? -Infinity : 0;
+      let sum = 0, cnt = 0;
+      for (const i of c1.members) {
+        for (const j of c2.members) {
+          const d = euclid(pts[i], pts[j]);
+          if (mode === 'single' && d < best) best = d;
+          if (mode === 'complete' && d > best) best = d;
+          sum += d; cnt++;
+        }
+      }
+      return mode === 'average' ? sum / cnt : best;
+    }
+
+    function buildTree() {
+      const pts = DATASETS[curDataKey];
+      let nodes = pts.map((p, idx) => ({
+        id: p.id, isLeaf: true, members: [idx], height: 0, left: null, right: null
+      }));
+      let nextId = pts.length + 1;
+      while (nodes.length > 1) {
+        let bi = 0, bj = 1, bestD = Infinity;
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const d = clusterDist(nodes[i], nodes[j], pts, curLink);
+            if (d < bestD) { bestD = d; bi = i; bj = j; }
+          }
+        }
+        const a = nodes[bi], b = nodes[bj];
+        const merged = {
+          id: nextId++,
+          isLeaf: false,
+          members: [...a.members, ...b.members],
+          height: bestD,
+          left: a,
+          right: b
+        };
+        nodes = nodes.filter((_, k) => k !== bi && k !== bj);
+        nodes.push(merged);
+      }
+      const root = nodes[0];
+      // Assign leaf x-order via in-order traversal
+      const leafOrder = [];
+      function assignX(node) {
+        if (node.isLeaf) {
+          node.order = leafOrder.length;
+          leafOrder.push(node);
+        } else {
+          assignX(node.left);
+          assignX(node.right);
+          node.order = (node.left.order + node.right.order) / 2;
+        }
+      }
+      assignX(root);
+      tree = { root, pts, nLeaves: leafOrder.length, maxH: Math.max(root.height, 0.5) };
+    }
+
+    function getClustersAtHeight(node, hCut, out) {
+      if (node.isLeaf || node.height <= hCut) {
+        out.push(node.members);
+      } else {
+        getClustersAtHeight(node.left, hCut, out);
+        getClustersAtHeight(node.right, hCut, out);
+      }
+    }
+
+    function draw() {
+      if (!tree) buildTree();
+      const pct = Number(slider.value);
+      cutValEl.textContent = pct + '%';
+      const hCut = (pct / 100) * tree.maxH * 1.05;
+
+      const clusters = [];
+      getClustersAtHeight(tree.root, hCut, clusters);
+      const ptColor = new Array(tree.pts.length).fill(0);
+      clusters.forEach((mems, cid) => mems.forEach(i => { ptColor[i] = cid; }));
+
+      // 1) Draw Scatter
+      sctx.clearRect(0, 0, SW, SH);
+      sctx.fillStyle = '#ffffff';
+      sctx.fillRect(0, 0, SW, SH);
+      const toSx = x => 26 + (x / 10) * (SW - 46);
+      const toSy = y => SH - 28 - (y / 10) * (SH - 50);
+
+      sctx.fillStyle = '#1e3a8a';
+      sctx.font = 'bold 12.5px sans-serif';
+      sctx.fillText(`当前切割得到 ${clusters.length} 个簇`, 14, 18);
+
+      // Soft cluster enclosures
+      clusters.forEach((mems, cid) => {
+        if (mems.length < 2) return;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        mems.forEach(i => {
+          const px = toSx(tree.pts[i].x), py = toSy(tree.pts[i].y);
+          minX = Math.min(minX, px); maxX = Math.max(maxX, px);
+          minY = Math.min(minY, py); maxY = Math.max(maxY, py);
+        });
+        const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+        const rx = (maxX - minX) / 2 + 16, ry = (maxY - minY) / 2 + 16;
+        sctx.fillStyle = PALETTE_LIGHT[cid % PALETTE_LIGHT.length];
+        sctx.strokeStyle = PALETTE[cid % PALETTE.length];
+        sctx.lineWidth = 1.6;
+        sctx.setLineDash([4, 3]);
+        sctx.beginPath();
+        sctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.stroke();
+        sctx.setLineDash([]);
+      });
+
+      // Points
+      tree.pts.forEach((p, idx) => {
+        const px = toSx(p.x), py = toSy(p.y);
+        const col = PALETTE[ptColor[idx] % PALETTE.length];
+        sctx.beginPath();
+        sctx.arc(px, py, p.bridge ? 7 : 8, 0, Math.PI * 2);
+        sctx.fillStyle = col;
+        sctx.fill();
+        sctx.strokeStyle = p.bridge ? '#dc2626' : '#ffffff';
+        sctx.lineWidth = p.bridge ? 2.2 : 1.5;
+        sctx.stroke();
+        sctx.fillStyle = '#ffffff';
+        sctx.font = 'bold 10px sans-serif';
+        sctx.textAlign = 'center';
+        sctx.textBaseline = 'middle';
+        sctx.fillText(String(p.id), px, py);
+      });
+      sctx.textAlign = 'left';
+      sctx.textBaseline = 'alphabetic';
+
+      // 2) Draw Dendrogram
+      dctx.clearRect(0, 0, DW, DH);
+      dctx.fillStyle = '#fafbfd';
+      dctx.fillRect(0, 0, DW, DH);
+      const padL = 36, padR = 16, padT = 28, padB = 34;
+      const maxPlotH = tree.maxH * 1.08;
+      const toDx = ord => padL + (ord / Math.max(1, tree.nLeaves - 1)) * (DW - padL - padR);
+      const toDy = h => DH - padB - (h / maxPlotH) * (DH - padT - padB);
+
+      dctx.fillStyle = '#1e3a8a';
+      dctx.font = 'bold 12.5px sans-serif';
+      dctx.fillText(`Dendrogram (${curLink.toUpperCase()} LINK)`, 14, 18);
+
+      // Y axis
+      dctx.strokeStyle = '#cbd5e1';
+      dctx.lineWidth = 1.2;
+      dctx.beginPath();
+      dctx.moveTo(padL - 8, padT); dctx.lineTo(padL - 8, DH - padB);
+      dctx.stroke();
+
+      function drawNode(node) {
+        if (node.isLeaf) {
+          const x = toDx(node.order);
+          const col = PALETTE[ptColor[node.members[0]] % PALETTE.length];
+          dctx.fillStyle = col;
+          dctx.font = 'bold 11px monospace';
+          dctx.textAlign = 'center';
+          dctx.fillText('p' + node.id, x, DH - 14);
+          return;
+        }
+        drawNode(node.left);
+        drawNode(node.right);
+        const x1 = toDx(node.left.order), y1 = toDy(node.left.height);
+        const x2 = toDx(node.right.order), y2 = toDy(node.right.height);
+        const ym = toDy(node.height);
+        const belowCut = node.height <= hCut;
+        dctx.strokeStyle = belowCut ? PALETTE[ptColor[node.members[0]] % PALETTE.length] : '#94a3b8';
+        dctx.lineWidth = belowCut ? 2.4 : 1.5;
+        dctx.beginPath();
+        dctx.moveTo(x1, y1); dctx.lineTo(x1, ym); dctx.lineTo(x2, ym); dctx.lineTo(x2, y2);
+        dctx.stroke();
+      }
+      drawNode(tree.root);
+      dctx.textAlign = 'left';
+
+      // Cut line
+      const cutY = toDy(hCut);
+      dctx.strokeStyle = '#dc2626';
+      dctx.lineWidth = 2;
+      dctx.setLineDash([6, 4]);
+      dctx.beginPath();
+      dctx.moveTo(padL - 10, cutY); dctx.lineTo(DW - padR + 6, cutY);
+      dctx.stroke();
+      dctx.setLineDash([]);
+      dctx.fillStyle = '#dc2626';
+      dctx.font = 'bold 11px monospace';
+      dctx.fillText(`h=${hCut.toFixed(2)}`, DW - 64, Math.max(padT + 12, cutY - 5));
+
+      const bridgeNote = (curDataKey === 'bridge' && curLink === 'single')
+        ? '⚠ 观察链式效应：红框噪点 p5–p7 搭起短桥，Single Link 在很低高度就把左右两团粘成 1 个长香肠！试试切换 Complete Link 对比！'
+        : (curDataKey === 'bridge'
+          ? '✓ 切换至 Complete / Average Link 后，由于需兼顾最远/平均跨簇距离，把高度调到 50%–75% 即可把左右自然团块漂亮分开！'
+          : '拖动切割高度滑块，体验树状图“无需预设 k、任意高度动态切分”的威力。');
+      readout.innerHTML = `<div><strong>Linkage：</strong>${curLink.toUpperCase()} ｜ <strong>切割高度 h：</strong>${hCut.toFixed(2)}（最高 ${tree.maxH.toFixed(2)}）｜ <strong>簇数 k：</strong>${clusters.length}</div><div>${bridgeNote}</div>`;
+    }
+
+    document.querySelectorAll('[data-hl-link]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-hl-link]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curLink = btn.dataset.hlLink;
+        tree = null;
+        draw();
+      });
+    });
+    document.querySelectorAll('[data-hl-data]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-hl-data]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curDataKey = btn.dataset.hlData;
+        tree = null;
+        draw();
+      });
+    });
+    slider.addEventListener('input', draw);
+    // Allow direct click on dendrogram to move cut height
+    dnCanvas.addEventListener('click', e => {
+      if (!tree) return;
+      const rect = dnCanvas.getBoundingClientRect();
+      const y = e.clientY - rect.top;
+      const padT = 28, padB = 34;
+      const frac = Math.min(0.98, Math.max(0.05, (DH - padB - y) / (DH - padT - padB)));
+      slider.value = String(Math.round(frac * 100));
+      draw();
+    });
+    draw();
+  }
+
+  // =========================================================================
+  // LAB 3: Minkowski Lh Unit Ball & SMC vs Jaccard Interactive Calculator
+  // =========================================================================
+  function initDistanceLab() {
+    const lhCanvas = document.getElementById('lh-canvas');
+    const lhSlider = document.getElementById('lh-slider');
+    const lhValLabel = document.getElementById('lh-val-label');
+    const lhReadout = document.getElementById('lh-readout');
+    const bitTbody = document.getElementById('bit-tbody');
+    const bitReadout = document.getElementById('bit-readout');
+    if (!lhCanvas || !bitTbody) return;
+
+    const W = 290, H = 270;
+    const ctx = setupHiDPICanvas(lhCanvas, W, H);
+    const H_STEPS = [
+      { h: 0.5, label: 'h = 0.5 (凹星形)' },
+      { h: 1,   label: 'h = 1 (曼哈顿 L₁)' },
+      { h: 2,   label: 'h = 2 (欧氏 L₂)' },
+      { h: 4,   label: 'h = 4 (超椭圆 L₄)' },
+      { h: 8,   label: 'h = 8 (近方形 L₈)' },
+      { h: Infinity, label: 'h → ∞ (切比雪夫)' }
+    ];
+
+    function drawLh() {
+      const item = H_STEPS[Number(lhSlider.value)];
+      lhValLabel.textContent = item.label;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const cx = W / 2, cy = H / 2 + 6, R = 92;
+      // Axes
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy);
+      ctx.moveTo(cx, 24); ctx.lineTo(cx, H - 16);
+      ctx.stroke();
+
+      // Ghost L1 diamond and L_inf square
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.setLineDash([4, 3]);
+      ctx.strokeRect(cx - R, cy - R, 2 * R, 2 * R);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - R); ctx.lineTo(cx + R, cy); ctx.lineTo(cx, cy + R); ctx.lineTo(cx - R, cy); ctx.closePath();
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Active Lh curve
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      const N = 360;
+      for (let i = 0; i <= N; i++) {
+        const theta = (2 * Math.PI * i) / N;
+        const c = Math.cos(theta), s = Math.sin(theta);
+        let norm;
+        if (!isFinite(item.h)) {
+          norm = Math.max(Math.abs(c), Math.abs(s));
+        } else {
+          norm = Math.pow(Math.pow(Math.abs(c), item.h) + Math.pow(Math.abs(s), item.h), 1 / item.h);
+        }
+        const px = cx + (c / norm) * R;
+        const py = cy - (s / norm) * R;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Reference point P = (0.8, 0.6)
+      const px = cx + 0.8 * R, py = cy - 0.6 * R;
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('P(0.8, 0.6)', px - 22, py - 10);
+      ctx.fillStyle = '#1e3a8a';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('单位等距圆 { dist(0, x) = 1 }', 56, 18);
+
+      const dP = !isFinite(item.h)
+        ? Math.max(0.8, 0.6)
+        : Math.pow(Math.pow(0.8, item.h) + Math.pow(0.6, item.h), 1 / item.h);
+      lhReadout.innerHTML =
+        `<strong>测试点 P(0.8, 0.6) 到原点的 Minkowski 距离：</strong>` +
+        `当前 ${item.label} → <strong>dist = ${dP.toFixed(4)}</strong> ｜ ` +
+        `对比：L₁ = 1.4000，L₂ = 1.0000，L∞(切比雪夫) = 0.8000`;
+    }
+
+    // Binary vectors (Slide 58 default)
+    let vec1 = [1, 1, 1, 0, 1, 0, 0];
+    let vec2 = [0, 1, 1, 0, 0, 1, 0];
+
+    function renderBits() {
+      bitTbody.innerHTML = '';
+      [['x₁', vec1], ['x₂', vec2]].forEach(([label, arr], rowIdx) => {
+        const tr = document.createElement('tr');
+        const td0 = document.createElement('td');
+        td0.innerHTML = `<strong>${label}</strong>`;
+        tr.appendChild(td0);
+        arr.forEach((v, colIdx) => {
+          const td = document.createElement('td');
+          td.style.padding = '5px 4px';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bit-btn ' + (v ? 'v1' : 'v0');
+          btn.textContent = String(v);
+          btn.addEventListener('click', () => {
+            arr[colIdx] = arr[colIdx] ? 0 : 1;
+            renderBits();
+          });
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+        bitTbody.appendChild(tr);
+      });
+
+      let a = 0, b = 0, c = 0, d = 0;
+      for (let i = 0; i < vec1.length; i++) {
+        if (vec1[i] === 1 && vec2[i] === 1) a++;
+        else if (vec1[i] === 1 && vec2[i] === 0) b++;
+        else if (vec1[i] === 0 && vec2[i] === 1) c++;
+        else d++;
+      }
+      const smc = (b + c) / (a + b + c + d);
+      const jDen = a + b + c;
+      const jacDist = jDen === 0 ? 0 : (b + c) / jDen;
+      const jacSim = jDen === 0 ? 1 : a / jDen;
+
+      bitReadout.innerHTML =
+        `<div>统计：<strong>a(1-1)=${a}</strong>，<strong>b(1-0)=${b}</strong>，<strong>c(0-1)=${c}</strong>，<strong>d(0-0)=${d}</strong></div>` +
+        `<div>对称 SMC 距离 = (${b}+${c})/(${a}+${b}+${c}+${d}) = <strong>${smc.toFixed(3)}</strong></div>` +
+        `<div>非对称 Jaccard 距离 = (${b}+${c})/(${a}+${b}+${c}) = <strong>${jDen === 0 ? '无定义(全0)' : jacDist.toFixed(3)}</strong>（相似度 J = ${jDen === 0 ? '—' : jacSim.toFixed(3)}）</div>`;
+    }
+
+    lhSlider.addEventListener('input', drawLh);
+    document.getElementById('bit-reset-ppt').addEventListener('click', () => {
+      vec1 = [1, 1, 1, 0, 1, 0, 0];
+      vec2 = [0, 1, 1, 0, 0, 1, 0];
+      renderBits();
+    });
+    document.getElementById('bit-sparse-demo').addEventListener('click', () => {
+      vec1 = [1, 0, 0, 0, 0, 0, 0];
+      vec2 = [0, 1, 0, 0, 0, 0, 0];
+      renderBits();
+    });
+    drawLh();
+    renderBits();
+  }
+
+  // =========================================================================
+  // LAB 4: Entropy & Purity Editable Confusion Matrix Sandbox
+  // =========================================================================
+  function initEvalLab() {
+    const tbody = document.getElementById('ev-tbody');
+    const readout = document.getElementById('ev-readout');
+    if (!tbody) return;
+
+    const PRESETS = {
+      ppt:        [[250, 20, 10], [20, 180, 80], [30, 100, 210]],
+      perfect:    [[300,  0,  0], [ 0, 300,  0], [ 0,   0, 300]],
+      uniform:    [[100,100,100], [100,100,100], [100,100,100]],
+      imbalanced: [[290,260,250], [ 5,  20, 25], [  5,  20,  25]]
+    };
+
+    let mat = PRESETS.ppt.map(r => [...r]);
+
+    function calcAndRender(rebuildInputs) {
+      if (rebuildInputs) {
+        tbody.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            `<td><strong>Cluster ${i + 1}</strong></td>` +
+            [0, 1, 2].map(j => `<td><input type="number" min="0" max="9999" class="cm-input" data-r="${i}" data-c="${j}" value="${mat[i][j]}"></td>`).join('') +
+            `<td id="ev-sz-${i}">0</td><td id="ev-ent-${i}">0</td><td id="ev-pur-${i}">0</td>`;
+          tbody.appendChild(tr);
+        }
+        const trTot = document.createElement('tr');
+        trTot.style.fontWeight = '800';
+        trTot.style.background = '#eff6ff';
+        trTot.innerHTML =
+          `<td>Total</td><td id="ev-c0">0</td><td id="ev-c1">0</td><td id="ev-c2">0</td>` +
+          `<td id="ev-tot-n">0</td><td id="ev-tot-ent" style="color:#6d28d9;">0</td><td id="ev-tot-pur" style="color:#047857;">0</td>`;
+        tbody.appendChild(trTot);
+
+        tbody.querySelectorAll('.cm-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const r = Number(inp.dataset.r), c = Number(inp.dataset.c);
+            mat[r][c] = Math.max(0, Number(inp.value) || 0);
+            calcAndRender(false);
+          });
+        });
+      }
+
+      const colSums = [0, 0, 0];
+      let totalN = 0;
+      const rowStats = [];
+      for (let i = 0; i < 3; i++) {
+        const sz = mat[i][0] + mat[i][1] + mat[i][2];
+        totalN += sz;
+        for (let j = 0; j < 3; j++) colSums[j] += mat[i][j];
+        let ent = 0, maxV = 0;
+        if (sz > 0) {
+          for (let j = 0; j < 3; j++) {
+            const p = mat[i][j] / sz;
+            if (p > 0) ent -= p * Math.log2(p);
+            if (mat[i][j] > maxV) maxV = mat[i][j];
+          }
+        }
+        const pur = sz > 0 ? maxV / sz : 0;
+        rowStats.push({ sz, ent, pur, maxV });
+        document.getElementById(`ev-sz-${i}`).textContent = sz;
+        document.getElementById(`ev-ent-${i}`).textContent = ent.toFixed(3);
+        document.getElementById(`ev-pur-${i}`).textContent = pur.toFixed(3);
+      }
+
+      let totEnt = 0, totPur = 0, sumMax = 0;
+      if (totalN > 0) {
+        rowStats.forEach(s => {
+          totEnt += (s.sz / totalN) * s.ent;
+          totPur += (s.sz / totalN) * s.pur;
+          sumMax += s.maxV;
+        });
+      }
+      for (let j = 0; j < 3; j++) document.getElementById(`ev-c${j}`).textContent = colSums[j];
+      document.getElementById('ev-tot-n').textContent = totalN;
+      document.getElementById('ev-tot-ent').textContent = totEnt.toFixed(3);
+      document.getElementById('ev-tot-pur').textContent = totPur.toFixed(3);
+
+      readout.innerHTML =
+        `<div><strong>Total Entropy ↓ = ${totEnt.toFixed(3)}</strong>（理论下界 0.000，3 类最大乱序上界 log₂3 = 1.585）</div>` +
+        `<div><strong>Total Purity ↑ = ${totPur.toFixed(3)}</strong>（速算验算：各行最大值之和 ${sumMax} / 总样本 ${totalN} = ${totalN > 0 ? (sumMax / totalN).toFixed(3) : '0.000'}）</div>`;
+    }
+
+    document.querySelectorAll('[data-ev-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-ev-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        mat = PRESETS[btn.dataset.evPreset].map(r => [...r]);
+        calcAndRender(true);
+      });
+    });
+    calcAndRender(true);
+  }
+
+  // =========================================================================
+  // LAB 5: 6-Node Spectral Clustering (Jacobi Eigensolver + Fiedler 1D Cut)
+  // =========================================================================
+  function initSpectralLab() {
+    const gCanvas = document.getElementById('sp-graph-canvas');
+    const dCanvas = document.getElementById('sp-1d-canvas');
+    const threshSlider = document.getElementById('sp-thresh');
+    const threshValEl = document.getElementById('sp-thresh-val');
+    const lapWrap = document.getElementById('sp-laplacian-wrap');
+    const readout = document.getElementById('sp-readout');
+    if (!gCanvas || !dCanvas) return;
+
+    const GW = 350, GH = 270, DW = 370, DH = 270;
+    const gctx = setupHiDPICanvas(gCanvas, GW, GH);
+    const dctx = setupHiDPICanvas(dCanvas, DW, DH);
+
+    // 6-node positions matching Slide 84–92
+    const NODES = [
+      { id: 1, x: 122, y: 78 },
+      { id: 2, x: 52,  y: 138 },
+      { id: 3, x: 122, y: 198 },
+      { id: 4, x: 228, y: 198 },
+      { id: 5, x: 228, y: 78 },
+      { id: 6, x: 298, y: 138 }
+    ];
+
+    const EDGE_PRESETS = {
+      ppt:          [[0,1],[0,2],[1,2],[0,4],[2,3],[3,4],[3,5],[4,5]],
+      singlebridge: [[0,1],[0,2],[1,2],[0,4],[3,4],[3,5],[4,5]],
+      disconnected: [[0,1],[0,2],[1,2],[3,4],[3,5],[4,5]],
+      dense:        [[0,1],[0,2],[1,2],[0,4],[2,3],[3,4],[3,5],[4,5],[0,3],[2,4],[1,5]]
+    };
+
+    let adj = Array.from({ length: 6 }, () => new Array(6).fill(0));
+    let selectedNode = -1;
+
+    function loadEdges(edgeList) {
+      adj = Array.from({ length: 6 }, () => new Array(6).fill(0));
+      edgeList.forEach(([u, v]) => { adj[u][v] = 1; adj[v][u] = 1; });
+      selectedNode = -1;
+    }
+
+    // Exact Jacobi symmetric eigensolver for small n x n matrices
+    function jacobiEigen(mat) {
+      const n = mat.length;
+      const A = mat.map(r => [...r]);
+      const V = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+      for (let iter = 0; iter < 120; iter++) {
+        let p = 0, q = 1, maxOff = 0;
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const val = Math.abs(A[i][j]);
+            if (val > maxOff) { maxOff = val; p = i; q = j; }
+          }
+        }
+        if (maxOff < 1e-11) break;
+        const app = A[p][p], aqq = A[q][q], apq = A[p][q];
+        const tau = (aqq - app) / (2 * apq);
+        const t = tau >= 0 ? 1 / (tau + Math.sqrt(1 + tau * tau)) : -1 / (-tau + Math.sqrt(1 + tau * tau));
+        const c = 1 / Math.sqrt(1 + t * t);
+        const s = t * c;
+
+        A[p][p] = app - t * apq;
+        A[q][q] = aqq + t * apq;
+        A[p][q] = 0; A[q][p] = 0;
+        for (let k = 0; k < n; k++) {
+          if (k !== p && k !== q) {
+            const akp = A[k][p], akq = A[k][q];
+            A[k][p] = A[p][k] = c * akp - s * akq;
+            A[k][q] = A[q][k] = s * akp + c * akq;
+          }
+          const vkp = V[k][p], vkq = V[k][q];
+          V[k][p] = c * vkp - s * vkq;
+          V[k][q] = s * vkp + c * vkq;
+        }
+      }
+      const pairs = [];
+      for (let i = 0; i < n; i++) {
+        const val = Math.abs(A[i][i]) < 1e-9 ? 0 : A[i][i];
+        const vec = V.map(row => row[i]);
+        pairs.push({ val, vec });
+      }
+      pairs.sort((a, b) => a.val - b.val);
+      return pairs;
+    }
+
+    function computeAndDraw() {
+      const n = 6;
+      const deg = adj.map(row => row.reduce((a, b) => a + b, 0));
+      const L = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n }, (_, j) => (i === j ? deg[i] : -adj[i][j]))
+      );
+      const eig = jacobiEigen(L);
+      const fiedlerVal = eig[1].val;
+      const fiedler = [...eig[1].vec];
+      // Canonicalize sign so node 2 (idx 1) or node 1 (idx 0) prefers positive side like Slide 91
+      const pivot = Math.abs(fiedler[1]) > 1e-3 ? fiedler[1] : fiedler[0];
+      if (pivot < 0) {
+        for (let i = 0; i < n; i++) fiedler[i] = -fiedler[i];
+      }
+
+      const tau = Number(threshSlider.value);
+      threshValEl.textContent = tau.toFixed(2);
+      const groupA = [], groupB = [];
+      for (let i = 0; i < n; i++) {
+        if (fiedler[i] >= tau) groupA.push(i); else groupB.push(i);
+      }
+
+      // Compute cut, volA, volB, NCut
+      let cut = 0, volA = 0, volB = 0;
+      const inA = new Set(groupA);
+      for (let i = 0; i < n; i++) {
+        if (inA.has(i)) volA += deg[i]; else volB += deg[i];
+        for (let j = i + 1; j < n; j++) {
+          if (adj[i][j] === 1 && inA.has(i) !== inA.has(j)) cut++;
+        }
+      }
+      const ncut = (volA > 0 && volB > 0) ? (cut / volA + cut / volB) : Infinity;
+
+      // 1) Draw Graph
+      gctx.clearRect(0, 0, GW, GH);
+      gctx.fillStyle = '#ffffff';
+      gctx.fillRect(0, 0, GW, GH);
+      gctx.fillStyle = '#1e3a8a';
+      gctx.font = 'bold 12.5px sans-serif';
+      gctx.fillText('点击任意两个节点可增/删边', 12, 18);
+
+      // Edges
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          if (!adj[i][j]) continue;
+          const isCut = inA.has(i) !== inA.has(j);
+          gctx.strokeStyle = isCut ? '#dc2626' : (inA.has(i) ? '#2563eb' : '#059669');
+          gctx.lineWidth = isCut ? 2.6 : 2.4;
+          gctx.setLineDash(isCut ? [6, 4] : []);
+          gctx.beginPath();
+          gctx.moveTo(NODES[i].x, NODES[i].y);
+          gctx.lineTo(NODES[j].x, NODES[j].y);
+          gctx.stroke();
+          gctx.setLineDash([]);
+        }
+      }
+
+      // Nodes
+      NODES.forEach((nd, i) => {
+        const isA = inA.has(i);
+        gctx.beginPath();
+        gctx.arc(nd.x, nd.y, 17, 0, Math.PI * 2);
+        gctx.fillStyle = isA ? '#dbeafe' : '#dcfce7';
+        gctx.fill();
+        gctx.strokeStyle = selectedNode === i ? '#ea580c' : (isA ? '#2563eb' : '#059669');
+        gctx.lineWidth = selectedNode === i ? 3.5 : 2.4;
+        gctx.stroke();
+        gctx.fillStyle = isA ? '#1e3a8a' : '#065f46';
+        gctx.font = 'bold 14px sans-serif';
+        gctx.textAlign = 'center';
+        gctx.textBaseline = 'middle';
+        gctx.fillText(String(nd.id), nd.x, nd.y);
+        // Tiny Fiedler coord under node
+        gctx.fillStyle = '#475569';
+        gctx.font = '10.5px monospace';
+        gctx.fillText(fiedler[i].toFixed(2), nd.x, nd.y + 27);
+      });
+      gctx.textAlign = 'left';
+      gctx.textBaseline = 'alphabetic';
+
+      // 2) Draw 1D Fiedler Projection
+      dctx.clearRect(0, 0, DW, DH);
+      dctx.fillStyle = '#fafbfd';
+      dctx.fillRect(0, 0, DW, DH);
+      dctx.fillStyle = '#1e3a8a';
+      dctx.font = 'bold 12.5px sans-serif';
+      dctx.fillText('Fiedler 向量 v₂ 一维投影 & 阈值切割', 14, 18);
+
+      const padL = 28, padR = 28, axisY = 148;
+      const toX = v => padL + ((v + 0.85) / 1.7) * (DW - padL - padR);
+
+      // Axis line & ticks
+      dctx.strokeStyle = '#64748b';
+      dctx.lineWidth = 2;
+      dctx.beginPath(); dctx.moveTo(padL, axisY); dctx.lineTo(DW - padR, axisY); dctx.stroke();
+      [-0.6, -0.3, 0, 0.3, 0.6].forEach(tk => {
+        const tx = toX(tk);
+        dctx.strokeStyle = '#94a3b8';
+        dctx.lineWidth = 1;
+        dctx.beginPath(); dctx.moveTo(tx, axisY - 5); dctx.lineTo(tx, axisY + 5); dctx.stroke();
+        dctx.fillStyle = '#64748b';
+        dctx.font = '10.5px monospace';
+        dctx.textAlign = 'center';
+        dctx.fillText(tk.toFixed(1), tx, axisY + 20);
+      });
+
+      // Threshold cut line
+      const cutX = toX(tau);
+      dctx.strokeStyle = '#dc2626';
+      dctx.lineWidth = 2.4;
+      dctx.setLineDash([5, 4]);
+      dctx.beginPath(); dctx.moveTo(cutX, 46); dctx.lineTo(cutX, 224); dctx.stroke();
+      dctx.setLineDash([]);
+      dctx.fillStyle = '#dc2626';
+      dctx.font = 'bold 11.5px monospace';
+      dctx.fillText(`τ = ${tau.toFixed(2)}`, cutX, 40);
+
+      // Stack overlapping nodes cleanly vertically
+      const sortedIdx = [0,1,2,3,4,5].sort((a, b) => fiedler[a] - fiedler[b]);
+      const placed = [];
+      sortedIdx.forEach(i => {
+        const px = toX(fiedler[i]);
+        let level = 0;
+        for (const p of placed) {
+          if (Math.abs(p.x - px) < 26 && p.level === level) level++;
+        }
+        placed.push({ x: px, level });
+        const py = axisY - 26 - level * 32;
+        const isA = inA.has(i);
+        dctx.strokeStyle = isA ? '#93c5fd' : '#86efac';
+        dctx.lineWidth = 1.4;
+        dctx.beginPath(); dctx.moveTo(px, axisY); dctx.lineTo(px, py + 13); dctx.stroke();
+
+        dctx.beginPath();
+        dctx.arc(px, py, 13, 0, Math.PI * 2);
+        dctx.fillStyle = isA ? '#dbeafe' : '#dcfce7';
+        dctx.fill();
+        dctx.strokeStyle = isA ? '#2563eb' : '#059669';
+        dctx.lineWidth = 2;
+        dctx.stroke();
+        dctx.fillStyle = isA ? '#1e3a8a' : '#065f46';
+        dctx.font = 'bold 12px sans-serif';
+        dctx.textAlign = 'center';
+        dctx.textBaseline = 'middle';
+        dctx.fillText(String(i + 1), px, py);
+      });
+      dctx.textAlign = 'center';
+      dctx.textBaseline = 'alphabetic';
+      dctx.fillStyle = '#047857';
+      dctx.font = 'bold 11.5px sans-serif';
+      dctx.fillText(`Cluster B: {${groupB.map(i => i + 1).join(', ') || '空'}}`, DW * 0.25, 250);
+      dctx.fillStyle = '#1d4ed8';
+      dctx.fillText(`Cluster A: {${groupA.map(i => i + 1).join(', ') || '空'}}`, DW * 0.75, 250);
+      dctx.textAlign = 'left';
+
+      // Render live L = D - A matrix table
+      let tbl = '<table class="matrix-tbl"><thead><tr><th>L = D - A</th>';
+      for (let j = 0; j < n; j++) tbl += `<th>${j + 1}</th>`;
+      tbl += '</tr></thead><tbody>';
+      for (let i = 0; i < n; i++) {
+        tbl += `<tr><th>${i + 1}</th>`;
+        for (let j = 0; j < n; j++) {
+          const v = L[i][j];
+          const cls = i === j ? 'diag' : (v < 0 ? 'neg' : '');
+          tbl += `<td class="${cls}">${v}</td>`;
+        }
+        tbl += '</tr>';
+      }
+      tbl += '</tbody></table>';
+      lapWrap.innerHTML = tbl;
+
+      const eigStr = eig.map(e => e.val.toFixed(2)).join(', ');
+      const fiedlerStr = fiedler.map((v, i) => `v(${i + 1})=${v >= 0 ? '+' : ''}${v.toFixed(2)}`).join('  ');
+      readout.innerHTML =
+        `<div><strong>全部特征值 λ：</strong>[${eigStr}] ｜ <strong>Fiedler 值 λ₂ = ${fiedlerVal.toFixed(3)}</strong>${fiedlerVal < 1e-4 ? '（图已断开成 ≥2 个连通分量！）' : ''}</div>` +
+        `<div><strong>Fiedler 向量 v₂：</strong>${fiedlerStr}</div>` +
+        `<div><strong>当前切割指标：</strong>cut(A,B) = <strong>${cut}</strong> ｜ vol(A) = <strong>${volA}</strong> ｜ vol(B) = <strong>${volB}</strong> ｜ <strong>NCut(A,B) = ${isFinite(ncut) ? ncut.toFixed(3) : '∞ (存在空簇)'}</strong></div>`;
+    }
+
+    gCanvas.addEventListener('click', e => {
+      const rect = gCanvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      let hit = -1;
+      NODES.forEach((nd, i) => {
+        if (Math.hypot(mx - nd.x, my - nd.y) <= 22) hit = i;
+      });
+      if (hit < 0) { selectedNode = -1; computeAndDraw(); return; }
+      if (selectedNode < 0) {
+        selectedNode = hit;
+      } else if (selectedNode === hit) {
+        selectedNode = -1;
+      } else {
+        const u = selectedNode, v = hit;
+        adj[u][v] = adj[u][v] ? 0 : 1;
+        adj[v][u] = adj[u][v];
+        selectedNode = -1;
+      }
+      computeAndDraw();
+    });
+
+    document.querySelectorAll('[data-sp-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sp-preset]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadEdges(EDGE_PRESETS[btn.dataset.spPreset]);
+        threshSlider.value = '0';
+        computeAndDraw();
+      });
+    });
+    threshSlider.addEventListener('input', computeAndDraw);
+
+    loadEdges(EDGE_PRESETS.ppt);
+    computeAndDraw();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initKMeansLab();
+    initHierLab();
+    initDistanceLab();
+    initEvalLab();
+    initSpectralLab();
+  });
+})();
+
+  </script>
+</body>
+</html>

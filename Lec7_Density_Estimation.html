@@ -1,0 +1,3678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS4023 Machine Learning — Lecture 7: Density Estimation 交互式精讲</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
+  <style>
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --surface: #f1f5f9;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --primary: #1e3a8a;
+  --primary-mid: #2563eb;
+  --primary-light: #dbeafe;
+  --accent: #4f46e5;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --intuition-bg: #eff6ff;
+  --intuition-border: #2563eb;
+  --intuition-title: #1d4ed8;
+
+  --math-bg: #f5f3ff;
+  --math-border: #7c3aed;
+  --math-title: #6d28d9;
+
+  --example-bg: #ecfdf5;
+  --example-border: #059669;
+  --example-title: #047857;
+
+  --pitfall-bg: #fff7ed;
+  --pitfall-border: #ea580c;
+  --pitfall-title: #c2410c;
+
+  --sidebar-w: 300px;
+  --radius: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Reading Progress Bar */
+#progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(226, 232, 240, 0.65);
+  z-index: 1000;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+  transition: width 0.08s linear;
+}
+
+/* Mobile Header Toggle */
+#mobile-topbar {
+  display: none;
+  position: fixed;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 900;
+}
+#menu-toggle {
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#mobile-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 10px;
+}
+
+/* Sidebar Navigation */
+#sidebar {
+  position: fixed;
+  top: 4px;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: #ffffff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 800;
+  transition: transform 0.25s ease;
+}
+.sidebar-header {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+.course-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-mid);
+  background: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.sidebar-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.3;
+}
+.sidebar-sub {
+  margin: 4px 0 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+#toc-search {
+  width: 100%;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  font-size: 13px;
+  background: #f8fafc;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+#toc-search:focus {
+  border-color: var(--primary-mid);
+  background: #ffffff;
+}
+.toc-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px 24px;
+}
+.toc-group {
+  margin-bottom: 14px;
+}
+.toc-group-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.38;
+  transition: background 0.15s, color 0.15s;
+  border-left: 3px solid transparent;
+}
+.toc-link:hover {
+  background: var(--surface);
+  color: var(--primary);
+}
+.toc-link.active {
+  background: var(--intuition-bg);
+  color: var(--primary);
+  font-weight: 700;
+  border-left-color: var(--primary-mid);
+}
+.toc-slide-pill {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.toc-link.active .toc-slide-pill {
+  background: #dbeafe;
+  color: var(--primary);
+}
+.sidebar-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+}
+
+/* Main Content Layout */
+#main {
+  margin-left: var(--sidebar-w);
+  padding: 36px 40px 96px;
+}
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #4f46e5 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 34px 36px 30px;
+  box-shadow: 0 12px 30px rgba(30, 58, 138, 0.18);
+  margin-bottom: 26px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.hero-en {
+  font-size: 15.5px;
+  opacity: 0.9;
+  margin: 0 0 18px;
+  font-weight: 500;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-chip {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Positioning Card */
+.position-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow-sm);
+}
+.position-card h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+.pipe-node {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.pipe-node.active {
+  background: #1e3a8a;
+  color: #ffffff;
+  border-color: #1e3a8a;
+  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.22);
+}
+.pipe-arrow {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+/* Section Divider Banner */
+.section-divider {
+  margin: 44px 0 22px;
+  padding: 16px 22px;
+  background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+  border-left: 5px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+}
+.section-divider .sec-code {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.section-divider h2 {
+  margin: 3px 0 4px;
+  font-size: 23px;
+  color: var(--primary);
+  line-height: 1.3;
+}
+.section-divider p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+/* Topic Knowledge Card */
+.topic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 24px;
+}
+.topic-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--surface);
+}
+.topic-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.slide-badge {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #e0e7ff;
+  border: 1px solid #c7d2fe;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.opt-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9a3412;
+  background: #ffedd5;
+  border: 1px solid #fed7aa;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.topic-card p {
+  margin: 0 0 13px;
+  color: var(--ink-soft);
+}
+.topic-card ul, .topic-card ol {
+  margin: 6px 0 14px;
+  padding-left: 22px;
+  color: var(--ink-soft);
+}
+.topic-card li {
+  margin-bottom: 6px;
+}
+.topic-card strong {
+  color: var(--ink);
+}
+.term {
+  font-style: italic;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 4 Semantic Callout Boxes */
+.callout {
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin: 15px 0;
+  border-left: 4px solid;
+}
+.callout-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.callout p:last-child, .callout ul:last-child, .callout ol:last-child {
+  margin-bottom: 0;
+}
+.callout-intuition {
+  background: var(--intuition-bg);
+  border-left-color: var(--intuition-border);
+}
+.callout-intuition .callout-title { color: var(--intuition-title); }
+
+.callout-math {
+  background: var(--math-bg);
+  border-left-color: var(--math-border);
+}
+.callout-math .callout-title { color: var(--math-title); }
+
+.callout-example {
+  background: var(--example-bg);
+  border-left-color: var(--example-border);
+}
+.callout-example .callout-title { color: var(--example-title); }
+
+.callout-pitfall {
+  background: var(--pitfall-bg);
+  border-left-color: var(--pitfall-border);
+}
+.callout-pitfall .callout-title { color: var(--pitfall-title); }
+
+/* Collapsible Derivations */
+details.derivation {
+  margin: 12px 0;
+  border: 1px solid #ddd6fe;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+details.derivation summary {
+  padding: 11px 16px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--math-title);
+  background: #faf5ff;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.derivation summary::-webkit-details-marker { display: none; }
+details.derivation summary::after {
+  content: "展开推导 ▾";
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+details.derivation[open] summary::after {
+  content: "收起推导 ▴";
+}
+.derivation-body {
+  padding: 14px 18px;
+  border-top: 1px solid #ede9fe;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.data-table th {
+  background: #f1f5f9;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border-strong);
+}
+.data-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: #fafbfd; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* SVG Figure Box */
+.svg-figure {
+  margin: 18px 0;
+  padding: 16px;
+  background: #fafbfd;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+}
+.svg-figure svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.svg-caption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Interactive Demo Lab */
+.demo-box {
+  margin: 20px 0;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.demo-header {
+  background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+  color: #ffffff;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.demo-header h4 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.demo-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.demo-body {
+  padding: 18px 20px;
+}
+.demo-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.control-item input[type="range"] {
+  accent-color: var(--primary-mid);
+  cursor: pointer;
+}
+.demo-btn {
+  border: 1px solid var(--primary-mid);
+  background: #ffffff;
+  color: var(--primary-mid);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.demo-btn:hover, .demo-btn.active {
+  background: var(--primary-mid);
+  color: #ffffff;
+}
+.demo-btn.primary {
+  background: var(--primary-mid);
+  color: #ffffff;
+}
+.demo-btn.primary:hover {
+  background: var(--primary);
+}
+.demo-stage {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: auto;
+}
+.demo-stage canvas {
+  max-width: 100%;
+  border-radius: 6px;
+}
+.demo-readout {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.65;
+}
+
+/* Quick Check Interactive Quiz */
+.quiz-section {
+  margin-top: 40px;
+}
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.quiz-q {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.quiz-num {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.quiz-opt-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 9px;
+  background: #fafbfd;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.quiz-opt-btn:hover {
+  border-color: var(--primary-mid);
+  background: #eff6ff;
+}
+.quiz-opt-btn.correct {
+  border-color: #059669;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+}
+.quiz-opt-btn.wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+.quiz-toggle {
+  border: none;
+  background: #e0e7ff;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.quiz-toggle:hover {
+  background: #c7d2fe;
+}
+.quiz-answer {
+  display: none;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: #f0fdf4;
+  border-left: 4px solid #059669;
+  border-radius: 8px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.quiz-answer.open {
+  display: block;
+}
+
+/* Formula display scroll safeguard */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+}
+
+/* Inline code */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #1e293b;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* Back to Top */
+#back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(30, 58, 138, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 850;
+}
+#back-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+#back-top:hover { transform: translateY(-2px); }
+
+/* Responsive Mobile Drawer */
+#sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  z-index: 750;
+}
+@media (max-width: 1024px) {
+  #mobile-topbar { display: flex; }
+  #sidebar {
+    top: 56px;
+    transform: translateX(-100%);
+  }
+  #sidebar.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 28px rgba(15, 23, 42, 0.18);
+  }
+  #sidebar-overlay.open { display: block; }
+  #main {
+    margin-left: 0;
+    padding: 76px 18px 80px;
+  }
+  .hero { padding: 24px 20px; }
+  .hero h1 { font-size: 24px; }
+  .topic-card { padding: 20px 18px; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="progress-track"><div id="progress-bar"></div></div>
+
+  <header id="mobile-topbar">
+    <button id="menu-toggle" type="button">☰ 目录</button>
+    <div id="mobile-title">密度估计与概率建模</div>
+  </header>
+  <div id="sidebar-overlay"></div>
+
+  <aside id="sidebar" aria-label="课程目录">
+    <div class="sidebar-header">
+      <div class="course-tag">DS4023 · Lecture 7</div>
+      <h1 class="sidebar-title">密度估计与概率建模</h1>
+      <div class="sidebar-sub">Density Estimation · 104 Slides</div>
+      <input id="toc-search" type="search" placeholder="筛选知识点或页码 (如 Slide 42)..." aria-label="筛选目录">
+    </div>
+    <nav class="toc-scroll">
+<div class="toc-group">
+  <div class="toc-group-title">课程导览与全局定位</div>
+  <a class="toc-link" href="#sec-overview"><span>本讲定位与知识路线图</span><span class="toc-slide-pill">S1–3</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">7.1 密度估计基础 (DE)</div>
+  <a class="toc-link" href="#sec-7-1-param"><span>参数密度估计与 MLE</span><span class="toc-slide-pill">S4–7</span></a>
+  <a class="toc-link" href="#sec-7-1-challenges"><span>参数估计痛点与 K/(NV)</span><span class="toc-slide-pill">S8–10</span></a>
+  <a class="toc-link" href="#sec-7-1-hist"><span>直方图与偏差-方差权衡</span><span class="toc-slide-pill">S11–13</span></a>
+  <a class="toc-link" href="#sec-7-1-kde"><span>核密度估计 (KDE) 与实验</span><span class="toc-slide-pill">S14–16</span></a>
+  <a class="toc-link" href="#sec-7-1-knn"><span>KNN 密度估计与 Voronoi</span><span class="toc-slide-pill">S17–20</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">7.2 均值漂移 (Mean-Shift)</div>
+  <a class="toc-link" href="#sec-7-2-intro"><span>非参数寻峰与高斯 KDE</span><span class="toc-slide-pill">S21–23</span></a>
+  <a class="toc-link" href="#sec-7-2-window"><span>滑动窗口与漂移向量 m(x)</span><span class="toc-slide-pill">S24–31</span></a>
+  <a class="toc-link" href="#sec-7-2-basin"><span>吸引域与 Mean-Shift 聚类</span><span class="toc-slide-pill">S32–35</span></a>
+  <a class="toc-link" href="#sec-7-2-seg"><span>图像分割、加速与优缺点</span><span class="toc-slide-pill">S36–40</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">7.3 期望最大化 (EM)</div>
+  <a class="toc-link" href="#sec-7-3-grades-mle"><span>成绩案例：完全观测 MLE</span><span class="toc-slide-pill">S41–43</span></a>
+  <a class="toc-link" href="#sec-7-3-grades-em"><span>隐藏信息与 EM 循环求解</span><span class="toc-slide-pill">S44–46</span></a>
+  <a class="toc-link" href="#sec-7-3-theory"><span>EM 严格理论：ELBO 与 KL*</span><span class="toc-slide-pill">S47–54</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">7.4 高斯混合模型 (GMM)</div>
+  <a class="toc-link" href="#sec-7-4-bar-bayes"><span>酒吧故事与高斯贝叶斯</span><span class="toc-slide-pill">S55–60</span></a>
+  <a class="toc-link" href="#sec-7-4-cov"><span>协方差三大形态与模型谱</span><span class="toc-slide-pill">S61–66</span></a>
+  <a class="toc-link" href="#sec-7-4-gmm-def"><span>GMM 生成定义与难度谱</span><span class="toc-slide-pill">S67–75</span></a>
+  <a class="toc-link" href="#sec-7-4-gmm-em"><span>GMM-EM 推导与软聚类实验</span><span class="toc-slide-pill">S76–80</span></a>
+  <a class="toc-link" href="#sec-7-4-duda"><span>无监督似然与 Duda-Hart</span><span class="toc-slide-pill">S81–85</span></a>
+  <a class="toc-link" href="#sec-7-4-general-em"><span>耦合方程与一般 GMM-EM</span><span class="toc-slide-pill">S86–92</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">7.5 自组织映射 (SOM · 选修)</div>
+  <a class="toc-link" href="#sec-7-5-som-arch"><span>竞争学习与 Kohonen 架构*</span><span class="toc-slide-pill">S93–98</span></a>
+  <a class="toc-link" href="#sec-7-5-som-algo"><span>邻域适应、收敛与实验*</span><span class="toc-slide-pill">S99–104</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">巩固自测</div>
+  <a class="toc-link" href="#sec-quiz"><span>7 道吴恩达式直觉自测</span><span class="toc-slide-pill">Quiz</span></a>
+</div>
+    </nav>
+    <div class="sidebar-footer">
+      <span>全覆盖 1–104 页</span>
+      <span>Andrew Ng 风格精讲</span>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="container">
+
+<section class="hero">
+  <div class="hero-kicker">DS4023 Machine Learning · 2026–2027 Fall · 交互式精讲讲义</div>
+  <h1>第 7 讲：密度估计与概率生成建模</h1>
+  <p class="hero-en">Lecture 7: Density Estimation — KDE, Mean-Shift, Expectation Maximization, GMM &amp; SOM</p>
+  <div class="hero-meta">
+    <span class="hero-chip">104 页 PPT 全覆盖（Slide 1–104）</span>
+    <span class="hero-chip">5 大核心模块</span>
+    <span class="hero-chip">6 个可交互实验画布</span>
+    <span class="hero-chip">5 组手算数值例题</span>
+    <span class="hero-chip">7 道概念辨析自测</span>
+  </div>
+</section>
+
+<article class="position-card" id="sec-overview" data-slides="1-3">
+  <div class="topic-header">
+    <h2>本讲定位：从“硬划分”跃迁到“概率密度与软建模”</h2>
+    <div class="badge-group"><span class="slide-badge">Slide 1–3</span></div>
+  </div>
+  <p>欢迎来到 <strong>DS4023 机器学习第 7 讲（Density Estimation）</strong>！这一讲覆盖课件 <strong>Slide 1–3</strong> 的课程导览与五大章节大纲。如果说上一讲（Lecture 6）的 K-Means 和层次聚类像是用一把锋利的剪刀把数据“一刀切”地分成若干个硬边界的簇，那么这一讲我们要换上一副更精细的“概率眼镜”：<strong>直接去估计数据背后看不见的概率密度函数 $p(\mathbf{x})$</strong>。</p>
+  <div class="pipeline-strip">
+    <span class="pipe-node">无标签数据 $\mathcal{D}=\{\mathbf{x}^{(n)}\}$</span>
+    <span class="pipe-arrow">→</span>
+    <span class="pipe-node active">密度建模 $p(\mathbf{x})$ (KDE / GMM / SOM)</span>
+    <span class="pipe-arrow">→</span>
+    <span class="pipe-node active">目标函数 (似然 / ELBO)</span>
+    <span class="pipe-arrow">→</span>
+    <span class="pipe-node active">寻峰 / EM 交替优化</span>
+    <span class="pipe-arrow">→</span>
+    <span class="pipe-node">软聚类 / 图像分割 / 异常检测 / 分类</span>
+  </div>
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式全局串联：为什么第 7 讲承上启下？</div>
+    <p>回顾一下我们无监督学习的三部曲：<strong>Lecture 6（硬聚类）</strong>回答“哪些点彼此靠得近？”但无法告诉你某个点属于某类的<em>置信度</em>，也难以刻画椭圆或长条形分布；<strong>Lecture 7（本讲：密度估计）</strong>把问题提升了一个维度——如果我们能还原出数据的“海拔地形图” $p(\mathbf{x})$，那么<strong>爬山找山顶</strong>就是 <span class="term">Mean-Shift</span> 聚类，用<strong>多个高斯钟形山包叠加</strong>并用 <span class="term">EM</span> 拟合就是 <span class="term">GMM</span> 软聚类，而用一张<strong>弹性神经网格</strong>去贴合数据流形就是 <span class="term">SOM</span>。学完本讲的协方差矩阵 $\boldsymbol{\Sigma}$ 与高维灾难，我们就会顺理成章地迈入 <strong>Lecture 8（降维与特征提取）</strong>，去解决高维空间中密度估计“数据太稀疏”的根本难题！</p>
+  </div>
+  <div class="svg-figure">
+    <svg viewBox="0 0 840 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lecture 7 五大章节路线图">
+      <defs>
+        <marker id="arr-road" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <!-- Boxes -->
+      <rect x="10" y="22" width="144" height="118" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="82" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">7.1 密度估计基础</text>
+      <text x="82" y="64" text-anchor="middle" font-size="11" fill="#334155">参数 MLE vs 非参数</text>
+      <text x="82" y="81" text-anchor="middle" font-size="11" fill="#334155">直方图 / KDE / KNN</text>
+      <text x="82" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">p(x) ≈ K / (NV)</text>
+      <text x="82" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 4–20</text>
+
+      <line x1="154" y1="81" x2="177" y2="81" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-road)"/>
+
+      <rect x="180" y="22" width="144" height="118" rx="12" fill="#f0fdf4" stroke="#059669" stroke-width="1.8"/>
+      <text x="252" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">7.2 Mean-Shift</text>
+      <text x="252" y="64" text-anchor="middle" font-size="11" fill="#334155">在 KDE 曲面上爬山</text>
+      <text x="252" y="81" text-anchor="middle" font-size="11" fill="#334155">寻找密度峰值与吸引域</text>
+      <text x="252" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">无需预设簇数 K</text>
+      <text x="252" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 21–40</text>
+
+      <line x1="324" y1="81" x2="347" y2="81" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-road)"/>
+
+      <rect x="350" y="22" width="144" height="118" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+      <text x="422" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">7.3 EM 算法</text>
+      <text x="422" y="64" text-anchor="middle" font-size="11" fill="#334155">含隐变量的极大似然</text>
+      <text x="422" y="81" text-anchor="middle" font-size="11" fill="#334155">成绩案例 → ELBO 理论</text>
+      <text x="422" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">E 步算期望 · M 步更新</text>
+      <text x="422" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 41–54</text>
+
+      <line x1="494" y1="81" x2="517" y2="81" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-road)"/>
+
+      <rect x="520" y="22" width="144" height="118" rx="12" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+      <text x="592" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">7.4 高斯混合 GMM</text>
+      <text x="592" y="64" text-anchor="middle" font-size="11" fill="#334155">多峰概率生成模型</text>
+      <text x="592" y="81" text-anchor="middle" font-size="11" fill="#334155">三种协方差 + EM 求解</text>
+      <text x="592" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">软归属概率 γ_nk</text>
+      <text x="592" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 55–92</text>
+
+      <line x1="664" y1="81" x2="687" y2="81" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-road)"/>
+
+      <rect x="690" y="22" width="140" height="118" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+      <text x="760" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">7.5 SOM (选修)</text>
+      <text x="760" y="64" text-anchor="middle" font-size="11" fill="#334155">竞争学习与地形图</text>
+      <text x="760" y="81" text-anchor="middle" font-size="11" fill="#334155">Kohonen 2D 网格</text>
+      <text x="760" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">保拓扑降维与聚类</text>
+      <text x="760" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 93–104</text>
+    </svg>
+    <div class="svg-caption">图 7-0：Lecture 7 内部逻辑脉络 —— 左半部是非参数局部密度与寻峰，中右部是带隐变量的半参数概率混合建模，最右端延伸至保拓扑神经网格 SOM。</div>
+  </div>
+</article>
+
+
+<div class="section-divider">
+  <div class="sec-code">Chapter 7.1 · Slide 4–20</div>
+  <h2>密度估计基础：参数 MLE vs 非参数直方图、KDE 与 KNN</h2>
+  <p>先建立概率密度估计的两大流派，再用一根核心公式 $p(\mathbf{x}) \approx \frac{K}{NV}$ 把直方图、核密度估计（KDE）和 K 近邻（KNN）全部串成一体。</p>
+</div>
+
+<article class="topic-card" id="sec-7-1-param" data-slides="4-7">
+  <div class="topic-header">
+    <h3>参数密度估计与极大似然（Normal &amp; Multinomial MLE）</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 4–7</span></div>
+  </div>
+  <p><strong>Slide 4–5</strong> 首先给出<span class="term">密度估计（Density Estimation）</span>的两大流派：</p>
+  <ul>
+    <li><strong>参数密度估计（Parametric Density Estimation）</strong>：根据先验知识，先<em>假设</em>随机变量服从某一个已知形状的概率分布（例如高斯分布或多项分布），再用训练样本 $\mathcal{D} = \{\mathbf{x}^{(1)}, \dots, \mathbf{x}^{(N)}\}$ 估计出该分布的少量参数 $\theta$。最经典的参数估计方法就是<span class="term">极大似然估计（Maximum Likelihood Estimation, MLE）</span>。</li>
+    <li><strong>非参数密度估计（Nonparametric Density Estimation）</strong>：不预先假设数据服从任何固定形状的解析分布，而是直接把样本空间切分成局部小区域，靠统计每个区域里落了多少点来逼近真实的概率密度函数（PDF）。</li>
+  </ul>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：什么是极大似然（MLE）？</div>
+    <p>想象你手里有一把已经收集好的身高数据，你想猜人群身高服从哪个高斯钟形曲线。MLE 的想法特别朴素：<strong>“哪一组参数 $\theta$ 让咱们手里已经看到的这批数据出现得最合情合理（概率最大），我就选哪一组！”</strong> 因为假设样本独立同分布（i.i.d.），总概率是所有样本概率的连乘 $\prod_{n=1}^N p(\mathbf{x}^{(n)};\theta)$；连乘容易下溢且难求导，所以我们取对数，把连乘变成极其友好的连加——这就是对数似然函数。</p>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 公式符号拆解：通用 MLE、多元正态分布与多项分布（Slide 5–7）</div>
+    <p><strong>1. 通用对数似然与 MLE 目标（Slide 5）：</strong></p>
+    $$\log p(\mathcal{D}; \theta) = \sum_{n=1}^{N} \log p(\mathbf{x}^{(n)}; \theta), \qquad \theta^{\text{ML}} = \arg\max_{\theta} \sum_{n=1}^{N} \log p(\mathbf{x}^{(n)}; \theta)$$
+    <p><strong>2. 多元正态分布 MLE（Slide 6，对应教材 Eq. 9.29–9.32）：</strong> 设样本 $\mathbf{x} \in \mathbb{R}^D$ 服从均值 $\boldsymbol{\mu} \in \mathbb{R}^D$、协方差矩阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{D\times D}$ 的正态分布：</p>
+    $$\mathcal{N}(\mathbf{x} \mid \boldsymbol{\mu}, \boldsymbol{\Sigma}) = \frac{1}{(2\pi)^{D/2} |\boldsymbol{\Sigma}|^{1/2}} \exp\!\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T \boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
+    <p>（一维特例：$D=1$ 时退化为 $\mathcal{N}(x \mid \mu, \sigma^2) = \frac{1}{(2\pi\sigma^2)^{1/2}}\exp\!\left(-\frac{1}{2\sigma^2}(x-\mu)^2\right)$。）整个数据集 $\mathcal{D}$ 的对数似然为：</p>
+    $$\log p(\mathcal{D} \mid \boldsymbol{\mu}, \boldsymbol{\Sigma}) = -\frac{N}{2}\log\!\left((2\pi)^D |\boldsymbol{\Sigma}|\right) - \frac{1}{2}\sum_{n=1}^{N}(\mathbf{x}^{(n)}-\boldsymbol{\mu})^T \boldsymbol{\Sigma}^{-1}(\mathbf{x}^{(n)}-\boldsymbol{\mu})$$
+    <p>对 $\boldsymbol{\mu}, \boldsymbol{\Sigma}$ 分别求偏导并令其等于 $0$，立刻得到极其直观的闭式解——<strong>样本均值</strong>与<strong>样本协方差</strong>：</p>
+    $$\boldsymbol{\mu}^{\text{ML}} = \frac{1}{N}\sum_{n=1}^{N}\mathbf{x}^{(n)}, \qquad \boldsymbol{\Sigma}^{\text{ML}} = \frac{1}{N}\sum_{n=1}^{N}(\mathbf{x}^{(n)}-\boldsymbol{\mu}^{\text{ML}})(\mathbf{x}^{(n)}-\boldsymbol{\mu}^{\text{ML}})^T$$
+    <p><strong>3. 多项分布 MLE（Slide 7，对应教材 Eq. 9.33–9.36）：</strong> 设样本来自 $K$ 个离散状态（例如掷一枚 $K$ 面骰子），用 one-hot 向量 $\mathbf{x} \in \{0,1\}^K$ 表示第 $k$ 个状态（即 $x_k=1$，其余 $x_{i \ne k}=0$），各状态概率 $\mu_k$ 满足约束 $\sum_{k=1}^K \mu_k = 1$：</p>
+    $$p(\mathbf{x} \mid \boldsymbol{\mu}) = \prod_{k=1}^{K} \mu_k^{x_k}, \qquad \log p(\mathcal{D} \mid \boldsymbol{\mu}) = \sum_{n=1}^{N}\sum_{k=1}^{K} x_k^{(n)} \log(\mu_k)$$
+    <p>因为有等式约束 $\sum_{k=1}^K \mu_k = 1$，引入拉格朗日乘子 $\lambda$ 构造无约束目标：</p>
+    $$\max_{\boldsymbol{\mu}, \lambda} \ \sum_{n=1}^{N}\sum_{k=1}^{K} x_k^{(n)}\log(\mu_k) + \lambda\!\left(\sum_{k=1}^{K}\mu_k - 1\right) \implies \mu_k^{\text{ML}} = \frac{m_k}{N}, \quad 1 \le k \le K$$
+    <p>其中 $m_k = \sum_{n=1}^{N} x_k^{(n)}$ 就是数据集中取值为第 $k$ 个状态的样本个数。也就是说，<strong>多项分布的 MLE 恰好就是每个类别出现的经验频率！</strong></p>
+
+    <details class="derivation">
+      <summary>点击展开：多项分布拉格朗日乘子法一步步求导</summary>
+      <div class="derivation-body">
+        <p>令 $L(\boldsymbol{\mu}, \lambda) = \sum_{k=1}^{K} m_k \log(\mu_k) + \lambda\left(\sum_{k=1}^{K}\mu_k - 1\right)$，其中 $m_k = \sum_{n=1}^N x_k^{(n)}$ 且 $\sum_{k=1}^K m_k = N$。</p>
+        <p>1. 对每个 $\mu_k$ 求偏导置零：$\frac{\partial L}{\partial \mu_k} = \frac{m_k}{\mu_k} + \lambda = 0 \implies \mu_k = -\frac{m_k}{\lambda}$。</p>
+        <p>2. 代入归一化约束 $\sum_{k=1}^K \mu_k = 1$：$-\frac{1}{\lambda}\sum_{k=1}^K m_k = 1 \implies -\frac{N}{\lambda} = 1 \implies \lambda = -N$。</p>
+        <p>3. 回代即可得 $\mu_k^{\text{ML}} = \frac{m_k}{N}$。每一步都干净利落！</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 易错提示：MLE 的方差是有偏估计</div>
+    <p>注意 Slide 6 中 $\boldsymbol{\Sigma}^{\text{ML}}$ 的分母是 $N$ 而不是无偏估计的 $N-1$。这是因为 $\boldsymbol{\mu}^{\text{ML}}$ 是用同一批数据算出来的，它天生比真实均值更贴近这批样本，从而略微低估了真实方差（$\mathbb{E}[\boldsymbol{\Sigma}^{\text{ML}}] = \frac{N-1}{N}\boldsymbol{\Sigma}$）。当样本量 $N$ 很大时两者几乎无差别。</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-1-challenges" data-slides="8-10">
+  <div class="topic-header">
+    <h3>参数估计的三大痛点 &amp; 非参数核心公式 $p(\mathbf{x}) \approx \frac{K}{NV}$</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 8–10</span></div>
+  </div>
+  <p>既然参数 MLE 有这么优雅的闭式解，为什么不一直用它呢？<strong>Slide 8</strong> 一针见血地指出了参数密度估计在现实中面临的<strong>三大挑战</strong>：</p>
+  <ol>
+    <li><strong>模型选择难题（Model Selection）</strong>：现实数据往往是多峰、偏态甚至带空洞的，根本不是单个正态分布或多项分布能拟合的——硬套单高斯就像拿一个圆罩子去扣两座并排的山峰，结果把山顶扣在山谷里！</li>
+    <li><strong>不可观测变量（Unobservable / Latent Variables）</strong>：训练样本往往只包含部分可观测特征，真正决定分布结构的“隐藏类别/隐变量”缺失了——这直接催生了后半讲的 <strong>EM 算法与 GMM</strong>！</li>
+    <li><strong>维度灾难（Curse of Dimensionality / Dimension Disaster）</strong>：随着维度 $D$ 升高，准确估计参数（例如完整协方差矩阵含 $O(D^2)$ 参数）所需的样本量呈指数级暴涨，样本不足就会严重过拟合。</li>
+  </ol>
+
+  <p>于是，<strong>Slide 9–10</strong> 带我们转向<strong>非参数密度估计</strong>，并推导出贯穿直方图、KDE 与 KNN 的<strong>统一核心公式</strong>：</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 从概率积分到核心公式 $p(\mathbf{x}) \approx \frac{K}{NV}$（Slide 9–10）</div>
+    <p>假设我们在点 $\mathbf{x}$ 附近画一个体积为 $V$ 的微小区域 $\mathcal{R}$。任意单个样本落入 $\mathcal{R}$ 的真实概率为：</p>
+    $$P = \int_{\mathcal{R}} p(\mathbf{x})\, d\mathbf{x}$$
+    <p>如果我们独立抽取 $N$ 个样本，其中恰好有 $K$ 个落入区域 $\mathcal{R}$ 的概率服从二项分布（均值 $\mathbb{E}[K] = NP$）：</p>
+    $$P_K = \binom{N}{K} P^K (1 - P)^{N - K}$$
+    <p>当 $N$ 足够大时，落入比例 $\frac{K}{N}$ 高度集中在真实概率 $P$ 附近，即 $P \approx \frac{K}{N}$。另一方面，如果区域 $\mathcal{R}$ 足够小，使得密度 $p(\mathbf{x})$ 在区域内部几乎恒定，则积分可近似为 $P \approx p(\mathbf{x}) V$。把两个近似式联立，立刻得到非参数密度估计的<strong>黄金公式</strong>：</p>
+    $$p(\mathbf{x}) \approx \frac{K}{NV}$$
+    <p>围绕这个公式，<strong>Slide 10</strong> 揭示了非参数方法的两大对偶路线：</p>
+    <ul>
+      <li><strong>固定体积 $V$，数点数 $K$</strong>：先把小区域的大小定死，再数里面落了几个样本 —— 这就是<strong>直方图（Histogram）</strong>与<strong>核密度估计（KDE）</strong>。</li>
+      <li><strong>固定点数 $K$，调体积 $V$</strong>：反过来，先把需要的邻居数 $K$ 定死，再从点 $\mathbf{x}$ 向外扩张球体直到恰好圈住 $K$ 个点，看体积 $V$ 有多大 —— 这就是 <strong>K 近邻（KNN）密度估计</strong>！</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 细心排雷：原 PPT 第 9–10 页的两处小印刷笔误</div>
+    <ul>
+      <li><strong>Slide 9 公式图片</strong>：原图把二项分布的指数印成了 $(1-P)^{1-K}$，标准二项分布应为 $(1-P)^{N-K}$（总次数 $N$ 中有 $K$ 次落入、$N-K$ 次未落入）。</li>
+      <li><strong>Slide 10 文字最后一句</strong>：原 PPT 写成了 “so that the number of samples falling into each area is <em>zero</em>”，这显然是笔误，正确含义应为“固定为 <strong>$K$</strong>”（见 Slide 17 原文：“so that the number of samples falling into the sphere is $K$”）。复习和考试时请牢记 KNN 是<strong>固定 $K$、自适应改变区域体积 $V$</strong>！</li>
+    </ul>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-1-hist" data-slides="11-13">
+  <div class="topic-header">
+    <h3>直方图密度模型与局部估计的偏差-方差权衡</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 11–13</span></div>
+  </div>
+  <p>最简单的“固定 $V$ 数 $K$”方法就是<strong>直方图（Histograms，Slide 11–12）</strong>。在 1 维数据上，把坐标轴切成若干宽度为 $\Delta_i$ 的柱子（bin），第 $i$ 个柱子落入 $n_i$ 个样本，则该区间内的概率密度估计为：</p>
+  $$p_i = \frac{n_i}{N \Delta_i}$$
+  <p>注意这里除以了 $\Delta_i$，保证了所有柱子的面积之和 $\sum_i p_i \Delta_i = \sum_i \frac{n_i}{N} = 1$，是一个合法的概率密度函数。</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：箱宽 $\Delta$ 就是正则化超参数（Slide 11 &amp; 13）</div>
+    <p>看 Slide 11 经典的绿线（真实双峰密度）vs 蓝柱（直方图）对比图：箱宽 $\Delta$ 扮演的正是<strong>正则化器（width = regularizer）</strong>的角色！</p>
+    <ul>
+      <li><strong>$\Delta = 0.04$（过窄）</strong>：每个柱子里落的点 $K$ 很少，稍有采样波动柱子就忽高忽低，锯齿林立 —— 对应 <strong>Slide 13 的 Problem 1：Small $K$ 导致高方差（High Variance / 过拟合）</strong>。</li>
+      <li><strong>$\Delta = 0.25$（过宽）</strong>：柱子太粗，把原本清晰的左峰和右峰拍成一团平坦的砖块，内部细节全丢了 —— 对应 <strong>Slide 13 的 Problem 2：Big $V$ 导致未建模的内部变化（High Bias / 欠拟合）</strong>。</li>
+      <li><strong>$\Delta = 0.08$（适中）</strong>：在方差与偏差之间取得良好平衡，基本勾勒出双峰形态。</li>
+    </ul>
+  </div>
+
+  <p><strong>Slide 11–12</strong> 总结了直方图的优缺点与三个灵魂拷问（箱宽怎么选？全空间都要一样宽吗？空柱子的密度真是 $0$ 吗？）：</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>维度</th><th>直方图（Histogram）的表现</th></tr></thead>
+      <tbody>
+        <tr><td><strong>优势</strong></td><td>无需训练拟合复杂模型，只需数每个 bin 的点数并存储计数，推理极快。</td></tr>
+        <tr><td><strong>维度灾难</strong></td><td>若每维切 $M$ 个 bin，$D$ 维空间共有 $M^D$ 个格子（指数爆炸）！高维下要么格子巨大失真，要么绝大多数格子计数为 $0$。</td></tr>
+        <tr><td><strong>边界不连续</strong></td><td>密度在 bin 的边缘处会出现生硬的“台阶式跳跃”（silly discontinuities），且结果对箱子的起始偏移位置非常敏感。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>既然“切死格子”会带来生硬的断层，一个自然而然的想法就诞生了：<strong>能不能不要死板地切格子，而是以待测点 $\mathbf{x}$ 为中心放一个平滑的滑动窗口？</strong> 这正是下一页的核密度估计（KDE）！</p>
+</article>
+
+<article class="topic-card" id="sec-7-1-kde" data-slides="14-16">
+  <div class="topic-header">
+    <h3>核密度估计（KDE / Parzen Window）与核带宽选择</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 14–16</span></div>
+  </div>
+  <p>为了消除直方图的格子边缘依赖，<strong>Slide 14</strong> 引入了著名的 <span class="term">Parzen Window（帕尔森窗 / 核密度估计）</span> 方法：以任意查询点 $\mathbf{x}$ 为中心，在 $D$ 维空间放置一个边长为 $H$ 的超立方体（体积 $V = H^D$），统计有多少样本 $\mathbf{x}^{(n)}$ 落在这个盒子里：</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 公式拆解：从硬方盒 Parzen 窗到平滑高斯核（Slide 14–15）</div>
+    <p><strong>1. 超立方体示性核（Slide 14）：</strong> 定义核函数 $\phi$ 判断样本 $\mathbf{z}$ 是否落在以 $\mathbf{x}$ 为中心、边长 $H$ 的超立方体内：</p>
+    $$\phi\!\left(\frac{\mathbf{z} - \mathbf{x}}{H}\right) = \begin{cases} 1 &amp; \text{if } |z_i - x_i| \lt \frac{H}{2},\ 1 \le i \le D \\ 0 &amp; \text{else} \end{cases}$$
+    <p>那么落在盒子里的样本数 $K = \sum_{n=1}^N \phi\!\left(\frac{\mathbf{x}^{(n)}-\mathbf{x}}{H}\right)$，代入 $p(\mathbf{x}) = \frac{K}{NV}$ 就得到：</p>
+    $$p(\mathbf{x}) = \frac{K}{N H^D} = \frac{1}{N H^D}\sum_{n=1}^{N} \phi\!\left(\frac{\mathbf{x}^{(n)} - \mathbf{x}}{H}\right)$$
+    <p><strong>2. 平滑高斯核（Slide 15）：</strong> 方盒核在边界 $\pm H/2$ 处仍然会突然从 $1$ 跌到 $0$（仍有不连续毛刺）。如果我们把硬方盒换成处处光滑的<strong>高斯核（Gaussian Kernel）</strong>，就可以想象成：<strong>在每一个训练样本点上都扣一顶宽度为 $H$ 的高斯小山包，然后把这 $N$ 顶小山包叠加求平均！</strong></p>
+    $$\phi\!\left(\frac{\mathbf{z}-\mathbf{x}}{H}\right) = \frac{1}{(2\pi)^{1/2} H}\exp\!\left(-\frac{\|\mathbf{z}-\mathbf{x}\|^2}{2 H^2}\right), \qquad p(\mathbf{x}) = \frac{1}{N}\sum_{n=1}^{N} \frac{1}{(2\pi)^{1/2} H}\exp\!\left(-\frac{\|\mathbf{x}^{(n)}-\mathbf{x}\|^2}{2 H^2}\right)$$
+    <p><em>（注：Slide 15 展示的是 1D 归一化因子 $(2\pi)^{1/2}H$ 且求和内沿用记号 $\mathbf{z}$ 代表第 $n$ 个样本 $\mathbf{x}^{(n)}$；在一般 $D$ 维空间中，分母应推广为 $(2\pi H^2)^{D/2}$ 以保证全空间积分为 $1$。）</em></p>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 极简手算实例：3 个样本点上的 1D 高斯 KDE</div>
+    <p>假设一维数据集只有 3 个样本 $\mathcal{D} = \{1.0,\ 2.0,\ 5.0\}$（$N=3$），选取高斯核带宽 $H = 1.0$。我们来手算测试点 $x = 2.0$ 处的估计密度 $p(2.0)$：</p>
+    <ol>
+      <li>计算归一化常数：$\frac{1}{\sqrt{2\pi}\cdot 1.0} \approx 0.39894$。</li>
+      <li>计算每个样本点对 $x=2.0$ 贡献的“小山包高度”：
+        <ul>
+          <li>样本 $x^{(1)} = 1.0$（距离 $|1-2|=1$）：$0.39894 \times e^{-1^2/2} = 0.39894 \times 0.60653 \approx \mathbf{0.24197}$</li>
+          <li>样本 $x^{(2)} = 2.0$（距离 $|2-2|=0$）：$0.39894 \times e^{0} = \mathbf{0.39894}$（正好踩在山顶！）</li>
+          <li>样本 $x^{(3)} = 5.0$（距离 $|5-2|=3$）：$0.39894 \times e^{-9/2} = 0.39894 \times 0.01111 \approx \mathbf{0.00443}$（离得太远，贡献几乎为零）</li>
+        </ul>
+      </li>
+      <li>取三者平均：$p(2.0) = \frac{0.24197 + 0.39894 + 0.00443}{3} = \frac{0.64534}{3} \approx \mathbf{0.21511}$。</li>
+    </ol>
+    <p>你看，这就像每个样本都在为周围投“软票”，距离越近票权越大！</p>
+  </div>
+
+  <p><strong>Slide 16</strong> 展示了带宽 $h$ 对高斯 KDE 曲线的决定性影响：$h = 0.005$ 时每个样本变成一根细尖刺（严重过拟合）；$h = 0.07$ 时平滑贴合真实双峰；$h = 0.2$ 时两个峰几乎被糊成一个大扁包（严重欠拟合）。下面亲手拖动滑块体验一下吧！</p>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 1：直方图箱宽 Δ &amp; 高斯 KDE 核带宽 h 对比拟合器</h4>
+      <span class="demo-tag">Slide 11 &amp; 16 复现</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">绿色曲线是隐藏的真实双峰分布（与 Slide 11 / 16 类似）。拖动滑块调整<strong>直方图箱宽 $\Delta$</strong> 与 <strong>高斯 KDE 带宽 $h$</strong>，并尝试勾选“显示单个高斯核小山包”，亲眼观察 KDE 是如何把每个点上的小钟形曲线叠成平滑密度的！</p>
+      <div class="demo-controls">
+        <label class="control-item">直方图箱宽 Δ: <input id="kde-bin" type="range" min="0.03" max="0.30" step="0.01" value="0.08"> <span id="kde-bin-val">0.08</span></label>
+        <label class="control-item">KDE 带宽 h: <input id="kde-h" type="range" min="0.008" max="0.24" step="0.004" value="0.068"> <span id="kde-h-val">0.068</span></label>
+        <label class="control-item"><input id="kde-show-hist" type="checkbox" checked> 显示直方图</label>
+        <label class="control-item"><input id="kde-show-bumps" type="checkbox" checked> 显示单个核小山包</label>
+        <button class="demo-btn" id="kde-resample" type="button">重新抽样 (N=36)</button>
+      </div>
+      <div class="demo-stage">
+        <canvas id="canvas-kde" width="760" height="310"></canvas>
+      </div>
+      <div class="demo-readout" id="kde-readout">初始化中...</div>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-1-knn" data-slides="17-20">
+  <div class="topic-header">
+    <h3>K 近邻（KNN）密度估计、分类回归与 Voronoi 决策边界</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 17–20</span></div>
+  </div>
+  <p>虽然高斯 KDE 消除了断层，但 <strong>Slide 17</strong> 敏锐地指出了它的新弱点：<strong>核宽度 $H$ 是全局固定的！</strong> 如果数据里有的区域人山人海（高密度区）、有的区域稀稀拉拉（低密度区），同一个 $H$ 往往在高密度区显得<em>太宽</em>（把精细双峰糊在一起），在低密度区又显得<em>太窄</em>（孤立点冒出很多小鼓包）。</p>
+  <p>解决方案非常聪明——把 KDE 倒过来用！这就是 <strong>KNN 密度估计（Slide 17）</strong>：不再固定体积 $V$，而是固定样本数 $K$，以待测点 $\mathbf{x}$ 为球心不断扩大超球体，直到里面<strong>恰好包住 $K$ 个样本点</strong>，记此时球体体积为 $V(\mathbf{x})$，则：</p>
+  $$p(\mathbf{x}) = \frac{K}{N \cdot V(\mathbf{x})}$$
+  <p>直觉一目了然：在高密度区，球稍微张开一点就凑够了 $K$ 个邻居，$V$ 很小 $\implies$ 密度 $p(\mathbf{x})$ 很高；在低密度区，球必须张得很大才够 $K$ 个点，$V$ 很大 $\implies$ 密度 $p(\mathbf{x})$ 很低！</p>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 780 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KDE 与 KNN 对偶视角对比">
+      <!-- Left: KDE -->
+      <rect x="12" y="12" width="365" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="195" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">KDE / Parzen 窗：固定体积 V，数点数 K</text>
+      <!-- Dense cluster -->
+      <circle cx="115" cy="120" r="36" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="115" cy="120" r="4" fill="#dc2626"/>
+      <circle cx="102" cy="112" r="3.5" fill="#1e3a8a"/><circle cx="126" cy="108" r="3.5" fill="#1e3a8a"/>
+      <circle cx="108" cy="134" r="3.5" fill="#1e3a8a"/><circle cx="131" cy="128" r="3.5" fill="#1e3a8a"/>
+      <circle cx="96" cy="125" r="3.5" fill="#1e3a8a"/><circle cx="119" cy="139" r="3.5" fill="#1e3a8a"/>
+      <text x="115" y="176" text-anchor="middle" font-size="11.5" fill="#334155">高密区: 同样半径 r</text>
+      <text x="115" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">落入 K = 6 个点</text>
+      <!-- Sparse cluster -->
+      <circle cx="275" cy="120" r="36" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="275" cy="120" r="4" fill="#dc2626"/>
+      <circle cx="292" cy="107" r="3.5" fill="#1e3a8a"/>
+      <circle cx="220" cy="78" r="3.5" fill="#94a3b8"/><circle cx="332" cy="155" r="3.5" fill="#94a3b8"/>
+      <text x="275" y="176" text-anchor="middle" font-size="11.5" fill="#334155">低密区: 同样半径 r</text>
+      <text x="275" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c">仅 K = 1 (噪声大)</text>
+
+      <!-- Right: KNN -->
+      <rect x="403" y="12" width="365" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="585" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#047857">KNN 密度估计：固定点数 K=3，自适应体积 V</text>
+      <!-- Dense cluster -->
+      <circle cx="495" cy="120" r="22" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>
+      <circle cx="495" cy="120" r="4" fill="#dc2626"/>
+      <circle cx="485" cy="112" r="3.5" fill="#065f46"/><circle cx="507" cy="113" r="3.5" fill="#065f46"/><circle cx="496" cy="136" r="3.5" fill="#065f46"/>
+      <circle cx="468" cy="135" r="3.5" fill="#94a3b8"/><circle cx="523" cy="100" r="3.5" fill="#94a3b8"/>
+      <text x="495" y="176" text-anchor="middle" font-size="11.5" fill="#334155">高密区: 球体自动缩紧</text>
+      <text x="495" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">V 小 → 密度高</text>
+      <!-- Sparse cluster -->
+      <circle cx="668" cy="116" r="52" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2"/>
+      <circle cx="668" cy="116" r="4" fill="#dc2626"/>
+      <circle cx="686" cy="96" r="3.5" fill="#065f46"/><circle cx="634" cy="84" r="3.5" fill="#065f46"/><circle cx="705" cy="144" r="3.5" fill="#065f46"/>
+      <text x="668" y="182" text-anchor="middle" font-size="11.5" fill="#334155">低密区: 球体扩张圈够 3 点</text>
+      <text x="668" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">V 大 → 密度低</text>
+    </svg>
+    <div class="svg-caption">图 7-1：KDE 与 KNN 的对偶视角（红点为查询点 $\mathbf{x}$）。KDE 固定窗口体积看点数，KNN 固定邻居数 $K$ 看窗口膨胀多大。</div>
+  </div>
+
+  <p><strong>Slide 18–20</strong> 进一步展开了 KNN 在<strong>分类与回归</strong>中的实践细节：</p>
+  <ul>
+    <li><strong>KNN 回归（Slide 18）</strong>：直接取距离查询点最近的 $K$ 个邻居的标签平均值作为预测值。</li>
+    <li><strong>KNN 分类与平票破解（Slide 18）</strong>：选票数最多的类别。如果出现平票（Tie，比如 $K=4$ 时两红两蓝），可以给第 $k$ 近的邻居赋予随距离名次衰减的投票权重——例如课件给出的经典权重：
+      $$w_k = 1 + \frac{1}{2^k} \quad (k = 1, 2, \dots, K)$$
+      越近的邻居票权略高于 $1$，从而既保持近乎等权的多数投票，又天然让更近的邻居在平票时胜出！</li>
+    <li><strong>决策边界的几何形状（Slide 19）</strong>：对于 3NN（以及任意 KNN），决策边界总是由成对训练点连线的<strong>垂直平分线</strong>拼接而成的折线，也就是计算几何中的 <span class="term">Voronoi Tessellation（泰森多边形 / 沃罗诺伊剖分）</span>。</li>
+    <li><strong>如何选择 $K$（Slide 20）</strong>：课件用 $K=1,\ 3,\ 31$ 三张图直观对比了模型复杂度：
+      <ul>
+        <li><strong>$K=1$</strong>：边界曲折碎裂，出现大量包围单个噪点的“孤岛”——低偏差、高方差（过拟合）。</li>
+        <li><strong>$K=3$</strong>：保留主要几何结构同时略微平滑。</li>
+        <li><strong>$K=31$</strong>：决策边界非常平滑，但可能吞掉局部真实小区域——高偏差、低方差（欠拟合）。通常通过交叉验证（Cross-Validation）选择最优 $K$。</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 易错考点：KNN 密度估计其实不是严格的 PDF！</div>
+    <p>有一个经典面试与考试陷阱：虽然 $p(\mathbf{x}) = \frac{K}{NV(\mathbf{x})}$ 看起来很像概率密度，但它在整个 $\mathbb{R}^D$ 空间上的积分其实会发散到 $+\infty$（因为当 $\|\mathbf{x}\| \to \infty$ 时，$V(\mathbf{x})$ 的增长阶数和积分测度相抵，衰减不够快）。不过在<strong>分类任务</strong>中我们只关心各类别后验概率的相对大小 $P(C_k \mid \mathbf{x}) = \frac{K_k}{K}$，归一化后完全合法！</p>
+  </div>
+</article>
+
+
+<div class="section-divider">
+  <div class="sec-code">Chapter 7.2 · Slide 21–40</div>
+  <h2>均值漂移算法（Mean-Shift）：在密度地形图上自动爬山寻峰</h2>
+  <p>既然 7.1 已经教会我们用 KDE 画出平滑的密度曲面，那能不能直接顺着密度变高的方向“爬山”，让同一个山峰吸引的所有点自动聚成一类——完全不需要预先猜聚类个数 $K$？</p>
+</div>
+
+<article class="topic-card" id="sec-7-2-intro" data-slides="21-23">
+  <div class="topic-header">
+    <h3>非参数寻峰（Mode Seeking）与高斯 KDE 基础</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 21–23</span></div>
+  </div>
+  <p><strong>Slide 21–23</strong> 开启了本讲第二大主题：<span class="term">Mean-Shift（均值漂移）</span>。这是一种典型的<strong>非参数聚类（Non-parametric Clustering）</strong>算法，尤其在计算机视觉与图像分割领域大放异彩。</p>
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：把彩色图像变成一座起伏的“密度山脉”</div>
+    <p>看 <strong>Slide 22</strong> 左边那张色彩斑斓的欧式街道照片：我们把图像里每一个像素的颜色映射到三维 $L^*u^*v^*$ 颜色空间，就会得到一团密集程度不均的散点云。接着，在点云上做核密度估计（KDE），我们就得到了一张立体的<strong>“归一化密度地形图”</strong>（Slide 22 右图）：红砖墙像素扎堆的地方拱起一座大山峰，蓝窗户扎堆的地方拱起另一座山峰……<strong>寻找聚类中心，本质上就是寻找这个非参数密度曲面的局部极大值——也就是“模态 / 山顶（Modes）”！</strong></p>
+  </div>
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 核密度估计与高斯核记号（Slide 23）</div>
+    <p><strong>Slide 23</strong> 复习了 Mean-Shift 背后的 KDE 表达式（以 1 维形式为例，带宽为 $h$，样本数 $n$）：</p>
+    $$\hat{f}_h(x) = \frac{1}{nh}\sum_{i=1}^{n} K\!\left(\frac{x - x_i}{h}\right), \qquad K\!\left(\frac{x - x_i}{h}\right) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(x - x_i)^2}{2h^2}}$$
+    <p>由于高斯核处处可微，密度曲面 $\hat{f}_h(\mathbf{x})$ 非常光滑——这意味着我们可以沿着它的<strong>梯度方向</strong>稳步向上攀登，直到梯度归零、站在山顶！</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-2-window" data-slides="24-31">
+  <div class="topic-header">
+    <h3>滑动窗口 7 帧爬山过程 &amp; 均值漂移向量 $\mathbf{m}(\mathbf{x})$ 推导</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 24–31</span></div>
+  </div>
+  <p><strong>Slide 24–30</strong>（源自 Y. Ukrainitz &amp; B. Sarel 经典教程）用连续 <strong>7 帧动画</strong> 极其形象地演示了单个窗口如何在二维散点云中“自动嗅探”高密度中心：</p>
+  <ol>
+    <li><strong>Slide 24（第 1 帧 · 启动）</strong>：在当前点 $\mathbf{x}$ 处画一个圆形的<strong>感兴趣区域（Region of Interest, ROI）</strong>。计算圈内所有样本点的<strong>质心（Center of Mass）</strong>，从圆心指向质心的箭头就是 <strong>Mean-Shift Vector（均值漂移向量）$\mathbf{m}(\mathbf{x})$</strong>。</li>
+    <li><strong>Slide 25–29（第 2–6 帧 · 持续爬坡）</strong>：把圆心沿着 $\mathbf{m}(\mathbf{x})$ 平移到刚才算出的质心位置，重新画圈、重新算质心、再画新箭头……因为点云更稠密的一侧拉引力更强，这个圆圈会像长了眼睛一样不断向高密度核心滑动！而且你还会发现一个美妙的现象：在稀疏山脚下，质心偏得很远，圆圈迈大步快跑；越接近山顶，四周分布越对称，箭头 $\mathbf{m}(\mathbf{x})$ 自动变短、碎步微调。</li>
+    <li><strong>Slide 30（第 7 帧 · 登顶收敛）</strong>：圆心与圈内质心几乎重合，均值漂移向量消失（$\|\mathbf{m}(\mathbf{x})\| \approx 0$），算法停止——我们找到了一个密度峰值（Mode）！</li>
+  </ol>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 均值漂移向量公式与自适应步长秘密（Slide 31）</div>
+    <p><strong>Slide 31</strong> 给出了简洁的 <strong>Simple Mean Shift Procedure</strong>：（1）计算均值漂移向量 $\mathbf{m}(\mathbf{x})$；（2）将核窗口平移 $\mathbf{x} \leftarrow \mathbf{x} + \mathbf{m}(\mathbf{x})$，即直接跳到加权质心处！其中：</p>
+    $$\mathbf{m}(\mathbf{x}) = \left[\frac{\sum_{i=1}^{n} \mathbf{x}_i \, g\!\left(\frac{\|\mathbf{x} - \mathbf{x}_i\|^2}{h}\right)}{\sum_{i=1}^{n} g\!\left(\frac{\|\mathbf{x} - \mathbf{x}_i\|^2}{h}\right)} - \mathbf{x}\right], \qquad g(r) = -k'(r)$$
+    <p><em>（符号说明：$k(\cdot)$ 是核函数 $K$ 的轮廓函数 profile，对于高斯核 $k(r) = e^{-r/2}$，它的负导数 $g(r) = -k'(r) = \frac{1}{2}e^{-r/2}$ 依然是高斯权重！在标准 Comaniciu &amp; Meer 记号中分母常写作 $h^2$，即 $\left\|\frac{\mathbf{x}-\mathbf{x}_i}{h}\right\|^2$，这里同步保留 Slide 31 原式的 $\frac{\|\mathbf{x}-\mathbf{x}_i\|^2}{h}$。）</em></p>
+    <p>看括号里的第一项 $\frac{\sum \mathbf{x}_i g(\cdot)}{\sum g(\cdot)}$：它不就是以核导数 $g$ 为权重的<strong>加权质心</strong>吗？减去当前位置 $\mathbf{x}$，就是从当前点指向加权质心的漂移向量 $\mathbf{m}(\mathbf{x})$！</p>
+
+    <details class="derivation">
+      <summary>点击展开：为什么“往质心移”严格等价于自适应步长的梯度上升？</summary>
+      <div class="derivation-body">
+        <p>将 $d$ 维径向对称 KDE 写为轮廓形式 $\hat{f}_K(\mathbf{x}) = \frac{c_{k,d}}{n h^d}\sum_{i=1}^n k\!\left(\left\|\frac{\mathbf{x}-\mathbf{x}_i}{h}\right\|^2\right)$。对 $\mathbf{x}$ 求梯度并代入 $g(r) = -k'(r)$：</p>
+        $$\nabla \hat{f}_K(\mathbf{x}) = \frac{2 c_{k,d}}{n h^{d+2}} \sum_{i=1}^{n} (\mathbf{x}_i - \mathbf{x}) \, g\!\left(\left\|\frac{\mathbf{x}-\mathbf{x}_i}{h}\right\|^2\right)$$
+        <p>把公因子 $\sum_{i=1}^n g(\cdot)$ 提出来（注意它正比于以核 $G$ 估计的密度 $\hat{f}_G(\mathbf{x})$）：</p>
+        $$\nabla \hat{f}_K(\mathbf{x}) = \frac{2 c_{k,d}}{n h^{d+2}} \left[\sum_{i=1}^{n} g\!\left(\left\|\frac{\mathbf{x}-\mathbf{x}_i}{h}\right\|^2\right)\right] \cdot \underbrace{\left[\frac{\sum_{i=1}^n \mathbf{x}_i \, g(\cdot)}{\sum_{i=1}^n g(\cdot)} - \mathbf{x}\right]}_{\mathbf{m}(\mathbf{x})}$$
+        <p>整理得：$\mathbf{m}(\mathbf{x}) \propto \dfrac{\nabla \hat{f}_K(\mathbf{x})}{\hat{f}_G(\mathbf{x})}$！</p>
+        <p><strong>绝妙之处就在分母 $\hat{f}_G(\mathbf{x})$</strong>：在低密度山脚下，分母小 $\implies$ 步子大；在高密度山顶附近，分母大 $\implies$ 步子自动缩小，因此 <strong>Mean-Shift 不需要人工调学习率 $\alpha$，也不会在山顶附近震荡冲过头！</strong></p>
+      </div>
+    </details>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 极简手算实例：3 个二维点上走一步 Mean-Shift</div>
+    <p>设有 3 个二维数据点 $\mathbf{x}_1=(0,0),\ \mathbf{x}_2=(1,0),\ \mathbf{x}_3=(2,2)$，当前窗口中心在 $\mathbf{x}=(0,0)$，取高斯轮廓 $g(r)=e^{-r}$ 且 $h=2$（按 Slide 31 记号计算 $g(\|\mathbf{x}-\mathbf{x}_i\|^2 / h)$）：</p>
+    <ol>
+      <li>算各点平方距离与权重：
+        <ul>
+          <li>$\mathbf{x}_1=(0,0)$：$\|\mathbf{x}-\mathbf{x}_1\|^2 = 0 \implies w_1 = e^{0} = \mathbf{1.0000}$</li>
+          <li>$\mathbf{x}_2=(1,0)$：$\|\mathbf{x}-\mathbf{x}_2\|^2 = 1 \implies w_2 = e^{-1/2} \approx \mathbf{0.6065}$</li>
+          <li>$\mathbf{x}_3=(2,2)$：$\|\mathbf{x}-\mathbf{x}_3\|^2 = 8 \implies w_3 = e^{-8/2} = e^{-4} \approx \mathbf{0.0183}$</li>
+        </ul>
+      </li>
+      <li>权重总和：$W = 1.0000 + 0.6065 + 0.0183 = \mathbf{1.6248}$。</li>
+      <li>加权质心：
+        $$x_{\text{new}} = \frac{1.0000\cdot 0 + 0.6065\cdot 1 + 0.0183\cdot 2}{1.6248} \approx \mathbf{0.3958}, \quad y_{\text{new}} = \frac{0 + 0 + 0.0183\cdot 2}{1.6248} \approx \mathbf{0.0225}$$
+      </li>
+      <li>漂移向量：$\mathbf{m}(\mathbf{x}) = (0.3958, 0.0225) - (0,0) = \mathbf{(0.3958,\ 0.0225)}$。窗口稳健地向右边的密集邻居 $\mathbf{x}_2$ 挪动，几乎不受远处离群点 $\mathbf{x}_3$ 的干扰！</li>
+    </ol>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-2-basin" data-slides="32-35">
+  <div class="topic-header">
+    <h3>真实模态分析、吸引域（Attraction Basin）与 Mean-Shift 聚类</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 32–35</span></div>
+  </div>
+  <p>刚才我们只演示了<strong>一个</strong>窗口的爬山过程；如果把数据集里<strong>每一个点</strong>都当作登山起点呢？这就是 <strong>Slide 32–35</strong> 展示的完整聚类画面：</p>
+  <ul>
+    <li><strong>Real Modality Analysis（Slide 32）</strong>：在真实复杂的多团分布上，不同起点出发的窗口各自沿密度梯度向上爬升，最终汇集到有限的几个局部峰值点。</li>
+    <li><strong>吸引域（Attraction Basin，Slide 33–34）</strong>：借鉴动力系统理论，<strong>吸引域</strong>指的是“所有爬山轨迹最终都收敛到<strong>同一个峰值（Mode）</strong>的起点所组成的空间区域”。由此，<strong>簇（Cluster）</strong>的定义无比自然：<strong>落在同一个峰值吸引域内的所有数据点，就构成一个簇！</strong></li>
+    <li><strong>Mean-Shift 聚类算法步骤（Slide 35）</strong>：
+      <ol>
+        <li>选定核函数（如高斯核或平顶圆盘核）与带宽 $h$；</li>
+        <li>对数据集中<strong>每一个点</strong>：（a）以该点为中心放置搜索窗口；（b）计算窗口内数据的加权均值；（c）将窗口移至新均值处；（d）重复（b, c）直到收敛；</li>
+        <li><strong>合并归类</strong>：把收敛到同一个峰值（距离在微小阈值内）的所有点归为同一个簇，并可辅以合并过小碎片簇或形态学操作来精修分组。</li>
+      </ol>
+    </li>
+  </ul>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mean-Shift 吸引域与爬山轨迹剖面图">
+      <defs>
+        <marker id="arr-ms" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+        </marker>
+      </defs>
+      <!-- Basin shading -->
+      <rect x="40" y="25" width="320" height="165" fill="#eff6ff"/>
+      <rect x="360" y="25" width="380" height="165" fill="#ecfdf5"/>
+      <!-- Ridge / Valley divider -->
+      <line x1="360" y1="25" x2="360" y2="190" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">山谷分水岭（吸引域边界）</text>
+      <!-- Axes -->
+      <line x1="40" y1="190" x2="750" y2="190" stroke="#334155" stroke-width="1.8"/>
+      <line x1="40" y1="190" x2="40" y2="25" stroke="#334155" stroke-width="1.8"/>
+      <text x="24" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 24 108)">密度 f(x)</text>
+      <!-- Smooth bimodal KDE curve -->
+      <path d="M 40 185 C 95 182, 130 60, 195 55 C 260 50, 305 150, 360 152 C 425 154, 480 40, 555 38 C 630 36, 680 170, 740 186" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+      <!-- Modes -->
+      <circle cx="195" cy="55" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+      <text x="195" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">Mode 1 (峰值 1)</text>
+      <circle cx="555" cy="38" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>
+      <text x="555" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">Mode 2 (峰值 2)</text>
+      <!-- Climbing arrows -->
+      <path d="M 105 162 Q 135 110 180 65" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <path d="M 315 140 Q 260 95 212 63" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <path d="M 410 142 Q 470 90 538 47" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <path d="M 670 155 Q 625 90 572 47" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <!-- Basin labels -->
+      <text x="200" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">吸引域 1 → Cluster 1</text>
+      <text x="550" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">吸引域 2 → Cluster 2</text>
+    </svg>
+    <div class="svg-caption">图 7-2：一维剖面上的 Mean-Shift 吸引域（Attraction Basin）。无论起点在左侧还是右侧，只要落在同一个分水岭内，所有轨迹都会顺着梯度爬上同一个峰值并自动归为同一簇。</div>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 2：Mean-Shift 爬山寻峰与吸引域（Attraction Basin）模拟器</h4>
+      <span class="demo-tag">Slide 24–35 交互复现</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">在画布上<strong>任意点击一个位置</strong>投放搜索窗口（虚线圆 ROI），然后点击“单步漂移”或“自动爬山”看圆心如何一步步追随质心箭头冲向密度峰值；或者点击<strong>“全部点运行聚类”</strong>，一键为所有样本着色展示完整的吸引域与发现的模态数！</p>
+      <div class="demo-controls">
+        <label class="control-item">窗口半径 / 带宽 h: <input id="ms-h" type="range" min="35" max="115" step="5" value="65"> <span id="ms-h-val">65</span> px</label>
+        <button class="demo-btn primary" id="ms-step" type="button">单步漂移</button>
+        <button class="demo-btn" id="ms-auto" type="button">自动爬山</button>
+        <button class="demo-btn" id="ms-cluster" type="button">全部点运行聚类</button>
+        <button class="demo-btn" id="ms-reset" type="button">重置场景</button>
+      </div>
+      <div class="demo-stage">
+        <canvas id="canvas-ms" width="740" height="330" style="cursor:crosshair;"></canvas>
+      </div>
+      <div class="demo-readout" id="ms-readout">提示：点击画布任意位置放下初始搜索窗口，或直接点击“单步漂移”/“全部点运行聚类”。</div>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-2-seg" data-slides="36-40">
+  <div class="topic-header">
+    <h3>Mean-Shift 图像分割、加速技巧与优缺点权衡</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 36–40</span></div>
+  </div>
+  <p><strong>Slide 36–38</strong> 展示了 Mean-Shift 最具代表性的工业级应用——<strong>图像分割（Image Segmentation，Comaniciu &amp; Meer, PAMI 2002）</strong>。如果只按颜色聚类，画面左上角的蓝天和右下角的蓝房子可能被合成一类；因此 Mean-Shift 把每个像素拼成<strong>“特征 + 空间位置”的联合向量</strong>（例如 $(L^*, u^*, v^*, x, y)$），并用两个独立带宽同时约束：</p>
+  <ol>
+    <li>为每个像素提取特征（颜色、梯度、纹理等）；</li>
+    <li>设定<strong>特征核带宽 $K_f$</strong>（控制颜色相似度容忍度）与<strong>空间核带宽 $K_s$</strong>（控制像素位置邻近度）；</li>
+    <li>在每个像素位置初始化搜索窗口，独立执行 Mean-Shift 直到收敛到各自模态；</li>
+    <li>将收敛后位置差小于 $K_s$ 且特征差小于 $K_f$ 的窗口合并为同一个图像分割区域（Slide 37–38 展示了山脉、校园建筑与湖泊边缘平滑且贴合物体边界的经典分割效果）。</li>
+  </ol>
+
+  <p><strong>Slide 39–40</strong> 系统梳理了工程中的<strong>加速手段、优缺点与适用场景</strong>：</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th style="width:22%;">维度</th><th>核心要点（Slide 39–40）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>加速技巧 (Speedups)</strong></td><td>① <strong>分箱估计（Binned Estimation）</strong>：先把海量数据离散到网格格子里，大幅减少密度估计与距离计算；② <strong>快速近邻检索</strong>（如 KD-Tree / 空间哈希）；③ <strong>每轮同步更新窗口</strong>加速收敛；④ 进阶技巧：用 <strong>kNN 自适应决定局部窗口大小</strong>。</td></tr>
+        <tr><td><strong>优势 (Pros)</strong></td><td>① 通用性强，图像分割效果出色；② <strong>无需提前指定簇数 $K$</strong>，能发现任意非球形、不规则形状的簇；③ <strong>对离群点（Outliers）鲁棒</strong>（局部窗口把远处噪点挡在门外）。</td></tr>
+        <tr><td><strong>劣势 (Cons)</strong></td><td>① 仍需提前选择核大小 / 带宽 $h$（选太小碎片过多，选太大欠分割）；② <strong>不适合高维特征空间</strong>（维度一高 KDE 面临维度灾难，近邻距离失效）。</td></tr>
+        <tr><td><strong>典型适用场景</strong></td><td>过分割（Oversegmentation / 超像素生成）、多尺度分割（Multiple segmentations）、目标跟踪（Tracking）、聚类与边缘保持滤波（Filtering）。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 对比记忆：Mean-Shift vs K-Means（高频简答题！）</div>
+    <p><strong>K-Means</strong> 需要提前猜簇数 $K$、假设簇呈球形、对均值拉偏（离群点）很敏感；<strong>Mean-Shift</strong> 不需要指定 $K$、能捕捉任意连通形状的吸引域、天然抗离群点，但需要选带宽 $h$，且当维度很高或样本极多时计算代价远高于 K-Means。</p>
+  </div>
+</article>
+
+
+<div class="section-divider">
+  <div class="sec-code">Chapter 7.3 · Slide 41–54</div>
+  <h2>期望最大化算法（EM）：破解“鸡生蛋、蛋生鸡”的隐变量难题</h2>
+  <p>前面说过，参数密度估计的第二大痛点是“关键变量被隐藏了”。这一章先用 6 页极其友好的“班级成绩”玩具例题让你秒懂 EM 的循环直觉，再在 Optional 部分用 Jensen 不等式、ELBO 与 KL 散度完成严密证明。</p>
+</div>
+
+<article class="topic-card" id="sec-7-3-grades-mle" data-slides="41-43">
+  <div class="topic-header">
+    <h3>热身案例：“课程成绩分布”的完全观测 MLE</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 41–43</span></div>
+  </div>
+  <p><strong>Slide 41–42</strong> 提出了一个可爱又直击灵魂的玩具问题（“Silly Example”）：假设某门课的成绩只有四个等级 $A, B, C, D$，其概率由唯一的未知参数 $\mu$ 决定（约束 $0 \le \mu \le \frac{1}{6}$ 保证所有概率非负且和为 $1$）：</p>
+  $$P(A) = \frac{1}{2}, \qquad P(B) = \mu, \qquad P(C) = 2\mu, \qquad P(D) = \frac{1}{2} - 3\mu$$
+  <p>如果老师把完整成绩单发给我们：班里共有 $a$ 个 A、$b$ 个 B、$c$ 个 C、$d$ 个 D，如何求 $\mu$ 的极大似然估计？</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 完全观测情况的直接求导（Slide 43）</div>
+    <p>把这批成绩单的联合概率写出来（$K$ 为与 $\mu$ 无关的多项式组合常数）：</p>
+    $$P(a, b, c, d \mid \mu) = K \left(\frac{1}{2}\right)^a (\mu)^b (2\mu)^c \left(\frac{1}{2} - 3\mu\right)^d$$
+    <p>取对数并关于 $\mu$ 求偏导置零：</p>
+    $$\log P(a, b, c, d \mid \mu) = \log K + a\log\frac{1}{2} + b\log\mu + c\log(2\mu) + d\log\!\left(\frac{1}{2}-3\mu\right)$$
+    $$\frac{\partial \log P}{\partial \mu} = \frac{b}{\mu} + \frac{2c}{2\mu} - \frac{3d}{\frac{1}{2} - 3\mu} = 0 \implies \frac{b+c}{\mu} = \frac{3d}{\frac{1}{2}-3\mu}$$
+    <p>交叉相乘整理：$(b+c)(\frac{1}{2}-3\mu) = 3d\mu \implies \frac{1}{2}(b+c) = 3(b+c+d)\mu$，立刻解出闭式 MLE：</p>
+    $$\mu^{\text{ML}} = \frac{b + c}{6(b + c + d)}$$
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 代入 PPT 原始表格验证（Slide 43）</div>
+    <p>原课件给出的成绩计数表为：$a = 14\ (A),\ b = 6\ (B),\ c = 9\ (C),\ d = 10\ (D)$。直接代入公式：</p>
+    $$\mu^{\text{ML}} = \frac{6 + 9}{6(6 + 9 + 10)} = \frac{15}{6 \times 25} = \frac{15}{150} = \frac{1}{10} = \mathbf{0.1}$$
+    <p><strong>吴恩达式敏锐观察</strong>：请注意，$a = 14$ 根本没出现在 $\mu^{\text{ML}}$ 的公式里！因为 $P(A)=\frac{1}{2}$ 是不含 $\mu$ 的常数，求导时 $a\log\frac{1}{2}$ 直接变成了 $0$。可是马上看下一页——一旦 $a$ 和 $b$ 被混在一起隐藏了，情况会发生惊人的变化！</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-3-grades-em" data-slides="44-46">
+  <div class="topic-header">
+    <h3>当信息被隐藏时：循环求解与 EM 迭代公式</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 44–46</span></div>
+  </div>
+  <p>现在把问题变难一步（<strong>Slide 44</strong>）：教务系统出故障了，我们<strong>看不到单独的 $a$ 和 $b$</strong>，只知道拿“高分（A 或 B）”的总人数是 $h = a + b$，以及 C 的人数 $c$ 和 D 的人数 $d$。此时怎么估计 $\mu$？</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：既然是“鸡生蛋、蛋生鸡”，那就轮流猜！（Slide 45）</div>
+    <p>你看，现在陷入了一个循环僵局：要算 $\mu^{\text{ML}} = \frac{b+c}{6(b+c+d)}$，我们需要知道 $b$；但要知道高分人数 $h$ 里有多少个 $b$，我们又需要知道比例 $P(A):P(B) = \frac{1}{2} : \mu$，也就是需要先知道 $\mu$！</p>
+    <p><strong>EM（Expectation-Maximization，期望最大化）</strong>的破局哲学简单到令人拍案叫绝：<strong>先随便猜一个初始值 $\mu^{(0)}$，然后反复做两件事：</strong></p>
+    <ul>
+      <li><strong>E 步（Expectation · 补全缺失的期望）</strong>：假装当前的 $\mu^{(t)}$ 就是真的！按 $a : b = \frac{1}{2} : \mu^{(t)}$ 的比例，把总高分人数 $h$ 软拆分出期望的 $a^{(t)}$ 和 $b^{(t)}$。</li>
+      <li><strong>M 步（Maximization · 按补全的数据做 MLE）</strong>：假装刚才算出来的期望人数 $b^{(t)}$ 就是真实观测值，直接套回上一页的闭式 MLE 公式，算出更准的新参数 $\mu^{(t+1)}$！</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 成绩案例的精确 EM 迭代方程（Slide 45–46）</div>
+    <p>记第 $t$ 轮迭代的参数估计为 $\mu^{(t)}$，B 等级人数的期望估计为 $b^{(t)}$：</p>
+    <ul>
+      <li><strong>初始化</strong>：任选合法初值 $\mu^{(0)} \in (0, \frac{1}{6})$。</li>
+      <li><strong>E 步（Slide 45–46）</strong>：
+        $$a^{(t)} = \frac{\frac{1}{2}}{\frac{1}{2} + \mu^{(t)}}\, h, \qquad b^{(t)} = \frac{\mu^{(t)}}{\frac{1}{2} + \mu^{(t)}}\, h = \mathbb{E}\!\left[b \mid \mu^{(t)}\right]$$
+      </li>
+      <li><strong>M 步（Slide 46）</strong>：
+        $$\mu^{(t+1)} = \frac{b^{(t)} + c}{6\left(b^{(t)} + c + d\right)}$$
+      </li>
+    </ul>
+    <p>重复 E 步和 M 步直到 $\mu^{(t)}$ 收敛不变。<strong>Slide 46</strong> 幽默地总结了 EM 的理论保障：</p>
+    <ul>
+      <li><strong>好消息（Good news）</strong>：算法<strong>保证收敛到局部最优解</strong>（Converging to local optimum is assured）。</li>
+      <li><strong>坏消息（Bad news）</strong>：我刚刚说的是<strong>“局部”最优</strong>（Local optimum）！对于更复杂的非凸似然（比如后面的 GMM），不同初值可能落进不同的局部山峰。</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 手算演示：以 $h=20,\ c=9,\ d=10$、初值 $\mu^{(0)} = 0.05$ 跑 4 轮 EM</div>
+    <p>延用 Slide 43 的班级数据，现在把 $a=14, b=6$ 合并隐藏成 $h=20$，保留 $c=9, d=10$。从猜测 $\mu^{(0)} = 0.05$ 出发：</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>轮次 $t$</th><th>当前 $\mu^{(t)}$</th><th>E 步：$b^{(t)} = \frac{\mu^{(t)}}{0.5+\mu^{(t)}}\cdot 20$</th><th>期望 $a^{(t)} = 20 - b^{(t)}$</th><th>M 步：$\mu^{(t+1)} = \frac{b^{(t)}+9}{6(b^{(t)}+19)}$</th><th>观测对数似然（不含常数）</th></tr></thead>
+        <tbody>
+          <tr><td>$t=0$</td><td>$0.050000$</td><td>$\frac{0.05}{0.55}\times 20 = \mathbf{1.8182}$</td><td>$18.1818$</td><td>$\frac{10.8182}{6\times 20.8182} = \mathbf{0.086608}$</td><td>$-43.1782$</td></tr>
+          <tr><td>$t=1$</td><td>$0.086608$</td><td>$\frac{0.0866}{0.5866}\times 20 = \mathbf{2.9529}$</td><td>$17.0471$</td><td>$\frac{11.9529}{6\times 21.9529} = \mathbf{0.090746}$</td><td>$-40.7107$</td></tr>
+          <tr><td>$t=2$</td><td>$0.090746$</td><td>$\frac{0.0907}{0.5907}\times 20 = \mathbf{3.0723}$</td><td>$16.9277$</td><td>$\frac{12.0723}{6\times 22.0723} = \mathbf{0.091157}$</td><td>$-40.6808$</td></tr>
+          <tr><td>$t=3$</td><td>$0.091157$</td><td>$\frac{0.0912}{0.5912}\times 20 = \mathbf{3.0840}$</td><td>$16.9160$</td><td>$\frac{12.0840}{6\times 22.0840} = \mathbf{0.091197}$</td><td>$-40.6805$</td></tr>
+          <tr><td>收敛</td><td>$\mathbf{0.091202}$</td><td>$\mathbf{3.0853}$</td><td>$16.9147$</td><td>$\mathbf{0.091202}$</td><td>$-40.6805$（单调上升！）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>彩蛋思考</em>：为什么收敛结果是 $0.0912$ 而不是完全观测时的 $0.1000$？因为隐藏信息后我们只知道 $a+b=20$；在 $P(A)=0.5,\ P(B)=\mu \approx 0.09$ 下，这 $20$ 个高分者里最可能只有约 $3.09$ 个 B（原本碰巧抽到了 $6$ 个 B 偏高了），而此时 $0.091202$ 恰好是直接对观测似然 $h\log(0.5+\mu)+c\log(2\mu)+d\log(0.5-3\mu)$ 求导为零的<strong>精确极大似然解</strong>！</p>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 3：课程成绩 EM 逐轮迭代计算器 &amp; 似然爬升曲线</h4>
+      <span class="demo-tag">Slide 44–46 交互复现</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">预置数据 $h = 20,\ c = 9,\ d = 10$。拖动滑块挑一个任意初始猜测 $\mu^{(0)} \in [0.01, 0.16]$，点击<strong>“单步 E→M”</strong>逐步观看 $a^{(t)}, b^{(t)}, \mu^{(t)}$ 如何迅速收敛到唯一不动点，同时观察右侧观测对数似然 $\log P(h,c,d \mid \mu)$ 严格单调上升！</p>
+      <div class="demo-controls">
+        <label class="control-item">初值 μ(0): <input id="em-mu0" type="range" min="0.01" max="0.16" step="0.005" value="0.02"> <span id="em-mu0-val">0.020</span></label>
+        <button class="demo-btn primary" id="em-step" type="button">单步 E → M</button>
+        <button class="demo-btn" id="em-run" type="button">自动收敛</button>
+        <button class="demo-btn" id="em-reset" type="button">重置</button>
+      </div>
+      <div class="demo-stage">
+        <canvas id="canvas-em-grades" width="740" height="270"></canvas>
+      </div>
+      <div class="demo-readout" id="em-readout">准备就绪，请点击“单步 E → M”。</div>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-3-theory" data-slides="47-54">
+  <div class="topic-header">
+    <h3>EM 算法的严格理论推导：隐变量、Jensen 不等式、ELBO 与 KL 视角</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 47–54</span><span class="opt-badge">Optional</span></div>
+  </div>
+  <p>这一组 8 页选修推导是机器学习中最优美的数学证明之一。别被满屏求和吓到，我们把它拆成<strong>“痛点 → 造梯子（ELBO）→ 贴紧曲线（E 步）→ 往上拉梯子（M 步）→ 收敛证明与 KL 解读”</strong>五步走！</p>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：为什么直接最大化边际对数似然这么难？（Slide 47）</div>
+    <p>在含隐变量的生成模型 $p(x, z; \theta)$ 中（Slide 47 图模型：参数 $\theta$ 同时生成隐变量 $z$ 与可观测样本 $x$，重复 $N$ 个 i.i.d. 样本），我们只能看到 $x$，看不到 $z$，所以只能最大化<strong>边际对数似然（Marginal Log-Likelihood）</strong>：</p>
+    $$\mathcal{L}(\theta) = \sum_{i=1}^{N} \log p(x_i; \theta) = \sum_{i=1}^{N} \log \sum_{z_i} p(x_i, z_i; \theta)$$
+    <p><strong>痛点在哪？</strong> $\log$ 外面套着一个<strong>求和号 $\sum_{z_i}$</strong>！学过微积分的都知道，$\log$ 里面是乘积很容易拆成加号，但 $\log$ 里面是<strong>加法</strong>时求导会变成一团相互耦合的分式，几乎不可能写出闭式解！</p>
+    <p>那怎么办？如果我们能把<strong>求和号搬到 $\log$ 的外面</strong>，问题就瞬间变回简单的加权 MLE！而把 $\log$ 塞进求和号里的数学魔法棒，就是 <strong>Jensen 不等式</strong>。</p>
+  </div>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 五步严密推导：从 Jensen 不等式到 ELBO 与 KL 散度（Slide 48–54）</div>
+    <p><strong>第一步：引入辅助分布 $q_i(z_i)$ 并应用 Jensen 不等式（Slide 48–49）</strong><br>
+    对每个样本 $i$ 的隐变量 $z_i$，任取一个合法的概率分布 $q_i(z_i)$（满足 $q_i(z_i) \ge 0,\ \sum_{z_i} q_i(z_i)=1$），做一次“乘以 $q_i$ 再除以 $q_i$”的恒等变形：</p>
+    $$\mathcal{L}(\theta) = \sum_{i=1}^{N} \log \sum_{z_i} q_i(z_i)\frac{p(x_i, z_i; \theta)}{q_i(z_i)} = \sum_{i=1}^{N} \log \mathbb{E}_{z_i \sim q_i}\!\left[\frac{p(x_i, z_i; \theta)}{q_i(z_i)}\right]$$
+    <p>观察 Slide 49 的 $\log$ 函数图像：$\log$ 是一个<strong>严格凹函数（Concave）</strong>，任意两点连成的弦总位于曲线下方，因此 <strong>Jensen 不等式</strong>告诉我们 $\ln(\mathbb{E}[X]) \ge \mathbb{E}[\ln(X)]$！套用上去，立刻把 $\log$ 搬进了求和号里，得到一个漂亮的<strong>证据下界（Evidence Lower Bound, ELBO）</strong>：</p>
+    $$\mathcal{L}(\theta) \ge \sum_{i=1}^{N} \sum_{z_i} q_i(z_i) \log \frac{p(x_i, z_i; \theta)}{q_i(z_i)} \triangleq \sum_{i=1}^{N} \text{ELBO}(q_i, x_i; \theta)$$
+
+    <p><strong>第二步：寻找最紧下界——何时等号成立？（Slide 50）</strong><br>
+    对严格凹函数 $\log$，Jensen 不等式取等号的充要条件是：<strong>随机变量是一个常数</strong>（不随 $z_i$ 变化）！即存在与 $z_i$ 无关的常数 $c$ 使得：</p>
+    $$\frac{p(x_i, z_i; \theta)}{q_i(z_i)} = c \implies q_i(z_i) = \frac{p(x_i, z_i; \theta)}{c}$$
+    <p>再利用 $\sum_{z_i} q_i(z_i) = 1$，两边对 $z_i$ 求和得 $c = \sum_{z_i} p(x_i, z_i; \theta) = p(x_i; \theta)$，于是：</p>
+    $$q_i(z_i) = \frac{p(x_i, z_i; \theta)}{p(x_i; \theta)} = p(z_i \mid x_i; \theta)$$
+    <p><strong>惊人结论</strong>：固定当前参数 $\theta_t$ 时，让下界 ELBO 严丝合缝贴紧真实对数似然曲线 $\mathcal{L}(\theta_t)$ 的最优分布 $q_i(z_i)$，恰好就是<strong>隐变量的后验分布 $p(z_i \mid x_i; \theta_t)$</strong>！</p>
+
+    <p><strong>第三步：EM 总体框架（Slide 51）</strong></p>
+    <ul>
+      <li><strong>E 步（固定 $\theta_t$，求最优 $q_i$）</strong>：$q_i(z_i) := p(z_i \mid x_i; \theta_t)$。（<em>Slide 51 特别标注：这是“推断问题”，当复杂概率图模型中真实后验难以精确计算时，就改用<strong>变分推断 Variational Inference</strong> 在受限分布族中逼近！</em>）</li>
+      <li><strong>M 步（固定 $q_i$，最大化 ELBO 更新 $\theta$）</strong>：$\theta_{t+1} := \arg\max_{\theta} \sum_i \sum_{z_i} q_i(z_i)\log\frac{p(x_i, z_i; \theta)}{q_i(z_i)}$。</li>
+    </ul>
+
+    <p><strong>第四步：单调收敛证明（Slide 52）</strong><br>
+    对任意样本 $\mathbf{x}$，三行不等式直接封神：</p>
+    $$\log p(\mathbf{x}; \theta_{t+1}) \;\underbrace{\ge}_{\text{ELBO 恒为下界}}\; \text{ELBO}(q_{t+1}, \mathbf{x}; \theta_{t+1}) \;\underbrace{\ge}_{\text{M 步极大化 }\theta}\; \text{ELBO}(q_{t+1}, \mathbf{x}; \theta_t) \;\underbrace{=}_{\text{E 步紧贴取等}}\; \log p(\mathbf{x}; \theta_t)$$
+    <p>所以每一轮 EM 迭代都<strong>严格保证对数似然单调不减</strong> $\mathcal{L}(\theta_{t+1}) \ge \mathcal{L}(\theta_t)$！又因为概率似然有上界（或在有界正则化下有上界），算法必然收敛到局部极大值或鞍点。</p>
+
+    <details class="derivation">
+      <summary>点击展开：信息论视角 —— KL 散度精确分解（Slide 53–54，Eq. 11.46–11.49）</summary>
+      <div class="derivation-body">
+        <p>由贝叶斯乘法公式 $p(\mathbf{x}, \mathbf{z}; \theta) = p(\mathbf{z} \mid \mathbf{x}; \theta)\, p(\mathbf{x}; \theta)$，移项取对数得 $\log p(\mathbf{x};\theta) = \log p(\mathbf{x},\mathbf{z};\theta) - \log p(\mathbf{z} \mid \mathbf{x};\theta)$。两边乘任意分布 $q(\mathbf{z})$ 并对 $\mathbf{z}$ 求和（利用 $\sum_{\mathbf{z}} q(\mathbf{z}) = 1$）：</p>
+        $$\begin{aligned}
+        \log p(\mathbf{x}; \theta) &= \sum_{\mathbf{z}} q(\mathbf{z})\log p(\mathbf{x}; \theta) \\
+        &= \sum_{\mathbf{z}} q(\mathbf{z})\bigl(\log p(\mathbf{x}, \mathbf{z}; \theta) - \log p(\mathbf{z} \mid \mathbf{x}; \theta)\bigr) \\
+        &= \sum_{\mathbf{z}} q(\mathbf{z})\log\frac{p(\mathbf{x}, \mathbf{z}; \theta)}{q(\mathbf{z})} - \sum_{\mathbf{z}} q(\mathbf{z})\log\frac{p(\mathbf{z} \mid \mathbf{x}; \theta)}{q(\mathbf{z})} \\
+        &= \text{ELBO}(q, \mathbf{x}; \theta) + \text{KL}\bigl(q(\mathbf{z}) \,\|\, p(\mathbf{z} \mid \mathbf{x}; \theta)\bigr)
+        \end{aligned}$$
+        <p>因为 <strong>KL 散度恒非负</strong>（$\text{KL} \ge 0$，且当且仅当 $q(\mathbf{z}) = p(\mathbf{z} \mid \mathbf{x}; \theta)$ 时为 $0$），这个恒等式瞬间把 EM 第 $t$ 步的几何含义照得通亮（对应 Slide 54 三阶段柱状图）：</p>
+        <ul>
+          <li><strong>(a) 初始状态</strong>：$\log p(\mathbf{x};\theta_t) = \text{ELBO}(q,\mathbf{x};\theta_t) + \text{KL}(q \| p(\mathbf{z}|\mathbf{x};\theta_t))$，此时 ELBO 距离真实似然还差一段非负的 KL 缺口。</li>
+          <li><strong>(b) E 步更新</strong>：固定 $\theta_t$，令 $q_{t+1}(\mathbf{z}) = p(\mathbf{z}\mid \mathbf{x};\theta_t)$，把 KL 缺口精准压成 <strong>$0$</strong>，ELBO 向上顶到与 $\log p(\mathbf{x};\theta_t)$ 齐平！</li>
+          <li><strong>(c) M 步更新</strong>：固定 $q_{t+1}$，调整 $\theta_t \to \theta_{t+1}$ 抬高 ELBO；此时真实后验也随之改变，重新拉出一段新的非负 $\text{KL}(q_{t+1} \| p(\mathbf{z}\mid \mathbf{x};\theta_{t+1})) \ge 0$——因此真实对数似然 $\log p(\mathbf{x};\theta_{t+1})$ 不仅涨了，而且涨得比 ELBO 还要多！</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 800 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EM 紧下界 ELBO 与 KL 散度交替抬升原理图">
+      <defs>
+        <marker id="arr-elbo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+        </marker>
+        <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+        </marker>
+      </defs>
+      <!-- Panel Left: Curve view (ELBO tangent) -->
+      <rect x="10" y="10" width="380" height="225" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="200" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">视角 A：紧下界曲线交替爬升（Jensen / ELBO）</text>
+      <!-- Axes -->
+      <line x1="45" y1="205" x2="365" y2="205" stroke="#475569" stroke-width="1.5"/>
+      <line x1="45" y1="205" x2="45" y2="48" stroke="#475569" stroke-width="1.5"/>
+      <text x="355" y="222" font-size="12" fill="#475569">θ</text>
+      <!-- True log-likelihood (complex non-concave) -->
+      <path d="M 55 185 C 110 135, 145 100, 195 92 C 245 84, 275 62, 315 65 C 340 67, 352 92, 360 115" fill="none" stroke="#1e3a8a" stroke-width="2.8"/>
+      <text x="312" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">真实 log p(x; θ)</text>
+      <!-- ELBO curve tangent at theta_t -->
+      <path d="M 75 198 Q 165 72 285 180" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <text x="275" y="160" font-size="11" font-weight="700" fill="#6d28d9">ELBO(q_{t+1}, θ)</text>
+      <!-- theta_t tangent point -->
+      <line x1="126" y1="205" x2="126" y2="128" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <circle cx="126" cy="128" r="5" fill="#7c3aed"/>
+      <text x="126" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">θ_t</text>
+      <text x="86" y="118" font-size="10.5" font-weight="700" fill="#6d28d9">E步: 贴紧</text>
+      <!-- theta_{t+1} peak of ELBO -->
+      <line x1="186" y1="205" x2="186" y2="94" stroke="#059669" stroke-dasharray="3 3"/>
+      <circle cx="186" cy="116" r="5" fill="#059669"/>
+      <circle cx="186" cy="94" r="5" fill="#dc2626"/>
+      <text x="186" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">θ_{t+1}</text>
+      <path d="M 134 128 Q 160 114 179 116" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-up)"/>
+      <text x="232" y="108" font-size="10.5" font-weight="700" fill="#047857">M步: 顶到下界最高点</text>
+
+      <!-- Panel Right: Slide 54 KL bar decomposition -->
+      <rect x="405" y="10" width="385" height="225" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="598" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6d28d9">视角 B：Slide 54 三阶段柱状分解（ELBO + KL）</text>
+      <!-- Baseline -->
+      <line x1="425" y1="198" x2="770" y2="198" stroke="#475569" stroke-width="1.5"/>
+      <!-- Stage (a) -->
+      <rect x="448" y="138" width="54" height="60" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <rect x="448" y="103" width="54" height="35" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="475" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">ELBO</text>
+      <text x="475" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">KL &gt; 0</text>
+      <line x1="442" y1="103" x2="508" y2="103" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="475" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">(a) 初始 θ_t</text>
+
+      <!-- Stage (b) E-step -->
+      <rect x="570" y="103" width="54" height="95" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="597" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">ELBO↑</text>
+      <line x1="564" y1="103" x2="630" y2="103" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="597" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">KL = 0!</text>
+      <text x="597" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">(b) E步更新</text>
+
+      <!-- Stage (c) M-step -->
+      <rect x="692" y="75" width="54" height="123" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+      <rect x="692" y="52" width="54" height="23" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="719" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">ELBO↑↑</text>
+      <text x="719" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">新KL≥0</text>
+      <line x1="686" y1="52" x2="752" y2="52" stroke="#dc2626" stroke-width="2.4"/>
+      <text x="719" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">(c) M步 θ_{t+1}</text>
+
+      <!-- Reference dashed line showing log p rose -->
+      <line x1="508" y1="103" x2="752" y2="103" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="645" y="55" font-size="10.5" font-weight="800" fill="#dc2626">log p 必然上升!</text>
+    </svg>
+    <div class="svg-caption">图 7-3：EM 算法收敛机制双视角 —— 左图展示 ELBO 在 $\theta_t$ 处相切并推高参数；右图复现 Slide 54 的 KL 散度柱状分解，直观证明真实对数似然（红线）只升不降。</div>
+  </div>
+</article>
+
+
+<div class="section-divider">
+  <div class="sec-code">Chapter 7.4 · Slide 55–92</div>
+  <h2>高斯混合模型（GMM）：多峰概率生成建模与软聚类之王</h2>
+  <p>现在把 7.1 的高斯分布和 7.3 的 EM 算法强强联手！从“走进酒吧的无标签高斯难题”出发，吃透三种协方差矩阵形态、GMM 两步生成过程、EM 软归属推导与 Duda &amp; Hart 经典实验。</p>
+</div>
+
+<article class="topic-card" id="sec-7-4-bar-bayes" data-slides="55-60">
+  <div class="topic-header">
+    <h3>“走进酒吧”故事与高斯贝叶斯分类器（Wealth / Car 实例）</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 55–60</span></div>
+  </div>
+  <p><strong>Slide 55–56</strong> 用 Andrew Moore 最广为流传的<strong>“走进酒吧（You walk into a bar）”</strong>笑话引出了整个 GMM 专题：</p>
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式故事还原：酒吧陌生人的“神转折”（Slide 56）</div>
+    <p>你走进一家酒吧，一个陌生人凑过来说：“我手里有来自 $K$ 个类别的数据，每个类 $i$ 都是标准球面高斯分布 $\mathcal{N}(\boldsymbol{\mu}_i, \sigma^2 I)$，先验概率 $P(w_i)$ 我也全都告诉你，帮我做个各均值 $\boldsymbol{\mu}_i$ 的极大似然估计吧！”<br>
+    你心里一乐：“这太简单了，按类别分组求样本平均就行！”<br>
+    陌生人嘿嘿一笑补了一刀：“哦对了，还有一件事——<strong>数据里没有任何一个样本带类别标签！</strong>”<br>
+    <em>Uh oh!!</em> 标签 $y$ 变成了看不见的<strong>隐变量</strong>，这就从监督学习一脚踏进了<strong>无监督高斯混合模型（GMM）</strong>的领地！</p>
+  </div>
+
+  <p>在解决“没有标签”之前，<strong>Slide 57–60</strong> 先复习了<strong>“假如有标签”的高斯贝叶斯分类器（Gaussian Bayes Classifier）</strong>作为基准参照：</p>
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 高斯贝叶斯分类器公式与两个真实数据集（Slide 57–60）</div>
+    <p><strong>1. 贝叶斯分类器模型（Slide 57）：</strong> 设类别先验为 $P(y=i) = P(w_i) = p_i$，每个类别内部的特征条件分布为 $m$ 维多元高斯：</p>
+    $$p(\mathbf{x} \mid y = i) = \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_i, \boldsymbol{\Sigma}_i) = \frac{1}{\sqrt{(2\pi)^m |\boldsymbol{\Sigma}_i|}}\exp\!\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu}_i)^T \boldsymbol{\Sigma}_i^{-1}(\mathbf{x}-\boldsymbol{\mu}_i)\right)$$
+    <p>对新样本 $\mathbf{x}$，用贝叶斯定理算出它属于第 $i$ 类的后验概率 $P(y=i \mid \mathbf{x}) = \dfrac{p(\mathbf{x} \mid y=i) P(y=i)}{\sum_j p(\mathbf{x} \mid y=j) P(y=j)}$，选后验最大的类别即可！</p>
+    <p><strong>2. 1D 实例：用年龄预测贫富（Slide 58–59）：</strong> 在真实收入数据中拟合一维高斯 $\mathcal{N}(x;\mu,\sigma) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$：</p>
+    <ul>
+      <li><code>wealth = poor</code>：先验 $0.760718$，平均年龄 $\mu = 37.374$，方差 $\sigma^2 = 198.935$；</li>
+      <li><code>wealth = rich</code>：先验 $0.239282$，平均年龄 $\mu = 44.7727$，方差 $\sigma^2 = 111.618$。</li>
+    </ul>
+    <p>Slide 59 的后验曲线清楚显示：45–55 岁左右 <code>rich</code> 的后验概率最高，而在年轻端和极高龄端（因为 <code>poor</code> 方差更大、尾巴更厚！）<code>poor</code> 的概率重新占优——这展示了高斯贝叶斯自带的非线性概率刻画能力。</p>
+    <p><strong>3. 2D 实例：用油耗 <code>mpg</code> 与年份 <code>modelyear</code> 预测汽车产地（Slide 60）：</strong> 三类分别为 <code>america</code>（先验 $0.625$）、<code>asia</code>（$0.201531$）、<code>europe</code>（$0.173469$）。注意每类的协方差矩阵都有显著的正非对角项（<code>america: 15.2912</code>、<code>asia: 12.6427</code>、<code>europe: 11.3562</code>），反映“越新的车型通常越省油”，因此等高线是一组向右上方倾斜的椭圆！</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-4-cov" data-slides="61-66">
+  <div class="topic-header">
+    <h3>多维高斯协方差矩阵的三大形态 &amp; 监督/密度模型全景对比</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 61–66</span></div>
+  </div>
+  <p>在 $m$ 维特征空间里，每个高斯分量最花钱（参数最多、最容易过拟合）的部分就是协方差矩阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{m\times m}$。<strong>Slide 61–65</strong> 用刚才的汽车产地数据集，精妙对比了协方差矩阵的<strong>三种经典约束等级</strong>：</p>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>协方差类型</th><th>矩阵形态与参数量</th><th>概率密度函数（PDF）</th><th>等高线几何 &amp; 统计假设</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>General（一般满协方差）</strong><br><em>Slide 60–61</em></td>
+          <td>对称正定矩阵 $\boldsymbol{\Sigma}$<br><strong>$O(m^2)$</strong> 个参数<br>（精确为 $\frac{m(m+1)}{2}$）</td>
+          <td>$\dfrac{1}{\sqrt{(2\pi)^m |\boldsymbol{\Sigma}|}}\exp\!\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\boldsymbol{\Sigma}^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$</td>
+          <td><strong>任意角度倾斜的椭圆</strong>；捕捉特征间相关性（如 <code>mpg</code> 与 <code>modelyear</code> 联动），产生平滑弯曲的二次决策边界。</td>
+        </tr>
+        <tr>
+          <td><strong>Aligned（轴对齐 / 对角协方差）</strong><br><em>Slide 62–63</em></td>
+          <td>对角矩阵 $\text{diag}(\sigma_1^2, \dots, \sigma_m^2)$<br><strong>$O(m)$</strong> 个参数</td>
+          <td>$\dfrac{1}{\sqrt{(2\pi)^m}\prod_{i=1}^m \sigma_i}\exp\!\left(-\frac{1}{2}\sum_{i=1}^m \frac{(x_i-\mu_i)^2}{\sigma_i^2}\right)$</td>
+          <td><strong>与坐标轴平行的椭圆</strong>；假设各维度在给定类别下<strong>条件独立（Independent!!）</strong>（本质即高斯朴素贝叶斯！）。</td>
+        </tr>
+        <tr>
+          <td><strong>Spherical（球面 / 各向同性）</strong><br><em>Slide 64–65</em></td>
+          <td>标量单位阵 $\sigma^2 I$<br><strong>$O(1)$</strong> 个协方差参数</td>
+          <td>$\dfrac{1}{\sqrt{(2\pi)^m}\sigma^m}\exp\!\left(-\frac{1}{2}\sum_{i=1}^m \frac{(x_i-\mu_i)^2}{\sigma^2}\right)$</td>
+          <td><strong>正圆形（等半径球体）</strong>；所有维度同方差且独立，参数最省、抗过拟合最强，对应“标准简单多元高斯假设”。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 4A：2D 高斯协方差三大形态实时变形器</h4>
+      <span class="demo-tag">Slide 61–65 交互复现</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">切换 <strong>General（满协方差）</strong>、<strong>Aligned（对角轴对齐）</strong> 与 <strong>Spherical（球面）</strong> 三种约束，拖动标准差 $\sigma_x, \sigma_y$ 与相关系数 $\rho$，实时观察 $1\sigma / 2\sigma / 3\sigma$ 概率密度等高线椭圆与采样点云如何跟着 $\boldsymbol{\Sigma}$ 旋转和伸缩！</p>
+      <div class="demo-controls">
+        <button class="demo-btn active" id="cov-mode-general" type="button">General · O(m²)</button>
+        <button class="demo-btn" id="cov-mode-aligned" type="button">Aligned · O(m)</button>
+        <button class="demo-btn" id="cov-mode-spherical" type="button">Spherical · O(1)</button>
+        <label class="control-item">σ_x: <input id="cov-sx" type="range" min="0.5" max="2.5" step="0.1" value="1.8"> <span id="cov-sx-val">1.8</span></label>
+        <label class="control-item">σ_y: <input id="cov-sy" type="range" min="0.5" max="2.5" step="0.1" value="0.9"> <span id="cov-sy-val">0.9</span></label>
+        <label class="control-item">相关系数 ρ: <input id="cov-rho" type="range" min="-0.88" max="0.88" step="0.04" value="0.72"> <span id="cov-rho-val">0.72</span></label>
+      </div>
+      <div class="demo-stage">
+        <canvas id="canvas-cov" width="740" height="290"></canvas>
+      </div>
+      <div class="demo-readout" id="cov-readout">初始化中...</div>
+    </div>
+  </div>
+
+  <p><strong>Slide 66（Making a Classifier from a Density Estimator）</strong> 用一张极具启发性的全景矩阵，把我们学过的<strong>分类器（Classifier）</strong>、<strong>密度估计器（Density Estimator）</strong>和<strong>回归器（Regressor）</strong>按输入数据类型统一起来：</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>输入特征类型</th><th>Classifier（预测类别）</th><th>Density Estimator（输出概率）</th><th>Regressor（预测实数）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>仅离散类别输入</strong>（Categorical only）</td><td>Joint BC、Naïve BC</td><td>Joint DE、Naïve DE</td><td>—</td></tr>
+        <tr><td><strong>混合实数 / 离散输入</strong>（Mixed Real / Cat okay）</td><td>Decision Tree</td><td>—</td><td>回归树等</td></tr>
+        <tr><td><strong>仅连续实数输入</strong>（Real-valued only）</td><td><strong>Gauss BC（高斯贝叶斯分类器）</strong></td><td><strong>Gauss DE（高斯密度估计器）</strong></td><td>线性回归等</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>看到中间那条桥梁了吗？<strong>任何一个优秀的密度估计器（DE），只要为每个类别单独学一个 $p(\mathbf{x}\mid y=i)$ 再配上贝叶斯公式，立刻就能变身成一个生成式分类器（BC）！</strong></p>
+</article>
+
+<article class="topic-card" id="sec-7-4-gmm-def" data-slides="67-75">
+  <div class="topic-header">
+    <h3>高斯混合模型（GMM）的 1D / $m$-D 生成定义与无监督难度谱</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 67–75</span></div>
+  </div>
+  <p>回到 <strong>Slide 67</strong> 那张有四个明显点团的 2D 散点图：如果数据本身就是<strong>多峰、成团（Multimodal / Clumpy）</strong>的，单个高斯分布完全束手无策。解决办法自然而优雅——<strong>用 $K$ 个高斯分布按权重 $\pi_k$ 线性混合起来，这就是高斯混合模型（Gaussian Mixture Model, GMM）！</strong></p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 GMM 的数学定义与两步生成过程（Slide 68–74）</div>
+    <p><strong>1. 一维 GMM（Slide 68–69）：</strong> 引入离散隐变量 $z \in \{1, \dots, K\}$ 表示“样本来自哪一个高斯分量”，其多项分布权重（混合系数）为 $\boldsymbol{\pi} = [\pi_1, \dots, \pi_K]$，满足 $p(z=k; \boldsymbol{\pi}) = \pi_k \ge 0$ 且 $\sum_{k=1}^K \pi_k = 1$。给定 $z=k$ 时，条件分布为第 $k$ 个高斯：</p>
+    $$p(x \mid z=k; \mu_k, \sigma_k) = \mathcal{N}(x; \mu_k, \sigma_k) = \frac{1}{\sqrt{2\pi}\sigma_k}\exp\!\left(-\frac{(x-\mu_k)^2}{2\sigma_k^2}\right)$$
+    <p>通过<strong>两步生成过程（Two-Step Generative Recipe）</strong>生成一个样本 $x$：① 先按多项分布 $p(z;\boldsymbol{\pi})$ 随机掷一枚带权重的 $K$ 面骰子选出分量 $z=k$；② 再从第 $k$ 个高斯 $\mathcal{N}(x;\mu_k,\sigma_k)$ 中采样出 $x$。对隐变量 $z$ 求和（边缘化），即得观测样本 $x$ 的总体概率密度函数：</p>
+    $$p(x) = \sum_{k=1}^{K} \pi_k \, \mathcal{N}(x; \mu_k, \sigma_k)$$
+    <p><strong>2. $m$ 维 GMM（Slide 70–74）：</strong> 完全一样的配方推广到 $m$ 维空间！课件先用 4 页动画（Slide 70–73）逐步演示了<strong>球面 $m$-D GMM</strong>：共有 $K$ 个分量 $w_1,\dots,w_K$，各自有均值向量 $\boldsymbol{\mu}_i$ 和球面协方差 $\sigma^2 I$——先以概率 $P(w_i)$ 挑中某个分量（比如 $w_2$），再从 $\mathcal{N}(\boldsymbol{\mu}_2, \sigma^2 I)$ 撒出数据点 $\mathbf{x}$。随后 <strong>Slide 74</strong> 推广为<strong>一般 $m$-D GMM（General）</strong>：每个分量拥有各自独立的协方差矩阵 $\boldsymbol{\Sigma}_i$，样本 $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}_i, \boldsymbol{\Sigma}_i)$，可以自由拟合倾斜、扁平、大小各异的椭球点团！</p>
+  </div>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 790 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GMM 两步生成过程与 Plate 概率图模型">
+      <defs>
+        <marker id="arr-gmm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+      </defs>
+      <!-- Left: Two-step generative flow -->
+      <rect x="10" y="12" width="465" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="242" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">GMM 两步生成配方（Slide 69–74）</text>
+      <!-- Step 1 box -->
+      <rect x="28" y="54" width="175" height="122" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="115" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Step 1: 选分量 z</text>
+      <text x="115" y="98" text-anchor="middle" font-size="11.5" fill="#334155">按混合权重 π = [π₁,...,π_K]</text>
+      <text x="115" y="116" text-anchor="middle" font-size="11.5" fill="#334155">以概率 P(w_i) = π_i 抽中</text>
+      <rect x="65" y="130" width="100" height="28" rx="6" fill="#2563eb"/>
+      <text x="115" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">例如抽中 z = 2</text>
+
+      <line x1="203" y1="115" x2="245" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#arr-gmm)"/>
+
+      <!-- Step 2 box -->
+      <rect x="250" y="54" width="208" height="122" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+      <text x="354" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">Step 2: 从该高斯采样 x</text>
+      <text x="354" y="98" text-anchor="middle" font-size="11.5" fill="#334155">x ~ N(μ₂, σ²I)  [球面]</text>
+      <text x="354" y="116" text-anchor="middle" font-size="11.5" fill="#334155">或 x ~ N(μ₂, Σ₂)  [一般]</text>
+      <!-- Mini ellipse sketch -->
+      <ellipse cx="354" cy="147" rx="54" ry="18" transform="rotate(-14 354 147)" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="1.5"/>
+      <circle cx="354" cy="147" r="3" fill="#047857"/>
+      <circle cx="378" cy="141" r="4.5" fill="#dc2626"/>
+      <text x="392" y="145" font-size="11" font-weight="800" fill="#dc2626">x</text>
+
+      <!-- Right: Slide 69 Plate Diagram -->
+      <rect x="490" y="12" width="290" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="635" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6d28d9">概率图模型（Slide 69 Plate）</text>
+      <!-- Plate N -->
+      <rect x="572" y="48" width="94" height="138" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="655" y="178" text-anchor="end" font-size="12" font-weight="800" fill="#6d28d9">N</text>
+      <!-- Plate K -->
+      <rect x="698" y="106" width="66" height="80" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+      <text x="756" y="178" text-anchor="end" font-size="12" font-weight="800" fill="#334155">K</text>
+      <!-- Nodes -->
+      <text x="526" y="87" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">π</text>
+      <circle cx="619" cy="82" r="21" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+      <text x="619" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">z^(n)</text>
+      <circle cx="619" cy="146" r="21" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="619" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">x^(n)</text>
+      <text x="726" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">μ_k</text>
+      <text x="726" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">σ_k</text>
+      <!-- Arrows -->
+      <line x1="540" y1="82" x2="594" y2="82" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <line x1="619" y1="103" x2="619" y2="122" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <line x1="708" y1="132" x2="643" y2="142" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <line x1="708" y1="156" x2="643" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <text x="530" y="160" text-anchor="middle" font-size="10.5" fill="#dc2626">阴影=可观测</text>
+      <text x="530" y="174" text-anchor="middle" font-size="10.5" fill="#475569">空心=隐变量</text>
+    </svg>
+    <div class="svg-caption">图 7-4：GMM 的两步生成过程与概率图（Plate Notation）。$N$ 个样本各自拥有隐藏的归属变量 $z^{(n)}$ 与可观测值 $x^{(n)}$，共享全局混合权重 $\boldsymbol{\pi}$ 与 $K$ 组高斯参数 $(\mu_k, \sigma_k)$。</div>
+  </div>
+
+  <p><strong>Slide 75（Unsupervised Learning: not as hard as it looks）</strong> 用三幅 2D 无标签点云生动展示了无监督聚类的<strong>难度谱</strong>：① <strong>Sometimes easy</strong>：三个高斯中心相隔清晰，肉眼一眼就能分出三团；② <strong>Sometimes impossible</strong>：如果所有分量完全重合糊成一团，哪怕神仙也拆不开；③ <strong>and sometimes in between</strong>：现实中最常见——两个点团部分重叠，硬切割必然出错，而 GMM 的<strong>概率软归属</strong>恰恰大显身手！</p>
+</article>
+
+<article class="topic-card" id="sec-7-4-gmm-em" data-slides="76-80">
+  <div class="topic-header">
+    <h3>GMM 参数学习的 EM 算法：响应度 $\gamma_{nk}$、M 步更新与完整流程</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 76–80</span></div>
+  </div>
+  <p>给定 $N$ 个无标签样本 $\mathcal{D} = \{x^{(1)}, \dots, x^{(N)}\}$，我们希望学习 GMM 的全部参数 $\{\pi_k, \mu_k, \sigma_k\}_{k=1}^K$（<strong>Slide 76</strong>）。每个样本的对数边际似然是：</p>
+  $$\log p(x^{(n)}) = \log \sum_{z^{(n)}} p(z^{(n)}) p(x^{(n)} \mid z^{(n)}) = \log \sum_{k=1}^{K} \pi_k \, \mathcal{N}(x^{(n)}; \mu_k, \sigma_k)$$
+  <p>又是熟悉的“$\log$ 里套求和”！毫不犹豫请出 7.3 节的 <strong>EM 引擎</strong>（<strong>Slide 77–80</strong>，对应教材算法 11.1 与公式 11.58、11.63–11.66）：</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 GMM 的 E 步、M 步与完整训练循环（Slide 77–80）</div>
+    <p><strong>1. E 步（Slide 77）——计算后验响应度（Responsibility）$\gamma_{nk}$：</strong><br>
+    固定当前参数 $\pi, \mu, \sigma$，用贝叶斯公式计算第 $n$ 个样本由第 $k$ 个高斯分量生成的后验概率：</p>
+    $$\gamma_{nk} \triangleq p(z^{(n)} = k \mid x^{(n)}) = \frac{p(z^{(n)}=k)\, p(x^{(n)} \mid z^{(n)}=k)}{p(x^{(n)})} = \frac{\pi_k \, \mathcal{N}(x^{(n)}; \mu_k, \sigma_k)}{\sum_{k'=1}^{K} \pi_{k'} \, \mathcal{N}(x^{(n)}; \mu_{k'}, \sigma_{k'})}$$
+    <p><em>符号直觉</em>：对于每个样本 $n$，所有分量的响应度之和 $\sum_{k=1}^K \gamma_{nk} = 1$。如果说 K-Means 是把样本硬塞给某一个类（$\gamma_{nk} \in \{0, 1\}$），那么 GMM 的 $\gamma_{nk} \in [0, 1]$ 就是<strong>“软归属投票”</strong>——比如样本 $x$ 有 $65\%$ 属于分量 1、$35\%$ 属于分量 2！</p>
+
+    <p><strong>2. M 步（Slide 78–79）——最大化 ELBO 更新参数：</strong><br>
+    令 $q_n(z=k) = \gamma_{nk}$，写出整个数据集的证据下界 ELBO，并在约束 $\sum_{k=1}^K \pi_k = 1$ 下最大化它：</p>
+    $$\text{ELBO}(\gamma, \mathcal{D}; \pi, \mu, \sigma) = \sum_{n=1}^{N}\sum_{k=1}^{K} \gamma_{nk} \left(-\frac{(x^{(n)}-\mu_k)^2}{2\sigma_k^2} - \log\sigma_k + \log\pi_k\right) + C$$
+    <p>利用拉格朗日乘子法 $\text{ELBO} + \lambda(\sum_{k=1}^K \pi_k - 1)$ 分别对 $\pi_k, \mu_k, \sigma_k$ 求偏导置零，得到美妙无比的<strong>加权样本统计量</strong>（Slide 79，Eq. 11.63–11.66）：</p>
+    $$N_k = \sum_{n=1}^{N} \gamma_{nk}, \qquad \pi_k = \frac{N_k}{N}, \qquad \mu_k = \frac{1}{N_k}\sum_{n=1}^{N} \gamma_{nk} x^{(n)}, \qquad \sigma_k^2 = \frac{1}{N_k}\sum_{n=1}^{N} \gamma_{nk}(x^{(n)} - \mu_k)^2$$
+    <p><em>直觉一眼看穿</em>：$N_k$ 是第 $k$ 个分量揽下的<strong>有效样本数</strong>（软计数）；$\pi_k$ 是它占总样本的比例；$\mu_k$ 是所有样本按响应度 $\gamma_{nk}$ 加权的<strong>软质心</strong>；$\sigma_k^2$ 是按响应度加权的<strong>软方差</strong>！</p>
+
+    <details class="derivation">
+      <summary>点击展开：M 步对 $\mu_k, \sigma_k, \pi_k$ 求偏导的完整代数步骤（Slide 78–79）</summary>
+      <div class="derivation-body">
+        <p><strong>① 对 $\mu_k$ 求偏导置零：</strong></p>
+        $$\frac{\partial \text{ELBO}}{\partial \mu_k} = \sum_{n=1}^{N} \gamma_{nk} \frac{x^{(n)} - \mu_k}{\sigma_k^2} = 0 \implies \sum_{n=1}^{N} \gamma_{nk} x^{(n)} = \mu_k \sum_{n=1}^{N} \gamma_{nk} = \mu_k N_k \implies \mu_k = \frac{1}{N_k}\sum_{n=1}^{N} \gamma_{nk} x^{(n)}$$
+        <p><strong>② 对 $\sigma_k$ 求偏导置零：</strong></p>
+        $$\frac{\partial \text{ELBO}}{\partial \sigma_k} = \sum_{n=1}^{N} \gamma_{nk}\!\left(\frac{(x^{(n)}-\mu_k)^2}{\sigma_k^3} - \frac{1}{\sigma_k}\right) = 0 \implies \sigma_k^2 = \frac{1}{N_k}\sum_{n=1}^{N} \gamma_{nk}(x^{(n)}-\mu_k)^2$$
+        <p><strong>③ 对 $\pi_k$ 引入拉格朗日乘子 $\lambda(\sum_{k=1}^K \pi_k - 1)$：</strong> 令 $\frac{\partial}{\partial \pi_k} = \frac{N_k}{\pi_k} + \lambda = 0 \implies \pi_k = -\frac{N_k}{\lambda}$。两边对 $k=1\dots K$ 求和，因 $\sum_k \pi_k = 1$ 且 $\sum_k N_k = \sum_n \sum_k \gamma_{nk} = \sum_n 1 = N$，得 $\lambda = -N$，故 $\pi_k = \frac{N_k}{N}$。</p>
+      </div>
+    </details>
+
+    <p><strong>3. 完整训练流程（Slide 79 算法 11.1 &amp; Slide 80 演化图）：</strong> 随机初始化 $\pi_k, \mu_k, \sigma_k$ $\to$ 交替执行 E 步（算 $\gamma_{nk}$）与 M 步（更新 $\pi_k, \mu_k, \sigma_k$）$\to$ 直到对数边际似然 $\sum_{n=1}^N \log p(x^{(n)})$ 收敛。Slide 80 的 6 幅子图直观展示了从 (a) 随机初始化到 (b) 第 1 轮、(c) 第 4 轮、(d) 第 8 轮、(e) 第 12 轮、(f) 第 16 轮，两条高斯曲线如何从胡乱重叠逐渐分开、一高一矮精准锁住两个真实数据团！</p>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 极简手算实例：3 个一维样本跑完一轮 2-分量 GMM（看见“软归属”！）</div>
+    <p>设数据集 $\mathcal{D} = \{1.0,\ 3.0,\ 5.0\}$（$N=3$），有两个高斯分量 $K=2$，初始化参数：$\pi_1=\pi_2=0.5$，$\mu_1=2.0,\ \mu_2=4.5$，$\sigma_1=\sigma_2=1.0$。</p>
+    <p><strong>Step 1（E 步 · 算软响应度 $\gamma_{nk}$）：</strong> 利用 $\mathcal{N}(x;\mu,1) = 0.39894 \cdot e^{-\frac{1}{2}(x-\mu)^2}$：</p>
+    <ul>
+      <li>$x^{(1)} = 1.0$：$\pi_1 \mathcal{N}_1 = 0.12099,\ \pi_2 \mathcal{N}_2 = 0.00044 \implies \gamma_{11} = \mathbf{0.9964},\ \gamma_{12} = \mathbf{0.0036}$（几乎确定归分量 1）</li>
+      <li><strong>$x^{(2)} = 3.0$（夹在中间！）</strong>：$\pi_1 \mathcal{N}_1 = 0.12099,\ \pi_2 \mathcal{N}_2 = 0.06476 \implies \gamma_{21} = \frac{0.12099}{0.18575} = \mathbf{0.6514},\ \gamma_{22} = \mathbf{0.3486}$！<br>
+      <em>停下来欣赏这一步</em>：如果是 K-Means，它会粗暴地把 $x=3.0$ 划成 100% 归左边；而 GMM 温柔地给了左边 $65.14\%$、右边 $34.86\%$！</li>
+      <li>$x^{(3)} = 5.0$：$\pi_1 \mathcal{N}_1 = 0.00222,\ \pi_2 \mathcal{N}_2 = 0.17603 \implies \gamma_{31} = \mathbf{0.0124},\ \gamma_{32} = \mathbf{0.9876}$</li>
+    </ul>
+    <p><strong>Step 2（M 步 · 加权更新参数）：</strong></p>
+    <ul>
+      <li>有效样本数：$N_1 = 0.9964 + 0.6514 + 0.0124 = \mathbf{1.6602}$，$N_2 = 0.0036 + 0.3486 + 0.9876 = \mathbf{1.3398}$（注意 $N_1 + N_2 = 3.0000$！）</li>
+      <li>新混合权重：$\pi_1^{\text{new}} = \frac{1.6602}{3} = \mathbf{0.5534}$，$\pi_2^{\text{new}} = \frac{1.3398}{3} = \mathbf{0.4466}$</li>
+      <li>新均值：$\mu_1^{\text{new}} = \frac{0.9964\cdot 1 + 0.6514\cdot 3 + 0.0124\cdot 5}{1.6602} = \mathbf{1.8146}$，$\mu_2^{\text{new}} = \frac{0.0036\cdot 1 + 0.3486\cdot 3 + 0.9876\cdot 5}{1.3398} = \mathbf{4.4688}$</li>
+      <li>新方差：$\sigma_1^{2,\text{new}} = \mathbf{1.0255}\ (\sigma_1 \approx 1.013)$，$\sigma_2^{2,\text{new}} = \mathbf{0.8017}\ (\sigma_2 \approx 0.895)$</li>
+    </ul>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 4B：1D GMM-EM 软聚类逐轮迭代可视化</h4>
+      <span class="demo-tag">Slide 76–80 交互复现</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">下方横轴有一批未标记的 1D 双峰/三峰数据点。你可以把 E 步和 M 步拆开慢放：先点<strong>“仅执行 E 步”</strong>看每个点按后验响应度 $\gamma_{nk}$ 染上混合渐变色（重叠区呈紫色/混色！），再点<strong>“仅执行 M 步”</strong>看各条高斯曲线向加权质心滑移并调整胖瘦，同时观察下方对数似然曲线严格单调上升！</p>
+      <div class="demo-controls">
+        <button class="demo-btn primary" id="gmm-e-btn" type="button">仅执行 E 步 (算 γ_nk)</button>
+        <button class="demo-btn primary" id="gmm-m-btn" type="button">仅执行 M 步 (更新 μ, σ, π)</button>
+        <button class="demo-btn" id="gmm-em-btn" type="button">完整一轮 E+M</button>
+        <button class="demo-btn" id="gmm-auto-btn" type="button">自动收敛</button>
+        <button class="demo-btn" id="gmm-reset-btn" type="button">重新随机初始化</button>
+      </div>
+      <div class="demo-stage">
+        <canvas id="canvas-gmm" width="740" height="320"></canvas>
+      </div>
+      <div class="demo-readout" id="gmm-readout">准备就绪，请点击“仅执行 E 步”开始体验！</div>
+    </div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-4-duda" data-slides="81-85">
+  <div class="topic-header">
+    <h3>无监督似然构造与 Duda &amp; Hart 经典 25 点实验</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 81–85</span></div>
+  </div>
+  <p>回到酒吧陌生人的问题！<strong>Slide 81–82</strong> 一步步带我们写出<strong>无监督数据集的联合似然</strong>：假设已知样本 $x_1, \dots, x_N$、先验 $P(w_1),\dots,P(w_K)$ 以及公共标准差 $\sigma$，未知的只有均值 $\mu_1,\dots,\mu_K$：</p>
+  <ol>
+    <li>给定样本来自类 $w_i$，其条件密度为 $P(x \mid w_i, \mu_1, \dots, \mu_K) = \mathcal{N}(x; \mu_i, \sigma^2)$（Slide 81）；</li>
+    <li>利用全概率公式对类别求和，得到单个无标签样本的边际密度：$P(x \mid \mu_1,\dots,\mu_K) = \sum_{j=1}^K P(x \mid w_j, \mu_1,\dots,\mu_K) P(w_j)$（Slide 82）；</li>
+    <li>假设 $N$ 个样本<strong>独立同分布（i.i.d.）</strong>，直接连乘即得整个无标签数据集的似然函数：
+      $$P(x_1, x_2, \dots, x_N \mid \mu_1, \dots, \mu_K) = \prod_{i=1}^{N} \sum_{j=1}^{K} P(x_i \mid w_j, \mu_1, \dots, \mu_K) P(w_j)$$
+    </li>
+  </ol>
+
+  <p>有了这个公式，<strong>只要你给我任意一组猜测 $(\mu_1, \mu_2)$，我就能算出一批无标签数据在这组参数下出现的对数似然！</strong> <strong>Slide 83–85</strong> 展示了模式识别圣经《Duda &amp; Hart》中极其著名的 25 点 1D 经典实验：</p>
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 Duda &amp; Hart 25 点实验核心数据与惊人发现（Slide 83–85）</div>
+    <p><strong>实验设定（Slide 83）：</strong> 1D 数据，$2$ 个类 $w_1, w_2$，已知先验 $P(w_1) = \frac{1}{3},\ P(w_2) = \frac{2}{3}$，$\sigma = 1$；给定 25 个无标签样本（$x_1 = 0.608,\ x_2 = -1.590,\ x_3 = 0.235,\ x_4 = 3.949,\ \dots,\ x_{25} = -0.712$）。</p>
+    <p>把对数似然 $\log P(x_1,\dots,x_{25} \mid \mu_1, \mu_2)$ 画在 $(\mu_1, \mu_2)$ 二维平面上，得到 Slide 84 那张著名的<strong>双峰等高线图</strong>：</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>解的类型</th><th>估计均值 $(\mu_1, \mu_2)$</th><th>物理含义与结论（Slide 84–85）</th></tr></thead>
+        <tbody>
+          <tr><td><strong>无监督全局极大似然</strong></td><td>$\mathbf{(-2.13,\ 1.668)}$</td><td>对数似然最高（约 $-57.3$），把权重 $1/3$ 的小峰放左边、权重 $2/3$ 的大峰放右边，与真实生成分布高度贴合！</td></tr>
+          <tr><td><strong>无监督局部极大值*</strong></td><td>$\mathbf{(2.085,\ -1.257)}$</td><td>次优局部峰（约 $-58.3$），本质是<strong>把 $w_1$ 和 $w_2$ 的角色对调了（Label Switching）</strong>——强行把 $2/3$ 大峰塞到左边、$1/3$ 小峰塞到右边！</td></tr>
+          <tr><td><strong>有标签监督 MLE 基准</strong></td><td>$\mathbf{(-2.176,\ 1.684)}$</td><td>哪怕把 25 个点的真实类别标签全部揭晓，监督学习的结果也不过是 $(-2.176, 1.684)$ —— <strong>无监督 GMM 竟然几乎追平了有监督学习！</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 深刻考点：为什么 GMM 的似然曲面天生是非凸、多局部峰的？</div>
+    <p>除了数据本身的重叠之外，哪怕只有 $K$ 个完全分离的簇，把 $K$ 个高斯分量的编号任意置换也有 $K!$ 种等价排列（称为<strong>标签对称性 / Label Switching</strong>）。当先验不相等时（如 $1/3$ vs $2/3$），对调角色会形成一高一低两个局部极大值；这也是为什么实践中跑 GMM 通常需要<strong>多次随机初始化（multi-start）</strong>，或先用 <strong>K-Means 跑几步提供好初值</strong>，再选对数似然最高的那次运行！</p>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-4-general-em" data-slides="86-92">
+  <div class="topic-header">
+    <h3>耦合非线性方程、球面/一般 GMM 的 EM 算法与收敛应用</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 86–92</span></div>
+  </div>
+  <p>既然能写出 $P(\text{data} \mid \mu_1, \dots, \mu_K)$，那怎么找到最优的 $\mu_1,\dots,\mu_K$？<strong>Slide 86–88</strong> 揭示了直接求导的困境与 EM 的顺水推舟：</p>
+  <ul>
+    <li><strong>直接求导（Slide 86–88）</strong>：写出似然 $P(x_1,\dots,x_N \mid \mu_1,\dots,\mu_K) \propto \prod_{i=1}^N \sum_{j=1}^K \exp\!\left(-\frac{1}{2\sigma^2}(x_i-\mu_j)^2\right) P(w_j)$（Slide 87），令 $\frac{\partial}{\partial \mu_j}\log P = 0$，整理后竟然得出一个似曾相识的方程（Slide 88）：
+      $$\mu_j = \frac{\sum_{i=1}^{N} P(w_j \mid x_i, \mu_1, \dots, \mu_K)\, x_i}{\sum_{i=1}^{N} P(w_j \mid x_i, \mu_1, \dots, \mu_K)}$$
+      <strong>为什么不能一步解出？</strong> 因为右边分母和分子里的后验概率 $P(w_j \mid x_i, \mu_1,\dots,\mu_K)$ <strong>本身就依赖于全部未知的 $\mu_1,\dots,\mu_K$</strong>！这是 $K$ 个互相咬合的非线性方程（non-linear non-analytically-solvable equations）。用梯度下降虽然可行但收敛很慢且要调步长——而用 <strong>EM 交替不动点迭代</strong>（固定 $\mu$ 算后验 $P(w_j \mid x_i)$，再固定后验算新 $\mu_j$）既快又无需学习率！
+    </li>
+  </ul>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 球面 GMM vs 一般多元 GMM 的完整 EM 更新公式（Slide 89 &amp; 91）</div>
+    <p>沿用 Slide 89 与 91 的 Andrew Moore 记号：样本记为 $\mathbf{x}_k$（共 $R = N$ 条记录），分量记为 $w_1,\dots,w_c$，第 $t$ 轮参数集合记为 $\lambda_t$：</p>
+    <p><strong>1. 球面 GMM 的 EM（Slide 89，只估均值 $\lambda_t = \{\boldsymbol{\mu}_1^{(t)}, \dots, \boldsymbol{\mu}_c^{(t)}\}$，先验 $p_i$ 与 $\sigma^2 I$ 已知）：</strong></p>
+    <ul>
+      <li><strong>E 步</strong>：$P(w_i \mid \mathbf{x}_k, \lambda_t) = \dfrac{p(\mathbf{x}_k \mid \boldsymbol{\mu}_i^{(t)}, \sigma^2 I)\, p_i}{\sum_{j=1}^c p(\mathbf{x}_k \mid \boldsymbol{\mu}_j^{(t)}, \sigma^2 I)\, p_j}$</li>
+      <li><strong>M 步</strong>：$\boldsymbol{\mu}_i^{(t+1)} = \dfrac{\sum_{k=1}^R P(w_i \mid \mathbf{x}_k, \lambda_t)\, \mathbf{x}_k}{\sum_{k=1}^R P(w_i \mid \mathbf{x}_k, \lambda_t)}$</li>
+    </ul>
+    <p><strong>2. 一般多维 GMM 的 EM（Slide 91，同时估计均值、协方差矩阵与先验 $\lambda_t = \{\boldsymbol{\mu}_i^{(t)}, \boldsymbol{\Sigma}_i^{(t)}, p_i^{(t)}\}_{i=1}^c$）：</strong></p>
+    <ul>
+      <li><strong>E 步（计算每个样本对每类的软归属）</strong>：
+        $$P(w_i \mid \mathbf{x}_k, \lambda_t) = \frac{p(\mathbf{x}_k \mid \boldsymbol{\mu}_i^{(t)}, \boldsymbol{\Sigma}_i^{(t)})\, p_i^{(t)}}{\sum_{j=1}^{c} p(\mathbf{x}_k \mid \boldsymbol{\mu}_j^{(t)}, \boldsymbol{\Sigma}_j^{(t)})\, p_j^{(t)}}$$
+      </li>
+      <li><strong>M 步（三连闭式更新：均值向量、协方差矩阵、混合先验）</strong>：
+        $$\boldsymbol{\mu}_i^{(t+1)} = \frac{\sum_{k=1}^{R} P(w_i \mid \mathbf{x}_k, \lambda_t)\, \mathbf{x}_k}{\sum_{k=1}^{R} P(w_i \mid \mathbf{x}_k, \lambda_t)}$$
+        $$\boldsymbol{\Sigma}_i^{(t+1)} = \frac{\sum_{k=1}^{R} P(w_i \mid \mathbf{x}_k, \lambda_t)\, (\mathbf{x}_k - \boldsymbol{\mu}_i^{(t+1)})(\mathbf{x}_k - \boldsymbol{\mu}_i^{(t+1)})^T}{\sum_{k=1}^{R} P(w_i \mid \mathbf{x}_k, \lambda_t)}$$
+        $$p_i^{(t+1)} = \frac{\sum_{k=1}^{R} P(w_i \mid \mathbf{x}_k, \lambda_t)}{R}$$
+      </li>
+    </ul>
+  </div>
+
+  <p><strong>Slide 90 &amp; 92</strong> 展示了 EM 在真实世界中的收敛轨迹与经典案例：</p>
+  <ul>
+    <li><strong>EM 收敛轨迹与工业应用（Slide 90）</strong>：在 Duda &amp; Hart 等高线图上，EM 从不同初始点出发，几步之内就大步跨向山顶（注意：出发点落入不同吸引盆，可能收敛到全局峰也可能落入局部峰！）。课件特别强调：<em>“This algorithm is REALLY USED — 哪怕在高维状态空间里也广泛使用，例如<strong>语音数据的矢量量化（Vector Quantization for Speech Data）</strong>与声学模型！”</em></li>
+    <li><strong>Old Faithful 间歇泉 2D 拟合（Slide 92）</strong>：美国黄石公园“老忠实间歇泉”的喷发持续时间（Duration）与等待间隔（Waiting time）呈现明显的两个倾斜椭圆团——一般协方差 GMM 在 EM 驱动下，两个倾斜椭圆从初始扁平状态迅速旋转、伸展，严丝合缝包裹住两团喷发模式！</li>
+  </ul>
+
+  <div class="callout callout-pitfall">
+    <div class="callout-title">🟠 实战避坑：GMM 奇异性 / 方差坍缩（Singularity / Variance Collapse）</div>
+    <p>在无约束的一般 GMM 中，如果某一个高斯分量恰好只抓住了<strong>孤零零的单个样本点 $\mathbf{x}_k$</strong>，让 $\boldsymbol{\mu}_i = \mathbf{x}_k$ 且 $\boldsymbol{\Sigma}_i \to \mathbf{0}$，此时该点的高斯密度值 $\frac{1}{\sqrt{|\boldsymbol{\Sigma}_i|}}$ 会冲向 $+\infty$，导致对数似然虚高发散、协方差矩阵不可逆！工程中标准的修复方法是在 M 步给协方差矩阵对角线加上一个微小正则项 $\boldsymbol{\Sigma}_i \leftarrow \boldsymbol{\Sigma}_i + \epsilon I$（例如 $\epsilon = 10^{-6}$）。</p>
+  </div>
+</article>
+
+
+<div class="section-divider">
+  <div class="sec-code">Chapter 7.5 · Slide 93–104 · Optional</div>
+  <h2>自组织映射网络（SOM / Kohonen Network）：保拓扑的弹性神经网格</h2>
+  <p>本讲最后的选修彩蛋：把高维连续空间的数据，“保拓扑”地铺平映射到一个低维（1D / 2D）离散神经元网格上——同时完成聚类、可视化与非线性降维。</p>
+</div>
+
+<article class="topic-card" id="sec-7-5-som-arch" data-slides="93-98">
+  <div class="topic-header">
+    <h3>竞争学习、拓扑地形图与 Kohonen 网络架构</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 93–98</span><span class="opt-badge">Optional</span></div>
+  </div>
+  <p><strong>Slide 93–96</strong> 从生物神经科学（大脑皮层的体感地形图与视觉皮层）汲取灵感，介绍了<span class="term">自组织映射（Self-Organizing Map, SOM）</span>的核心思想：</p>
+  <ul>
+    <li><strong>竞争学习（Competitive Learning，Slide 95）</strong>：与监督神经网络靠反向传播调权重不同，SOM 的输出神经元之间相互“竞争激活权”，每次输入到来时<strong>只有一个神经元胜出激活</strong>，称为<strong>胜者通吃神经元（Winner-Takes-All / Winning Neuron / BMU）</strong>。在生物神经系统中，这种竞争由神经元之间的<strong>横向抑制（Lateral Inhibition）</strong>（负反馈连接）实现，迫使神经元自发分化、各司其职。</li>
+    <li><strong>拓扑有序的地形图（Topographic Map，Slide 96）</strong>：SOM 的终极目标是将任意 $D$ 维连续输入信号自适应地映射到 1 维或 2 维离散网格（Lattice）上，并且<strong>保持拓扑顺序（Topologically Ordered）</strong>——意思是：<strong>输入空间中相似的数据点，会激活网格上彼此相邻的神经元！</strong></li>
+    <li><strong>Kohonen 网络架构（Slide 97）</strong>：最经典的 SOM 实现采用前馈两层结构——底部是 $D$ 个输入源节点（Input Layer），上方是按行和列排布的单层计算神经元网格（Computational Layer，如 $5\times 5$ 矩阵）；<strong>网格中的每一个神经元 $j$ 都与全部 $D$ 个输入单元全连接</strong>，因此每个神经元 $j$ 都随身携带一个与输入同维度的权重向量 $\mathbf{w}_j = (w_{j1}, w_{j2}, \dots, w_{jD})^T$（你可以把它想象成该神经元在 $D$ 维输入空间中的“坐标原型”！）。</li>
+    <li><strong>自组织的四大支柱（Slide 98）</strong>：
+      <ol>
+        <li><strong>初始化（Initialization）</strong>：给所有连接权重赋较小的随机初值；</li>
+        <li><strong>竞争（Competition）</strong>：每个神经元计算自己与当前输入的判别函数，值最小者获胜；</li>
+        <li><strong>协作（Cooperation）</strong>：获胜神经元不仅自己学习，还通过“拓扑邻域”带动网格上靠近它的邻居一起兴奋协作；</li>
+        <li><strong>适应（Adaptation）</strong>：获胜者及其兴奋邻居调整权重向当前输入靠拢，强化未来对相似输入的响应。</li>
+      </ol>
+    </li>
+  </ul>
+
+  <div class="callout callout-intuition">
+    <div class="callout-title">🔵 吴恩达式直觉：把 SOM 想象成一张落进数据云里的“弹性渔网”</div>
+    <p>把 2D 网格上的 $N$ 个神经元想象成一张渔网的 $N$ 个绳结，每个绳结在输入空间里的位置就是它的权重向量 $\mathbf{w}_j$。每次我们从数据分布里抽一个样本点 $\mathbf{x}$，就像伸手揪住<strong>离 $\mathbf{x}$ 最近的那个绳结（胜出者 BMU）</strong>把它往 $\mathbf{x}$ 的方向拉一把！因为渔网的绳结彼此相连（<strong>协作邻域</strong>），被揪住的绳结会顺带着把周围一圈邻居绳结也拉过去一点，越近拉得越狠、越远几乎不动。反复拉扯几千次后，原本打成一团死结的渔网就会奇迹般地<strong>自动舒展开来，平平整整地铺满整个数据流形</strong>！</p>
+  </div>
+
+  <div class="svg-figure">
+    <svg viewBox="0 0 790 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kohonen SOM 网络架构与拓扑邻域示意">
+      <defs>
+        <marker id="arr-som" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <!-- Left: Kohonen Feedforward Architecture (Slide 97) -->
+      <rect x="10" y="10" width="380" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="200" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">Kohonen 网络架构（Slide 97）</text>
+      <!-- Computational 2D lattice (perspective grid) -->
+      <g stroke="#94a3b8" stroke-width="1.2">
+        <line x1="95" y1="62" x2="295" y2="62"/><line x1="78" y1="88" x2="278" y2="88"/><line x1="61" y1="114" x2="261" y2="114"/>
+        <line x1="95" y1="62" x2="61" y2="114"/><line x1="162" y1="62" x2="128" y2="114"/><line x1="228" y1="62" x2="194" y2="114"/><line x1="295" y1="62" x2="261" y2="114"/>
+      </g>
+      <!-- Connections from input layer to highlighted BMU (194, 88) -> wait (145, 88) -->
+      <g stroke="#2563eb" stroke-width="1.2" opacity="0.55">
+        <line x1="115" y1="175" x2="145" y2="88"/><line x1="160" y1="175" x2="145" y2="88"/>
+        <line x1="205" y1="175" x2="145" y2="88"/><line x1="250" y1="175" x2="145" y2="88"/>
+      </g>
+      <!-- Lattice nodes -->
+      <g fill="#ffffff" stroke="#334155" stroke-width="1.6">
+        <circle cx="95" cy="62" r="6"/><circle cx="162" cy="62" r="6"/><circle cx="228" cy="62" r="6"/><circle cx="295" cy="62" r="6"/>
+        <circle cx="78" cy="88" r="6"/><circle cx="211" cy="88" r="6"/><circle cx="278" cy="88" r="6"/>
+        <circle cx="61" cy="114" r="6"/><circle cx="128" cy="114" r="6"/><circle cx="194" cy="114" r="6"/><circle cx="261" cy="114" r="6"/>
+      </g>
+      <!-- BMU node -->
+      <circle cx="145" cy="88" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+      <text x="328" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">2D 计算层</text>
+      <text x="328" y="103" text-anchor="middle" font-size="10.5" fill="#64748b">(N 个神经元)</text>
+      <!-- Input nodes -->
+      <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.6">
+        <circle cx="115" cy="175" r="9"/><circle cx="160" cy="175" r="9"/><circle cx="205" cy="175" r="9"/><circle cx="250" cy="175" r="9"/>
+      </g>
+      <text x="115" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">x₁</text>
+      <text x="160" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">x₂</text>
+      <text x="205" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">…</text>
+      <text x="250" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">x_D</text>
+      <text x="328" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">输入层 (D 维)</text>
+      <text x="188" y="148" font-size="10.5" font-weight="700" fill="#2563eb">权重向量 w_j</text>
+
+      <!-- Right: Topological neighborhood Gaussian decay -->
+      <rect x="405" y="10" width="375" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="592" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">拓扑邻域函数 T_{j,I(x)} 随时间收缩（Slide 100）</text>
+      <line x1="435" y1="172" x2="755" y2="172" stroke="#475569" stroke-width="1.5"/>
+      <line x1="595" y1="172" x2="595" y2="50" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <!-- Wide early sigma(t=0) -->
+      <path d="M 445 168 C 485 162, 535 66, 595 66 C 655 66, 705 162, 745 168" fill="rgba(234,88,12,0.12)" stroke="#ea580c" stroke-width="2.2"/>
+      <!-- Narrow late sigma(t large) -->
+      <path d="M 520 172 C 562 170, 578 66, 595 66 C 612 66, 628 170, 670 172" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.2"/>
+      <circle cx="595" cy="66" r="5" fill="#dc2626"/>
+      <text x="595" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">胜出神经元 I(x) (S = 0)</text>
+      <text x="480" y="92" font-size="11" font-weight="700" fill="#c2410c">早期 σ(t) 大</text>
+      <text x="480" y="107" font-size="10.5" fill="#7c2d12">带动大片邻居展开</text>
+      <text x="652" y="108" font-size="11" font-weight="700" fill="#1d4ed8">后期 σ(t) 小</text>
+      <text x="652" y="123" font-size="10.5" fill="#1e3a8a">精细局部微调</text>
+    </svg>
+    <div class="svg-caption">图 7-5：Kohonen SOM 架构与高斯拓扑邻域 $T_{j, I(\mathbf{x})}$ 随迭代次数 $t$ 指数收缩的协作机制。</div>
+  </div>
+</article>
+
+<article class="topic-card" id="sec-7-5-som-algo" data-slides="99-104">
+  <div class="topic-header">
+    <h3>SOM 数学过程（竞争/协作/适应）、两阶段收敛与应用场景</h3>
+    <div class="badge-group"><span class="slide-badge">Slide 99–104</span><span class="opt-badge">Optional</span></div>
+  </div>
+  <p><strong>Slide 99–103</strong> 完整给出了 SOM 的三组核心方程、两阶段收敛规律以及 5 步总算法：</p>
+
+  <div class="callout callout-math">
+    <div class="callout-title">🟣 SOM 三大核心公式：竞争、协作与权重适应（Slide 99–101）</div>
+    <p>设输入向量 $\mathbf{x} = (x_1, \dots, x_D)^T$，共 $N$ 个计算神经元，第 $j$ 个神经元的权重向量为 $\mathbf{w}_j = (w_{j1}, \dots, w_{jD})^T$：</p>
+    <ol>
+      <li><strong>竞争过程（Competitive Process，Slide 99）</strong>：用<strong>平方欧氏距离</strong>作为判别函数，寻找权重最接近 $\mathbf{x}$ 的获胜神经元 $I(\mathbf{x})$：
+        $$d_j(\mathbf{x}) = \sum_{i=1}^{D} (x_i - w_{ji})^2, \qquad I(\mathbf{x}) = \arg\min_{j \in \{1,\dots,N\}} d_j(\mathbf{x})$$
+      </li>
+      <li><strong>协作过程（Cooperative Process，Slide 100）</strong>：记 $S_{j, I(\mathbf{x})}$ 为神经元 $j$ 与胜出者 $I(\mathbf{x})$ 在<strong>输出网格上的横向距离</strong>（注意：是网格索引坐标的距离，不是输入空间距离！）。定义对称、单调递减、平移不变的高斯拓扑邻域函数，并让邻域宽度 $\sigma(t)$ 随轮次 $t$ 指数衰减：
+        $$T_{j, I(\mathbf{x})} = \exp\!\left(-\frac{S_{j, I(\mathbf{x})}^2}{2\sigma^2}\right), \qquad \sigma(t) = \sigma_0 \exp\!\left(-\frac{t}{\tau_\sigma}\right)$$
+      </li>
+      <li><strong>适应过程（Adaptive Process，Slide 101）</strong>：不仅更新胜出者，还按邻域强度 $T_{j, I(\mathbf{x})}(t)$ 同步更新所有邻居，把它们的权重向量拉向输入 $\mathbf{x}$，同时学习率 $\eta(t)$ 也随时间指数衰减：
+        $$\Delta w_{ji} = \eta(t) \cdot T_{j, I(\mathbf{x})}(t) \cdot (x_i - w_{ji}), \qquad \eta(t) = \eta_0 \exp\!\left(-\frac{t}{\tau_\eta}\right)$$
+      </li>
+    </ol>
+  </div>
+
+  <div class="callout callout-example">
+    <div class="callout-title">🟢 极简手算实例：3 个一维网格神经元执行一步 SOM 竞争与更新</div>
+    <p>设 3 个神经元排成一条 1D 网格（编号 $j=1, 2, 3$），它们在 2D 输入空间中的权重向量分别为 $\mathbf{w}_1=(0,0),\ \mathbf{w}_2=(2,0),\ \mathbf{w}_3=(5,0)$。现输入样本 $\mathbf{x} = (1.6,\ 0.8)$，取当前学习率 $\eta = 0.5$，邻域半径 $\sigma = 1.0$：</p>
+    <ol>
+      <li><strong>竞争（算 $d_j(\mathbf{x})$）</strong>：
+        $d_1 = 1.6^2 + 0.8^2 = 3.2$；$\mathbf{d_2 = (-0.4)^2 + 0.8^2 = 0.8}$（最小！）；$d_3 = (-3.4)^2 + 0.8^2 = 12.2$。因此<strong>胜出神经元 $I(\mathbf{x}) = 2$</strong>！
+      </li>
+      <li><strong>协作（算网格距离 $S_{j,2} = |j-2|$ 与邻域权重 $T_{j,2}$）</strong>：
+        <ul>
+          <li>$j=2$（胜出者自己）：$S=0 \implies T_{2,2} = e^0 = \mathbf{1.0000}$</li>
+          <li>$j=1, 3$（左右直接邻居）：$S=1 \implies T_{1,2} = T_{3,2} = e^{-1/2} \approx \mathbf{0.6065}$</li>
+        </ul>
+      </li>
+      <li><strong>适应（计算 $\Delta \mathbf{w}_j = \eta \cdot T_{j,2} \cdot (\mathbf{x} - \mathbf{w}_j)$）</strong>：
+        <ul>
+          <li>$\mathbf{w}_2^{\text{new}} = (2, 0) + 0.5\times 1.0 \times (-0.4, 0.8) = \mathbf{(1.8000,\ 0.4000)}$</li>
+          <li>$\mathbf{w}_1^{\text{new}} = (0, 0) + 0.5\times 0.6065 \times (1.6, 0.8) = \mathbf{(0.4852,\ 0.2426)}$</li>
+          <li>$\mathbf{w}_3^{\text{new}} = (5, 0) + 0.5\times 0.6065 \times (-3.4, 0.8) = \mathbf{(3.9689,\ 0.2426)}$</li>
+        </ul>
+      </li>
+    </ol>
+    <p>你看，原本笔直的一条线 $(0,0)-(2,0)-(5,0)$，在输入点 $(1.6, 0.8)$ 的牵引下，中间节点 $2$ 冲上去迎接，左右两个邻居 $1, 3$ 也温柔地跟着弯过去，既拉近了距离又保持了整齐的顺序！</p>
+  </div>
+
+  <p><strong>Slide 102–104</strong> 梳理了 SOM 的<strong>两阶段演化规律、五步总流程与三大应用</strong>：</p>
+  <ul>
+    <li><strong>两大训练阶段（Slide 102）</strong>：只要合理设置 4 个超参数 $(\sigma_0, \tau_\sigma, \eta_0, \tau_\eta)$，网络会依次经历：
+      <ol>
+        <li><strong>排序 / 自组织阶段（Ordering Phase）</strong>：大约前 $1000$ 次迭代，此时 $\sigma(t)$ 和 $\eta(t)$ 较大，负责把最初杂乱无章的网格大刀阔斧地展开并建立全局拓扑顺序（<em>注意：如果退火太快，网格可能卡在带有扭结/折叠的<strong>亚稳态拓扑缺陷 Metastable State</strong>！</em>）；</li>
+        <li><strong>收敛精调阶段（Convergence Phase）</strong>：迭代次数通常至少达到 $500 \times N$（神经元数的 500 倍），此时 $\sigma(t)$ 已缩到很小、$\eta(t)$ 也很温和，专门微调每个权重以精确统计量化输入空间的概率密度分布。</li>
+      </ol>
+    </li>
+    <li><strong>五步总流程（Slide 103）</strong>：① <em>Initialization</em>（随机初始权重 $\mathbf{w}_j$）$\to$ ② <em>Sampling</em>（抽取样本 $\mathbf{x}$）$\to$ ③ <em>Matching</em>（找胜出者 $I(\mathbf{x})$）$\to$ ④ <em>Updating</em>（按 $\Delta w_{ji} = \eta(t) T_{j, I(\mathbf{x})}(t)(x_i - w_{ji})$ 更新权重）$\to$ ⑤ <em>Continuation</em>（循环 ②–④ 直到特征图稳定不变）。</li>
+    <li><strong>三大典型应用（Slide 104）</strong>：<strong>数据可视化（Data Visualization）</strong>（把高维结构投影成 2D 彩色拓扑地图）、<strong>聚类（Clustering）</strong>（市场细分、图像分析、生物信息学）与<strong>保拓扑降维（Dimensionality Reduction）</strong>（作为下游机器学习算法的预处理）。</li>
+  </ul>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ 交互实验室 5：2D Kohonen SOM 弹性网格自组织演示</h4>
+      <span class="demo-tag">Slide 97–103 交互复现</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">初始时，一张 $5\times 5$ 的蓝色 Kohonen 神经元网格杂乱地挤在画布中央。切换目标数据分布（均匀方形 / 空心圆环 / 对角双团），点击<strong>“自动演化”</strong>或<strong>“单步采样”</strong>，亲眼观看弹性网格如何随着 $\sigma(t)$ 和 $\eta(t)$ 指数衰减，从<strong>排序展开期</strong>平滑进入<strong>收敛精调期</strong>！</p>
+      <div class="demo-controls">
+        <button class="demo-btn active" id="som-dist-square" type="button">均匀方形</button>
+        <button class="demo-btn" id="som-dist-ring" type="button">空心圆环</button>
+        <button class="demo-btn" id="som-dist-two" type="button">对角双团</button>
+        <button class="demo-btn primary" id="som-step" type="button">单步采样</button>
+        <button class="demo-btn primary" id="som-step50" type="button">演化 50 步</button>
+        <button class="demo-btn" id="som-auto" type="button">自动演化</button>
+        <button class="demo-btn" id="som-reset" type="button">重置打结网格</button>
+      </div>
+      <div class="demo-stage">
+        <canvas id="canvas-som" width="740" height="330"></canvas>
+      </div>
+      <div class="demo-readout" id="som-readout">准备就绪：点击“单步采样”或“自动演化”观察网格展开！</div>
+    </div>
+  </div>
+</article>
+
+
+<section class="quiz-section" id="sec-quiz">
+  <div class="section-divider">
+    <div class="sec-code">Quick Check · 考前直觉自测</div>
+    <h2>7 道吴恩达式概念辨析题</h2>
+    <p>覆盖本讲全部 5 大模块的高频考点与易错陷阱。点击选项立即反馈，或展开“吴恩达式解析”回顾对应页码！</p>
+  </div>
+
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q1</span>在非参数密度估计的统一公式 $p(\mathbf{x}) \approx \frac{K}{NV}$ 中，KDE（核密度估计）与 KNN 密度估计最本质的对偶区别是什么？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. KDE 是参数方法，而 KNN 是非参数方法。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. KDE 固定局部区域体积 $V$（带宽 $h$）并统计点数 $K$；KNN 固定邻居数 $K$ 并自适应调整包含它们的球体体积 $V$。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. KDE 在高维空间不存在维度灾难，而 KNN 存在维度灾难。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. KNN 密度估计在全空间积分严格等于 $1$，而高斯 KDE 积分发散。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <strong>Slide 9–10, 14–17</strong>）。记住这句顺口溜：<strong>“KDE 定框数人（固定 $V$ 看 $K$），KNN 定人调框（固定 $K$ 看 $V$）”</strong>！两者都是非参数方法，在高维都难逃维度灾难；而且恰恰是高斯 KDE 全空间积分等于 $1$，而 KNN 密度估计积分发散！
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q2</span>相比于 K-Means，Mean-Shift 聚类最突出的两个优势，以及它仍然需要人为设定的关键超参数分别是什么？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 无需设任何超参数、适合超高维空间；但必须提前指定簇数 $K$。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. 无需提前指定簇数 $K$ 且能发现任意形状的簇（对离群点鲁棒）；但仍需提前设定核带宽 $h$（图像分割中为 $K_f, K_s$）。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. 计算速度总比 K-Means 快；但必须用人工调整学习率 $\alpha$ 才能收敛。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 只能用于 1 维数据；需要指定协方差矩阵的秩。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <strong>Slide 31–40</strong>）。Mean-Shift 通过顺着 KDE 密度梯度自动爬山找峰值，把落入同一“吸引域（Attraction Basin）”的点自然聚成一簇，所以无需猜簇数 $K$、能捕捉非球形分布、也不怕远处离群点；而且漂移向量 $\mathbf{m}(\mathbf{x}) \propto \nabla \hat{f}/\hat{f}$ 自带自适应步长，无需调学习率！它的核心超参数是<strong>核带宽 $h$</strong>，并且在高维空间容易遭遇维度灾难。
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q3</span>在 7.3 节的“班级成绩”例子中（$P(A)=\frac{1}{2}, P(B)=\mu, P(C)=2\mu, P(D)=\frac{1}{2}-3\mu$），为什么当 $a,b,c,d$ 全部可见时 $a$ 不影响 $\mu^{\text{ML}}$，可一旦 $a$ 和 $b$ 合并隐藏成 $h=a+b$，EM 更新公式中却用到了 $h$？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 因为隐藏之后 $P(A)$ 不再等于 $\frac{1}{2}$ 了。</button>
+      <button class="quiz-opt-btn" data-correct="false">B. 因为 EM 算法把 $h$ 全部当成了 B 等级人数。</button>
+      <button class="quiz-opt-btn" data-correct="true">C. 因为 E 步必须利用 $h$ 与当前比例 $\frac{\mu^{(t)}}{1/2+\mu^{(t)}}$ 来估计隐藏的期望人数 $b^{(t)}$，进而影响 M 步的 $\mu^{(t+1)}$。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 这只是 Slide 46 里的近似误差，实际上 $h$ 对极大似然没有影响。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：C</strong>（对应 <strong>Slide 42–46</strong>）。完全观测时，$a$ 的对数似然项 $a\log(1/2)$ 与 $\mu$ 无关，求导直接消失；但合并成 $h=a+b$ 后，事件“高分”的概率是 $P(A)+P(B) = \frac{1}{2}+\mu$，它的对数似然项 $h\log(\frac{1}{2}+\mu)$ <strong>直接包含了 $\mu$</strong>！所以 $h$ 携带了关于 $\mu$ 的真实信息，EM 的 E 步正是通过 $b^{(t)} = \frac{\mu^{(t)}}{1/2+\mu^{(t)}}h$ 把这份隐藏信息榨取出来！
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q4</span>在 EM 算法的 KL 散度视角（$\log p(\mathbf{x};\theta) = \text{ELBO}(q,\mathbf{x};\theta) + \text{KL}(q(\mathbf{z}) \| p(\mathbf{z}\mid\mathbf{x};\theta))$）中，E 步和 M 步各自完成了什么动作，从而严格保证对数似然单调不减？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. E 步把 ELBO 压成 $0$；M 步把 KL 散度最大化。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. E 步固定 $\theta_t$ 令 $q_{t+1}(\mathbf{z}) = p(\mathbf{z}\mid\mathbf{x};\theta_t)$ 使 KL 散度归零、ELBO 贴紧似然；M 步固定 $q_{t+1}$ 增大 $\theta$ 抬高 ELBO，而新产生的 KL 散度恒非负，因此真实似然必然不降。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. E 步保证找到全局最优参数；M 步防止 KL 散度变成负数。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. E 步只在球面高斯下成立，一般模型不满足 KL 分解。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <strong>Slide 50–54</strong>）。回忆图 7-3 右侧三阶段柱状图：$\log p(\mathbf{x};\theta_{t+1}) = \text{ELBO}(q_{t+1};\theta_{t+1}) + \text{KL}(\ge 0) \ge \text{ELBO}(q_{t+1};\theta_{t+1}) \ge \text{ELBO}(q_{t+1};\theta_t) = \log p(\mathbf{x};\theta_t)$。这条不等式链对<strong>任何</strong>含隐变量的概率模型都普遍成立，但请注意它只保证单调收敛到<strong>局部最优</strong>，不保证全局最优！
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q5</span>假设我们有 $m = 50$ 维的连续实数特征，想为单个高斯分布估计协方差矩阵 $\boldsymbol{\Sigma}$。比较 General、Aligned（对角）和 Spherical（球面）三种形态的协方差参数个数，下列哪一项最准确？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 分别为 $50,\ 50,\ 1$。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. 分别为 $1275$（即 $\frac{50\times 51}{2}$，$O(m^2)$）、$50$（$O(m)$）与 $1$（$O(1)$）。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. 分别为 $2500,\ 100,\ 50$。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 三者参数量相同，只是采样时形状不同。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <strong>Slide 61–65</strong>）。对称的 $m\times m$ 满协方差矩阵有 $\frac{m(m+1)}{2}$ 个独立参数（$m=50$ 时高达 $1275$ 个，呈 $O(m^2)$ 增长，样本少时极易过拟合！）；Aligned 对角协方差假设各维条件独立，只需估计 $m=50$ 个方差；Spherical 协方差 $\sigma^2 I$ 只估 $1$ 个全局标量方差 $\sigma^2$。在偏差与方差之间权衡协方差形态，是高维 GMM 建模的必修课！
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q6</span>在 Duda &amp; Hart 的 25 点 1D 无监督 GMM 实验中（已知 $P(w_1)=\frac{1}{3}, P(w_2)=\frac{2}{3}, \sigma=1$），为什么对数似然等高线图上除了全局最优 $(-2.13, 1.668)$ 之外，还在 $(2.085, -1.257)$ 出现了一个非常接近的次优局部峰？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 因为算法发生了协方差矩阵坍缩（$\sigma \to 0$）。</button>
+      <button class="quiz-opt-btn" data-correct="false">B. 因为 25 个数据点里恰好有 1 个严重离群点。</button>
+      <button class="quiz-opt-btn" data-correct="true">C. 因为两个分量角色互换（Label Switching）：把先验 $2/3$ 的大峰强行拟合到原本该放 $1/3$ 小峰的位置，反之亦然。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 因为高斯分布不是凹函数，所以任何 1D 数据总有且只有两个峰。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：C</strong>（对应 <strong>Slide 83–85</strong>）。无监督数据没有标签，所以 GMM 天然存在“把类 1 当成类 2、把类 2 当成类 1”的对称局部分支！因为本例中先验不相等（$1/3$ vs $2/3$），角色颠倒的解虽然能勉强覆盖两团数据，但高度比例不太匹配，于是似然略低一点，形成了一个真实的<strong>次优局部极大值</strong>。如果 EM 初值落进它的吸引域，就会被困在这个次优解里！
+    </div>
+  </div>
+
+  <div class="quiz-card">
+    <p class="quiz-q"><span class="quiz-num">Q7</span>在 Kohonen 自组织映射（SOM）的权重更新公式 $\Delta w_{ji} = \eta(t) T_{j, I(\mathbf{x})}(t)(x_i - w_{ji})$ 中，为什么邻域半径 $\sigma(t)$ 必须随着迭代轮次 $t$ 从大到小逐渐衰减？</p>
+    <div class="quiz-options">
+      <button class="quiz-opt-btn" data-correct="false">A. 只是为了后期减少浮点数乘法运算量。</button>
+      <button class="quiz-opt-btn" data-correct="true">B. 早期大邻域让整个网格协同展开建立全局拓扑顺序（Ordering 阶段），后期小邻域让各神经元精细贴合局部数据密度（Convergence 阶段）。</button>
+      <button class="quiz-opt-btn" data-correct="false">C. 如果 $\sigma(t)$ 不衰减，所有神经元会彼此排斥发散到无穷远。</button>
+      <button class="quiz-opt-btn" data-correct="false">D. 因为 SOM 的距离 $S_{j, I(\mathbf{x})}$ 是输入空间中的欧氏距离。</button>
+    </div>
+    <button class="quiz-toggle" type="button">查看吴恩达式解析</button>
+    <div class="quiz-answer">
+      <strong>正确答案：B</strong>（对应 <strong>Slide 100–102</strong>）。如果一开始 $\sigma$ 就太小，每个神经元各自为战，弹性网格根本展不开（容易拧成带扭结的亚稳态缺陷）；如果后期 $\sigma$ 始终不缩小，每个节点老被远方邻居拽着跑，永远无法精准量化局部密度分布！另外别忘了一个核心细节：$S_{j, I(\mathbf{x})}$ 是<strong>输出网格上的横向距离</strong>，而不是输入空间的欧氏距离。
+    </div>
+  </div>
+</section>
+
+    </div>
+  </main>
+
+  <button id="back-top" type="button" title="回到顶部">↑</button>
+
+  <script>
+
+// --- KaTeX auto-render ---
+function renderAllMath() {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false,
+      strict: false,
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAllMath();
+  setTimeout(renderAllMath, 500);
+  setTimeout(renderAllMath, 1500);
+
+  // Reading Progress Bar & Back-to-Top
+  const progressBar = document.getElementById('progress-bar');
+  const backTop = document.getElementById('back-top');
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+    if (backTop) backTop.classList.toggle('visible', scrollTop > 420);
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+  if (backTop) {
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // Mobile Drawer
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const menuBtn = document.getElementById('menu-toggle');
+  function closeDrawer() {
+    sidebar && sidebar.classList.remove('open');
+    overlay && overlay.classList.remove('open');
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+    });
+  }
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+
+  // TOC Search Filter
+  const searchInput = document.getElementById('toc-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('.toc-group').forEach(group => {
+        let anyVisible = false;
+        group.querySelectorAll('.toc-link').forEach(link => {
+          const text = link.textContent.toLowerCase();
+          const show = !q || text.includes(q);
+          link.style.display = show ? 'flex' : 'none';
+          if (show) anyVisible = true;
+        });
+        group.style.display = anyVisible ? 'block' : 'none';
+      });
+    });
+  }
+
+  // ScrollSpy for Sidebar TOC
+  const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+  const targetMap = new Map();
+  tocLinks.forEach(link => {
+    const id = link.getAttribute('href')?.replace(/^#/, '');
+    const el = id ? document.getElementById(id) : null;
+    if (el) targetMap.set(el, link);
+    link.addEventListener('click', closeDrawer);
+  });
+
+  if ('IntersectionObserver' in window && targetMap.size > 0) {
+    let activeLink = null;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length > 0) {
+        const link = targetMap.get(visible[0].target);
+        if (link && link !== activeLink) {
+          if (activeLink) activeLink.classList.remove('active');
+          link.classList.add('active');
+          activeLink = link;
+          link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      }
+    }, { rootMargin: '-8% 0px -75% 0px', threshold: 0.01 });
+    targetMap.forEach((_, el) => observer.observe(el));
+  }
+
+  // Interactive Quiz Handlers
+  document.querySelectorAll('.quiz-card').forEach(card => {
+    const toggleBtn = card.querySelector('.quiz-toggle');
+    const ansBox = card.querySelector('.quiz-answer');
+    const optBtns = card.querySelectorAll('.quiz-opt-btn');
+
+    optBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isCorrect = btn.dataset.correct === 'true';
+        optBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+        btn.classList.add(isCorrect ? 'correct' : 'wrong');
+        if (!isCorrect) {
+          optBtns.forEach(b => {
+            if (b.dataset.correct === 'true') b.classList.add('correct');
+          });
+        }
+        if (ansBox) ansBox.classList.add('open');
+        if (toggleBtn) toggleBtn.textContent = '收起吴恩达式解析';
+      });
+    });
+
+    if (toggleBtn && ansBox) {
+      toggleBtn.addEventListener('click', () => {
+        const open = ansBox.classList.toggle('open');
+        toggleBtn.textContent = open ? '收起吴恩达式解析' : '查看吴恩达式解析';
+      });
+    }
+  });
+});
+
+// Helper for HiDPI Canvas
+function setupHiDPICanvas(canvas, cssW, cssH) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+
+  </script>
+  <script>
+
+// =========================================================================
+// Helper Math Utilities (100% Vanilla JS, Offline Safe)
+// =========================================================================
+function gaussPDF(x, mu, sig) {
+  const z = (x - mu) / sig;
+  return Math.exp(-0.5 * z * z) / (Math.sqrt(2 * Math.PI) * sig);
+}
+
+function makeSeededRNG(seed) {
+  let s = seed >>> 0;
+  return function () {
+    s = (1664525 * s + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function randNormal(rng) {
+  const u1 = Math.max(1e-9, rng());
+  const u2 = rng();
+  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
+// =========================================================================
+// LAB 1: Histogram Bin Width & Gaussian KDE Bandwidth Fitter (Slide 11, 16)
+// =========================================================================
+(function initKDELab() {
+  const canvas = document.getElementById('canvas-kde');
+  if (!canvas) return;
+  const W = 760, H = 310;
+  const ctx = setupHiDPICanvas(canvas, W, H);
+
+  const binSlider = document.getElementById('kde-bin');
+  const hSlider = document.getElementById('kde-h');
+  const binVal = document.getElementById('kde-bin-val');
+  const hVal = document.getElementById('kde-h-val');
+  const showHistChk = document.getElementById('kde-show-hist');
+  const showBumpsChk = document.getElementById('kde-show-bumps');
+  const resampleBtn = document.getElementById('kde-resample');
+  const readout = document.getElementById('kde-readout');
+
+  let seedCounter = 202607;
+  let samples = [];
+
+  function trueDensity(x) {
+    return 0.36 * gaussPDF(x, 0.27, 0.085) + 0.64 * gaussPDF(x, 0.74, 0.095);
+  }
+
+  function generateSamples() {
+    const rng = makeSeededRNG(seedCounter++);
+    samples = [];
+    for (let i = 0; i < 36; i++) {
+      let x;
+      if (rng() < 0.36) {
+        x = 0.27 + 0.085 * randNormal(rng);
+      } else {
+        x = 0.74 + 0.095 * randNormal(rng);
+      }
+      x = Math.min(0.985, Math.max(0.015, x));
+      samples.push(x);
+    }
+    samples.sort((a, b) => a - b);
+  }
+
+  function kdeAt(x, h) {
+    let sum = 0;
+    for (let i = 0; i < samples.length; i++) {
+      sum += gaussPDF(x, samples[i], h);
+    }
+    return sum / samples.length;
+  }
+
+  function draw() {
+    const bw = parseFloat(binSlider.value);
+    const h = parseFloat(hSlider.value);
+    binVal.textContent = bw.toFixed(2);
+    hVal.textContent = h.toFixed(3);
+
+    ctx.clearRect(0, 0, W, H);
+    const padL = 52, padR = 24, padT = 22, padB = 42;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const yMax = 4.6;
+
+    const toX = x => padL + x * plotW;
+    const toY = y => padT + plotH - (Math.min(y, yMax) / yMax) * plotH;
+
+    // Grid lines
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    for (let yv = 0; yv <= 4; yv++) {
+      const py = toY(yv);
+      ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(yv.toFixed(0), padL - 8, py + 4);
+    }
+    for (let xv = 0; xv <= 1.001; xv += 0.25) {
+      const px = toX(xv);
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'center';
+      ctx.fillText(xv.toFixed(2), px, H - padB + 18);
+    }
+
+    // Histogram
+    if (showHistChk.checked) {
+      const nBins = Math.ceil(1.0 / bw);
+      const counts = new Array(nBins).fill(0);
+      for (const s of samples) {
+        const idx = Math.min(nBins - 1, Math.floor(s / bw));
+        counts[idx]++;
+      }
+      ctx.fillStyle = 'rgba(147, 197, 253, 0.42)';
+      ctx.strokeStyle = '#60a5fa';
+      ctx.lineWidth = 1.2;
+      for (let b = 0; b < nBins; b++) {
+        const x0 = b * bw;
+        const x1 = Math.min(1.0, (b + 1) * bw);
+        const density = counts[b] / (samples.length * bw);
+        const rx = toX(x0);
+        const rw = Math.max(1, toX(x1) - rx);
+        const ry = toY(density);
+        const rh = toY(0) - ry;
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeRect(rx, ry, rw, rh);
+      }
+    }
+
+    // Individual kernel bumps
+    if (showBumpsChk.checked) {
+      ctx.strokeStyle = 'rgba(124, 58, 237, 0.25)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < samples.length; i++) {
+        const xi = samples[i];
+        ctx.beginPath();
+        const xStart = Math.max(0, xi - 3.5 * h);
+        const xEnd = Math.min(1, xi + 3.5 * h);
+        for (let k = 0; k <= 36; k++) {
+          const x = xStart + (xEnd - xStart) * (k / 36);
+          const y = gaussPDF(x, xi, h) / samples.length;
+          if (k === 0) ctx.moveTo(toX(x), toY(y));
+          else ctx.lineTo(toX(x), toY(y));
+        }
+        ctx.stroke();
+      }
+    }
+
+    // True density (Green curve)
+    ctx.strokeStyle = '#059669';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let k = 0; k <= 240; k++) {
+      const x = k / 240;
+      const y = trueDensity(x);
+      if (k === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+
+    // KDE Curve (Deep blue) + compute ISE
+    ctx.strokeStyle = '#1d4ed8';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    let ise = 0;
+    const M = 240;
+    for (let k = 0; k <= M; k++) {
+      const x = k / M;
+      const y = kdeAt(x, h);
+      const yt = trueDensity(x);
+      ise += (y - yt) * (y - yt) / M;
+      if (k === 0) ctx.moveTo(toX(x), toY(y));
+      else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+
+    // Rug ticks (samples)
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 1.6;
+    for (const s of samples) {
+      const px = toX(s);
+      ctx.beginPath(); ctx.moveTo(px, toY(0)); ctx.lineTo(px, toY(0) + 8); ctx.stroke();
+    }
+
+    // Axes frame
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB);
+    ctx.stroke();
+
+    // Legend
+    const lgX = padL + 14, lgY = padT + 8;
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillRect(lgX - 4, lgY - 4, 245, 58);
+    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(lgX - 4, lgY - 4, 245, 58);
+    ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#059669'; ctx.fillRect(lgX + 4, lgY + 6, 18, 3);
+    ctx.fillStyle = '#0f172a'; ctx.fillText('真实双峰密度 p_true(x)', lgX + 28, lgY + 11);
+    ctx.fillStyle = '#1d4ed8'; ctx.fillRect(lgX + 4, lgY + 24, 18, 3);
+    ctx.fillStyle = '#0f172a'; ctx.fillText('高斯核估计 KDE p_hat(x)', lgX + 28, lgY + 29);
+    ctx.fillStyle = '#7c3aed'; ctx.fillRect(lgX + 4, lgY + 42, 18, 2);
+    ctx.fillStyle = '#475569'; ctx.fillText('单个样本的高斯小山包 (1/N)K_h', lgX + 28, lgY + 46);
+
+    let diag = '带宽适中：方差与偏差平衡，清晰还原真实双峰！';
+    if (h < 0.028) diag = '带宽 h 过窄（高方差 / 过拟合）：每个样本竖起尖刺毛刺！';
+    else if (h > 0.13) diag = '带宽 h 过宽（高偏差 / 欠拟合）：双峰被糊平，细节流失！';
+
+    readout.innerHTML =
+      `样本量 N = ${samples.length} ｜ 直方图箱宽 Δ = ${bw.toFixed(2)} ｜ KDE 核带宽 h = ${h.toFixed(3)} ｜ 积分平方误差 ISE ≈ ${ise.toFixed(4)}<br>` +
+      `诊断提示：<strong>${diag}</strong>`;
+  }
+
+  generateSamples();
+  binSlider.addEventListener('input', draw);
+  hSlider.addEventListener('input', draw);
+  showHistChk.addEventListener('change', draw);
+  showBumpsChk.addEventListener('change', draw);
+  resampleBtn.addEventListener('click', () => { generateSamples(); draw(); });
+  draw();
+})();
+
+// =========================================================================
+// LAB 2: Mean-Shift Mode-Seeking & Attraction Basin Simulator (Slide 24–35)
+// =========================================================================
+(function initMeanShiftLab() {
+  const canvas = document.getElementById('canvas-ms');
+  if (!canvas) return;
+  const W = 740, H = 330;
+  const ctx = setupHiDPICanvas(canvas, W, H);
+
+  const hSlider = document.getElementById('ms-h');
+  const hVal = document.getElementById('ms-h-val');
+  const stepBtn = document.getElementById('ms-step');
+  const autoBtn = document.getElementById('ms-auto');
+  const clusterBtn = document.getElementById('ms-cluster');
+  const resetBtn = document.getElementById('ms-reset');
+  const readout = document.getElementById('ms-readout');
+
+  const palette = ['#2563eb', '#059669', '#ea580c', '#7c3aed', '#db2777', '#0891b2'];
+  let points = [];
+  let pointCluster = [];
+  let modes = [];
+  let windowPos = { x: 118, y: 248 };
+  let trail = [{ x: 118, y: 248 }];
+  let timer = null;
+
+  function buildPoints() {
+    const rng = makeSeededRNG(7702);
+    points = [];
+    const blobs = [
+      { cx: 190, cy: 120, sx: 38, sy: 34, n: 48 },
+      { cx: 430, cy: 235, sx: 46, sy: 30, n: 50 },
+      { cx: 565, cy: 105, sx: 36, sy: 36, n: 46 }
+    ];
+    for (const b of blobs) {
+      for (let i = 0; i < b.n; i++) {
+        points.push({
+          x: Math.max(25, Math.min(W - 25, b.cx + b.sx * randNormal(rng))),
+          y: Math.max(25, Math.min(H - 25, b.cy + b.sy * randNormal(rng)))
+        });
+      }
+    }
+    // 4 outliers to show robustness
+    points.push({ x: 65, y: 290 }, { x: 695, y: 285 }, { x: 355, y: 40 }, { x: 690, y: 45 });
+    pointCluster = new Array(points.length).fill(-1);
+    modes = [];
+  }
+
+  function computeMeanShift(pos, h) {
+    // Gaussian kernel with sigma = h * 0.55 inside effective window radius h
+    const sig2 = (h * 0.58) * (h * 0.58);
+    let sx = 0, sy = 0, sw = 0, inWin = 0;
+    for (const p of points) {
+      const dx = p.x - pos.x, dy = p.y - pos.y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 <= h * h) inWin++;
+      const w = Math.exp(-d2 / (2 * sig2));
+      if (d2 <= (h * 1.6) * (h * 1.6)) {
+        sx += w * p.x;
+        sy += w * p.y;
+        sw += w;
+      }
+    }
+    if (sw < 1e-8) return { nx: pos.x, ny: pos.y, mx: 0, my: 0, dist: 0, inWin };
+    const nx = sx / sw, ny = sy / sw;
+    const mx = nx - pos.x, my = ny - pos.y;
+    return { nx, ny, mx, my, dist: Math.hypot(mx, my), inWin };
+  }
+
+  function draw() {
+    const h = parseFloat(hSlider.value);
+    hVal.textContent = h.toFixed(0);
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle background grid
+    ctx.strokeStyle = '#f1f5f9';
+    ctx.lineWidth = 1;
+    for (let x = 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // Draw points
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      const cid = pointCluster[i];
+      ctx.fillStyle = cid >= 0 ? palette[cid % palette.length] : '#475569';
+      ctx.globalAlpha = cid >= 0 ? 0.85 : 0.72;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // Draw discovered modes
+    for (let m = 0; m < modes.length; m++) {
+      const md = modes[m];
+      ctx.fillStyle = palette[m % palette.length];
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(md.x, md.y, 10, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('M' + (m + 1), md.x, md.y + 3.5);
+    }
+
+    // Active window trail
+    if (trail.length > 1) {
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      trail.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+      ctx.stroke();
+      for (const pt of trail) {
+        ctx.fillStyle = '#fca5a5';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Active ROI circle
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.arc(windowPos.x, windowPos.y, h, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Next mean-shift arrow preview
+    const ms = computeMeanShift(windowPos, h);
+    if (ms.dist > 1.2) {
+      ctx.strokeStyle = '#ea580c';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(windowPos.x, windowPos.y);
+      ctx.lineTo(ms.nx, ms.ny);
+      ctx.stroke();
+      // Arrowhead
+      const ang = Math.atan2(ms.my, ms.mx);
+      ctx.fillStyle = '#ea580c';
+      ctx.beginPath();
+      ctx.moveTo(ms.nx, ms.ny);
+      ctx.lineTo(ms.nx - 9 * Math.cos(ang - 0.42), ms.ny - 9 * Math.sin(ang - 0.42));
+      ctx.lineTo(ms.nx - 9 * Math.cos(ang + 0.42), ms.ny - 9 * Math.sin(ang + 0.42));
+      ctx.closePath(); ctx.fill();
+      // Center of mass dot
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.arc(ms.nx, ms.ny, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Current window center
+    ctx.fillStyle = '#dc2626';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(windowPos.x, windowPos.y, 6, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    const status = ms.dist <= 1.2 ? '已收敛至密度峰值 (‖m(x)‖ ≈ 0)!' : `待移动向量 m(x) = (${ms.mx.toFixed(1)}, ${ms.my.toFixed(1)})，模长 ${ms.dist.toFixed(1)} px`;
+    readout.innerHTML =
+      `步数 t = ${trail.length - 1} ｜ 窗口中心 (${windowPos.x.toFixed(1)}, ${windowPos.y.toFixed(1)}) ｜ 圈内样本数 = ${ms.inWin} ｜ 已发现模态数 = ${modes.length || '尚未全量聚类'}<br>` +
+      `状态：<strong>${status}</strong>`;
+  }
+
+  function stepOnce() {
+    const h = parseFloat(hSlider.value);
+    const ms = computeMeanShift(windowPos, h);
+    if (ms.dist <= 1.0) {
+      if (timer) { clearInterval(timer); timer = null; }
+      draw();
+      return false;
+    }
+    windowPos = { x: ms.nx, y: ms.ny };
+    trail.push({ ...windowPos });
+    draw();
+    return true;
+  }
+
+  function clusterAll() {
+    if (timer) { clearInterval(timer); timer = null; }
+    const h = parseFloat(hSlider.value);
+    const foundModes = [];
+    const modeCounts = [];
+    const rawAssign = new Array(points.length).fill(-1);
+    const mergeRadius = Math.max(24, h * 0.48);
+
+    for (let i = 0; i < points.length; i++) {
+      let cur = { x: points[i].x, y: points[i].y };
+      for (let it = 0; it < 35; it++) {
+        const ms = computeMeanShift(cur, h);
+        cur = { x: ms.nx, y: ms.ny };
+        if (ms.dist < 0.8) break;
+      }
+      let assigned = -1;
+      for (let m = 0; m < foundModes.length; m++) {
+        if (Math.hypot(cur.x - foundModes[m].x, cur.y - foundModes[m].y) < mergeRadius) {
+          assigned = m;
+          break;
+        }
+      }
+      if (assigned === -1) {
+        assigned = foundModes.length;
+        foundModes.push({ x: cur.x, y: cur.y });
+        modeCounts.push(0);
+      }
+      modeCounts[assigned]++;
+      rawAssign[i] = assigned;
+    }
+
+    // Separate main clusters (>= 4 points) from isolated outlier micro-modes (Slide 35 & 40)
+    const remap = new Map();
+    modes = [];
+    let outlierCount = 0;
+    for (let m = 0; m < foundModes.length; m++) {
+      if (modeCounts[m] >= 4) {
+        remap.set(m, modes.length);
+        modes.push(foundModes[m]);
+      } else {
+        outlierCount += modeCounts[m];
+      }
+    }
+    pointCluster = rawAssign.map(a => (remap.has(a) ? remap.get(a) : -1));
+    draw();
+    readout.innerHTML =
+      `全量吸引域聚类完成（带宽 h = ${h} px）：自动发现 <strong>${modes.length} 个主密度模态 / 簇</strong>（无需事先指定 K！），并自动隔离了 ${outlierCount} 个灰色离群噪点（体现 Slide 40 的抗离群点鲁棒性）。`;
+  }
+
+  canvas.addEventListener('click', (e) => {
+    if (timer) { clearInterval(timer); timer = null; }
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (W / rect.width);
+    const y = (e.clientY - rect.top) * (H / rect.height);
+    windowPos = { x, y };
+    trail = [{ x, y }];
+    draw();
+  });
+
+  stepBtn.addEventListener('click', stepOnce);
+  autoBtn.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; return; }
+    timer = setInterval(() => {
+      if (!stepOnce()) { clearInterval(timer); timer = null; }
+    }, 220);
+  });
+  clusterBtn.addEventListener('click', clusterAll);
+  resetBtn.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; }
+    buildPoints();
+    windowPos = { x: 118, y: 248 };
+    trail = [{ x: 118, y: 248 }];
+    draw();
+  });
+  hSlider.addEventListener('input', () => {
+    modes = [];
+    pointCluster = new Array(points.length).fill(-1);
+    draw();
+  });
+
+  buildPoints();
+  draw();
+})();
+
+// =========================================================================
+// LAB 3: Grades EM Step-by-Step Iterator & Log-Likelihood Plot (Slide 44–46)
+// =========================================================================
+(function initGradesEMLab() {
+  const canvas = document.getElementById('canvas-em-grades');
+  if (!canvas) return;
+  const W = 740, H = 270;
+  const ctx = setupHiDPICanvas(canvas, W, H);
+
+  const mu0Slider = document.getElementById('em-mu0');
+  const mu0Val = document.getElementById('em-mu0-val');
+  const stepBtn = document.getElementById('em-step');
+  const runBtn = document.getElementById('em-run');
+  const resetBtn = document.getElementById('em-reset');
+  const readout = document.getElementById('em-readout');
+
+  const hCnt = 20, cCnt = 9, dCnt = 10;
+  let history = [];
+
+  function obsLL(mu) {
+    return hCnt * Math.log(0.5 + mu) + cCnt * Math.log(2 * mu) + dCnt * Math.log(0.5 - 3 * mu);
+  }
+
+  function reset() {
+    const mu0 = parseFloat(mu0Slider.value);
+    mu0Val.textContent = mu0.toFixed(3);
+    const b0 = (mu0 / (0.5 + mu0)) * hCnt;
+    history = [{ t: 0, mu: mu0, a: hCnt - b0, b: b0, ll: obsLL(mu0) }];
+    draw();
+  }
+
+  function stepOnce() {
+    const last = history[history.length - 1];
+    const b = (last.mu / (0.5 + last.mu)) * hCnt;
+    const muNext = (b + cCnt) / (6 * (b + cCnt + dCnt));
+    const bNext = (muNext / (0.5 + muNext)) * hCnt;
+    history.push({ t: last.t + 1, mu: muNext, a: hCnt - bNext, b: bNext, ll: obsLL(muNext) });
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Left panel: Observed Log-Likelihood curve vs mu
+    const lx0 = 56, lx1 = 445, ly0 = 26, ly1 = 228;
+    const muMin = 0.005, muMax = 0.162;
+    const llMin = -54, llMax = -39.5;
+    const toX = m => lx0 + ((m - muMin) / (muMax - muMin)) * (lx1 - lx0);
+    const toY = v => ly1 - ((Math.max(llMin, Math.min(llMax, v)) - llMin) / (llMax - llMin)) * (ly1 - ly0);
+
+    ctx.fillStyle = '#1e3a8a';
+    ctx.font = 'bold 12.5px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('观测对数似然 log P(h,c,d | μ) 与 EM 爬升轨迹', (lx0 + lx1) / 2, 16);
+
+    // Axes
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    for (let lv = -52; lv <= -40; lv += 4) {
+      const py = toY(lv);
+      ctx.beginPath(); ctx.moveTo(lx0, py); ctx.lineTo(lx1, py); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'right';
+      ctx.fillText(lv.toString(), lx0 - 6, py + 3.5);
+    }
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(lx0, ly1); ctx.lineTo(lx1, ly1); ctx.stroke();
+    for (const mv of [0.02, 0.06, 0.091, 0.12, 0.15]) {
+      const px = toX(mv);
+      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(mv.toFixed(mv === 0.091 ? 3 : 2), px, ly1 + 16);
+    }
+    ctx.fillStyle = '#334155'; ctx.font = '11.5px sans-serif';
+    ctx.fillText('参数 μ ∈ (0, 1/6)', (lx0 + lx1) / 2, ly1 + 33);
+
+    // Exact curve
+    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let k = 0; k <= 180; k++) {
+      const m = muMin + (muMax - muMin) * (k / 180);
+      const y = obsLL(m);
+      if (k === 0) ctx.moveTo(toX(m), toY(y));
+      else ctx.lineTo(toX(m), toY(y));
+    }
+    ctx.stroke();
+
+    // True peak vertical dashed
+    const muStar = 0.091202;
+    ctx.strokeStyle = '#059669'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(toX(muStar), ly1); ctx.lineTo(toX(muStar), toY(obsLL(muStar))); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // History path
+    if (history.length > 1) {
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      history.forEach((h, i) => i === 0 ? ctx.moveTo(toX(h.mu), toY(h.ll)) : ctx.lineTo(toX(h.mu), toY(h.ll)));
+      ctx.stroke();
+    }
+    history.forEach((h, i) => {
+      const isLast = i === history.length - 1;
+      ctx.fillStyle = isLast ? '#dc2626' : '#f97316';
+      ctx.beginPath();
+      ctx.arc(toX(h.mu), toY(h.ll), isLast ? 5.5 : 3.8, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Right panel: Expected grade counts bar chart
+    const rx0 = 490, rx1 = 720, ry0 = 36, ry1 = 228;
+    ctx.fillStyle = '#6d28d9';
+    ctx.font = 'bold 12.5px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('E 步软拆分（h = a(t) + b(t) = 20）', (rx0 + rx1) / 2, 16);
+
+    const cur = history[history.length - 1];
+    const bars = [
+      { label: 'A (期望)', val: cur.a, color: '#3b82f6' },
+      { label: 'B (期望)', val: cur.b, color: '#8b5cf6' },
+      { label: 'C (观测)', val: cCnt, color: '#10b981' },
+      { label: 'D (观测)', val: dCnt, color: '#f59e0b' }
+    ];
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(rx0, ry1); ctx.lineTo(rx1, ry1); ctx.stroke();
+    const bw = 38, gap = 18;
+    bars.forEach((b, idx) => {
+      const bx = rx0 + 12 + idx * (bw + gap);
+      const bh = (b.val / 21) * (ry1 - ry0);
+      ctx.fillStyle = b.color;
+      ctx.fillRect(bx, ry1 - bh, bw, bh);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(b.val.toFixed(2), bx + bw / 2, ry1 - bh - 6);
+      ctx.fillStyle = '#475569'; ctx.font = '10.5px sans-serif';
+      ctx.fillText(b.label, bx + bw / 2, ry1 + 16);
+    });
+
+    const prev = history.length > 1 ? history[history.length - 2] : null;
+    const diff = prev ? Math.abs(cur.mu - prev.mu) : null;
+    readout.innerHTML =
+      `迭代轮次 t = ${cur.t} ｜ 当前 μ(t) = <strong>${cur.mu.toFixed(6)}</strong> ｜ E 步期望 a(t) = ${cur.a.toFixed(3)}, b(t) = ${cur.b.toFixed(3)} ｜ 观测对数似然 = ${cur.ll.toFixed(5)}<br>` +
+      (diff !== null && diff < 1e-5
+        ? `已收敛至精确极大似然不动点 μ* = 0.091202！（相比初值，似然提升 +${(cur.ll - history[0].ll).toFixed(4)}）`
+        : `提示：连续点击“单步 E → M”或“自动收敛”，看任意合法初值如何单调攀登到唯一峰值 μ* ≈ 0.091202。`);
+  }
+
+  mu0Slider.addEventListener('input', reset);
+  stepBtn.addEventListener('click', stepOnce);
+  runBtn.addEventListener('click', () => {
+    for (let k = 0; k < 10; k++) {
+      const last = history[history.length - 1];
+      const b = (last.mu / (0.5 + last.mu)) * hCnt;
+      const mn = (b + cCnt) / (6 * (b + cCnt + dCnt));
+      if (Math.abs(mn - last.mu) < 1e-6) break;
+      stepOnce();
+    }
+  });
+  resetBtn.addEventListener('click', reset);
+  reset();
+})();
+
+// =========================================================================
+// LAB 4A: 2D Gaussian Covariance Geometry (General / Aligned / Spherical)
+// =========================================================================
+(function initCovLab() {
+  const canvas = document.getElementById('canvas-cov');
+  if (!canvas) return;
+  const W = 740, H = 290;
+  const ctx = setupHiDPICanvas(canvas, W, H);
+
+  const btnGen = document.getElementById('cov-mode-general');
+  const btnAli = document.getElementById('cov-mode-aligned');
+  const btnSph = document.getElementById('cov-mode-spherical');
+  const sxSl = document.getElementById('cov-sx');
+  const sySl = document.getElementById('cov-sy');
+  const rhoSl = document.getElementById('cov-rho');
+  const sxVal = document.getElementById('cov-sx-val');
+  const syVal = document.getElementById('cov-sy-val');
+  const rhoVal = document.getElementById('cov-rho-val');
+  const readout = document.getElementById('cov-readout');
+
+  let mode = 'general';
+  // Fixed base standard normal pairs
+  const rng = makeSeededRNG(9901);
+  const baseZ = [];
+  for (let i = 0; i < 160; i++) baseZ.push([randNormal(rng), randNormal(rng)]);
+
+  function setMode(m) {
+    mode = m;
+    [btnGen, btnAli, btnSph].forEach(b => b.classList.remove('active'));
+    if (m === 'general') { btnGen.classList.add('active'); sySl.disabled = false; rhoSl.disabled = false; }
+    if (m === 'aligned') { btnAli.classList.add('active'); sySl.disabled = false; rhoSl.value = 0; rhoSl.disabled = true; }
+    if (m === 'spherical') { btnSph.classList.add('active'); sySl.value = sxSl.value; sySl.disabled = true; rhoSl.value = 0; rhoSl.disabled = true; }
+    draw();
+  }
+
+  function draw() {
+    const sx = parseFloat(sxSl.value);
+    if (mode === 'spherical') sySl.value = sx;
+    const sy = parseFloat(sySl.value);
+    const rho = mode === 'general' ? parseFloat(rhoSl.value) : 0;
+
+    sxVal.textContent = sx.toFixed(1);
+    syVal.textContent = sy.toFixed(1);
+    rhoVal.textContent = rho.toFixed(2);
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Left scatter + ellipse panel
+    const cx = 235, cy = 148, scale = 28;
+    // Grid & axes
+    ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+    for (let g = -6; g <= 6; g++) {
+      ctx.beginPath(); ctx.moveTo(cx + g * scale, 16); ctx.lineTo(cx + g * scale, H - 16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(28, cy + g * scale); ctx.lineTo(445, cy + g * scale); ctx.stroke();
+    }
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(28, cy); ctx.lineTo(445, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, 16); ctx.lineTo(cx, H - 16); ctx.stroke();
+
+    // Transformed scatter via Cholesky: x = sx*z1, y = sy*(rho*z1 + sqrt(1-rho^2)*z2)
+    const sRho = Math.sqrt(Math.max(1e-6, 1 - rho * rho));
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.55)';
+    for (const [z1, z2] of baseZ) {
+      const px = cx + sx * z1 * scale;
+      const py = cy - sy * (rho * z1 + sRho * z2) * scale;
+      if (px > 30 && px < 442 && py > 18 && py < H - 18) {
+        ctx.beginPath(); ctx.arc(px, py, 2.7, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Eigen decomposition of 2x2 Sigma
+    const a = sx * sx, d = sy * sy, b = rho * sx * sy;
+    const tr = a + d, det = a * d - b * b;
+    const disc = Math.sqrt(Math.max(0, (a - d) * (a - d) + 4 * b * b));
+    const l1 = 0.5 * (tr + disc);
+    const l2 = 0.5 * (tr - disc);
+    const angle = Math.abs(b) < 1e-6 ? (a >= d ? 0 : Math.PI / 2) : Math.atan2(l1 - a, b);
+
+    // 1-sigma, 2-sigma, 3-sigma contours (y inverted on canvas => -angle)
+    const radii = [1, 2, 3];
+    const strokes = ['#1e3a8a', '#2563eb', '#93c5fd'];
+    radii.forEach((r, idx) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-angle);
+      ctx.strokeStyle = strokes[idx];
+      ctx.lineWidth = idx === 0 ? 2.4 : 1.7;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * Math.sqrt(l1) * scale, r * Math.sqrt(l2) * scale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Right info card drawn neatly on canvas
+    const px0 = 472, py0 = 28;
+    ctx.fillStyle = '#f8fafc';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(px0, py0, 248, 232, 10);
+    } else {
+      ctx.rect(px0, py0, 248, 232);
+    }
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'left';
+    const titleMap = {
+      general: 'General 满协方差 · O(m²)',
+      aligned: 'Aligned 对角协方差 · O(m)',
+      spherical: 'Spherical 球面协方差 · O(1)'
+    };
+    ctx.fillText(titleMap[mode], px0 + 16, py0 + 28);
+
+    ctx.fillStyle = '#334155'; ctx.font = '12.5px monospace';
+    ctx.fillText('Σ = [ ' + a.toFixed(2).padStart(5) + '   ' + b.toFixed(2).padStart(5) + ' ]', px0 + 16, py0 + 66);
+    ctx.fillText('    [ ' + b.toFixed(2).padStart(5) + '   ' + d.toFixed(2).padStart(5) + ' ]', px0 + 16, py0 + 88);
+
+    ctx.fillStyle = '#475569'; ctx.font = '12px sans-serif';
+    ctx.fillText('行列式 |Σ| = ' + det.toFixed(3), px0 + 16, py0 + 124);
+    ctx.fillText('主轴特征值 λ₁ = ' + l1.toFixed(2) + ', λ₂ = ' + l2.toFixed(2), px0 + 16, py0 + 148);
+    ctx.fillText('主轴倾角 θ = ' + (angle * 180 / Math.PI).toFixed(1) + '°', px0 + 16, py0 + 172);
+
+    ctx.fillStyle = mode === 'general' ? '#6d28d9' : (mode === 'aligned' ? '#047857' : '#c2410c');
+    ctx.font = 'bold 12px sans-serif';
+    const noteMap = {
+      general: '允许任意倾斜椭圆，捕捉维度相关',
+      aligned: '强令 ρ=0：维度条件独立，轴对齐',
+      spherical: '强令 ρ=0 且 σ_x=σ_y：正圆等高线'
+    };
+    ctx.fillText(noteMap[mode], px0 + 16, py0 + 206);
+
+    const paramDesc = mode === 'general' ? 'm(m+1)/2（m=2 时为 3 个）' : (mode === 'aligned' ? 'm（m=2 时为 2 个）' : '1（仅 1 个标量 σ²）');
+    readout.innerHTML =
+      `当前模式：<strong>${titleMap[mode]}</strong> ｜ 协方差独立参数数：${paramDesc} ｜ 等高线：1σ / 2σ / 3σ 椭圆`;
+  }
+
+  btnGen.addEventListener('click', () => setMode('general'));
+  btnAli.addEventListener('click', () => setMode('aligned'));
+  btnSph.addEventListener('click', () => setMode('spherical'));
+  sxSl.addEventListener('input', draw);
+  sySl.addEventListener('input', draw);
+  rhoSl.addEventListener('input', draw);
+  draw();
+})();
+
+// =========================================================================
+// LAB 4B: 1D GMM-EM Soft Clustering Step-by-Step Lab (Slide 76–80)
+// =========================================================================
+(function initGMM1DLab() {
+  const canvas = document.getElementById('canvas-gmm');
+  if (!canvas) return;
+  const W = 740, H = 320;
+  const ctx = setupHiDPICanvas(canvas, W, H);
+
+  const eBtn = document.getElementById('gmm-e-btn');
+  const mBtn = document.getElementById('gmm-m-btn');
+  const emBtn = document.getElementById('gmm-em-btn');
+  const autoBtn = document.getElementById('gmm-auto-btn');
+  const resetBtn = document.getElementById('gmm-reset-btn');
+  const readout = document.getElementById('gmm-readout');
+
+  // Fixed 1D bimodal data echoing Duda & Hart
+  const dataRNG = makeSeededRNG(2507);
+  const data = [];
+  for (let i = 0; i < 16; i++) data.push(-2.05 + 0.85 * randNormal(dataRNG));
+  for (let i = 0; i < 28; i++) data.push(1.75 + 0.95 * randNormal(dataRNG));
+  data.sort((a, b) => a - b);
+
+  let initSeed = 11;
+  let state = null;
+  let timer = null;
+
+  function logLikelihood(pi, mu, sig) {
+    let ll = 0;
+    for (const x of data) {
+      const p = pi[0] * gaussPDF(x, mu[0], sig[0]) + pi[1] * gaussPDF(x, mu[1], sig[1]);
+      ll += Math.log(Math.max(1e-12, p));
+    }
+    return ll;
+  }
+
+  function resetGMM() {
+    if (timer) { clearInterval(timer); timer = null; }
+    const rng = makeSeededRNG(initSeed++ * 97);
+    const m1 = -0.8 + (rng() - 0.5) * 2.2;
+    const m2 = 0.6 + (rng() - 0.5) * 2.2;
+    state = {
+      pi: [0.5, 0.5],
+      mu: [Math.min(m1, m2) - 0.25, Math.max(m1, m2) + 0.25],
+      sig: [1.55, 1.55],
+      gamma: data.map(() => 0.5),
+      iter: 0,
+      lastStep: '随机初始化（尚未算响应度 γ_nk）',
+      llHist: []
+    };
+    state.llHist.push(logLikelihood(state.pi, state.mu, state.sig));
+    draw();
+  }
+
+  function doEStep() {
+    for (let i = 0; i < data.length; i++) {
+      const p1 = state.pi[0] * gaussPDF(data[i], state.mu[0], state.sig[0]);
+      const p2 = state.pi[1] * gaussPDF(data[i], state.mu[1], state.sig[1]);
+      state.gamma[i] = p1 / Math.max(1e-12, p1 + p2);
+    }
+    state.lastStep = '刚完成 E 步：已按后验响应度 γ_nk 为每个样本点更新软归属颜色！';
+    draw();
+  }
+
+  function doMStep() {
+    let N1 = 0, N2 = 0, s1 = 0, s2 = 0;
+    for (let i = 0; i < data.length; i++) {
+      const g1 = state.gamma[i], g2 = 1 - g1;
+      N1 += g1; N2 += g2;
+      s1 += g1 * data[i]; s2 += g2 * data[i];
+    }
+    N1 = Math.max(1e-4, N1); N2 = Math.max(1e-4, N2);
+    const mu1 = s1 / N1, mu2 = s2 / N2;
+    let v1 = 0, v2 = 0;
+    for (let i = 0; i < data.length; i++) {
+      const g1 = state.gamma[i], g2 = 1 - g1;
+      v1 += g1 * (data[i] - mu1) * (data[i] - mu1);
+      v2 += g2 * (data[i] - mu2) * (data[i] - mu2);
+    }
+    state.pi = [N1 / data.length, N2 / data.length];
+    state.mu = [mu1, mu2];
+    state.sig = [Math.max(0.22, Math.sqrt(v1 / N1)), Math.max(0.22, Math.sqrt(v2 / N2))];
+    state.iter++;
+    const ll = logLikelihood(state.pi, state.mu, state.sig);
+    state.llHist.push(ll);
+    state.lastStep = `刚完成第 ${state.iter} 轮 M 步：已用加权样本均值/方差更新两条高斯曲线！`;
+    draw();
+    return ll;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // Top plot: densities + soft colored dots
+    const padL = 48, padR = 24, topY0 = 18, topY1 = 194;
+    const xMin = -5.2, xMax = 5.4, yMax = 0.42;
+    const toX = x => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
+    const toY = y => topY1 - (Math.min(y, yMax) / yMax) * (topY1 - topY0);
+
+    // Axis
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, topY1); ctx.lineTo(W - padR, topY1); ctx.stroke();
+    for (let xv = -4; xv <= 4; xv += 2) {
+      const px = toX(xv);
+      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(xv.toString(), px, topY1 + 15);
+    }
+
+    // Component 1 filled curve (Blue)
+    ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
+    ctx.beginPath(); ctx.moveTo(toX(xMin), topY1);
+    for (let k = 0; k <= 200; k++) {
+      const x = xMin + (xMax - xMin) * (k / 200);
+      ctx.lineTo(toX(x), toY(state.pi[0] * gaussPDF(x, state.mu[0], state.sig[0])));
+    }
+    ctx.lineTo(toX(xMax), topY1); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Component 2 filled curve (Orange)
+    ctx.fillStyle = 'rgba(234, 88, 12, 0.14)';
+    ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(toX(xMin), topY1);
+    for (let k = 0; k <= 200; k++) {
+      const x = xMin + (xMax - xMin) * (k / 200);
+      ctx.lineTo(toX(x), toY(state.pi[1] * gaussPDF(x, state.mu[1], state.sig[1])));
+    }
+    ctx.lineTo(toX(xMax), topY1); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Sum mixture curve (Navy)
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let k = 0; k <= 200; k++) {
+      const x = xMin + (xMax - xMin) * (k / 200);
+      const y = state.pi[0] * gaussPDF(x, state.mu[0], state.sig[0]) + state.pi[1] * gaussPDF(x, state.mu[1], state.sig[1]);
+      if (k === 0) ctx.moveTo(toX(x), toY(y)); else ctx.lineTo(toX(x), toY(y));
+    }
+    ctx.stroke();
+
+    // Data points shaded smoothly by responsibility gamma_n1 (Blue <-> Orange)
+    for (let i = 0; i < data.length; i++) {
+      const g = state.gamma[i];
+      const r = Math.round(37 * g + 234 * (1 - g));
+      const gr = Math.round(99 * g + 88 * (1 - g));
+      const b = Math.round(235 * g + 12 * (1 - g));
+      ctx.fillStyle = `rgb(${r},${gr},${b})`;
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(toX(data[i]), topY1 - 6, 4.8, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Bottom plot: Log-Likelihood sparkline
+    const by0 = 232, by1 = 298;
+    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.fillRect(padL, by0, W - padL - padR, by1 - by0);
+    ctx.strokeRect(padL, by0, W - padL - padR, by1 - by0);
+    ctx.fillStyle = '#334155'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('对数边际似然 Σ log p(x^(n)) 单调上升曲线', padL + 8, by0 - 6);
+
+    const hist = state.llHist;
+    const minL = Math.min(...hist) - 1.5;
+    const maxL = Math.max(...hist) + 1.5;
+    if (hist.length > 0) {
+      ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      hist.forEach((v, i) => {
+        const px = padL + 16 + (i / Math.max(12, hist.length - 1)) * (W - padL - padR - 32);
+        const py = by1 - 8 - ((v - minL) / Math.max(1e-4, maxL - minL)) * (by1 - by0 - 16);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      hist.forEach((v, i) => {
+        const px = padL + 16 + (i / Math.max(12, hist.length - 1)) * (W - padL - padR - 32);
+        const py = by1 - 8 - ((v - minL) / Math.max(1e-4, maxL - minL)) * (by1 - by0 - 16);
+        ctx.fillStyle = '#059669';
+        ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    const curLL = hist[hist.length - 1];
+    readout.innerHTML =
+      `轮次 t = ${state.iter} ｜ 分量1(蓝): π₁=${state.pi[0].toFixed(3)}, μ₁=${state.mu[0].toFixed(2)}, σ₁=${state.sig[0].toFixed(2)} ｜ ` +
+      `分量2(橙): π₂=${state.pi[1].toFixed(3)}, μ₂=${state.mu[1].toFixed(2)}, σ₂=${state.sig[1].toFixed(2)} ｜ LL = ${curLL.toFixed(2)}<br>` +
+      `当前状态：<strong>${state.lastStep}</strong>`;
+  }
+
+  eBtn.addEventListener('click', doEStep);
+  mBtn.addEventListener('click', doMStep);
+  emBtn.addEventListener('click', () => { doEStep(); doMStep(); });
+  autoBtn.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; return; }
+    timer = setInterval(() => {
+      const prevLL = state.llHist[state.llHist.length - 1];
+      doEStep();
+      const newLL = doMStep();
+      if (state.iter >= 22 || Math.abs(newLL - prevLL) < 1e-4) {
+        clearInterval(timer); timer = null;
+      }
+    }, 240);
+  });
+  resetBtn.addEventListener('click', resetGMM);
+  resetGMM();
+})();
+
+// =========================================================================
+// LAB 5: 2D Kohonen SOM Elastic Lattice Self-Organization (Slide 97–103)
+// =========================================================================
+(function initSOMLab() {
+  const canvas = document.getElementById('canvas-som');
+  if (!canvas) return;
+  const W = 740, H = 330;
+  const ctx = setupHiDPICanvas(canvas, W, H);
+
+  const btnSq = document.getElementById('som-dist-square');
+  const btnRing = document.getElementById('som-dist-ring');
+  const btnTwo = document.getElementById('som-dist-two');
+  const stepBtn = document.getElementById('som-step');
+  const step50Btn = document.getElementById('som-step50');
+  const autoBtn = document.getElementById('som-auto');
+  const resetBtn = document.getElementById('som-reset');
+  const readout = document.getElementById('som-readout');
+
+  const G = 5; // 5x5 Kohonen grid
+  let distType = 'square';
+  let weights = [];
+  let bgSamples = [];
+  let t = 0;
+  let lastSample = null;
+  let lastBMU = null;
+  let rng = makeSeededRNG(5501);
+  let timer = null;
+
+  const eta0 = 0.55, tauEta = 320;
+  const sig0 = 2.4, tauSig = 200;
+
+  function sampleFromDist(r) {
+    if (distType === 'square') {
+      return { x: 0.14 + 0.72 * r(), y: 0.14 + 0.72 * r() };
+    }
+    if (distType === 'ring') {
+      const ang = r() * Math.PI * 2;
+      const rad = 0.26 + 0.14 * r();
+      return { x: 0.5 + rad * Math.cos(ang), y: 0.5 + rad * Math.sin(ang) };
+    }
+    // two clusters
+    if (r() < 0.5) {
+      return { x: Math.max(0.08, Math.min(0.92, 0.28 + 0.08 * randNormal(r))), y: Math.max(0.08, Math.min(0.92, 0.30 + 0.08 * randNormal(r))) };
+    }
+    return { x: Math.max(0.08, Math.min(0.92, 0.72 + 0.08 * randNormal(r))), y: Math.max(0.08, Math.min(0.92, 0.70 + 0.08 * randNormal(r))) };
+  }
+
+  function resetSOM() {
+    if (timer) { clearInterval(timer); timer = null; }
+    rng = makeSeededRNG(5501 + Math.floor(Math.random() * 100));
+    t = 0;
+    lastSample = null;
+    lastBMU = null;
+    weights = [];
+    for (let r = 0; r < G; r++) {
+      const row = [];
+      for (let c = 0; c < G; c++) {
+        // Tangled random initialization near center
+        row.push({ x: 0.42 + 0.16 * rng(), y: 0.42 + 0.16 * rng() });
+      }
+      weights.push(row);
+    }
+    const bgRng = makeSeededRNG(8812);
+    bgSamples = [];
+    for (let i = 0; i < 180; i++) bgSamples.push(sampleFromDist(bgRng));
+    draw();
+  }
+
+  function somStep(nSteps) {
+    for (let k = 0; k < nSteps; k++) {
+      const x = sampleFromDist(rng);
+      // Competition: find BMU
+      let bestR = 0, bestC = 0, bestD = Infinity;
+      for (let r = 0; r < G; r++) {
+        for (let c = 0; c < G; c++) {
+          const dx = x.x - weights[r][c].x;
+          const dy = x.y - weights[r][c].y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < bestD) { bestD = d2; bestR = r; bestC = c; }
+        }
+      }
+      const eta = Math.max(0.02, eta0 * Math.exp(-t / tauEta));
+      const sig = Math.max(0.32, sig0 * Math.exp(-t / tauSig));
+      const twoSig2 = 2 * sig * sig;
+      // Cooperation & Adaptation
+      for (let r = 0; r < G; r++) {
+        for (let c = 0; c < G; c++) {
+          const S2 = (r - bestR) * (r - bestR) + (c - bestC) * (c - bestC);
+          const T = Math.exp(-S2 / twoSig2);
+          weights[r][c].x += eta * T * (x.x - weights[r][c].x);
+          weights[r][c].y += eta * T * (x.y - weights[r][c].y);
+        }
+      }
+      lastSample = x;
+      lastBMU = { r: bestR, c: bestC };
+      t++;
+    }
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const padX = 165, boxW = 410, padY = 18, boxH = 294;
+    const toX = u => padX + u * boxW;
+    const toY = v => padY + (1 - v) * boxH;
+
+    // Stage frame
+    ctx.fillStyle = '#fafbfd';
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.4;
+    ctx.fillRect(padX, padY, boxW, boxH);
+    ctx.strokeRect(padX, padY, boxW, boxH);
+
+    // Background target distribution cloud
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+    for (const p of bgSamples) {
+      ctx.beginPath(); ctx.arc(toX(p.x), toY(p.y), 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Draw Kohonen lattice edges
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 2;
+    for (let r = 0; r < G; r++) {
+      for (let c = 0; c < G; c++) {
+        const p = weights[r][c];
+        if (c + 1 < G) {
+          const q = weights[r][c + 1];
+          ctx.beginPath(); ctx.moveTo(toX(p.x), toY(p.y)); ctx.lineTo(toX(q.x), toY(q.y)); ctx.stroke();
+        }
+        if (r + 1 < G) {
+          const q = weights[r + 1][c];
+          ctx.beginPath(); ctx.moveTo(toX(p.x), toY(p.y)); ctx.lineTo(toX(q.x), toY(q.y)); ctx.stroke();
+        }
+      }
+    }
+
+    // Draw neuron nodes
+    for (let r = 0; r < G; r++) {
+      for (let c = 0; c < G; c++) {
+        const p = weights[r][c];
+        const isBMU = lastBMU && lastBMU.r === r && lastBMU.c === c;
+        ctx.fillStyle = isBMU ? '#dc2626' : '#1e3a8a';
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(toX(p.x), toY(p.y), isBMU ? 7 : 4.8, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      }
+    }
+
+    // Active input sample x
+    if (lastSample) {
+      ctx.fillStyle = '#059669';
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(toX(lastSample.x), toY(lastSample.y), 6, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Legend on left margin
+    ctx.fillStyle = '#334155'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('图例说明', 18, 42);
+    ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(24, 66, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#475569'; ctx.font = '11.5px sans-serif'; ctx.fillText('目标输入分布', 36, 70);
+    ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.arc(24, 92, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#475569'; ctx.fillText('5×5 SOM 神经元', 36, 96);
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(24, 118, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#475569'; ctx.fillText('胜出者 BMU I(x)', 36, 122);
+    ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.arc(24, 144, 5.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#475569'; ctx.fillText('当前采样输入 x', 36, 148);
+
+    const eta = Math.max(0.02, eta0 * Math.exp(-t / tauEta));
+    const sig = Math.max(0.32, sig0 * Math.exp(-t / tauSig));
+    const phase = t < 260 ? 'Ordering 排序展开期（大邻域快速展平拓扑）' : 'Convergence 收敛精调期（小邻域细化量化）';
+    const bmuTxt = lastBMU ? `(${lastBMU.r}, ${lastBMU.c})` : '—';
+    readout.innerHTML =
+      `迭代步数 t = ${t} ｜ η(t) = ${eta.toFixed(3)} ｜ 邻域半径 σ(t) = ${sig.toFixed(2)} ｜ 最近 BMU = ${bmuTxt}<br>` +
+      `当前阶段：<strong>${phase}</strong>`;
+  }
+
+  function setDist(d, btn) {
+    distType = d;
+    [btnSq, btnRing, btnTwo].forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    resetSOM();
+  }
+
+  btnSq.addEventListener('click', () => setDist('square', btnSq));
+  btnRing.addEventListener('click', () => setDist('ring', btnRing));
+  btnTwo.addEventListener('click', () => setDist('twocluster', btnTwo));
+  stepBtn.addEventListener('click', () => somStep(1));
+  step50Btn.addEventListener('click', () => somStep(50));
+  autoBtn.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; autoBtn.textContent = '自动演化'; return; }
+    autoBtn.textContent = '暂停演化';
+    timer = setInterval(() => {
+      somStep(6);
+      if (t >= 750) { clearInterval(timer); timer = null; autoBtn.textContent = '自动演化'; }
+    }, 60);
+  });
+  resetBtn.addEventListener('click', () => { autoBtn.textContent = '自动演化'; resetSOM(); });
+  resetSOM();
+})();
+
+  </script>
+</body>
+</html>
