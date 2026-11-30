@@ -854,7 +854,13 @@ code {
 }
 
   
+  
+  
 /* PPT_SLIDE_VIEWER_CSS_START */
+:root {
+  --ppt-panel-w: 45vw;
+}
+
 .slide-badge {
   cursor: pointer;
   transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
@@ -865,7 +871,7 @@ code {
   font-size: 11px;
   opacity: 0.85;
 }
-.slide-badge:hover {
+.slide-badge:hover, .slide-badge.ppt-active-badge {
   background: #2563eb;
   color: #ffffff;
   border-color: #1d4ed8;
@@ -912,38 +918,150 @@ code {
   background: #dbeafe;
 }
 
+/* Floating TOC toggle shown on desktop when left sidebar auto-hides in docked split mode */
+#ppt-float-toc-btn {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 960;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: #1e3a8a;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  transition: background 0.15s, transform 0.15s;
+}
+#ppt-float-toc-btn:hover {
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+
+/* Body split-pane adjustments when docked on the right */
+body.ppt-docked #main {
+  margin-right: var(--ppt-panel-w);
+  padding-left: 28px;
+  padding-right: 28px;
+  transition: margin-left 0.22s ease, margin-right 0.12s ease;
+}
+body.ppt-docked #back-top {
+  right: calc(var(--ppt-panel-w) + 20px);
+}
+@media (min-width: 1025px) {
+  body.ppt-docked:not(.ppt-show-toc) #sidebar {
+    transform: translateX(-100%);
+  }
+  body.ppt-docked:not(.ppt-show-toc) #main {
+    margin-left: 0;
+    padding-left: 96px;
+    padding-right: 24px;
+  }
+  body.ppt-docked #ppt-float-toc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  body.ppt-docked.ppt-show-toc #sidebar {
+    transform: translateX(0);
+    box-shadow: 8px 0 28px rgba(15, 23, 42, 0.16);
+    z-index: 955;
+  }
+  body.ppt-docked.ppt-show-toc #ppt-float-toc-btn {
+    left: calc(var(--sidebar-w) + 12px);
+  }
+}
+
+/* Side-docked panel (default) + optional center overlay mode */
 #ppt-modal {
   position: fixed;
-  inset: 0;
-  z-index: 3000;
-  background: rgba(2, 6, 23, 0.84);
-  backdrop-filter: blur(6px);
+  top: 4px;
+  right: 0;
+  bottom: 0;
+  width: var(--ppt-panel-w);
+  min-width: 340px;
+  max-width: 82vw;
+  z-index: 950;
   display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-left: 1px solid #334155;
+  box-shadow: -10px 0 36px rgba(15, 23, 42, 0.28);
 }
 #ppt-modal.open {
   display: flex;
 }
+#ppt-modal.center-mode {
+  inset: 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  border-left: none;
+  z-index: 3000;
+  background: rgba(2, 6, 23, 0.84);
+  backdrop-filter: blur(6px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Drag handle on the left edge of the side drawer */
+#ppt-resizer {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  cursor: ew-resize;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#ppt-resizer::after {
+  content: "";
+  width: 3px;
+  height: 44px;
+  border-radius: 999px;
+  background: #475569;
+  transition: background 0.15s, height 0.15s;
+}
+#ppt-resizer:hover::after,
+#ppt-resizer.dragging::after {
+  background: #38bdf8;
+  height: 76px;
+}
+#ppt-modal.center-mode #ppt-resizer {
+  display: none;
+}
+
 #ppt-dialog {
-  width: min(1120px, 96vw);
-  height: min(92vh, 860px);
+  width: 100%;
+  height: 100%;
   background: #0f172a;
   color: #f8fafc;
-  border: 1px solid #334155;
-  border-radius: 16px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
+#ppt-modal.center-mode #ppt-dialog {
+  width: min(1140px, 96vw);
+  height: min(92vh, 880px);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
 #ppt-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 10px 14px;
   background: #1e293b;
   border-bottom: 1px solid #334155;
   flex-wrap: wrap;
@@ -951,12 +1069,12 @@ code {
 .ppt-title-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 200px;
 }
 #ppt-topic-title {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #f8fafc;
   white-space: nowrap;
@@ -965,29 +1083,31 @@ code {
 }
 #ppt-counter {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   background: #1d4ed8;
   color: #ffffff;
-  padding: 3px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .ppt-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 .ppt-ctrl-btn {
   border: 1px solid #475569;
   background: #0f172a;
   color: #e2e8f0;
-  border-radius: 8px;
-  padding: 5px 11px;
-  font-size: 12.5px;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.14s, border-color 0.14s;
 }
 .ppt-ctrl-btn:hover {
@@ -1000,13 +1120,13 @@ code {
   color: #ffffff;
 }
 #ppt-close {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   border: 1px solid #475569;
   background: #0f172a;
   color: #f8fafc;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1;
   cursor: pointer;
 }
@@ -1014,6 +1134,7 @@ code {
   background: #dc2626;
   border-color: #ef4444;
 }
+
 #ppt-stage {
   position: relative;
   flex: 1;
@@ -1023,19 +1144,19 @@ code {
   align-items: center;
   justify-content: center;
   overflow: auto;
-  padding: 14px 56px;
+  padding: 12px 46px;
 }
 #ppt-stage.zoomed {
   align-items: flex-start;
   justify-content: flex-start;
-  padding: 18px;
+  padding: 14px;
 }
 #ppt-img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   border-radius: 6px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
   cursor: zoom-in;
   background: #ffffff;
   transition: opacity 0.12s ease;
@@ -1053,9 +1174,9 @@ code {
   transform: translate(-50%, -50%);
   background: rgba(15, 23, 42, 0.88);
   color: #e2e8f0;
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 12.5px;
   display: none;
   pointer-events: none;
 }
@@ -1063,13 +1184,13 @@ code {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 42px;
-  height: 58px;
-  border-radius: 10px;
+  width: 34px;
+  height: 50px;
+  border-radius: 9px;
   border: 1px solid rgba(148, 163, 184, 0.35);
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.75);
   color: #ffffff;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 700;
   cursor: pointer;
   z-index: 5;
@@ -1079,20 +1200,20 @@ code {
   transition: background 0.14s;
 }
 .ppt-nav-btn:hover:not(:disabled) {
-  background: rgba(37, 99, 235, 0.9);
+  background: rgba(37, 99, 235, 0.92);
 }
 .ppt-nav-btn:disabled {
-  opacity: 0.28;
+  opacity: 0.25;
   cursor: not-allowed;
 }
-#ppt-prev { left: 10px; }
-#ppt-next { right: 10px; }
+#ppt-prev { left: 8px; }
+#ppt-next { right: 8px; }
 
 #ppt-thumbs {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
+  gap: 7px;
+  padding: 8px 12px;
   background: #1e293b;
   border-top: 1px solid #334155;
   overflow-x: auto;
@@ -1101,8 +1222,8 @@ code {
 .ppt-thumb {
   position: relative;
   flex: 0 0 auto;
-  width: 86px;
-  height: 52px;
+  width: 78px;
+  height: 46px;
   border-radius: 6px;
   border: 2px solid #334155;
   background: #0f172a;
@@ -1142,18 +1263,40 @@ code {
 #ppt-footer-hint {
   background: #0f172a;
   color: #94a3b8;
-  font-size: 12px;
-  padding: 6px 18px;
+  font-size: 11.5px;
+  padding: 6px 14px;
   border-top: 1px solid #1e293b;
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
-@media (max-width: 768px) {
-  #ppt-dialog { width: 98vw; height: 94vh; }
-  #ppt-stage { padding: 10px 12px; }
-  .ppt-nav-btn { width: 34px; height: 46px; font-size: 20px; }
+
+/* Mobile bottom-split mode so users can still read notes above & slides below */
+@media (max-width: 1024px) {
+  #ppt-modal:not(.center-mode) {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    min-width: 0;
+    max-width: none;
+    height: 46vh;
+    border-left: none;
+    border-top: 2px solid #3b82f6;
+  }
+  #ppt-resizer { display: none; }
+  body.ppt-docked #main {
+    margin-right: 0;
+    padding-bottom: 50vh;
+  }
+  body.ppt-docked #back-top {
+    right: 16px;
+    bottom: calc(46vh + 14px);
+  }
+  #ppt-stage { padding: 8px 36px; }
+  .ppt-nav-btn { width: 28px; height: 40px; font-size: 18px; }
 }
 /* PPT_SLIDE_VIEWER_CSS_END */
   </style>
@@ -3978,8 +4121,13 @@ function randNormal(rng) {
 
   </script>
 
+
+
 <!-- PPT_SLIDE_VIEWER_V1_START -->
-<div id="ppt-modal" role="dialog" aria-modal="true" aria-labelledby="ppt-topic-title">
+<button id="ppt-float-toc-btn" type="button" title="显示或隐藏左侧课程目录">☰ 目录</button>
+
+<aside id="ppt-modal" role="region" aria-label="原版课件对照侧边栏">
+  <div id="ppt-resizer" title="左右拖拽调节 PPT 侧边栏宽度"></div>
   <div id="ppt-dialog">
     <div id="ppt-topbar">
       <div class="ppt-title-wrap">
@@ -3987,9 +4135,10 @@ function randNormal(rng) {
         <span id="ppt-topic-title">原版课件幻灯片</span>
       </div>
       <div class="ppt-actions">
-        <button id="ppt-scope-btn" class="ppt-ctrl-btn" type="button">切换到本讲全页 (1–104)</button>
-        <button id="ppt-zoom-btn" class="ppt-ctrl-btn" type="button">🔍 原图放大</button>
-        <button id="ppt-close" type="button" title="关闭 (Esc)">×</button>
+        <button id="ppt-scope-btn" class="ppt-ctrl-btn" type="button">全讲 (1–104)</button>
+        <button id="ppt-mode-btn" class="ppt-ctrl-btn" type="button" title="切换右侧分屏 / 居中大图">⤢ 大图</button>
+        <button id="ppt-zoom-btn" class="ppt-ctrl-btn" type="button" title="按 1280px 原比例细看">🔍 放大</button>
+        <button id="ppt-close" type="button" title="关闭侧边课件 (Esc)">×</button>
       </div>
     </div>
     <div id="ppt-stage">
@@ -4000,11 +4149,11 @@ function randNormal(rng) {
     </div>
     <div id="ppt-thumbs" aria-label="幻灯片缩略图"></div>
     <div id="ppt-footer-hint">
-      <span>快捷键：← / → 翻页 · Space 点击图片放大 · A 切换仅看本节/全讲 · Esc 关闭</span>
+      <span>拖拽左边缘可调宽 · ←/→ 翻页 · Z 放大 · A 全讲 · Esc 关闭</span>
       <span id="ppt-range-note"></span>
     </div>
   </div>
-</div>
+</aside>
 
 <script>
 (function initPptSlideViewer() {
@@ -4048,25 +4197,36 @@ function randNormal(rng) {
   }
 
   const modal = document.getElementById('ppt-modal');
+  const resizer = document.getElementById('ppt-resizer');
   const stage = document.getElementById('ppt-stage');
   const imgEl = document.getElementById('ppt-img');
   const statusEl = document.getElementById('ppt-status');
   const counterEl = document.getElementById('ppt-counter');
   const titleEl = document.getElementById('ppt-topic-title');
   const scopeBtn = document.getElementById('ppt-scope-btn');
+  const modeBtn = document.getElementById('ppt-mode-btn');
   const zoomBtn = document.getElementById('ppt-zoom-btn');
   const closeBtn = document.getElementById('ppt-close');
   const prevBtn = document.getElementById('ppt-prev');
   const nextBtn = document.getElementById('ppt-next');
   const thumbsEl = document.getElementById('ppt-thumbs');
   const rangeNoteEl = document.getElementById('ppt-range-note');
+  const floatTocBtn = document.getElementById('ppt-float-toc-btn');
 
   let sectionSlides = [1];
   let sectionTitle = '';
   let sectionLabel = 'Slide 1';
   let fullMode = false;
+  let centerMode = false;
   let curSlide = 1;
   let pathIdx = 0;
+  let activeBadgeEl = null;
+
+  // Restore saved split width if valid
+  try {
+    const savedW = localStorage.getItem('ppt_panel_w');
+    if (savedW) document.documentElement.style.setProperty('--ppt-panel-w', savedW);
+  } catch (e) {}
 
   function loadWithFallback(el, slideNum, onDone) {
     const urls = candidatePaths(slideNum);
@@ -4162,17 +4322,37 @@ function randNormal(rng) {
 
   function updateScopeUI() {
     if (fullMode) {
-      scopeBtn.textContent = '仅看本知识点 (' + sectionLabel + ')';
+      scopeBtn.textContent = '仅看本节 (' + sectionLabel + ')';
       scopeBtn.classList.add('active');
-      rangeNoteEl.textContent = '当前：本讲全部 1–' + TOTAL_SLIDES + ' 页（高亮缩略图为本知识点范围）';
+      rangeNoteEl.textContent = '全讲 1–' + TOTAL_SLIDES + ' 页（高亮为本节范围）';
     } else {
-      scopeBtn.textContent = '切换到本讲全页 (1–' + TOTAL_SLIDES + ')';
+      scopeBtn.textContent = '全讲 (1–' + TOTAL_SLIDES + ')';
       scopeBtn.classList.remove('active');
-      rangeNoteEl.textContent = '当前仅显示本知识点覆盖页：' + sectionLabel + '（共 ' + sectionSlides.length + ' 页）';
+      rangeNoteEl.textContent = '本节：' + sectionLabel + '（' + sectionSlides.length + ' 页）';
     }
   }
 
-  function openViewer(slidesList, titleText, labelText, startFull) {
+  function syncDockBodyState() {
+    const isOpen = modal.classList.contains('open');
+    document.body.classList.toggle('ppt-docked', isOpen && !centerMode);
+    if (centerMode) {
+      modal.classList.add('center-mode');
+      modeBtn.textContent = '◧ 侧边分屏';
+      modeBtn.classList.add('active');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    } else {
+      modal.classList.remove('center-mode');
+      modeBtn.textContent = '⤢ 大图';
+      modeBtn.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openViewer(slidesList, titleText, labelText, startFull, badgeEl) {
+    if (activeBadgeEl) activeBadgeEl.classList.remove('ppt-active-badge');
+    activeBadgeEl = badgeEl || null;
+    if (activeBadgeEl) activeBadgeEl.classList.add('ppt-active-badge');
+
     sectionSlides = slidesList.length ? slidesList : [1];
     sectionTitle = titleText || '原版课件幻灯片';
     sectionLabel = labelText || ('Slide ' + sectionSlides[0]);
@@ -4180,10 +4360,10 @@ function randNormal(rng) {
     titleEl.textContent = sectionTitle;
     stage.classList.remove('zoomed');
     zoomBtn.classList.remove('active');
-    zoomBtn.textContent = '🔍 原图放大';
+    zoomBtn.textContent = '🔍 放大';
     curSlide = sectionSlides[0];
     modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    syncDockBodyState();
     updateScopeUI();
     buildThumbs();
     showSlide(curSlide);
@@ -4191,7 +4371,12 @@ function randNormal(rng) {
 
   function closeViewer() {
     modal.classList.remove('open');
+    document.body.classList.remove('ppt-docked', 'ppt-show-toc');
     document.body.style.overflow = '';
+    if (activeBadgeEl) {
+      activeBadgeEl.classList.remove('ppt-active-badge');
+      activeBadgeEl = null;
+    }
   }
 
   function stepSlide(delta) {
@@ -4205,7 +4390,7 @@ function randNormal(rng) {
   nextBtn.addEventListener('click', () => stepSlide(1));
   closeBtn.addEventListener('click', closeViewer);
   modal.addEventListener('click', e => {
-    if (e.target === modal) closeViewer();
+    if (centerMode && e.target === modal) closeViewer();
   });
 
   scopeBtn.addEventListener('click', () => {
@@ -4215,21 +4400,72 @@ function randNormal(rng) {
     showSlide(curSlide);
   });
 
+  modeBtn.addEventListener('click', () => {
+    centerMode = !centerMode;
+    syncDockBodyState();
+  });
+
   function toggleZoom() {
     const z = stage.classList.toggle('zoomed');
     zoomBtn.classList.toggle('active', z);
-    zoomBtn.textContent = z ? '🗗 适应窗口' : '🔍 原图放大';
+    zoomBtn.textContent = z ? '🗗 适应' : '🔍 放大';
   }
   zoomBtn.addEventListener('click', toggleZoom);
   imgEl.addEventListener('click', toggleZoom);
 
-  // Keyboard shortcuts
+  if (floatTocBtn) {
+    floatTocBtn.addEventListener('click', () => {
+      const shown = document.body.classList.toggle('ppt-show-toc');
+      floatTocBtn.textContent = shown ? '✕ 收起' : '☰ 目录';
+    });
+  }
+  document.querySelectorAll('.toc-link').forEach(link => {
+    link.addEventListener('click', () => {
+      if (document.body.classList.contains('ppt-docked')) {
+        document.body.classList.remove('ppt-show-toc');
+        if (floatTocBtn) floatTocBtn.textContent = '☰ 目录';
+      }
+    });
+  });
+
+  // Drag resizer for side-docked width
+  let isResizing = false;
+  resizer.addEventListener('mousedown', e => {
+    if (centerMode) return;
+    isResizing = true;
+    resizer.classList.add('dragging');
+    document.body.style.userSelect = 'none';
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isResizing) return;
+    const rawW = window.innerWidth - e.clientX;
+    const minW = 340;
+    const maxW = Math.round(window.innerWidth * 0.78);
+    const clamped = Math.max(minW, Math.min(maxW, rawW));
+    const val = clamped + 'px';
+    document.documentElement.style.setProperty('--ppt-panel-w', val);
+  });
+  window.addEventListener('mouseup', () => {
+    if (!isResizing) return;
+    isResizing = false;
+    resizer.classList.remove('dragging');
+    document.body.style.userSelect = '';
+    try {
+      const curW = getComputedStyle(document.documentElement).getPropertyValue('--ppt-panel-w').trim();
+      if (curW) localStorage.setItem('ppt_panel_w', curW);
+    } catch (e) {}
+  });
+
+  // Keyboard shortcuts (do not hijack Space so user can scroll left notes naturally)
   document.addEventListener('keydown', e => {
     if (!modal.classList.contains('open')) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.key === 'Escape') { e.preventDefault(); closeViewer(); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); stepSlide(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); stepSlide(1); }
-    else if (e.key === ' ') { e.preventDefault(); toggleZoom(); }
+    else if (e.key === 'z' || e.key === 'Z') { e.preventDefault(); toggleZoom(); }
     else if (e.key === 'a' || e.key === 'A') { e.preventDefault(); scopeBtn.click(); }
   });
 
@@ -4252,7 +4488,7 @@ function randNormal(rng) {
     const label = badge.textContent.trim();
     const parsed = parseRange(label);
     if (!parsed.list.length) return;
-    badge.title = '点击查看原版 PPT：' + label;
+    badge.title = '点击在右侧分屏查看原版 PPT：' + label;
     badge.setAttribute('role', 'button');
     badge.setAttribute('tabindex', '0');
 
@@ -4262,7 +4498,7 @@ function randNormal(rng) {
 
     const trigger = e => {
       e.stopPropagation();
-      openViewer(parsed.list, title, label, false);
+      openViewer(parsed.list, title, label, false, badge);
     };
     badge.addEventListener('click', trigger);
     badge.addEventListener('keydown', e => {
@@ -4277,8 +4513,8 @@ function randNormal(rng) {
     btn.id = 'ppt-hero-open';
     btn.type = 'button';
     btn.className = 'ppt-hero-btn';
-    btn.textContent = '📽 浏览本讲全部原版 PPT (1–' + TOTAL_SLIDES + ')';
-    btn.addEventListener('click', () => openViewer([1], '本讲全部原版课件', 'Slide 1–' + TOTAL_SLIDES, true));
+    btn.textContent = '📽 侧边对照原版 PPT (1–' + TOTAL_SLIDES + ')';
+    btn.addEventListener('click', () => openViewer([1], '本讲全部原版课件', 'Slide 1–' + TOTAL_SLIDES, true, null));
     heroMeta.appendChild(btn);
   }
 
@@ -4288,8 +4524,8 @@ function randNormal(rng) {
     sBtn.id = 'ppt-sidebar-open';
     sBtn.type = 'button';
     sBtn.className = 'ppt-sidebar-btn';
-    sBtn.textContent = '📽 浏览本讲原版 PPT (1–' + TOTAL_SLIDES + ')';
-    sBtn.addEventListener('click', () => openViewer([1], '本讲全部原版课件', 'Slide 1–' + TOTAL_SLIDES, true));
+    sBtn.textContent = '📽 侧边对照原版 PPT (1–' + TOTAL_SLIDES + ')';
+    sBtn.addEventListener('click', () => openViewer([1], '本讲全部原版课件', 'Slide 1–' + TOTAL_SLIDES, true, null));
     sidebarHeader.appendChild(sBtn);
   }
 })();
