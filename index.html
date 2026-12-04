@@ -259,9 +259,119 @@
     }
     footer a:hover { text-decoration: underline; }
 
+    /* Standalone Crash Review (突击复习版) Showcase */
+    .crash-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #cbd5e1;
+      flex-wrap: wrap;
+    }
+    .crash-section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .crash-section-head span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .crash-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.96) 0%, rgba(226, 232, 240, 0.92) 55%, rgba(236, 253, 245, 0.92) 100%);
+      border: 1.5px solid #94a3b8;
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+    }
+    .crash-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("assets/ecco2k_portrait.jpg") right center / cover no-repeat;
+      opacity: 0.14;
+      filter: grayscale(100%) contrast(1.08);
+      pointer-events: none;
+    }
+    .crash-card > * { position: relative; z-index: 1; }
+    .crash-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbd5e1;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .crash-kicker img { width: 15px; height: 15px; vertical-align: middle; }
+    .crash-card h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 850;
+      color: #0f172a;
+    }
+    .crash-card p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      color: #334155;
+      line-height: 1.68;
+    }
+    .crash-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 225px;
+    }
+    .crash-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #0f172a;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      transition: transform 0.16s, background 0.16s;
+    }
+    .crash-cta:hover { transform: translateY(-2px); background: #1e293b; }
+    .crash-cta.secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      border-color: #94a3b8;
+      box-shadow: none;
+    }
+    .crash-cta.secondary:hover { background: #ffffff; border-color: #0f172a; }
+
     @media (max-width: 820px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cards-grid { grid-template-columns: 1fr; }
+      .crash-card { grid-template-columns: 1fr; }
+      .crash-actions { flex-direction: row; flex-wrap: wrap; }
       .hero { padding: 28px 22px; }
       .hero h1 { font-size: 26px; }
     }
@@ -294,6 +404,34 @@
         </div>
       </div>
     </header>
+
+    <div class="crash-section-head">
+      <h2>突击复习版 · Final Exam Crash Edition</h2>
+      <span>独立全考纲冲刺页 + 全真模拟试卷（与下方 Lecture 2–8 原版分讲彼此独立）</span>
+    </div>
+
+    <section class="crash-card" aria-label="突击复习版入口">
+      <div>
+        <div class="crash-kicker">
+          <img src="assets/ecco2k_e_mark.svg" alt="Ecco2k e emblem">
+          STANDALONE · ECCO2K VISUAL EDITION (E / PXE / CREST)
+        </div>
+        <h3>DS4023 考纲突击精讲 &amp; 全真期末模拟试卷</h3>
+        <p>
+          严格贴合老师期末考纲（<strong>Choice 30' · Short 15' (each 5') · Calculation 3-1 监督 / 3-2 深度 / 3-3 无监督</strong>）并补充同等重要的高价值拓展考点（ROC/AUC、Bias-Variance、Bagging/AdaBoost、层次与谱聚类、流形学习）。内置 <strong>Ecco2k 半透明肖像背景</strong>与三专切换视觉皮肤（<em>E</em> 银灰工业风 / <em>PXE</em> 赛博荧光暗色 / <em>Crest</em> 森林珐琅白）、6 个专属 Canvas 交互实验室、全套 <strong>Lec 1–8 共 988 页 PPT 侧边对照抽屉</strong>，以及可计时、可闭卷交卷批改的完整模拟卷！
+        </p>
+        <div class="tag-row" style="margin-bottom:0;">
+          <span class="chip">考纲 3-1/3-2/3-3 全覆</span>
+          <span class="chip">100' 模拟卷 + Bonus 拓展</span>
+          <span class="chip">Ecco2k E / PXE / Crest 皮肤</span>
+          <span class="chip">含 Lec 1–8 全 988 页 PPT</span>
+        </div>
+      </div>
+      <div class="crash-actions">
+        <a class="crash-cta" href="Final_Crash_Review_Ecco2k.html">进入突击复习版 →</a>
+        <a class="crash-cta secondary" href="Final_Crash_Review_Ecco2k.html#mock-exam">📝 直达全真模拟试卷</a>
+      </div>
+    </section>
 
     <div class="section-head">
       <h2>Part I · 统计基础、有监督学习与深度学习（Lec 2 – Lec 5）</h2>

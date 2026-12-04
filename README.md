@@ -4,7 +4,13 @@ Interactive single-file review guides for **DS4023 Machine Learning (2026–2027
 
 **Online Portal:** https://zoil1122.github.io/BNBU-Machine-Learning-Final-Review-Html/
 
-## Lectures
+## 突击复习版 · Final Exam Crash Edition (Standalone)
+
+| Edition | Guide | Syllabus Coverage | Highlights |
+| :--- | :--- | :--- | :--- |
+| **突击复习版 (Ecco2k Visual Edition)** | [`Final_Crash_Review_Ecco2k.html`](./Final_Crash_Review_Ecco2k.html) | Lec 1–8 (988 slides) | Standalone syllabus-aligned crash guide (`Choice 30' · Short 15' · Calculation 3-1/3-2/3-3` + bonus topics), interactive Mock Final Exam with instant/closed-book grading & timer, 6 Canvas labs, split-screen slide viewer (`Lec 1–8`), and Ecco2k (*E* / *PXE* / *Crest*) themes. |
+
+## Lectures (Original Series)
 
 | Lecture | Guide | Slides | Labs | Quizzes |
 | :--- | :--- | :---: | :---: | :---: |
