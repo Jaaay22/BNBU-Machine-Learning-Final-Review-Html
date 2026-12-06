@@ -1,0 +1,2875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS4023 Machine Learning · 平时作业 A1–A5 全精讲与原题/答案对照</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
+  <style>
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --surface: #f1f5f9;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --primary: #1e3a8a;
+  --primary-mid: #2563eb;
+  --primary-light: #dbeafe;
+  --accent: #4f46e5;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --intuition-bg: #eff6ff;
+  --intuition-border: #2563eb;
+  --intuition-title: #1d4ed8;
+
+  --math-bg: #f5f3ff;
+  --math-border: #7c3aed;
+  --math-title: #6d28d9;
+
+  --example-bg: #ecfdf5;
+  --example-border: #059669;
+  --example-title: #047857;
+
+  --pitfall-bg: #fff7ed;
+  --pitfall-border: #ea580c;
+  --pitfall-title: #c2410c;
+
+  --sidebar-w: 300px;
+  --ppt-panel-w: clamp(460px, 47vw, 760px);
+  --radius: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+
+#progress-track {
+  position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+  background: rgba(226, 232, 240, 0.7); z-index: 1000;
+}
+#progress-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 50%, #059669 100%);
+  transition: width 0.08s linear;
+}
+
+#mobile-topbar {
+  display: none; position: fixed; top: 4px; left: 0; right: 0; height: 52px;
+  background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border); padding: 0 16px;
+  align-items: center; justify-content: space-between; z-index: 900;
+}
+#menu-toggle {
+  border: 1px solid var(--border-strong); background: #fff; color: var(--ink);
+  border-radius: 8px; padding: 6px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+#mobile-title {
+  font-weight: 700; font-size: 14px; color: var(--primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: 10px;
+}
+
+/* Fixed Sidebar */
+#sidebar {
+  position: fixed; top: 4px; left: 0; width: var(--sidebar-w); height: calc(100vh - 4px);
+  background: #ffffff; border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 950;
+  transition: transform 0.25s ease;
+}
+.sidebar-header {
+  padding: 16px 18px 12px; border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+.course-tag {
+  display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+  color: var(--primary); background: var(--primary-light);
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+}
+.sidebar-title { font-size: 17px; font-weight: 800; color: var(--ink); margin: 0 0 3px; line-height: 1.3; }
+.sidebar-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+#toc-search {
+  width: 100%; padding: 7px 11px; font-size: 13px; border: 1px solid var(--border-strong);
+  border-radius: 8px; background: var(--surface); color: var(--ink); outline: none;
+}
+#toc-search:focus { border-color: var(--primary-mid); background: #fff; }
+.toc-scroll { flex: 1; overflow-y: auto; padding: 10px 10px 20px; }
+.toc-group { margin-bottom: 14px; }
+.toc-group-title {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--muted); padding: 4px 10px; margin-bottom: 4px;
+}
+.toc-link {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  padding: 6px 10px; border-radius: 8px; text-decoration: none;
+  color: var(--ink-soft); font-size: 12.8px; font-weight: 600; line-height: 1.38;
+  transition: background 0.14s, color 0.14s;
+}
+.toc-link:hover { background: var(--surface); color: var(--primary); }
+.toc-link.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+.toc-slide-pill {
+  flex-shrink: 0; font-size: 10.5px; font-family: ui-monospace, monospace;
+  color: var(--muted); background: var(--surface); padding: 1px 6px; border-radius: 5px;
+}
+.toc-link.active .toc-slide-pill { background: #bfdbfe; color: var(--primary); }
+.sidebar-footer {
+  padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface);
+  display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+}
+.sidebar-footer a { color: var(--primary-mid); text-decoration: none; font-weight: 700; }
+.sidebar-footer a:hover { text-decoration: underline; }
+
+#sidebar-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); z-index: 940;
+}
+
+/* Main Content */
+#main {
+  margin-left: var(--sidebar-w);
+  padding: 28px 34px 96px;
+  transition: margin-right 0.22s ease, margin-left 0.22s ease;
+}
+.container { max-width: 960px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+  color: #ffffff; border-radius: 20px; padding: 30px 34px; margin-bottom: 18px;
+  box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ""; position: absolute; right: -45px; top: -45px; width: 220px; height: 220px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 68%);
+  pointer-events: none;
+}
+.hero-kicker {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.9; margin-bottom: 8px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 28px; font-weight: 850; line-height: 1.25; }
+.hero-sub { margin: 0 0 16px; font-size: 14.8px; line-height: 1.7; opacity: 0.94; max-width: 820px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+.hero-chip {
+  font-size: 12.5px; font-weight: 700; color: #fff; text-decoration: none;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: background 0.15s;
+}
+.hero-chip:hover { background: rgba(255, 255, 255, 0.28); }
+.hero-btn {
+  border: 1px solid rgba(255, 255, 255, 0.5); background: #ffffff; color: #0f172a;
+  font-size: 12.8px; font-weight: 800; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.hero-btn:hover { background: #e0e7ff; }
+
+/* Filter Bar */
+.assign-filter-bar {
+  position: relative;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-strong); border-radius: 14px;
+  padding: 9px 14px; margin-bottom: 22px; box-shadow: var(--shadow-sm);
+}
+.filter-btn {
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-soft);
+  border-radius: 999px; padding: 5px 13px; font-size: 12.6px; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--primary-mid); color: var(--primary); background: #fff; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Assignment Section Header Banner */
+.assign-section { margin-bottom: 28px; }
+.assign-section.hidden-filter { display: none; }
+.assign-banner {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  border: 1.5px solid #bfdbfe; border-left: 6px solid var(--primary);
+  border-radius: 16px; padding: 20px 24px; margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.assign-banner h2 { margin: 4px 0 6px; font-size: 22px; font-weight: 850; color: var(--primary); }
+.assign-banner p { margin: 0; font-size: 14px; color: var(--ink-soft); max-width: 620px; }
+.assign-kicker {
+  font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 800;
+  color: var(--accent); letter-spacing: 0.05em;
+}
+.banner-docs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Cards */
+.topic-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.topic-header {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 10px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.topic-header h3 { margin: 0; font-size: 19.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.badge-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* Triple-source interactive document badges */
+.doc-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  cursor: pointer; border: 1px solid transparent; transition: all 0.14s; white-space: nowrap;
+}
+.doc-btn.prob { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.doc-btn.prob:hover, .doc-btn.prob.active-doc { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.doc-btn.ans { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.doc-btn.ans:hover, .doc-btn.ans.active-doc { background: #059669; color: #fff; border-color: #059669; }
+.doc-btn.lec { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+.doc-btn.lec:hover, .doc-btn.lec.active-doc { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+
+.topic-card h4 { font-size: 16px; font-weight: 800; color: var(--primary); margin: 18px 0 8px; }
+.topic-card p { margin: 0 0 11px; color: var(--ink-soft); }
+.topic-card ul, .topic-card ol { margin: 6px 0 14px; padding-left: 22px; color: var(--ink-soft); }
+.topic-card li { margin-bottom: 6px; }
+.term { font-weight: 700; color: var(--primary); }
+
+/* Semantic Callouts */
+.callout {
+  border-radius: 11px; padding: 14px 18px; margin: 14px 0; border-left: 4px solid;
+}
+.callout-title { font-weight: 800; font-size: 14.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.callout.intuition { background: var(--intuition-bg); border-color: var(--intuition-border); }
+.callout.intuition .callout-title { color: var(--intuition-title); }
+.callout.math { background: var(--math-bg); border-color: var(--math-border); }
+.callout.math .callout-title { color: var(--math-title); }
+.callout.solution { background: var(--example-bg); border-color: var(--example-border); }
+.callout.solution .callout-title { color: var(--example-title); }
+.callout.pitfall { background: var(--pitfall-bg); border-color: var(--pitfall-border); }
+.callout.pitfall .callout-title { color: var(--pitfall-title); }
+
+/* Collapsible Step-by-Step Details & Code Blocks */
+details.derivation {
+  margin: 12px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+}
+details.derivation summary {
+  padding: 9px 14px; font-weight: 700; font-size: 13.8px; color: var(--primary); cursor: pointer;
+}
+details.derivation[open] summary { border-bottom: 1px solid var(--border); }
+.derivation-body { padding: 13px 16px; font-size: 14.3px; color: var(--ink-soft); }
+
+pre.code-block {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.6px; line-height: 1.56; overflow-x: auto; margin: 10px 0 14px;
+  border: 1px solid #1e293b;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.87em; background: var(--surface); color: #0f172a; padding: 2px 6px; border-radius: 5px;
+}
+pre.code-block code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+.data-table {
+  width: 100%; border-collapse: collapse; font-size: 13.4px; background: #fff;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.data-table th {
+  background: var(--primary); color: #fff; text-align: left; padding: 9px 12px; font-weight: 700;
+}
+.data-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--ink-soft); vertical-align: top; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+/* Interactive Canvas Demos */
+.demo-box {
+  margin: 18px 0 6px; border: 1.5px solid #bfdbfe; border-radius: 13px;
+  background: #fafcff; overflow: hidden;
+}
+.demo-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 16px; background: linear-gradient(90deg, #eff6ff, #ecfdf5); border-bottom: 1px solid #dbeafe;
+}
+.demo-header h4 { margin: 0; font-size: 14.5px; color: var(--primary); }
+.demo-tag {
+  font-size: 11px; font-weight: 800; color: var(--accent); background: #fff;
+  border: 1px solid #c7d2fe; padding: 2px 8px; border-radius: 999px;
+}
+.demo-body { padding: 14px 16px; }
+.demo-desc { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-soft); }
+.demo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.control-item { display: flex; align-items: center; gap: 6px; font-size: 12.8px; font-weight: 700; color: var(--ink); }
+.demo-btn {
+  border: 1px solid var(--primary-mid); background: #fff; color: var(--primary-mid);
+  border-radius: 8px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.demo-btn:hover, .demo-btn.active { background: var(--primary-mid); color: #fff; }
+.demo-stage {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+  display: flex; flex-direction: column; align-items: center; overflow-x: auto;
+}
+.demo-stage canvas { max-width: 100%; border-radius: 6px; }
+.demo-readout {
+  margin-top: 10px; padding: 9px 13px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; font-size: 12.8px; color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.58; white-space: pre-line;
+}
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 2px; }
+#back-top {
+  position: fixed; right: 22px; bottom: 22px; width: 42px; height: 42px; border-radius: 50%;
+  border: none; background: var(--primary); color: #fff; font-size: 18px; font-weight: 700;
+  cursor: pointer; box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; z-index: 850;
+}
+#back-top.visible { opacity: 1; pointer-events: auto; }
+
+/* Side-Docked Reference Drawer (#ppt-modal) */
+#ppt-float-toc-btn {
+  display: none; position: fixed; top: 14px; left: 14px; z-index: 960;
+  border: 1px solid var(--border-strong); background: rgba(255,255,255,0.95);
+  color: var(--ink); border-radius: 999px; padding: 6px 13px;
+  font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-md);
+}
+body.ppt-docked #main { margin-right: var(--ppt-panel-w); padding-left: 26px; padding-right: 22px; }
+body.ppt-docked #back-top { right: calc(var(--ppt-panel-w) + 20px); }
+@media (min-width: 1025px) {
+  body.ppt-docked:not(.ppt-show-toc) #sidebar { transform: translateX(-100%); }
+  body.ppt-docked:not(.ppt-show-toc) #main { margin-left: 0; padding-left: 92px; padding-right: 22px; }
+  body.ppt-docked #ppt-float-toc-btn { display: inline-flex; align-items: center; gap: 5px; }
+}
+
+#ppt-modal {
+  display: none; position: fixed; top: 4px; right: 0; bottom: 0;
+  width: var(--ppt-panel-w); z-index: 1200; background: #0b1120;
+  border-left: 2px solid #334155; box-shadow: -8px 0 32px rgba(2, 6, 23, 0.35);
+}
+#ppt-modal.open { display: flex; flex-direction: column; }
+#ppt-modal.center-mode {
+  inset: 0; width: 100%; height: 100%; border-left: none;
+  background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(5px);
+  padding: 18px 22px; align-items: center; justify-content: center;
+}
+#ppt-resizer {
+  position: absolute; left: -5px; top: 0; bottom: 0; width: 10px; cursor: ew-resize; z-index: 10;
+}
+#ppt-resizer::after {
+  content: ""; position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 48px; border-radius: 3px; background: rgba(148, 163, 184, 0.6);
+}
+#ppt-modal.center-mode #ppt-resizer { display: none; }
+
+#ppt-dialog {
+  width: 100%; height: 100%; background: #0f172a; color: #f8fafc;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#ppt-modal.center-mode #ppt-dialog {
+  max-width: 1120px; height: 93vh; border-radius: 16px; border: 1px solid rgba(148,163,184,0.3);
+}
+#ppt-topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 9px 13px; background: #1e293b; border-bottom: 1px solid rgba(148,163,184,0.22);
+}
+.ppt-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+#ppt-counter {
+  font-family: ui-monospace, monospace; font-size: 11.5px; font-weight: 800;
+  color: #fff; background: #2563eb; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+}
+#ppt-topic-title {
+  font-size: 13px; font-weight: 700; color: #f1f5f9;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ppt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ppt-ctrl-btn {
+  border: 1px solid rgba(148,163,184,0.38); background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0; border-radius: 7px; padding: 4px 9px; font-size: 11.8px; font-weight: 700; cursor: pointer;
+}
+.ppt-ctrl-btn:hover { background: #334155; color: #fff; }
+.ppt-ctrl-btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+.ppt-ctrl-btn.pair-btn { background: #047857; border-color: #10b981; color: #fff; }
+.ppt-ctrl-btn.pair-btn:hover { background: #059669; }
+#ppt-doc-picker {
+  max-width: 165px; background: #0f172a; color: #f8fafc;
+  border: 1px solid rgba(148,163,184,0.45); border-radius: 7px; padding: 4px 6px; font-size: 11.8px; font-weight: 700;
+}
+#ppt-close {
+  border: none; background: rgba(239,68,68,0.22); color: #fecaca;
+  width: 28px; height: 28px; border-radius: 7px; font-size: 19px; line-height: 1; cursor: pointer;
+}
+#ppt-close:hover { background: #dc2626; color: #fff; }
+
+#ppt-stage {
+  position: relative; flex: 1; min-height: 0; background: #020617;
+  display: flex; align-items: center; justify-content: center; padding: 10px 44px; overflow: hidden;
+}
+#ppt-stage.fit-width {
+  overflow-y: auto; align-items: flex-start; padding: 12px 44px;
+}
+#ppt-stage.zoomed { overflow: auto; align-items: flex-start; justify-content: flex-start; }
+#ppt-img {
+  max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px;
+  background: #ffffff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+#ppt-stage.fit-width #ppt-img {
+  width: 100%; max-width: 100%; max-height: none; height: auto;
+}
+#ppt-stage.zoomed #ppt-img { max-width: none; max-height: none; width: 145%; height: auto; }
+
+.ppt-nav-btn {
+  position: fixed; /* overridden inside relative stage via sticky-safe absolute below */
+}
+.ppt-nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 48px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.24); background: rgba(15,23,42,0.78);
+  color: #fff; font-size: 24px; cursor: pointer; z-index: 4;
+}
+.ppt-nav-btn:hover:not(:disabled) { background: #2563eb; }
+.ppt-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+#ppt-prev { left: 6px; }
+#ppt-next { right: 6px; }
+#ppt-status {
+  position: absolute; font-size: 13px; color: #cbd5e1;
+  background: rgba(15,23,42,0.85); padding: 7px 14px; border-radius: 8px;
+}
+
+#ppt-thumbs {
+  display: flex; gap: 7px; padding: 8px 12px; background: #111827;
+  border-top: 1px solid rgba(148,163,184,0.2); overflow-x: auto; flex-shrink: 0;
+}
+.ppt-thumb {
+  position: relative; flex: 0 0 auto; width: 64px; height: 52px; padding: 0;
+  border: 2px solid transparent; border-radius: 5px; overflow: hidden;
+  background: #1e293b; cursor: pointer; opacity: 0.65;
+}
+.ppt-thumb:hover { opacity: 0.95; }
+.ppt-thumb.active { opacity: 1; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.4); }
+.ppt-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ppt-thumb-num {
+  position: absolute; right: 2px; bottom: 2px; font-size: 9.5px; font-family: monospace; font-weight: 700;
+  background: rgba(2,6,23,0.84); color: #f8fafc; padding: 0 4px; border-radius: 3px;
+}
+#ppt-footer-hint {
+  padding: 5px 12px; font-size: 11px; color: #94a3b8; background: #0f172a;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+@media (max-width: 1024px) {
+  #mobile-topbar { display: flex; }
+  #sidebar { top: 56px; height: calc(100vh - 56px); transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #sidebar-overlay.open { display: block; }
+  #main { margin-left: 0 !important; padding: 74px 16px 80px !important; }
+  body.ppt-docked #ppt-modal { width: 100%; }
+  body.ppt-docked #main { margin-right: 0; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="progress-track"><div id="progress-bar"></div></div>
+
+  <header id="mobile-topbar">
+    <button id="menu-toggle" type="button">☰ 作业目录</button>
+    <div id="mobile-title">DS4023 Assignments 1–5 复盘精讲</div>
+  </header>
+  <div id="sidebar-overlay"></div>
+
+  <aside id="sidebar" aria-label="作业复盘目录">
+    <div class="sidebar-header">
+      <div class="course-tag">DS4023 · ASSIGNMENTS 1–5</div>
+      <h1 class="sidebar-title">平时作业全复盘与课件映射</h1>
+      <div class="sidebar-sub">原题 · 答案版 · 原版课件三栏实时对照</div>
+      <input id="toc-search" type="search" placeholder="筛选题目或考点 (如 MAP, SVM, EM)..." aria-label="筛选目录">
+    </div>
+    <div class="toc-scroll">
+<div class="toc-group">
+  <div class="toc-group-title">全局导航与考试映射</div>
+  <a class="toc-link" href="#sec-overview"><span>A1–A5 考点全景与期末题型映射</span><span class="toc-slide-pill">Matrix</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">Assignment 1 · 数学地基与 GD</div>
+  <a class="toc-link" href="#sec-a1"><span>Assignment 1 总览与原题入口</span><span class="toc-slide-pill">A1 Top</span></a>
+  <a class="toc-link" href="#a1-q1"><span>Q1 · 向量矩阵微积分与行布局</span><span class="toc-slide-pill">P1 / Lec2</span></a>
+  <a class="toc-link" href="#a1-q2"><span>Q2 · 贝叶斯定理与基础率直觉</span><span class="toc-slide-pill">P1 / Lec2</span></a>
+  <a class="toc-link" href="#a1-q3"><span>Q3 · GD vs SGD 机制与特征投票权</span><span class="toc-slide-pill">P1-2 / Lec2</span></a>
+  <a class="toc-link" href="#a1-q4"><span>Q4 · Ridge Regression = 高斯先验 MAP</span><span class="toc-slide-pill">P2 / Lec2</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">Assignment 2 · 点估计与误差分解</div>
+  <a class="toc-link" href="#sec-a2"><span>Assignment 2 总览与原题入口</span><span class="toc-slide-pill">A2 Top</span></a>
+  <a class="toc-link" href="#a2-q1"><span>Q1 · Poisson MLE 与 Gamma 共轭 MAP</span><span class="toc-slide-pill">P1 / Lec2</span></a>
+  <a class="toc-link" href="#a2-q2"><span>Q2 · 三种均值估计器的偏差-方差权衡</span><span class="toc-slide-pill">P1 / Lec2</span></a>
+  <a class="toc-link" href="#a2-q3"><span>Q3 · 贝叶斯不可避免误差与 GNB 偏置</span><span class="toc-slide-pill">P1-2 / Lec2</span></a>
+  <a class="toc-link" href="#a2-q4"><span>Q4 · 异方差 GNB 对数几率二次型证明</span><span class="toc-slide-pill">P2-3 / Lec2-3</span></a>
+  <a class="toc-link" href="#a2-q5"><span>Q5 · CV/朴素贝叶斯平滑/逻辑回归算法解析</span><span class="toc-slide-pill">Code / P6-8</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">Assignment 3 · SVM 对偶与集成</div>
+  <a class="toc-link" href="#sec-a3"><span>Assignment 3 总览与原题入口</span><span class="toc-slide-pill">A3 Top</span></a>
+  <a class="toc-link" href="#a3-p1"><span>P1 · 四点硬间隔 SVM 对偶与边界手算</span><span class="toc-slide-pill">P1-2 / Lec3</span></a>
+  <a class="toc-link" href="#a3-p2"><span>P2 · 软间隔框约束 0≤α≤C 与 KKT</span><span class="toc-slide-pill">P2 / Lec3</span></a>
+  <a class="toc-link" href="#a3-p3"><span>P3 · 五点 AdaBoost 两轮手算与重心转移</span><span class="toc-slide-pill">P3 / Lec3</span></a>
+  <a class="toc-link" href="#a3-code"><span>Part II · SVM/RBF/垃圾邮件/RF/AdaBoost 实验</span><span class="toc-slide-pill">Code / Lec3</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">Assignment 4 · 矩阵 BP 与 CNN/LSTM</div>
+  <a class="toc-link" href="#sec-a4"><span>Assignment 4 总览与原题入口</span><span class="toc-slide-pill">A4 Top</span></a>
+  <a class="toc-link" href="#a4-p1"><span>P1 · 4-3-2 LeakyReLU+Softmax 全程反向传播</span><span class="toc-slide-pill">P1-2 / Lec4</span></a>
+  <a class="toc-link" href="#a4-p2"><span>P2 · CNN 输出体积、参数量与感受野递归</span><span class="toc-slide-pill">P2 / Lec5</span></a>
+  <a class="toc-link" href="#a4-code"><span>Part II · ResNet Shortcut 与单向 LSTM 源码剖析</span><span class="toc-slide-pill">Code / Lec5</span></a>
+</div>
+<div class="toc-group">
+  <div class="toc-group-title">Assignment 5 · 无监督核心手写算法</div>
+  <a class="toc-link" href="#sec-a5"><span>Assignment 5 总览与原题入口</span><span class="toc-slide-pill">A5 Top</span></a>
+  <a class="toc-link" href="#a5-q1"><span>Q1 · 手写 K-means、局部最优与肘部法则</span><span class="toc-slide-pill">P1 / Lec6</span></a>
+  <a class="toc-link" href="#a5-q2"><span>Q2 · 三硬币隐变量 EM 推演与对称陷阱</span><span class="toc-slide-pill">P2 / Lec7</span></a>
+  <a class="toc-link" href="#a5-q3"><span>Q3 · 高斯 KDE 与 Mean-Shift 带宽缩放</span><span class="toc-slide-pill">P2 / Lec7</span></a>
+  <a class="toc-link" href="#a5-q4"><span>Q4 · Classical MDS vs PCA 与 t-SNE 比较</span><span class="toc-slide-pill">P3 / Lec8</span></a>
+</div>
+    </div>
+    <div class="sidebar-footer">
+      <a href="index.html">← 返回总目录</a>
+      <a href="Final_Crash_Review_Ecco2k.html">考纲突击版 →</a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="container">
+
+<header class="hero">
+  <div class="hero-kicker">BNBU · DS4023 MACHINE LEARNING · ASSIGNMENTS 1–5 COMPLETE WORKBENCH</div>
+  <h1>平时作业 A1–A5 全精讲 · 课件知识重现 &amp; 题解对照</h1>
+  <p class="hero-sub">
+    将五次课程作业的每一道理论推导与核心机器学习算法代码，直接锚定到 <strong>Lecture 1–8</strong> 对应幻灯片知识点；去除与 ML 算法无关的纯库工具代码练习，保留 <strong>CV 防泄漏管道、朴素贝叶斯平滑、SVM 对偶/核轮廓、ResNet/LSTM 核心架构及 A5 全部从零实现手写算法</strong>。点击任意卡片右上角的按钮，即可在右侧分屏抽屉中<strong>即时对照原题 PDF、答案版与原版课件 PPT</strong>。
+  </p>
+  <div class="hero-meta">
+    <a class="hero-chip" href="#sec-a1">A1 微积分·GD·MAP</a>
+    <a class="hero-chip" href="#sec-a2">A2 估计·误差·GNB</a>
+    <a class="hero-chip" href="#sec-a3">A3 SVM·AdaBoost</a>
+    <a class="hero-chip" href="#sec-a4">A4 反向传播·CNN·LSTM</a>
+    <a class="hero-chip" href="#sec-a5">A5 无监督手写四件套</a>
+    <button id="hero-doc-open" type="button" class="hero-btn">📄 打开右侧原题 / 答案对照栏</button>
+  </div>
+</header>
+
+
+<div class="assign-filter-bar" role="navigation" aria-label="按作业快速筛选">
+  <span style="font-size:12.5px;font-weight:800;color:var(--primary);margin-right:4px;">筛选视图：</span>
+  <button type="button" class="filter-btn active" data-filter-a="all">全部作业 (A1–A5)</button>
+  <button type="button" class="filter-btn" data-filter-a="a1">Assignment 1 (数学地基)</button>
+  <button type="button" class="filter-btn" data-filter-a="a2">Assignment 2 (统计估计)</button>
+  <button type="button" class="filter-btn" data-filter-a="a3">Assignment 3 (SVM/集成)</button>
+  <button type="button" class="filter-btn" data-filter-a="a4">Assignment 4 (BP/CNN/LSTM)</button>
+  <button type="button" class="filter-btn" data-filter-a="a5">Assignment 5 (无监督手写)</button>
+</div>
+
+
+<section id="sec-overview" class="topic-card">
+  <div class="topic-header">
+    <h2>Assignments 1–5 知识点图谱与期末考纲映射</h2>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a1_prob" data-pages="1">📄 A1 原题</button>
+      <button type="button" class="doc-btn ans" data-doc="a1_ans" data-pages="1">✅ A1 答案</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="1">◫ Lec 2 PPT</button>
+    </div>
+  </div>
+  <p>老师期末大题（<strong>3-1 监督 / 3-2 深度 / 3-3 无监督</strong>）高度对应平时作业的数学模型与手算训练。下表梳理五次作业的完整考纲映射与代码取舍原则：</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>作业</th><th>核心理论与计算题</th><th>对应课件知识</th><th>算法代码保留与精简原则</th><th>期末考纲对应</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>A1</strong></td>
+          <td>Q1 向量微积分 · Q2 贝叶斯定理 · Q3 GD/SGD 机制 · Q4 Ridge MAP 证明</td>
+          <td><code>Lec 2 S10–34, S52–54, S102–106</code></td>
+          <td><strong>省略 Q5</strong>（纯 NumPy/Matplotlib/Pandas 语法练习，与 ML 算法理论无关）</td>
+          <td><code>3-1</code> Loss/GD, MLE/MAP</td>
+        </tr>
+        <tr>
+          <td><strong>A2</strong></td>
+          <td>Q1 Poisson MLE/MAP · Q2 偏差方差 · Q3 不可避免误差 · Q4 异方差 GNB vs LogReg</td>
+          <td><code>Lec 2 S50–77, S98–112</code>; <code>Lec 3 S12–39</code></td>
+          <td><strong>保留 Q5 算法要点</strong>：CV 防泄漏管道、CategoricalNB Laplace 手算、LogReg L2 指标</td>
+          <td><code>3-1</code> NB/LogReg + 简答 ERM/SRM</td>
+        </tr>
+        <tr>
+          <td><strong>A3</strong></td>
+          <td>P1 硬间隔 SVM 四点对偶 · P2 软间隔框约束 KKT · P3 AdaBoost 两轮手算</td>
+          <td><code>Lec 3 S42–94, S113–124</code></td>
+          <td><strong>精讲 Part II 算法</strong>：Linear/RBF SVM 边界、Spam 高维评估、RF Gini vs AdaBoost 9 组调参</td>
+          <td><code>3-1</code> SVM + 拓展 AdaBoost</td>
+        </tr>
+        <tr>
+          <td><strong>A4</strong></td>
+          <td>P1 4-3-2 LeakyReLU+Softmax 反向传播与 SGD · P2 CNN 尺寸/参数/感受野</td>
+          <td><code>Lec 4 S27–119</code>; <code>Lec 5 S17–69, S147–162</code></td>
+          <td><strong>省略 Task 1</strong>（多进程字体生图 IO）；<strong>精讲 Task 2 ResNet 投影捷径 &amp; Task 3 单向 LSTM</strong></td>
+          <td><code>3-2</code> BP/CNN/RNN 结构参数</td>
+        </tr>
+        <tr>
+          <td><strong>A5</strong></td>
+          <td>Q1 K-means · Q2 三硬币 EM · Q3 高斯 KDE &amp; Mean-Shift · Q4 MDS vs PCA &amp; t-SNE</td>
+          <td><code>Lec 6 S16–32</code>; <code>Lec 7 S19–54</code>; <code>Lec 8 S18–35, S96–160</code></td>
+          <td><strong>全部保留从零实现源码</strong>（四题均为禁止调包的纯 NumPy 核心聚类/概率/流形算法）</td>
+          <td><code>3-3</code> K-means/EM/PCA + 拓展</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== ASSIGNMENT 1 ==================== -->
+<div class="assign-section" data-assign="a1">
+<section id="sec-a1" class="assign-banner">
+  <div>
+    <div class="assign-kicker">ASSIGNMENT 1 · LECTURE 2 FOUNDATION</div>
+    <h2>Assignment 1：向量矩阵微积分、贝叶斯规则、GD 与 Ridge MAP</h2>
+    <p>全门课所有推公式题的语法说明书：确立行导数（Denominator-like Jacobian）、梯度下降权重分配以及正则化即高斯先验的三大底层基石。注：Q5（Lab 1 NumPy/Matplotlib/Pandas 语法练习）属纯库接口熟悉，不在此赘述。</p>
+  </div>
+  <div class="banner-docs">
+    <button type="button" class="doc-btn prob" data-doc="a1_prob" data-pages="1-8" data-full="true">📄 查看 A1 原题 (8页)</button>
+    <button type="button" class="doc-btn ans" data-doc="a1_ans" data-pages="1-4" data-full="true">✅ 查看 A1 答案 (4页)</button>
+    <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="21-34">◫ Lec 2 矩阵求导</button>
+  </div>
+</section>
+
+<article id="a1-q1" class="topic-card">
+  <div class="topic-header">
+    <h3>A1 · Q1 (15 pts)：向量与矩阵微积分（Row Convention &amp; 分量法）</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a1_prob" data-pages="1">📄 原题 P1</button>
+      <button type="button" class="doc-btn ans" data-doc="a1_ans" data-pages="1">✅ 答案 P1</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="21-26">◫ Lec 2 S21–26</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 2 Slides 21–26（形状先行的分子/雅可比约定）</div>
+    <p>在写梯度下降更新之前，必须统一微分的维度。当 $\mathbf{x} \in \mathbb{R}^n$ 为列向量，标量函数 $f(\mathbf{x}) \in \mathbb{R}$ 关于 $\mathbf{x}$ 的导数在 A1 与 <code>Lec 2</code> 中取<strong>行向量</strong>形式 $\frac{\partial f}{\partial \mathbf{x}} = \left[\frac{\partial f}{\partial x_1},\dots,\frac{\partial f}{\partial x_n}\right] \in \mathbb{R}^{1\times n}$，这样链式法则 $\mathrm{d}f = \frac{\partial f}{\partial \mathbf{x}}\mathrm{d}\mathbf{x}$ 恰好是“行向量 $\times$ 列向量 $=$ 标量”。对向量函数 $\mathbf{g}(\mathbf{x}) \in \mathbb{R}^m$，雅可比矩阵元素为 $J_{ij} = \frac{\partial g_i}{\partial x_j}$。</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 逐步解题推导</div>
+    <ol>
+      <li><strong>(a) $\frac{\partial}{\partial \mathbf{x}}(\mathbf{x}^\top \mathbf{c})$</strong>：结果是 $1\times n$ 行向量。展开 $f(\mathbf{x}) = \sum_{i=1}^n x_i c_i$，对第 $j$ 个分量求偏导得 $\frac{\partial f}{\partial x_j} = c_j$，横向堆叠即得 $\mathbf{c}^\top$。</li>
+      <li><strong>(b) $\frac{\partial}{\partial \mathbf{x}}\|\mathbf{x}\|_2^2$</strong>：结果是 $1\times n$ 行向量。因 $f(\mathbf{x}) = \sum_{i=1}^n x_i^2$，故 $\frac{\partial f}{\partial x_j} = 2x_j$，堆叠得 $2\mathbf{x}^\top$。</li>
+      <li><strong>(c) $\frac{\partial}{\partial \mathbf{x}}(A\mathbf{x})$</strong>：输出与自变量均为 $n$ 维列向量，导数为 $n\times n$ 雅可比矩阵。$g_i(\mathbf{x}) = \sum_{k=1}^n A_{ik}x_k \implies J_{ij} = \frac{\partial g_i}{\partial x_j} = A_{ij}$，故导数正是 $A$。</li>
+      <li><strong>(d) $\frac{\partial}{\partial \mathbf{x}}(\mathbf{x}^\top A\mathbf{x})$</strong>：二次型标量对列向量求导，结果为 $1\times n$ 行向量。写出求和式 $f(\mathbf{x}) = \sum_{i=1}^n\sum_{k=1}^n x_i A_{ik} x_k$。对任意分量 $x_j$ 求偏导时，<strong>外层取 $i=j$ 与内层取 $k=j$ 各出现一次</strong>（乘积法则）：
+      $$\frac{\partial f}{\partial x_j} = \sum_{k=1}^n A_{jk}x_k + \sum_{i=1}^n x_i A_{ij} = [\mathbf{x}^\top A^\top]_j + [\mathbf{x}^\top A]_j$$
+      横向堆叠所有 $j$ 即得 $\mathbf{x}^\top(A + A^\top)$。</li>
+      <li><strong>(e) 何时等于 $2\mathbf{x}^\top A$？</strong>：当且仅当矩阵 $A$ 为<strong>对称矩阵 ($A = A^\top$)</strong>（这是矩阵对称性使 $A+A^\top=2A$ 对一切 $\mathbf{x}\in\mathbb{R}^n$ 成立的充要条件，也是 OLS 目标 $\|\mathbf{y}-X\mathbf{w}\|_2^2$ 含 $X^\top X$ 对称阵能直接写出 $2\mathbf{w}^\top X^\top X$ 的原因！）。</li>
+    </ol>
+  </div>
+
+  <div class="callout pitfall">
+    <div class="callout-title">⚠️ 考场排版切换提醒</div>
+    <p>注意后续 <code>Lec 4</code>（神经网络）采用<strong>分母/梯度列布局</strong>（即 $\nabla_{\mathbf{w}}L$ 与 $\mathbf{w}$ 同维同为列向量）。无论使用哪种布局，记住一条铁律：<strong>$\theta_{\text{new}} = \theta - \alpha \nabla_\theta L$ 加减双方维度必须完全一致</strong>，考试前在旁边写明 "using column gradient" 就绝不会出错！</p>
+  </div>
+</article>
+
+<article id="a1-q2" class="topic-card">
+  <div class="topic-header">
+    <h3>A1 · Q2 (10 pts)：贝叶斯定理与“假阳性”基础率陷阱</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a1_prob" data-pages="1">📄 原题 P1</button>
+      <button type="button" class="doc-btn ans" data-doc="a1_ans" data-pages="2">✅ 答案 P2</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="52-55">◫ Lec 2 S52–55</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · 全概率公式与贝叶斯后验</div>
+    <p>给定先验 $P(D)=0.01$、灵敏度 $P(+\mid D)=0.95$、假阳性率 $P(+\mid D^c)=0.05$。很多人直觉觉得“检测准确率 95%，阳性就该有 95% 患病”，但忽略了健康人群基数（99%）远高于患病人群（1%）。</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 逐步计算结果</div>
+    <p><strong>(a) 阳性总概率（全概率公式）</strong>：
+    $$P(+) = P(+\mid D)P(D) + P(+\mid D^c)P(D^c) = 0.95\times 0.01 + 0.05\times 0.99 = 0.0095 + 0.0495 = 0.059 = 5.9\%$$
+    <strong>(b) 阳性条件下真实患病后验</strong>：
+    $$P(D\mid +) = \frac{P(+\mid D)P(D)}{P(+)} = \frac{0.0095}{0.059} = \frac{19}{118} \approx \mathbf{0.1610\; (16.10\%)}$$
+    1000 人中约 9.5 个真阳性 vs 49.5 个假阳性——这就是朴素贝叶斯与不平衡分类（如 <code>Lec 2</code> 欺诈/疾病检测）中<strong>先验类比重 ($P(c_k)$)</strong> 决定性的原因！</p>
+  </div>
+</article>
+
+<article id="a1-q3" class="topic-card">
+  <div class="topic-header">
+    <h3>A1 · Q3 (20 pts)：Gradient Descent 机制、SGD 贡献与输入杠杆权重</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a1_prob" data-pages="1-2">📄 原题 P1–2</button>
+      <button type="button" class="doc-btn ans" data-doc="a1_ans" data-pages="2">✅ 答案 P2</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="10-18">◫ Lec 2 S10–18</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 2 Slides 10–18（Batch GD vs SGD 更新哲学）</div>
+    <p>经验风险最小化（ERM）通常最小化全样本平均损失 $\mathcal{L}(\theta)=\frac{1}{N}\sum_{i=1}^N \ell(f_\theta(x_i),y_i)$。Batch GD 每次聚合全部 $N$ 个样本梯度后再更新一步；SGD 每次抽 1 个样本 $i_t$ 用无偏估计梯度更新（省去 $\frac{1}{N}$，因为 $\mathbb{E}_{i_t}[\nabla\ell_{i_t}] = \frac{1}{N}\sum_{i=1}^N \nabla\ell_i = \nabla\mathcal{L}$）。</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 常数模型 (a) vs 单参数线性模型 (b) 完整对比求解</div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>子问</th><th>(a) 常数模型 $\hat{y}_i = \theta$</th><th>(b) 过原点线性模型 $\hat{y}_i = \theta x_i$</th></tr></thead>
+        <tbody>
+          <tr><td><strong>i. 损失梯度 $\frac{d\mathcal{L}}{d\theta}$</strong></td><td>$\frac{2}{N}\sum_{i=1}^N(\theta - y_i) = 2(\theta - \bar{y})$</td><td>$\frac{2}{N}\sum_{i=1}^N x_i(\theta x_i - y_i) = \frac{2}{N}\left(\theta\sum_i x_i^2 - \sum_i x_i y_i\right)$</td></tr>
+          <tr><td><strong>ii. 唯一最优解 $\hat{\theta}$</strong></td><td>$\hat{\theta}_{\text{const}} = \bar{y} = \frac{1}{N}\sum_{i=1}^N y_i$（因 $\frac{d^2\mathcal{L}}{d\theta^2}=2 \gt 0$）</td><td>$\hat{\theta} = \frac{\sum_{i=1}^N x_i y_i}{\sum_{i=1}^N x_i^2}$（要求至少存在一个 $x_i\neq 0$ 使二阶导 $\frac{2}{N}\sum x_i^2 \gt 0$）</td></tr>
+          <tr><td><strong>iii. GD 更新公式</strong></td><td>$\theta_{t+1} = \theta_t - \frac{2\eta}{N}\sum_{i=1}^N(\theta_t - y_i) = \theta_t - 2\eta(\theta_t - \bar{y})$</td><td>$\theta_{t+1} = \theta_t - \frac{2\eta}{N}\sum_{i=1}^N x_i(\theta_t x_i - y_i)$</td></tr>
+          <tr><td><strong>iv. 样本“投票权”对比</strong></td><td>第 $i$ 点贡献梯度 $\frac{2}{N}(\theta - y_i)$、参数改变量 $-\frac{2\eta}{N}(\theta - y_i)$，与其余样本<strong>等权 $1/N$</strong>。标准 SGD 步为 $\theta_{t+1}=\theta_t - 2\eta(\theta_t - y_{i_t})$。</td><td><strong>不等权！</strong> 第 $i$ 点贡献 $\frac{2}{N}x_i(\theta x_i - y_i)$。不仅取决于残差 $(\theta x_i - y_i)$，还被特征 $x_i$ 放大（高杠杆点 $|x_i|$ 大话语权大，$x_i=0$ 贡献为 0！）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</article>
+
+<article id="a1-q4" class="topic-card">
+  <div class="topic-header">
+    <h3>A1 · Q4 (20 pts)：Ridge Regression = 高斯先验下的 MAP 估计</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a1_prob" data-pages="2">📄 原题 P2</button>
+      <button type="button" class="doc-btn ans" data-doc="a1_ans" data-pages="3">✅ 答案 P3</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="31-34,102-106">◫ Lec 2 S31–34, S102–106</button>
+    </div>
+  </div>
+
+  <div class="callout math">
+    <div class="callout-title">📖 涉及课件知识重现 · 频率派 SRM vs 贝叶斯 MAP 统一（期末高频证明！）</div>
+    <p><code>Lec 2 Slides 102–106</code> 揭示了一个极美桥梁：频率学派给 OLS 加上 $\lambda\|\mathbf{w}\|_2^2$ 叫结构风险最小化（SRM）；贝叶斯学派给权重加零均值独立高斯先验 $\mathbf{w}\sim\mathcal{N}(0, I_d)$、设噪声生成模型 $Y = X\mathbf{w} + \sqrt{\lambda}N,\; N\sim\mathcal{N}(0, I_N)$，求最大后验（MAP）得到的目标函数<strong>完全等价</strong>！</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 逐步完整证明</div>
+    <ol>
+      <li><strong>写出似然与先验密度</strong>：由 $Y\mid\mathbf{w} \sim \mathcal{N}(X\mathbf{w}, \lambda I_N)$ 与 $\mathbf{w}\sim\mathcal{N}(0, I_d)$：
+      $$p(\mathbf{y}\mid \mathbf{w}) = (2\pi\lambda)^{-N/2}\exp\!\left(-\frac{\|X\mathbf{w}-\mathbf{y}\|_2^2}{2\lambda}\right), \qquad p(\mathbf{w}) = (2\pi)^{-d/2}\exp\!\left(-\frac{\|\mathbf{w}\|_2^2}{2}\right)$$</li>
+      <li><strong>取负对数后验转化为最小化目标</strong>：由 $p(\mathbf{w}\mid\mathbf{y})\propto p(\mathbf{y}\mid\mathbf{w})p(\mathbf{w})$：
+      $$-\log p(\mathbf{w}\mid\mathbf{y}) = \frac{\|X\mathbf{w}-\mathbf{y}\|_2^2}{2\lambda} + \frac{\|\mathbf{w}\|_2^2}{2} + C \;\xrightarrow{\times 2\lambda}\; \hat{\mathbf{w}}_{\text{MAP}} = \arg\min_{\mathbf{w}} \left\{\|X\mathbf{w}-\mathbf{y}\|_2^2 + \lambda\|\mathbf{w}\|_2^2\right\}$$</li>
+      <li><strong>矩阵求导与正定唯一性检查</strong>：利用 Q1(b)(d) 结论令行导数为 0：
+      $$2(X\mathbf{w}-\mathbf{y})^\top X + 2\lambda\mathbf{w}^\top = 0 \implies (X^\top X + \lambda I_d)\mathbf{w} = X^\top\mathbf{y} \implies \hat{\mathbf{w}}_{\text{MAP}} = (X^\top X + \lambda I_d)^{-1}X^\top\mathbf{y}$$
+      对任意 $\mathbf{v}\neq 0$，二次型 $\mathbf{v}^\top(X^\top X+\lambda I_d)\mathbf{v} = \|X\mathbf{v}\|_2^2 + \lambda\|\mathbf{v}\|_2^2 \gt 0$（因 $\lambda \gt 0$），故海森矩阵<strong>严格正定</strong>，不仅可逆且保证唯一全局最小值！</li>
+    </ol>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ A1 交互实验室：线性梯度投票杠杆（Q3） &amp; Ridge-MAP 先验收缩（Q4）</h4>
+      <span class="demo-tag">Assignment 1 Q3 &amp; Q4</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">切换两个模式：观察 Q3(b) 中输入 $x_i$ 如何决定每个点对梯度的“投票权”；或拖动 $\lambda$ 看 Q4 高斯先验 $\mathcal{N}(0,I)$ 如何把无偏 OLS 估计向原点拉回。</p>
+      <div class="demo-controls">
+        <button type="button" class="demo-btn active" id="a1-m-gd">Q3(b) 样本梯度投票权</button>
+        <button type="button" class="demo-btn" id="a1-m-map">Q4 Ridge = MAP 收缩几何</button>
+        <div class="control-item" id="a1-ctrl-x">高杠杆点 x₃: <input id="a1-x3" type="range" min="0" max="4" step="0.1" value="3.0"><span id="a1-x3-v">3.0</span></div>
+        <div class="control-item" id="a1-ctrl-lam" style="display:none;">正则/噪声比 λ: <input id="a1-lam" type="range" min="0" max="15" step="0.2" value="3.0"><span id="a1-lam-v">3.0</span></div>
+      </div>
+      <div class="demo-stage"><canvas id="a1-gd-ridge-canvas" width="760" height="255"></canvas></div>
+      <div id="a1-readout" class="demo-readout"></div>
+    </div>
+  </div>
+</article>
+</div>
+
+<!-- ==================== ASSIGNMENT 2 ==================== -->
+<div class="assign-section" data-assign="a2">
+<section id="sec-a2" class="assign-banner">
+  <div>
+    <div class="assign-kicker">ASSIGNMENT 2 · STATISTICAL ESTIMATION &amp; SUPERVISED CLASSIFIERS</div>
+    <h2>Assignment 2：点估计（Poisson/Gamma）、误差三分量、GNB vs 逻辑回归与实战</h2>
+    <p>涵盖参数 MLE/MAP、估计量 Bias-Variance-MSE 三角制衡、贝叶斯不可避免误差，以及高斯朴素贝叶斯方差不等时何以长出二次决策面；编程题提炼 CV 防泄漏、离散 NB 平滑与 L2 逻辑回归三大考试主线。</p>
+  </div>
+  <div class="banner-docs">
+    <button type="button" class="doc-btn prob" data-doc="a2_prob" data-pages="1-3" data-full="true">📄 查看 A2 原题 (3页)</button>
+    <button type="button" class="doc-btn ans" data-doc="a2_ans" data-pages="1-8" data-full="true">✅ 查看 A2 答案 (8页)</button>
+    <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="98-112">◫ Lec 2 MLE/MAP/BV</button>
+  </div>
+</section>
+
+<article id="a2-q1" class="topic-card">
+  <div class="topic-header">
+    <h3>A2 · Q1 (15 pts)：Poisson 分布 MLE 与 Gamma 共轭先验 MAP</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a2_prob" data-pages="1">📄 原题 P1</button>
+      <button type="button" class="doc-btn ans" data-doc="a2_ans" data-pages="1">✅ 答案 P1</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="98-106">◫ Lec 2 S98–106</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · 频率 MLE 与贝叶斯共轭后验直觉</div>
+    <p>频率派找令观测最容易发生的 $\hat{\lambda}_{\text{MLE}}$；贝叶斯派在看到数据前先设定先验 $\text{Gamma}(\alpha, \beta)$——其中 <code>rate 参数</code> $\beta$ 相当于<strong>“事先假想看过 $\beta$ 个单位时间、累计出现 $\alpha-1$ 次事件”的伪计数</strong>，拿到 $n$ 个新样本共 $S=\sum X_i$ 次事件后直接相加更新！</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 逐步完整推导</div>
+    <ol>
+      <li><strong>(a) MLE 与无偏性</strong>：令 $S = \sum_{i=1}^n X_i$，似然与对数似然为：
+      $$\mathcal{L}(\lambda) = \frac{\lambda^S e^{-n\lambda}}{\prod_{i=1}^n X_i!} \implies \ell(\lambda) = S\log\lambda - n\lambda - \sum_{i=1}^n\log(X_i!)$$
+      求导得 $\ell'(\lambda) = \frac{S}{\lambda} - n = 0 \implies \hat{\lambda}_{\text{MLE}} = \frac{S}{n} = \bar{X}$（当 $S \gt 0$ 时 $\ell''(\lambda)=-\frac{S}{\lambda^2} \lt 0$ 为唯一极大值；若 $S=0$，似然 $e^{-n\lambda}$ 单调递减，极大在边界 $\lambda=0$）。期望：$\mathbb{E}[\hat{\lambda}_{\text{MLE}}] = \frac{1}{n}\sum_{i=1}^n\mathbb{E}[X_i] = \lambda$，无偏！</li>
+      <li><strong>(b) Gamma 共轭后验</strong>：因先验 $p(\lambda\mid\alpha,\beta) = \frac{\beta^\alpha}{\Gamma(\alpha)}\lambda^{\alpha-1}e^{-\beta\lambda}$，后验核正比于：
+      $$p(\lambda\mid\mathcal{D}) \propto L(\lambda)\,p(\lambda) \propto \lambda^S e^{-n\lambda}\cdot\lambda^{\alpha-1}e^{-\beta\lambda} = \lambda^{(\alpha+S)-1} e^{-(\beta+n)\lambda}$$
+      对照 Gamma 密度形状即得 $\lambda\mid\mathcal{D} \sim \mathbf{Gamma(\alpha + S,\; \beta + n)}$，归一化密度的常数项必为 $\frac{(\beta+n)^{\alpha+S}}{\Gamma(\alpha+S)}$。</li>
+      <li><strong>(c) MAP 估计值</strong>：对对数后验求导并置零：
+      $$\frac{d}{d\lambda}\log p(\lambda\mid\mathcal{D}) = \frac{\alpha+S-1}{\lambda} - (\beta+n) = 0 \implies \hat{\lambda}_{\text{MAP}} = \mathbf{\frac{\alpha + S - 1}{\beta + n}}\quad (\alpha+S \gt 1)$$
+      当 $\alpha+S=1$ 时后验随 $\lambda$ 单调递减，MAP 退化到边界 $0$；当 $n\to\infty$ 时 $\hat{\lambda}_{\text{MAP}} \to \frac{S}{n} = \hat{\lambda}_{\text{MLE}}$，先验被大数据淹没。</li>
+    </ol>
+  </div>
+</article>
+
+<article id="a2-q2" class="topic-card">
+  <div class="topic-header">
+    <h3>A2 · Q2 (15 pts)：Error 三来源 Part 1 — 常数、首样本与收缩均值估计器</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a2_prob" data-pages="1">📄 原题 P1</button>
+      <button type="button" class="doc-btn ans" data-doc="a2_ans" data-pages="2">✅ 答案 P2</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="107-112">◫ Lec 2 S107–112</button>
+    </div>
+  </div>
+
+  <div class="callout math">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 2 S107–112（MSE = Bias² + Variance）</div>
+    <p>对于 i.i.d. 样本 $y_i\sim\mathcal{N}(\mu,1)$，样本均值 $\bar{y}$ 的方差是 $1/n$、偏差为 0。正则化/惩罚项实质是用可控的小偏差（Shrinkage Bias）换取大幅降低的方差！</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>估计量 $\hat{\mu}$</th><th>期望 $\mathbb{E}[\hat{\mu}]$</th><th>偏差 $\text{Bias}=\mathbb{E}[\hat{\mu}]-\mu$</th><th>方差 $\text{Var}(\hat{\mu})$</th><th>均方误差与评价</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>(a) $\hat{\mu}=1$</strong>（死记硬背常数）</td>
+          <td>$1$</td>
+          <td>$1-\mu$</td>
+          <td>$0$</td>
+          <td>$\text{MSE}=(1-\mu)^2$。忽视数据且误差不随 $n$ 减小，极差；仅当真实 $\mu=1$ 时完美零误差。</td>
+        </tr>
+        <tr>
+          <td><strong>(b) $\hat{\mu}=y_1$</strong>（只看第一条数据）</td>
+          <td>$\mu$</td>
+          <td>$0$</td>
+          <td>$1$</td>
+          <td>无偏但严重浪费数据（样本均值 $\bar{y}$ 方差仅 $1/n$），$n \gt 1$ 时极低效（仅 $n=1$ 等同均值）。</td>
+        </tr>
+        <tr>
+          <td><strong>(c) $\arg\min_m \sum(y_i-m)^2 + \lambda m^2$</strong></td>
+          <td>$\frac{n\mu}{n+\lambda}$</td>
+          <td>$-\frac{\lambda\mu}{n+\lambda}$</td>
+          <td>$\left(\frac{n}{n+\lambda}\right)^2\frac{1}{n} = \frac{n}{(n+\lambda)^2} \lt \frac{1}{n}$</td>
+          <td>令 $J'(m)=-2\sum y_i + 2(n+\lambda)m=0 \implies \hat{\mu}=\frac{n}{n+\lambda}\bar{y}$。当 $\mu\neq 0$ 有收缩偏差、但方差严格更小！（仅 $\mu=0$ 时仍无偏）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+<article id="a2-q3" class="topic-card">
+  <div class="topic-header">
+    <h3>A2 · Q3 (15 pts)：Error 三来源 Part 2 — Bayes 不可避免误差与 GNB 近似</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a2_prob" data-pages="2">📄 原题 P2</button>
+      <button type="button" class="doc-btn ans" data-doc="a2_ans" data-pages="3-4">✅ 答案 P3–4</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="52,109-111">◫ Lec 2 S52, 109–111</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · 误差来源分离（Unavoidable Error vs Bias vs Variance）</div>
+    <p>当两个类别的真实类条件概率密度存在物理重叠时，即便全知全能的贝叶斯最优分类器（Bayes Optimal Classifier）也无法在重叠区域分清正负，其错误率称为<strong>不可避免误差 (Unavoidable / Bayes Error)</strong>：$R^* = \int \min\{P(Y=0)p_0(x),\; P(Y=1)p_1(x)\}\,dx$。</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 逐问解析（含边界重叠与错配模型的经典反直觉结论）</div>
+    <ul>
+      <li><strong>(a)(b) 互不相交均匀分布</strong>：$p_0(x)=\frac{1}{3}\mathbf{1}_{[-4,-1]}(x)$，$p_1(x)=\frac{1}{3}\mathbf{1}_{[1,4]}(x)$，$P(Y=1)=1/2$。因支撑区间不相交，阈值 $h^*(x)=\mathbf{1}_{\{x \gt 0\}}$ 完美零误分，故不可避免误差 $R^* = \mathbf{0}$。</li>
+      <li><strong>(c) 重叠均匀分布</strong>：$p_0(x)=\frac{1}{4}\mathbf{1}_{[-3,1]}(x)$，$p_1(x)=\frac{1}{4}\mathbf{1}_{[0,4]}(x)$。两者在 $[0,1]$ 上重合并均取密度 $1/4$（后验各占 $1/2$），无论如何猜测都错一半，其余区间零误差：
+      $$R^* = \int_0^1 \min\!\left\{\frac{1}{2}\cdot\frac{1}{4},\;\frac{1}{2}\cdot\frac{1}{4}\right\}dx = \mathbf{\frac{1}{8}}$$</li>
+      <li><strong>(d) 无穷样本 ($n\to\infty$) 下的 Gaussian Naive Bayes</strong>：强行用高斯密度拟合 $[-4,-1]$ 与 $[1,4]$ 均匀分布，由于 $\text{Uniform}[a,b]$ 的均值与方差为 $\frac{a+b}{2}$、$\frac{(b-a)^2}{12}$，拟合出的高斯参数必收敛到：
+      $$\mu_0 = -\frac{5}{2},\quad \mu_1 = +\frac{5}{2},\quad \sigma_0^2 = \sigma_1^2 = \frac{3^2}{12} = \mathbf{\frac{3}{4}}$$
+      由于先验和方差均对称相等，GNB 的 0-1 判别界 $q_1(x) \gt q_0(x) \iff x \gt 0$ 恰落在缝隙中央！注意求真实分类误差<strong>必须对真实分布积分（不是对拟合的高斯尾积分）</strong>：
+      $$R_{\text{GNB}} = \frac{1}{2}\int_{-4}^{-1}\frac{1}{3}\mathbf{1}_{\{q_1(x)\gt q_0(x)\}}dx + \frac{1}{2}\int_{1}^{4}\frac{1}{3}\mathbf{1}_{\{q_0(x)\ge q_1(x)\}}dx = \mathbf{0}$$
+      虽然密度函数 $q_k(x)$ 本身有模型偏差（偏离矩形），但在该特例下渐近分类边界恰好无错！</li>
+      <li><strong>(e) 有限样本 ($n \lt \infty$)</strong>：引入参数估计方差，预期错误率可能从 0 上升；此时 <strong>Model Bias（模型误设偏差）</strong> 与 <strong>Estimation Variance（有限样本方差）</strong> 同时存在，而 Unavoidable Error 依然为 $0$。</li>
+    </ul>
+  </div>
+</article>
+
+<article id="a2-q4" class="topic-card">
+  <div class="topic-header">
+    <h3>A2 · Q4 (15 pts)：异方差 Gaussian Naive Bayes 是否仍等价于普通 Logistic Regression？</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a2_prob" data-pages="2-3">📄 原题 P2–3</button>
+      <button type="button" class="doc-btn ans" data-doc="a2_ans" data-pages="5">✅ 答案 P5</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="50-68">◫ Lec 2 NB</button>
+      <button type="button" class="doc-btn lec" data-doc="lec3" data-pages="12-21">◫ Lec 3 LogReg</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · 生成式与判别式对偶（Tom Mitchell 经典推导）</div>
+    <p>课堂上如果假定所有类别共享方差 $\sigma_{i0}=\sigma_{i1}=\sigma_i$，高斯对数几率中 $x_i^2$ 项会相消，于是 $P(Y=1\mid\mathbf{x})$ 刚好化为特征 $\mathbf{x}$ 的线性 Sigmoid（普通逻辑回归）。现在我们撤销这一假定，允许 $\sigma_{ik}$ 既依赖特征 $i$ 也依赖类别 $k\in\{0,1\}$！</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 结论：一般情况不再等价于原始特征的普通逻辑回归！推导证明如下：</div>
+    <p>定义 $G(\mathbf{x}) = \ln\frac{P(Y=0)P(\mathbf{x}\mid Y=0)}{P(Y=1)P(\mathbf{x}\mid Y=1)}$（从而 $P(Y=1\mid\mathbf{x}) = \frac{1}{1+\exp(G(\mathbf{x}))}$）。由朴素条件独立性展开每个特征的高斯密度比：
+    $$G(\mathbf{x}) = \ln\frac{1-\pi}{\pi} + \sum_{i=1}^n \left[\ln\frac{\sigma_{i1}}{\sigma_{i0}} + \frac{(x_i-\mu_{i1})^2}{2\sigma_{i1}^2} - \frac{(x_i-\mu_{i0})^2}{2\sigma_{i0}^2}\right] = c + \sum_{i=1}^n \left(a_i x_i^2 + b_i x_i\right)$$
+    其中二次项系数 $\displaystyle a_i = \frac{1}{2\sigma_{i1}^2} - \frac{1}{2\sigma_{i0}^2}$，一次项系数 $b_i = \frac{\mu_{i0}}{\sigma_{i0}^2} - \frac{\mu_{i1}}{\sigma_{i1}^2}$。条件独立性虽消除了交叉乘积 $x_i x_j$，却<strong>无法消去平方项 $x_i^2$</strong>！因此决策面 $G(\mathbf{x})=0$ 是<strong>二次曲面</strong>（相当于在扩维后的特征 $(x_1,\dots,x_n,x_1^2,\dots,x_n^2)$ 上的逻辑回归）。只有当每个特征 $\sigma_{i0}=\sigma_{i1}$ 时，$a_i\equiv 0$，才退回普通线性逻辑回归。</p>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ A2 交互实验室：Bayes 重叠误差与 GNB (Q3) · 异方差对数几率二次曲线 (Q4)</h4>
+      <span class="demo-tag">Assignment 2 Q3 &amp; Q4</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">拖动类别偏移或调节 $\sigma_0, \sigma_1$：验证 Q3 重叠积分误差，并亲眼看见当 $\sigma_1 \neq \sigma_0$ 时对数几率 $G(x)$ 从直线变成抛物线（导致两个分界点）！</p>
+      <div class="demo-controls">
+        <button type="button" class="demo-btn active" id="a2-m-unif">Q3 均匀重叠 &amp; GNB 拟合</button>
+        <button type="button" class="demo-btn" id="a2-m-quad">Q4 同方差 vs 异方差 G(x)</button>
+        <div class="control-item" id="a2-ctrl-ov">重叠宽度: <input id="a2-ov" type="range" min="-2" max="2.5" step="0.25" value="1.0"><span id="a2-ov-v">1.00</span></div>
+        <div class="control-item" id="a2-ctrl-sig" style="display:none;">类1 标准差 σ₁ (σ₀=1): <input id="a2-s1" type="range" min="0.5" max="2.2" step="0.05" value="1.60"><span id="a2-s1-v">1.60</span></div>
+      </div>
+      <div class="demo-stage"><canvas id="a2-gnb-error-canvas" width="760" height="255"></canvas></div>
+      <div id="a2-readout" class="demo-readout"></div>
+    </div>
+  </div>
+</article>
+
+<article id="a2-q5" class="topic-card">
+  <div class="topic-header">
+    <h3>A2 · Q5 (40 pts 算法精要)：交叉验证防泄漏、CategoricalNB Laplace 平滑与 L2 逻辑回归</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a2_prob" data-pages="3">📄 原题 P3</button>
+      <button type="button" class="doc-btn ans" data-doc="a2_ans" data-pages="6-8">✅ 答案 P6–8</button>
+      <button type="button" class="doc-btn lec" data-doc="lec2" data-pages="59,73-77">◫ Lec 2 NB/CV</button>
+      <button type="button" class="doc-btn lec" data-doc="lec3" data-pages="19-21,38-39">◫ Lec 3 LogReg</button>
+    </div>
+  </div>
+
+  <p>编程 5(a)–5(d) 的全部算法设计与实验核心考点提炼如下：</p>
+
+  <h4>5(a)(b) 交叉验证协议与防特征缩放泄漏（<code>2.1-Exercise.csv</code>, 329 行）</h4>
+  <ul>
+    <li><strong>四种划分的统计意义</strong>：Holdout (70/30, 1 次)、3-Fold (3 次，每点恰作一次测试)、LOOCV ($n=329$ 折，每折用 328 点)、Leave-2-Out ($\binom{329}{2}=53{,}956$ 折，每点测试 328 次，共有 107,912 次预测；池化总体 RMSE $\approx 0.00002538$)。注：多折中<strong><code>StandardScaler</code> 必须包在 Pipeline 内部按每个训练折单独拟合并 transform 测试折</strong>，绝不能全数据集先缩放再划分（否则数据泄漏）。</li>
+    <li><strong>单特征拟合验证 (5b)</strong>：<code>Target = 0.99926531 · High - 0.00321494</code>，测试集 $R^2 = 0.994078$（由于数据集本身存在 <code>Target ≈ (High+Low)/2</code> 强线性结构）。</li>
+  </ul>
+
+  <h4>5(c) 离散朴素贝叶斯 <code>basketball.csv</code> (14 行) —— 公式与代码严格对齐</h4>
+  <p>对照 <code>Lec 2 Slide 59</code>，对类别先验和四维离散特征 <code>outlook(3), temp(3), humidity(2), windy(2)</code> 统一执行 Laplace ($\lambda=1$) 平滑：</p>
+  <pre class="code-block"><code># 核心公式映射到 sklearn CategoricalNB：alpha=1 + 显式传入平滑后先验 class_prior
+class_prior = [(n_c + 1) / (N + 2) for n_c in class_counts]  # 例：全量 14 行 (no=5, yes=9) -> [6/16, 10/16]
+clf = CategoricalNB(alpha=1.0, class_prior=class_prior, fit_prior=False)
+# 对未知条件样本 (rainy, mild, normal, false) 输出后验：P(yes)=0.844814, P(no)=0.155186</code></pre>
+  <p>在 10/4 分层留一划分下，Holdout 准确率为 75.00%，LOOCV 仅为 50.00% (7/14) —— 说明极小样本量下单点变动就会导致准确率剧烈跳变 ($\pm 25\%$)。</p>
+
+  <h4>5(d) 乳腺癌数据上的 L2 逻辑回归（<code>569×30</code>）</h4>
+  <ul>
+    <li>使用 <code>Pipeline([("scaler", StandardScaler()), ("clf", LogisticRegression(C=1.0, penalty="l2"))])</code>，这里超参数 $C = 1/\lambda$ 为正则强度的倒数。测试准确率达 <strong>98.25%</strong>，ROC AUC = <strong>0.995370</strong>（混淆矩阵仅 1 个 FP、1 个 FN）。</li>
+  </ul>
+</article>
+</div>
+
+
+<!-- ==================== ASSIGNMENT 3 ==================== -->
+<div class="assign-section" data-assign="a3">
+<section id="sec-a3" class="assign-banner">
+  <div>
+    <div class="assign-kicker">ASSIGNMENT 3 · SVM DUALITY, KERNELS &amp; ENSEMBLE LEARNING</div>
+    <h2>Assignment 3：硬/软间隔 SVM 对偶推导、AdaBoost 手算与集成对比</h2>
+    <p>期末考纲 <strong>3-1 计算大题（SVM / AdaBoost 拓展）</strong> 的重头戏！彻底吃透带入消元、框约束 $0\le\alpha_i\le C$ 来源、自由支持向量求 $b^*$，以及 AdaBoost 权重重心向难分样本 $4\times$ 倾泻的全过程。</p>
+  </div>
+  <div class="banner-docs">
+    <button type="button" class="doc-btn prob" data-doc="a3_prob" data-pages="1-4" data-full="true">📄 查看 A3 原题 (4页)</button>
+    <button type="button" class="doc-btn ans" data-doc="a3_ans" data-pages="1-18" data-full="true">✅ 查看 A3 答案 (含代码附录)</button>
+    <button type="button" class="doc-btn lec" data-doc="lec3" data-pages="42-94">◫ Lec 3 SVM</button>
+  </div>
+</section>
+
+<article id="a3-p1" class="topic-card">
+  <div class="topic-header">
+    <h3>A3 · Problem 1 (18 pts)：四点硬间隔 SVM 原问题、对偶推导与参数求解</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a3_prob" data-pages="1-2">📄 原题 P1–2</button>
+      <button type="button" class="doc-btn ans" data-doc="a3_ans" data-pages="1-2">✅ 答案 P1–2</button>
+      <button type="button" class="doc-btn lec" data-doc="lec3" data-pages="44-65">◫ Lec 3 S44–65</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 3 Slides 44–65（几何间隔与拉格朗日对偶消元）</div>
+    <p>把正负两类分开的间隔带宽度是 $\frac{2}{\|\mathbf{w}\|}$。最大化宽度等价于在约束 $y_i(\mathbf{w}^\top\mathbf{x}_i+b)\ge 1$（规范化函数间隔 $=1$）下最小化 $\frac{1}{2}\|\mathbf{w}\|^2$。引入非负乘子 $\alpha_i\ge 0$ 后，令原变量 $(\mathbf{w},b)$ 梯度为零并回代，原本的 $\mathbf{w},b$ 会自动从目标里消失，只剩下仅依赖内积 $\mathbf{x}_i^\top\mathbf{x}_j$ 的二次规划（这也是核技巧 $\Phi(\mathbf{x}_i)^\top\Phi(\mathbf{x}_j)\to K(\mathbf{x}_i,\mathbf{x}_j)$ 成立的根本原因！）。</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 四点硬间隔完整求解流程（正例 $\mathbf{x}_1=(1,3)^\top, \mathbf{x}_2=(2,4)^\top$；负例 $\mathbf{x}_3=(2,2)^\top, \mathbf{x}_4=(3,3)^\top$）</div>
+    <ol>
+      <li><strong>1. 原问题 (4 pts)</strong>：目标 $\min_{w_1,w_2,b}\frac{1}{2}(w_1^2+w_2^2)$，受限于 $w_1+3w_2+b\ge 1$，$2w_1+4w_2+b\ge 1$，$-(2w_1+2w_2+b)\ge 1$，$-(3w_1+3w_2+b)\ge 1$。</li>
+      <li><strong>2. 拉格朗日与驻点条件 (10 pts)</strong>：构造 $L(\mathbf{w},b,\boldsymbol{\alpha})=\frac{1}{2}\mathbf{w}^\top\mathbf{w}+\sum_{i=1}^4\alpha_i[1-y_i(\mathbf{w}^\top\mathbf{x}_i+b)]$（$\alpha_i\ge 0$）。令偏导为零：
+      $$\nabla_{\mathbf{w}}L = \mathbf{w} - \sum_{i=1}^4 \alpha_i y_i \mathbf{x}_i = 0 \implies \mathbf{w} = \sum_{i=1}^4 \alpha_i y_i \mathbf{x}_i; \qquad \frac{\partial L}{\partial b} = -\sum_{i=1}^4 \alpha_i y_i = 0 \implies \alpha_1+\alpha_2-\alpha_3-\alpha_4 = 0$$
+      回代消去 $\mathbf{w}, b$ 得对偶最大化问题，其中符号核矩阵 $Q_{ij}=y_i y_j \mathbf{x}_i^\top\mathbf{x}_j = \begin{pmatrix}10&amp;14&amp;-8&amp;-12\\14&amp;20&amp;-12&amp;-18\\-8&amp;-12&amp;8&amp;12\\-12&amp;-18&amp;12&amp;18\end{pmatrix}$：
+      $$\max_{\alpha_i\ge 0}\; \sum_{i=1}^4\alpha_i - \frac{1}{2}\boldsymbol{\alpha}^\top Q\boldsymbol{\alpha} \qquad \text{s.t.}\; \alpha_1+\alpha_2-\alpha_3-\alpha_4=0$$</li>
+      <li><strong>3. 代入最优乘子 $\alpha_1=\alpha_2=\alpha_3=\alpha_4=0.5$ 求超平面 (4 pts)</strong>：
+      $$\mathbf{w} = \frac{1}{2}\left[\begin{pmatrix}1\\3\end{pmatrix}+\begin{pmatrix}2\\4\end{pmatrix}-\begin{pmatrix}2\\2\end{pmatrix}-\begin{pmatrix}3\\3\end{pmatrix}\right] = \frac{1}{2}\begin{pmatrix}-2\\2\end{pmatrix} = \mathbf{\begin{pmatrix}-1\\1\end{pmatrix}}$$
+      由支持向量 $\mathbf{x}_1=(1,3)^\top$ 满足 $y_1(\mathbf{w}^\top\mathbf{x}_1+b)=1 \implies (-1)(1)+(1)(3)+b=1 \implies \mathbf{b = -1}$。<br>
+      显式分离超平面：<strong>$-x_1 + x_2 - 1 = 0$（即 $x_2 = x_1 + 1$）</strong>。<br>
+      <em>零对偶间隙检验</em>：原目标 $P=\frac{1}{2}\|\mathbf{w}\|^2=1$，对偶目标 $q=\sum\alpha_i-\frac{1}{2}\|\mathbf{w}\|^2=2-1=1$，$P=q$ 完美证实最优！</li>
+    </ol>
+  </div>
+</article>
+
+<article id="a3-p2" class="topic-card">
+  <div class="topic-header">
+    <h3>A3 · Problem 2 (20 pts)：软间隔 SVM 对偶推导、框约束与松弛变量真义</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a3_prob" data-pages="2">📄 原题 P2</button>
+      <button type="button" class="doc-btn ans" data-doc="a3_ans" data-pages="3-5">✅ 答案 P3–5</button>
+      <button type="button" class="doc-btn lec" data-doc="lec3" data-pages="68-77">◫ Lec 3 S68–77</button>
+    </div>
+  </div>
+
+  <div class="callout math">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 3 Slides 68–77（为何 $\xi_i$ 从对偶式消失却留下 $0\le\alpha_i\le C$）</div>
+    <p>原问题为 $\min_{\mathbf{w}\in\mathbb{R}^d,\,b\in\mathbb{R},\,\boldsymbol{\xi}\in\mathbb{R}^N}\;\frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^N \xi_i$，约束为 $y_i(\mathbf{w}^\top\mathbf{x}_i+b)\ge 1-\xi_i$ 且 $\xi_i\ge 0$（注：$C \gt 0$ 标量，$\mathbf{x}_i\in\mathbb{R}^d$ 列向量）。</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 关键四步证明与考点透视</div>
+    <ol>
+      <li><strong>拉格朗日与对 $\xi_i$ 求导</strong>：为两组不等式分别引入乘子 $\alpha_i\ge 0$ 与 $\mu_i\ge 0$：
+      $$L(\mathbf{w},b,\boldsymbol{\xi},\boldsymbol{\alpha},\boldsymbol{\mu}) = \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^N\xi_i + \sum_{i=1}^N\alpha_i[1-\xi_i-y_i(\mathbf{w}^\top\mathbf{x}_i+b)] - \sum_{i=1}^N\mu_i\xi_i$$
+      令 $\frac{\partial L}{\partial \xi_i} = C - \alpha_i - \mu_i = 0 \implies \mu_i = C - \alpha_i$。因 $\mu_i\ge 0$ 且 $\alpha_i\ge 0$，立即得到<strong>框约束 (Box Constraint)：$\mathbf{0 \le \alpha_i \le C}$</strong>。</li>
+      <li><strong>为什么 $\xi_i$ 从对偶目标消失？</strong>：驻点条件令 $(C-\alpha_i-\mu_i)\xi_i$ 的<strong>系数为零</strong>（不是 $\xi_i$ 本身为零！）。$\xi_i$ 代表函数间隔亏空 $\xi_i=\max\{0,\,1-y_i(\mathbf{w}^\top\mathbf{x}_i+b)\}$；虽然 $\xi_i$ 消去了，但惩罚系数 $C$ 通过上界 $\alpha_i\le C$ 牢牢限制了单个违例点对法向量 $\mathbf{w}^*=\sum_i\alpha_i^* y_i\mathbf{x}_i$ 的最大拉拽权重！</li>
+      <li><strong>为什么必须用 $0 \lt \alpha_i^* \lt C$ 的自由支持向量求 $b^*$？（双 KKT 条件！）</strong>：
+      $$\alpha_i^* \lt C \implies \mu_i^* = C-\alpha_i^* \gt 0 \;\xrightarrow{\mu_i^*\xi_i^*=0}\; \mathbf{\xi_i^*=0}; \qquad \alpha_i^* \gt 0 \;\xrightarrow{\alpha_i^*[1-\xi_i^*-y_i(\mathbf{w}^{*\top}\mathbf{x}_i+b^*)]=0}\; \mathbf{y_i(\mathbf{w}^{*\top}\mathbf{x}_i+b^*)=1}$$
+      只有同时满足 $0 \lt \alpha_i^* \lt C$ 才能严格保证点恰在间隔边界上（若 $\alpha_i^*=C$ 则可能 $\xi_i^* \gt 0$ 处于错误/内部违例区），于是得 $b^* = y_i - \mathbf{w}^{*\top}\mathbf{x}_i$。</li>
+    </ol>
+  </div>
+
+  <div class="callout pitfall">
+    <div class="callout-title">⚠️ 课件勘误提示 (Lec 3 Slide 71)</div>
+    <p>原课件第 71 页将负类单独约束误印为负号相反的形式；统一正负类永远牢记 72/74 页通式：$y_i(\mathbf{w}^\top\mathbf{x}_i+b) \ge 1-\xi_i$（即负类展开是 $\mathbf{w}^\top\mathbf{x}_i+b \le -1+\xi_i$）。</p>
+  </div>
+</article>
+
+<article id="a3-p3" class="topic-card">
+  <div class="topic-header">
+    <h3>A3 · Problem 3 (17 pts)：5 样本 AdaBoost 决策树桩两轮完整手算</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a3_prob" data-pages="3">📄 原题 P3</button>
+      <button type="button" class="doc-btn ans" data-doc="a3_ans" data-pages="6-8">✅ 答案 P6–8</button>
+      <button type="button" class="doc-btn lec" data-doc="lec3" data-pages="113-122">◫ Lec 3 S113–122</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 3 Slides 113–122（为什么重加权后恰让“旧分类器失效”？）</div>
+    <p>AdaBoost 每轮把分对样本降权、分错样本暴涨权重，并且严格使得“刚刚学出的树桩 $h_t$ 在新权重 $D_{t+1}$ 下的加权错误率恰好变为 $1/2$”——于是下一轮强迫弱学习器必须换一条切分规则去拯救先前错分的难例！</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 完整手算全过程（$x=(1,2,3,4,5),\; y=(+1,+1,-1,-1,+1)$）</div>
+    <ol>
+      <li><strong>第 1 轮 ($D_1=(1/5, 1/5, 1/5, 1/5, 1/5)$)</strong>：枚举 4 个切分点 $\theta\in\{1.5,2.5,3.5,4.5\} \times$ 2 极性 $s\in\{+1,-1\}$ 共 8 个候选树桩，唯一最小错误率为 <strong>$\theta=2.5, s=+1$</strong>（仅错分第 5 个样本 $x_5=5$）：
+      $$\epsilon_1 = D_1(5) = \mathbf{0.2}, \qquad \alpha_1 = \frac{1}{2}\ln\frac{1-\epsilon_1}{\epsilon_1} = \frac{1}{2}\ln\frac{0.8}{0.2} = \mathbf{\ln 2 \approx 0.6931}$$</li>
+      <li><strong>权重更新与归一化因子 $Z_1$</strong>：因 $e^{-\alpha_1}=1/2$（对 4 个分对样本），$e^{+\alpha_1}=2$（对 1 个错分样本）：
+      $$Z_1 = 4\cdot\left(\frac{1}{5}\cdot\frac{1}{2}\right) + 1\cdot\left(\frac{1}{5}\cdot 2\right) = \frac{2}{5}+\frac{2}{5} = \mathbf{0.8}$$
+      于是 $D_2 = \left(\frac{1/10}{4/5}, \frac{1/10}{4/5}, \frac{1/10}{4/5}, \frac{1/10}{4/5}, \frac{2/5}{4/5}\right) = \mathbf{\left(\frac{1}{8},\;\frac{1}{8},\;\frac{1}{8},\;\frac{1}{8},\;\frac{1}{2}\right)}$（总和 $=1$，样本 5 独自占据 $50\%$ 总权重，是样本 1–4 单个权重的 4 倍！）。</li>
+      <li><strong>第 2 轮搜索 ($D_2$)</strong>：注意如果在第 2 轮复用 $h_1$，误差 $D_2(5)=0.5$（不满足弱学习要求 $\epsilon \lt 1/2$ 且 $\alpha=0$）；重新枚举 8 个树桩后，<strong>$\theta=4.5, s=-1$</strong>（即 $x\le 4.5$ 判 $-1$，$x \gt 4.5$ 判 $+1$）仅错分样本 1 和 2：
+      $$\epsilon_2 = D_2(1)+D_2(2) = \frac{1}{8}+\frac{1}{8} = \mathbf{0.25}, \qquad \alpha_2 = \frac{1}{2}\ln\frac{0.75}{0.25} = \mathbf{\frac{1}{2}\ln 3 \approx 0.5493}$$</li>
+    </ol>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ A3 交互实验室：P1 四点硬间隔超平面（左） &amp; P3 五点 AdaBoost 两轮权重演化（右）</h4>
+      <span class="demo-tag">Assignment 3 Problem 1 &amp; 3</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">切换两个模型实验：验证 P1 超平面 $-x_1+x_2-1=0$ 与任一测试点评分；或在 P3 步进观察 $x_5$ 权重如何暴涨 $2.5\times$ 迫使决策树桩跳至 $\theta=4.5$！</p>
+      <div class="demo-controls">
+        <button type="button" class="demo-btn active" id="a3-m-svm">P1 四点硬间隔 SVM</button>
+        <button type="button" class="demo-btn" id="a3-m-ada">P3 AdaBoost 两轮步进</button>
+        <div class="control-item" id="a3-ctrl-svm">测试点 x₁: <input id="a3-tx" type="range" min="0" max="4.5" step="0.25" value="1.5"><span id="a3-tx-v">1.50</span> &nbsp; x₂: <input id="a3-ty" type="range" min="0.5" max="5" step="0.25" value="3.5"><span id="a3-ty-v">3.50</span></div>
+        <div class="control-item" id="a3-ctrl-ada" style="display:none;">
+          <button type="button" class="demo-btn active" data-ada-step="1">Round 1 (D₁, h₁)</button>
+          <button type="button" class="demo-btn" data-ada-step="2">Round 2 (D₂, h₂)</button>
+          <button type="button" class="demo-btn" data-ada-step="3">联合集成 sign(α₁h₁+α₂h₂)</button>
+        </div>
+      </div>
+      <div class="demo-stage"><canvas id="a3-svm-ada-canvas" width="760" height="260"></canvas></div>
+      <div id="a3-readout" class="demo-readout"></div>
+    </div>
+  </div>
+</article>
+
+<article id="a3-code" class="topic-card">
+  <div class="topic-header">
+    <h3>A3 · Part II (45 pts 算法精要)：Linear/RBF SVM 边界、垃圾邮件检测、RF Gini vs AdaBoost 网格</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a3_prob" data-pages="4">📄 原题 P4</button>
+      <button type="button" class="doc-btn ans" data-doc="a3_ans" data-pages="9-18">✅ 编程答案 P9-18</button>
+      <button type="button" class="doc-btn lec" data-doc="lec3" data-pages="79-85,104-124">◫ Lec 3 核与集成</button>
+    </div>
+  </div>
+
+  <ul>
+    <li><strong>Q1 线性软间隔 (<code>svm_soft.mat</code>, $C=1$)</strong>：解得 $\mathbf{w}=[1.407186, 2.133981], b=-10.348898$，训练准确率 98.04%，每类 6 个支持向量；绘图核心在于用网格函数 <code>decision_function</code> 画出 <code>levels=[-1, 0, 1]</code> 三条等高线（两条间隔带与分离面）。</li>
+    <li><strong>Q2 高斯 RBF 核 (<code>svm_kernel.mat</code>, $C=1, \gamma=100$)</strong>：由 $\gamma=\frac{1}{2\sigma^2}=100 \implies \sigma\approx 0.07$，单个支持向量影响半径极窄，得以紧密包裹高弯曲非凸边界（863 样本中仅 2 个训练误差，使用 157 个支持向量）。</li>
+    <li><strong>Q3 高维词袋垃圾邮件分类 (<code>email_train.mat</code> 4000×1899)</strong>：1899 维下线性 SVM 几乎线性可分（训练 99.975%，测试 <strong>97.80%</strong>）。混淆矩阵按 <code>[0,1]</code> 得 <code>TN=679, FP=13</code>（正常邮件误判拦截）、<code>FN=9, TP=299</code>（垃圾邮件漏网）；Spam Precision=0.9583, Recall=0.9708, F1=<strong>0.9645</strong>。</li>
+    <li><strong>Q4 Random Forest vs Q5 AdaBoost 对比（<code>tumor.csv</code> 699×9，不打乱分层 8 折交叉验证）</strong>：
+      <ul>
+        <li><code>RandomForestClassifier(n_estimators=50, random_state=50)</code> 均值为 <strong>96.5713%</strong>（总体标准差 0.017025）；全数据描述性拟合排前两名的 Gini 特征重要性为 <code>Uniformity of Cell Size (0.2679)</code> 与 <code>Bare Nuclei (0.1922)</code>。</li>
+        <li><code>AdaBoostClassifier(depth=1, n_estimators=50, SAMME)</code> 基线均值为 <strong>95.4333%</strong>（低于 RF 1.14%）；在 <code>depth {1,2,3} × estimators {10,50,100}</code> 9 组实验中，最深基树 <code>depth=3, n=10</code> 最高达 96.15%，且可见树深度或数目增加并不保证单调提升（易追逐噪声）。</li>
+        <li><em>算法差异点拨</em>：sklearn 二分类 <code>SAMME</code> 使用系数 $a_t = \ln\frac{1-\epsilon_t}{\epsilon_t} = 2\alpha_t$ 并仅对错分样本乘 $\exp(a_t)$，归一化后与课件两侧同乘 $e^{\pm\alpha_t}$ 完全一致！</li>
+      </ul>
+    </li>
+  </ul>
+</article>
+</div>
+
+<!-- ==================== ASSIGNMENT 4 ==================== -->
+<div class="assign-section" data-assign="a4">
+<section id="sec-a4" class="assign-banner">
+  <div>
+    <div class="assign-kicker">ASSIGNMENT 4 · BACKPROPAGATION, CNN ARCHITECTURE &amp; LSTM SEQUENCE MODEL</div>
+    <h2>Assignment 4：4-3-2 矩阵反向传播全套手算、CNN 感受野与 ResNet/LSTM 核心架构</h2>
+    <p>完全命中考纲 <strong>3-2 Deep Learning (Lec 4–5)</strong>！一比一复现前向→误差向量→矩阵外积梯度→SGD 参数更新与三层 CNN 感受野手算；编程题略去 Task 1 多进程造图脚本，直击 Task 2 残差投影捷径与 Task 3 变长序列打包 LSTM 核心架构。</p>
+  </div>
+  <div class="banner-docs">
+    <button type="button" class="doc-btn prob" data-doc="a4_prob" data-pages="1-3" data-full="true">📄 查看 A4 原题 (3页)</button>
+    <button type="button" class="doc-btn ans" data-doc="a4_ans" data-pages="1-11" data-full="true">✅ 查看 A4 答案 (含算法附录)</button>
+    <button type="button" class="doc-btn lec" data-doc="lec4" data-pages="27-44,92-105">◫ Lec 4 反向传播</button>
+    <button type="button" class="doc-btn lec" data-doc="lec5" data-pages="17-69,147-162">◫ Lec 5 CNN/LSTM</button>
+  </div>
+</section>
+
+<article id="a4-p1" class="topic-card">
+  <div class="topic-header">
+    <h3>A4 · Problem 1 (15 pts)：3-Layer 4-3-2 LeakyReLU + Softmax 矩阵反向传播全手算</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a4_prob" data-pages="1-2">📄 原题 P1–2</button>
+      <button type="button" class="doc-btn ans" data-doc="a4_ans" data-pages="1-2">✅ 答案 P1–2</button>
+      <button type="button" class="doc-btn lec" data-doc="lec4" data-pages="27-44,92-105">◫ Lec 4 S27–44, 92–105</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · 为什么 Softmax + Cross-Entropy 导数恰等于 $\hat{\mathbf{y}} - \mathbf{y}$？</div>
+    <p>单看 Softmax 的雅可比 $\frac{\partial \hat{y}_i}{\partial z_{2,j}} = \hat{y}_i(\mathbf{1}_{i=j} - \hat{y}_j)$ 似乎有点复杂；但与交叉熵 $\mathcal{L} = -\sum_i y_i \log\hat{y}_i$ 连用时，$\frac{1}{\hat{y}_i}$ 恰巧抵消掉前因子 $\hat{y}_i$，再利用 one-hot 标签 $\sum_i y_i = 1$，立刻化成极其优雅的残差向量 <strong>$\boldsymbol{\delta}_2 = \hat{\mathbf{y}} - \mathbf{y}$</strong>！随后每一层都遵守同一模板：<code>权重梯度 = 误差外积前层激活</code>（$\boldsymbol{\delta}_2\mathbf{h}^\top$、$\boldsymbol{\delta}_1\mathbf{x}^\top$），<code>误差回传 = 权重转置乘以误差再逐元素乘激活导数</code>。</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 完整推导与四位小数精确数值对照</div>
+    <ol>
+      <li><strong>(a) 前向传播（$\mathbf{x}=[1.0,-0.5,0.5,1.0]^\top,\;\mathbf{y}=[1,0]^\top$）</strong>：
+      $$\mathbf{z}_1 = W_1\mathbf{x}+\mathbf{b}_1 = \begin{bmatrix}0.8500\\-0.5000\\-0.0500\end{bmatrix} \xrightarrow{\text{LeakyReLU}(\alpha=0.1)} \mathbf{h} = \begin{bmatrix}0.8500\\-0.0500\\-0.0050\end{bmatrix}$$
+      $$\mathbf{z}_2 = W_2\mathbf{h}+\mathbf{b}_2 = \begin{bmatrix}0.3630\\-0.2035\end{bmatrix} \xrightarrow{\text{Softmax}} \hat{\mathbf{y}} = \frac{1}{e^{0.3630}+e^{-0.2035}}\begin{bmatrix}1.4376\\0.8159\end{bmatrix} \approx \begin{bmatrix}0.6380\\0.3620\end{bmatrix}$$
+      交叉熵损失：$\mathcal{L} = -\log(0.6380) = \log(1+e^{-0.5665}) \approx \mathbf{0.4495}$。</li>
+      <li><strong>(b) 矩阵微积分通用公式（分母/列梯度布局）</strong>：
+      $$\boldsymbol{\delta}_2 = \frac{\partial\mathcal{L}}{\partial\mathbf{z}_2} = \hat{\mathbf{y}}-\mathbf{y}, \quad \frac{\partial\mathcal{L}}{\partial W_2} = \boldsymbol{\delta}_2\mathbf{h}^\top, \quad \frac{\partial\mathcal{L}}{\partial\mathbf{b}_2} = \boldsymbol{\delta}_2, \quad \boldsymbol{\delta}_1 = (W_2^\top\boldsymbol{\delta}_2)\odot f'(\mathbf{z}_1), \quad \frac{\partial\mathcal{L}}{\partial W_1} = \boldsymbol{\delta}_1\mathbf{x}^\top, \quad \frac{\partial\mathcal{L}}{\partial\mathbf{b}_1} = \boldsymbol{\delta}_1$$</li>
+      <li><strong>(c) 数值梯度与 $\eta=0.01$ 单步 SGD 更新</strong>：
+      记 $q = \hat{y}_2 \approx 0.3620$，则 $\boldsymbol{\delta}_2 = \begin{bmatrix}-0.3620\\0.3620\end{bmatrix}$；回传 $W_2^\top\boldsymbol{\delta}_2 = q(-0.4, 0.6, -0.7)^\top$；因 $z_1$ 符号为 $(+,-,-)$，LeakyReLU 导数向量 $f'(\mathbf{z}_1)=(1, 0.1, 0.1)^\top$，故 $\boldsymbol{\delta}_1 = q(-0.4, 0.06, -0.07)^\top \approx [-0.1448,\, 0.0217,\, -0.0253]^\top$。按 $\theta_{\text{new}}=\theta - 0.01\nabla_\theta\mathcal{L}$ 更新得：
+      $$W_2^{\text{(new)}} \approx \begin{pmatrix}0.3031 &amp; -0.2002 &amp; 0.4000\\-0.1031 &amp; 0.4002 &amp; -0.3000\end{pmatrix},\quad \mathbf{b}_2^{\text{(new)}} \approx \begin{pmatrix}0.1036\\-0.1036\end{pmatrix}$$
+      $$W_1^{\text{(new)}} \approx \begin{pmatrix}0.2014 &amp; -0.4007 &amp; 0.1007 &amp; 0.3014\\-0.3002 &amp; 0.2001 &amp; -0.2001 &amp; 0.0998\\0.1003 &amp; 0.2999 &amp; 0.4001 &amp; -0.1997\end{pmatrix},\quad \mathbf{b}_1^{\text{(new)}} \approx \begin{pmatrix}0.1014\\-0.1002\\0.0003\end{pmatrix}$$</li>
+    </ol>
+  </div>
+</article>
+
+<article id="a4-p2" class="topic-card">
+  <div class="topic-header">
+    <h3>A4 · Problem 2 (5 pts)：CNN 特征图体积、参数量统计与跨池化感受野递归公式</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a4_prob" data-pages="2">📄 原题 P2</button>
+      <button type="button" class="doc-btn ans" data-doc="a4_ans" data-pages="3">✅ 答案 P3</button>
+      <button type="button" class="doc-btn lec" data-doc="lec5" data-pages="17-48">◫ Lec 5 S17–48</button>
+    </div>
+  </div>
+
+  <div class="callout math">
+    <div class="callout-title">📖 涉及课件知识重现 · 感受野为什么每经过步长为 $s$ 的层就会按步长累乘跳跃 ($j_\ell = s_\ell j_{\ell-1}$)？</div>
+    <p>直观地看，Layer 2 做了 $2\times 2, s=2$ 最大池化后，第 2 层特征图上<strong>相邻两个像素在原图上实际隔开了 $j_2 = 2\times 1 = 2$ 个像素</strong>！因此当 Layer 3 用一个 $3\times 3$ 卷积核去跨两个间隔时，每新增一个核邻步就向两边各扩大 2 个原图格子，所以递归必须乘以累积步长 $j_{\ell-1}$：
+    $$RF_\ell = RF_{\ell-1} + (k_\ell - 1)\cdot j_{\ell-1}, \qquad j_\ell = s_\ell \cdot j_{\ell-1}, \qquad RF_0 = j_0 = 1$$</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>网络层 (输入 $32\times 32\times 3$)</th><th>输出尺寸 $H\times W\times C$</th><th>参数量（Weights + Bias）</th><th>步距 $j_\ell$ &amp; 感受野 $RF_\ell$</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Layer 1 · Conv1</strong> ($C_1=16, 3\times 3, s=1, p=1$)</td><td>$\lfloor\frac{32+2-3}{1}\rfloor+1=32 \implies \mathbf{32\times 32\times 16}$</td><td>$3\cdot 3\cdot 3\cdot 16 + 16 = 432 + 16 = \mathbf{448}$</td><td>$RF_1 = 1 + (3-1)\cdot 1 = \mathbf{3},\; j_1=1$</td></tr>
+        <tr><td><strong>Layer 2 · Pool1</strong> ($2\times 2, s=2, p=0$)</td><td>$\lfloor\frac{32-2}{2}\rfloor+1=16 \implies \mathbf{16\times 16\times 16}$</td><td>$\mathbf{0}$（无参数）</td><td>$RF_2 = 3 + (2-1)\cdot 1 = \mathbf{4},\; j_2=2$</td></tr>
+        <tr><td><strong>Layer 3 · Conv2</strong> ($C_2=32, 3\times 3, s=1, p=0$)</td><td>$\lfloor\frac{16-3}{1}\rfloor+1=14 \implies \mathbf{14\times 14\times 32}$</td><td>$3\cdot 3\cdot 16\cdot 32 + 32 = 4608 + 32 = \mathbf{4640}$</td><td>$RF_3 = 4 + (3-1)\cdot 2 = \mathbf{8\times 8},\; j_3=2$</td></tr>
+        <tr><td><strong>三层总计</strong></td><td>$14\times 14\times 32$ 特征体积</td><td>权重 $5040$ + 偏置 $48 = \mathbf{5088}$</td><td>单个输出神经元视野为原图 $8\times 8$</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ A4 交互实验室：P1 4-3-2 梯度流检查器（左） &amp; P2 三层 CNN 感受野回溯地图（右）</h4>
+      <span class="demo-tag">Assignment 4 Problem 1 &amp; 2</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">调节 LeakyReLU 负斜率 $\alpha$ 查看死神经元对梯度 $\boldsymbol{\delta}_1$ 的保留影响；或切换 CNN 感受野模式逐层点击观察 $RF_1=3 \to RF_2=4 \to RF_3=8$ 在 $32\times 32$ 原图上的实际覆盖方块！</p>
+      <div class="demo-controls">
+        <button type="button" class="demo-btn active" id="a4-m-bp">P1 4-3-2 BP 参数模拟器</button>
+        <button type="button" class="demo-btn" id="a4-m-rf">P2 CNN 感受野 $3\to 4\to 8$ 反投影</button>
+        <div class="control-item" id="a4-ctrl-bp">LeakyReLU α: <input id="a4-alpha" type="range" min="0" max="0.3" step="0.05" value="0.10"><span id="a4-alpha-v">0.10</span> &nbsp; <span style="font-size:12px;">(注：α=0 即普通 ReLU 负区梯度死锁!)</span></div>
+        <div class="control-item" id="a4-ctrl-rf" style="display:none;">
+          <button type="button" class="demo-btn active" data-rf-lvl="1">Layer 1 (Conv1: 3×3)</button>
+          <button type="button" class="demo-btn" data-rf-lvl="2">Layer 2 (Pool1: 4×4)</button>
+          <button type="button" class="demo-btn" data-rf-lvl="3">Layer 3 (Conv2: 8×8)</button>
+        </div>
+      </div>
+      <div class="demo-stage"><canvas id="a4-fnn-rf-canvas" width="760" height="260"></canvas></div>
+      <div id="a4-readout" class="demo-readout"></div>
+    </div>
+  </div>
+</article>
+
+<article id="a4-code" class="topic-card">
+  <div class="topic-header">
+    <h3>A4 · Part II (算法架构精讲)：Task 2 ResNet OCR 与 Task 3 变长 LSTM 情感分类</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a4_prob" data-pages="3">📄 原题 P3</button>
+      <button type="button" class="doc-btn ans" data-doc="a4_ans" data-pages="4-11">✅ 算法附录 P4-11</button>
+      <button type="button" class="doc-btn lec" data-doc="lec5" data-pages="65-69,147-162">◫ Lec 5 ResNet/LSTM</button>
+    </div>
+  </div>
+
+  <p><em>说明：Task 1 属于多进程 PIL 字体生成与磁盘文件 IO 工具任务，按要求省略，聚焦直接检验课程深度学习原理的 Task 2 与 Task 3 核心模型架构：</em></p>
+
+  <h4>Task 2 · 3593 类汉字识别 CNN：为何引入 ResNet <code>BasicBlock</code> 与 <code>1×1</code> 投影捷径？</h4>
+  <pre class="code-block"><code>def ocr_stage(in_channels, out_channels, stride):
+    shortcut = None
+    if stride != 1 or in_channels != out_channels:
+        # 尺寸/通道不匹配时，用 1×1 Conv + BN 投影对齐维度 (Lec 5 S65-69 残差通道对齐)
+        shortcut = nn.Sequential(nn.Conv2d(in_channels, out_channels, 1, stride=stride, bias=False), nn.BatchNorm2d(out_channels))
+    return nn.Sequential(BasicBlock(in_channels, out_channels, stride=stride, downsample=shortcut),
+                         BasicBlock(out_channels, out_channels))</code></pre>
+  <p>残差块将深层变换重构为 $H(x) = x + F(x)$，使得反向传播具有 $+1$ 恒等高速路；配合 <code>CrossEntropyLoss</code> 与 Adam，紧凑型 ResNet（3.62M 参数）在 71,860 张验证字图上仅第 2 轮即达 <strong>99.73%</strong> 准确率。</p>
+
+  <h4>Task 3 · 中文评论单向 LSTM：<code>pack_padded_sequence</code> 解决什么根本隐患？</h4>
+  <pre class="code-block"><code>class LSTMModel(nn.Module):
+    def __init__(self, embedding_count, embedding_lookup):
+        super().__init__()
+        self.register_buffer("embedding_lookup", embedding_lookup, persistent=False)
+        self.embedding = nn.Embedding(embedding_count, EMBEDDING_DIM)
+        self.embedding_dropout = nn.Dropout(0.2)
+        self.recurrent = nn.LSTM(EMBEDDING_DIM, HIDDEN_DIM, num_layers=1, batch_first=True, bidirectional=False)
+        self.classifier = nn.Linear(HIDDEN_DIM, OUTPUT_DIM)
+
+    def forward(self, tokens, lengths):
+        embedded = self.embedding_dropout(self.embedding(self.embedding_lookup[tokens]))
+        # 关键！按真实长度打包，让 LSTM 在各条句子的真实末尾停下，不让末尾 &lt;pad&gt; 冲刷隐藏状态 h_T
+        packed = pack_padded_sequence(embedded, lengths.cpu(), batch_first=True, enforce_sorted=False)
+        _, (hidden, _) = self.recurrent(packed)
+        return torch.sigmoid(self.classifier(hidden[-1])).squeeze(-1)  # Many-to-One + BCELoss</code></pre>
+  <ul>
+    <li><strong>课程连接</strong>：单层单向 LSTM（<code>EMBEDDING_DIM=128, HIDDEN_DIM=128</code>）本身内部含 $4 \cdot [H(H+E)+H]$ 参数量，且配合 <code>clip_grad_norm_(max_norm=1.0)</code> 防范 <code>Lec 5 Slide 147</code> 所述的 <strong>BPTT 梯度爆炸</strong>；经 9 个 Epoch 训练后验证准确率达 <strong>85.33%</strong>。</li>
+  </ul>
+</article>
+</div>
+
+
+<!-- ==================== ASSIGNMENT 5 ==================== -->
+<div class="assign-section" data-assign="a5">
+<section id="sec-a5" class="assign-banner">
+  <div>
+    <div class="assign-kicker">ASSIGNMENT 5 · UNSUPERVISED LEARNING FROM SCRATCH (K-MEANS, EM, MEAN SHIFT, MDS/PCA/t-SNE)</div>
+    <h2>Assignment 5：无监督核心算法理论推演 + 纯 NumPy 从零实现源码精讲</h2>
+    <p>完全对应考纲 <strong>3-3 Unsupervised Learning (Lec 6–8)</strong>！A5 禁止调库、要求全部手写算法核心逻辑，因此本题既剖析书面推导，也逐行拆解 K-means、三硬币 EM、高斯 KDE/Mean-Shift 与 Classical MDS 的纯 NumPy 实现与实验结论。</p>
+  </div>
+  <div class="banner-docs">
+    <button type="button" class="doc-btn prob" data-doc="a5_prob" data-pages="1-3" data-full="true">📄 查看 A5 原题 (3页)</button>
+    <button type="button" class="doc-btn ans" data-doc="a5_ans" data-pages="1-9" data-full="true">✅ 查看 A5 答案 (已脱敏+源码)</button>
+    <button type="button" class="doc-btn lec" data-doc="lec6" data-pages="16-32">◫ Lec 6 聚类</button>
+    <button type="button" class="doc-btn lec" data-doc="lec7" data-pages="19-54">◫ Lec 7 KDE/EM</button>
+    <button type="button" class="doc-btn lec" data-doc="lec8" data-pages="18-35,96-160">◫ Lec 8 降维</button>
+  </div>
+</section>
+
+<article id="a5-q1" class="topic-card">
+  <div class="topic-header">
+    <h3>A5 · Question 1 (25 pts)：手写 K-means、初始中心局部最优与肘部法则 (Elbow)</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a5_prob" data-pages="1">📄 原题 P1</button>
+      <button type="button" class="doc-btn ans" data-doc="a5_ans" data-pages="1-3">✅ 答案 P1–3</button>
+      <button type="button" class="doc-btn lec" data-doc="lec6" data-pages="16-32">◫ Lec 6 S16–32</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 6 Slides 16–32（SSE 目标、局部极小与为什么不能选最小 SSE）</div>
+    <p>8 个样本点为 $x_1=(1,6),\, x_2=(3,8),\, x_3=(7,12),\, x_4=(8,8),\, x_5=(10,9),\, x_6=(11,2),\, x_7=(12,5),\, x_8=(12,12)$。每次切分簇并重新算质心都只会降低（或保持不变）组内平方误差和 $\text{SSE}(k)=\sum_{j=1}^k\sum_{x\in C_j}\|x-m_j\|^2$，因此随 $k$ 增大 $\text{SSE}$ 单调递减直到 $k=n=8$ 时每点自成一簇 $\text{SSE}=0$！所以选 $k$ 必须找曲线斜率剧烈变平缓的<strong>拐点/肘部 (Elbow)</strong>。</p>
+  </div>
+
+  <pre class="code-block"><code>def kmeans(X, init_centres):
+    centres = np.array(init_centres, dtype=float)
+    labels = None
+    while True:
+        # Step 1 (Assign): 计算所有样本到每个质心的平方欧氏距离，分配最近簇
+        dists = np.sum((X[:, None, :] - centres[None, :, :]) ** 2, axis=2)
+        new_labels = np.argmin(dists, axis=1)
+        if labels is not None and np.array_equal(new_labels, labels):
+            break  # 收敛：没有点再更换所属簇
+        labels = new_labels
+        # Step 2 (Update): 按成员均值更新每个簇中心
+        for j in range(len(centres)):
+            if np.any(labels == j):
+                centres[j] = X[labels == j].mean(axis=0)
+    return labels, centres, compute_sse(X, labels, centres)</code></pre>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 实测结果与书面问答 Q1(d) 满分要点</div>
+    <ul>
+      <li><strong>(a) vs (b) 初值敏感性</strong>：初值 (a) $\mu_1^{(0)}=(3,8), \mu_2^{(0)}=(1,6)$ 经 2 次有效更新收敛到 $C_1=\{x_3..x_8\}, C_2=\{x_1,x_2\}$，<strong>$\text{SSE}=104.0$</strong>；初值 (b) $(7,12), (11,2)$ 卡在局部分割 $C_1=\{x_1..x_5,x_8\}, C_2=\{x_6,x_7\}$，<strong>$\text{SSE}=120.6667$</strong>。(a) 严格更优，印证 K-means 只保证收敛到<strong>局部最优解</strong>。</li>
+      <li><strong>(c) $k=1..5$ 肘部表</strong>：$k=1: 201.5 \to k=2: 104.0 \to \mathbf{k=3: 36.5} \to k=4: 22.3333 \to k=5: 11.5$。下降幅度从 $104\to 36.5$ 陡峭骤降转变为平缓，故最佳选择 <strong>$k=3$</strong>。</li>
+      <li><strong>(d) 课件选初始中心两法与极小 SSE 陷阱</strong>：① 随机选点但约束两两距离大于最小间隔阈值；② 选择彼此距离最远的 $k$ 个点（或等距网格布点）。不能单靠最小 SSE 选 $k$，因为必将过拟合退化为 $k=n$（$\text{SSE}=0$）。</li>
+    </ul>
+  </div>
+</article>
+
+<article id="a5-q2" class="topic-card">
+  <div class="topic-header">
+    <h3>A5 · Question 2 (25 pts)：三硬币隐变量模型、EM 闭式更新与对称固定点陷阱</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a5_prob" data-pages="2">📄 原题 P2</button>
+      <button type="button" class="doc-btn ans" data-doc="a5_ans" data-pages="1,4-5">✅ 答案 P1, P4–5</button>
+      <button type="button" class="doc-btn lec" data-doc="lec7" data-pages="41-54">◫ Lec 7 S41–54</button>
+    </div>
+  </div>
+
+  <div class="callout math">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 7 Slides 41–54（为什么必须用 EM 而不能直接求导令梯度为零？）</div>
+    <p>每次试验先投硬币 A（正面概率 $\pi$）：A 正选硬币 B（正面率 $p$），A 反选硬币 C（正面率 $q$）。我们只看见最终结果 $y_j\in\{0,1\}$，看不见隐变量 $z_j\in\{1,0\}$（究竟投了 B 还是 C）。单条边际概率为：
+    $$P(y\mid\theta) = \pi p^y(1-p)^{1-y} + (1-\pi) q^y(1-q)^{1-y} = \begin{cases} r = \pi p + (1-\pi)q, &amp; y=1\\ 1-r, &amp; y=0\end{cases}$$
+    <strong>“和的对数 (log-of-sum)”</strong>把 $(\pi,p,q)$ 死死耦合在混合率 $r$ 里！10 次观测有 5 个 1、5 个 0，直接令对数似然梯度 $\nabla_\theta\log P(Y\mid\theta)=0$ 只能解出<strong>一个方程 $\pi p + (1-\pi)q = 0.5$</strong> 却有 3 个未知数，存在无穷多组解；EM 通过引入隐变量后验期望 $\mu_j^{(i+1)}=P(z_j=1\mid y_j,\theta^{(i)})$，把 log 里的加号推到期望外层变成可分开求导的三组独立计数！</p>
+  </div>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ E 步、M 步公式与从零实现源码及“三起点奇观”</div>
+    <p><strong>E 步</strong>：$\displaystyle \mu_j^{(i+1)} = \frac{\pi^{(i)}(p^{(i)})^{y_j}(1-p^{(i)})^{1-y_j}}{\pi^{(i)}(p^{(i)})^{y_j}(1-p^{(i)})^{1-y_j} + (1-\pi^{(i)})(q^{(i)})^{y_j}(1-q^{(i)})^{1-y_j}}$<br>
+    <strong>M 步</strong>：$\displaystyle \pi^{(i+1)}=\frac{1}{n}\sum_{j=1}^n \mu_j^{(i+1)},\quad p^{(i+1)}=\frac{\sum_{j=1}^n \mu_j^{(i+1)} y_j}{\sum_{j=1}^n \mu_j^{(i+1)}},\quad q^{(i+1)}=\frac{\sum_{j=1}^n (1-\mu_j^{(i+1)}) y_j}{\sum_{j=1}^n (1-\mu_j^{(i+1)})}$</p>
+  </div>
+
+  <pre class="code-block"><code>def em_three_coins(Y, theta0, tol=1e-8, max_iter=1000):
+    pi, p, q = map(float, theta0)
+    for _ in range(max_iter):
+        b = pi * (p ** Y) * ((1 - p) ** (1 - Y))
+        c = (1 - pi) * (q ** Y) * ((1 - q) ** (1 - Y))
+        mu = b / (b + c)                                      # E-step: 归属于硬币 B 的后验概率
+        pi_n = np.mean(mu)
+        p_n = np.sum(mu * Y) / np.sum(mu)                     # M-step: 软加权正面频率
+        q_n = np.sum((1 - mu) * Y) / np.sum(1 - mu)
+        if max(abs(pi_n - pi), abs(p_n - p), abs(q_n - q)) &lt; tol:
+            pi, p, q = pi_n, p_n, q_n; break
+        pi, p, q = pi_n, p_n, q_n
+    return pi, p, q</code></pre>
+
+  <p><strong>三组初值对比揭示的 EM 本质</strong>：三组起点 <code>(0.46, 0.55, 0.67) → (0.4744, 0.4337, 0.5599)</code>、<code>(0.5, 0.5, 0.5) → (0.5, 0.5, 0.5)</code>、<code>(0.4, 0.6, 0.7) → (0.4171, 0.4359, 0.5459)</code> 最终停在三个<strong>完全不同的参数点</strong>，但对数似然竟精确相同——全是 <strong>$-6.931472 = 10\ln 0.5$</strong>！原因在于全部收敛点均落在平顶极大似然流形 $\pi p + (1-\pi)q = 0.5$ 上；而 <code>(0.5,0.5,0.5)</code> 因 B/C 完全对称原地卡死在鞍点/驻点上，直观揭示了 EM 的初值依赖性与局部驻点收敛本质！</p>
+</article>
+
+<article id="a5-q3" class="topic-card">
+  <div class="topic-header">
+    <h3>A5 · Question 3 (25 pts)：高斯核密度估计 (KDE) 与 Mean-Shift 爬山聚类</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a5_prob" data-pages="2">📄 原题 P2</button>
+      <button type="button" class="doc-btn ans" data-doc="a5_ans" data-pages="1,6-7">✅ 答案 P1, P6–7</button>
+      <button type="button" class="doc-btn lec" data-doc="lec7" data-pages="19-39">◫ Lec 7 S19–39</button>
+    </div>
+  </div>
+
+  <div class="callout intuition">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 7 Slides 19–39（带宽 $h$ 控制平峰融合、吸引域决定聚类）</div>
+    <p>高斯 KDE $\hat{f}_h(x) = \frac{1}{nh\sqrt{2\pi}}\sum_{i=1}^n \exp\!\left(-\frac{(x-x_i)^2}{2h^2}\right)$ 相当于在每个数据点头上扣一座标准差为 $h$ 的“小山包”再叠加；每一步 Mean-Shift 更新 $x \leftarrow x + m(x) = \frac{\sum_{i=1}^n w_i(x)x_i}{\sum_{i=1}^n w_i(x)}$ 就把窗口中心挪到局部高斯加权质心，等价于沿着密度梯度上升爬山直到密度山峰（Mode）。凡是爬到同一座山峰的点，都同属一个<strong>吸引域 (Attraction Basin)</strong>即同一簇！</p>
+  </div>
+
+  <pre class="code-block"><code>def mean_shift_1d(data, h, tol=1e-6, max_iter=1000, merge_dist=0.5):
+    stops = []
+    for x0 in data:
+        x = float(x0)
+        for _ in range(max_iter):
+            w = np.exp(-((x - data) ** 2) / (2.0 * h ** 2))
+            m_x = float(np.sum(w * data) / np.sum(w) - x)   # Mean-Shift 爬山步向量
+            x += m_x
+            if abs(m_x) &lt; tol: break
+        stops.append(x)
+    # 收敛终点距离小于 0.5 的点归为同一吸引域簇</code></pre>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 15 点数据实测带宽效应与优缺点总结</div>
+    <ul>
+      <li><strong>$h = 5$（欠平滑）</strong>：KDE 出现 <strong>6 个峰</strong>，聚类分出 6 个细碎小簇（<code>[-50.18, -42.82, 7.58, 21.03, 52.65, 66.88]</code>）。</li>
+      <li><strong>$h = 10$（适中合并）</strong>：KDE 含 <strong>2 个峰</strong>，完美分离出左侧双点负簇 $[-52,-41]$（模式 <code>-46.42</code>）与右侧大簇 $[-12..69]$（模式 <code>13.37</code>）。</li>
+      <li><strong>$h = 20$（过平滑）</strong>：KDE 彻底融合成单峰（1 簇），全部 15 点塌缩在一起！</li>
+      <li><strong>课件优缺点</strong>：优点是不需要预设簇数 $k$、可适应任意非凸密度峰、对离群点天然稳健；缺点是需预先指定带宽 $h$ 且高维空间下遇到维度灾难。</li>
+    </ul>
+  </div>
+</article>
+
+<article id="a5-q4" class="topic-card">
+  <div class="topic-header">
+    <h3>A5 · Question 4 (25 pts)：手写 Classical MDS vs PCA 等价性证明 &amp; Digits 流形 t-SNE 对决</h3>
+    <div class="badge-group">
+      <button type="button" class="doc-btn prob" data-doc="a5_prob" data-pages="3">📄 原题 P3</button>
+      <button type="button" class="doc-btn ans" data-doc="a5_ans" data-pages="1,8-9">✅ 答案 P1, P8–9</button>
+      <button type="button" class="doc-btn lec" data-doc="lec8" data-pages="18-35,96-102,145-160">◫ Lec 8 S18–160</button>
+    </div>
+  </div>
+
+  <div class="callout math">
+    <div class="callout-title">📖 涉及课件知识重现 · Lec 8 Slides 96–102（双中心化恢复内积 Gram 阵 $B = (CA)(CA)^\top$）</div>
+    <p>Classical MDS 只知道两两距离平方矩阵 $D_2$ 却想反推低维坐标。用中心化矩阵 $C = I - \frac{1}{n}\mathbf{1}\mathbf{1}^\top$ 做双中心化 $B = -\frac{1}{2}CD_2 C$ 时，只要原本使用的是欧氏距离，代数恒等式确保 <strong>$B$ 精确等于中心化后样本矩阵的内积 Gram 矩阵 $(CA)(CA)^\top$</strong>！而内积阵 $X_c X_c^\top$ 与 PCA 协方差阵 $\frac{1}{n}X_c^\top X_c$ 拥有完全一致的主特征向量投影坐标（仅差特征向量 $\pm 1$ 符号翻转）！</p>
+  </div>
+
+  <pre class="code-block"><code>D2 = np.sum((A[:, None, :] - A[None, :, :]) ** 2, axis=2)  # 5×5 欧氏距离平方矩阵
+C = np.eye(n) - np.ones((n, n)) / n
+B = -0.5 * (C @ D2 @ C)                                    # 双中心化得到 Gram 内积矩阵
+eigvals, eigvecs = np.linalg.eigh(B)                       # 实对称矩阵特征分解并降序排列
+# Top-2 降维坐标 X_2 = Λ_2^(1/2) V_2^T -> 与 PCA(n_components=2) 仅在第 2 轴相差负号镜像!</code></pre>
+
+  <div class="callout solution">
+    <div class="callout-title">✅ 精确数值对照与 <code>load_digits()</code> 轮廓系数实验解读</div>
+    <ul>
+      <li><strong>(b)(c) Classical MDS vs PCA(2)</strong>：$B$ 的特征值为 <code>[42.4265, 31.6323, 4.7625, 0.3786, ~0]</code>；5 点 2D 坐标例如 Point 1 为 <code>(-2.0601, +1.9659)</code>，与 <code>PCA(n_components=2)</code> 的 <code>(-2.0601, -1.9659)</code> 数值绝对值小数点后 14 位全一致，仅第 2 轴正负号颠倒，几何关系完全全等！</li>
+      <li><strong>(d) Digits (1797×64) 上的 PCA vs t-SNE 轮廓系数 (Silhouette)</strong>：<strong>t-SNE = 0.5522 vs PCA = 0.1051</strong>！因为 PCA 是全局线性投影，面对弯曲折叠的 64 维手写数字流形强行压扁导致大量簇互相叠在一起；t-SNE 通过高维高斯近邻分布与低维<strong>重尾学生 $t$ 分布</strong>最小化 KL 散度，成功保留局部邻域并缓解拥挤问题（Crowding Problem）。</li>
+    </ul>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-header">
+      <h4>⚡ A5 交互实验室：Q1 8 点 K-means · Q2 三硬币 EM 轨迹 · Q3 15 点 KDE &amp; Mean-Shift</h4>
+      <span class="demo-tag">Assignment 5 Q1–Q3 原数据真机重演</span>
+    </div>
+    <div class="demo-body">
+      <p class="demo-desc">全部加载 Assignment 5 原题真实数据：一步步走完 8 点 K-means、切换三组三硬币 EM 起点观察对数似然为何全部停在 $-6.9315$，或滑动带宽 $h\in\{5, 10, 20\}$ 看着 Mean-Shift 把 15 个点聚成 6 / 2 / 1 簇！</p>
+      <div class="demo-controls">
+        <button type="button" class="demo-btn active" id="a5-tab-km">Q1 8点 K-means</button>
+        <button type="button" class="demo-btn" id="a5-tab-em">Q2 三硬币 EM 流形</button>
+        <button type="button" class="demo-btn" id="a5-tab-ms">Q3 15点 KDE + Mean-Shift</button>
+        <span id="a5-grp-km" class="control-item">
+          <button type="button" class="demo-btn active" id="a5-km-init-a">初值(a)(3,8),(1,6)</button>
+          <button type="button" class="demo-btn" id="a5-km-init-b">初值(b)(7,12),(11,2)</button>
+          <button type="button" class="demo-btn" id="a5-km-step">▶ 迭代一步</button>
+        </span>
+        <span id="a5-grp-em" class="control-item" style="display:none;">
+          <button type="button" class="demo-btn active" id="a5-em-s0">θ⁰=(0.46,0.55,0.67)</button>
+          <button type="button" class="demo-btn" id="a5-em-s1">θ⁰=(0.5,0.5,0.5) 对称陷阱</button>
+          <button type="button" class="demo-btn" id="a5-em-s2">θ⁰=(0.4,0.6,0.7)</button>
+        </span>
+        <span id="a5-grp-ms" class="control-item" style="display:none;">
+          <button type="button" class="demo-btn" data-ms-h="5">h=5 (6簇)</button>
+          <button type="button" class="demo-btn active" data-ms-h="10">h=10 (2簇)</button>
+          <button type="button" class="demo-btn" data-ms-h="20">h=20 (1簇)</button>
+        </span>
+      </div>
+      <div class="demo-stage"><canvas id="a5-unsup-canvas" width="760" height="265"></canvas></div>
+      <div id="a5-readout" class="demo-readout"></div>
+    </div>
+  </div>
+</article>
+</div>
+
+    </div>
+  </main>
+
+  <button id="back-top" type="button" title="回到顶部">↑</button>
+  <button id="ppt-float-toc-btn" type="button" title="显示或隐藏左侧目录">☰ 目录</button>
+
+  <aside id="ppt-modal" role="region" aria-label="原题、答案与课件对照侧边栏">
+    <div id="ppt-resizer" title="左右拖拽调节侧边栏宽度"></div>
+    <div id="ppt-dialog">
+      <div id="ppt-topbar">
+        <div class="ppt-title-wrap">
+          <span id="ppt-counter">A1_PROB · P1/8</span>
+          <span id="ppt-topic-title">原题对照</span>
+        </div>
+        <div class="ppt-actions">
+          <button id="ppt-pair-btn" class="ppt-ctrl-btn pair-btn" type="button">✅ 切到答案版</button>
+          <select id="ppt-doc-picker" aria-label="切换文档来源">
+            <optgroup label="作业原题 PDF"><option value="a1_prob">A1 原题 PDF (8p)</option><option value="a2_prob">A2 原题 PDF (3p)</option><option value="a3_prob">A3 原题 PDF (4p)</option><option value="a4_prob">A4 原题 PDF (3p)</option><option value="a5_prob">A5 原题 PDF (3p)</option></optgroup><optgroup label="作业答案版 PDF"><option value="a1_ans">A1 答案参考 PDF (4p)</option><option value="a2_ans">A2 答案参考 PDF (8p)</option><option value="a3_ans">A3 答案+编程附录 (18p)</option><option value="a4_ans">A4 答案+算法附录 (11p)</option><option value="a5_ans">A5 答案+源码 (已脱敏) (9p)</option></optgroup><optgroup label="课程原版课件 Lec 1–8"><option value="lec1">Lec 1 · Introduction (82p)</option><option value="lec2">Lec 2 · Statistical Learning (118p)</option><option value="lec3">Lec 3 · Supervised Learning (124p)</option><option value="lec4">Lec 4 · Neural Networks (119p)</option><option value="lec5">Lec 5 · Deep Learning (182p)</option><option value="lec6">Lec 6 · Clustering (93p)</option><option value="lec7">Lec 7 · Density Estimation (104p)</option><option value="lec8">Lec 8 · Dimensionality Reduction (166p)</option></optgroup>
+          </select>
+          <button id="ppt-scope-btn" class="ppt-ctrl-btn" type="button">看全份</button>
+          <button id="ppt-fit-btn" class="ppt-ctrl-btn active" type="button">↔ 适应宽度</button>
+          <button id="ppt-mode-btn" class="ppt-ctrl-btn" type="button">⤢ 大图</button>
+          <button id="ppt-zoom-btn" class="ppt-ctrl-btn" type="button">🔍 放大</button>
+          <button id="ppt-close" type="button" title="关闭 (Esc)">×</button>
+        </div>
+      </div>
+      <div id="ppt-stage" class="fit-width">
+        <button id="ppt-prev" class="ppt-nav-btn" type="button" title="上一页 (←)">‹</button>
+        <img id="ppt-img" alt="文档预览">
+        <div id="ppt-status">加载文档页面中...</div>
+        <button id="ppt-next" class="ppt-nav-btn" type="button" title="下一页 (→)">›</button>
+      </div>
+      <div id="ppt-thumbs" aria-label="缩略图"></div>
+      <div id="ppt-footer-hint">
+        <span>左缘拖拽调宽 · ←/→ 翻页 · Z 放大 · A 全份 · Esc 关闭</span>
+        <span id="ppt-range-note"></span>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+
+function renderAllMath() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false,
+      strict: false,
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    });
+  }
+}
+
+function setupHiDPICanvas(canvas, cssW, cssH) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+
+function drawRoundRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAllMath();
+  setTimeout(renderAllMath, 500);
+  setTimeout(renderAllMath, 1400);
+
+  // Reading progress & Back to Top
+  const progressBar = document.getElementById('progress-bar');
+  const backTop = document.getElementById('back-top');
+  function updateProgress() {
+    const st = window.scrollY || document.documentElement.scrollTop;
+    const dh = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = dh > 0 ? Math.min(100, Math.max(0, (st / dh) * 100)) : 0;
+    if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+    if (backTop) backTop.classList.toggle('visible', st > 400);
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+  if (backTop) backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Mobile sidebar
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const menuBtn = document.getElementById('menu-toggle');
+  function closeSidebar() {
+    sidebar && sidebar.classList.remove('open');
+    overlay && overlay.classList.remove('open');
+  }
+  if (menuBtn) menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  if (overlay) overlay.addEventListener('click', closeSidebar);
+
+  // Assignment Filter Bar
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const assignSecs = document.querySelectorAll('.assign-section');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filterA;
+      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      assignSecs.forEach(sec => {
+        const show = target === 'all' || sec.dataset.assign === target;
+        sec.classList.toggle('hidden-filter', !show);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // TOC Search & ScrollSpy
+  const searchInput = document.getElementById('toc-search');
+  const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+  tocLinks.forEach(a => a.addEventListener('click', () => {
+    // Ensure hidden assignment becomes visible when clicking TOC anchor
+    const targetId = a.getAttribute('href').slice(1);
+    const targetEl = document.getElementById(targetId);
+    const parentSec = targetEl ? targetEl.closest('.assign-section') : null;
+    if (parentSec && parentSec.classList.contains('hidden-filter')) {
+      document.querySelector('.filter-btn[data-filter-a="all"]')?.click();
+    }
+    closeSidebar();
+  }));
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('.toc-group').forEach(grp => {
+        let vis = 0;
+        grp.querySelectorAll('.toc-link').forEach(link => {
+          const ok = !q || link.textContent.toLowerCase().includes(q);
+          link.style.display = ok ? 'flex' : 'none';
+          if (ok) vis++;
+        });
+        grp.style.display = vis > 0 ? 'block' : 'none';
+      });
+    });
+  }
+  const obsSections = tocLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  if ('IntersectionObserver' in window && obsSections.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, { rootMargin: '-14% 0px -74% 0px', threshold: 0.01 });
+    obsSections.forEach(el => obs.observe(el));
+  }
+
+  // ==================== Triple-Source Side-Docked Reference Drawer ====================
+  const DOC_REGISTRY = {"a1_prob": {"title": "Assignment 1 · 原题 PDF", "short": "A1 原题 PDF (8p)", "total": 8, "kind": "prob", "pair": "a1_ans"}, "a2_prob": {"title": "Assignment 2 · 原题 PDF", "short": "A2 原题 PDF (3p)", "total": 3, "kind": "prob", "pair": "a2_ans"}, "a3_prob": {"title": "Assignment 3 · 原题 PDF (SVM & Ensemble)", "short": "A3 原题 PDF (4p)", "total": 4, "kind": "prob", "pair": "a3_ans"}, "a4_prob": {"title": "Assignment 4 · 原题 PDF (NN & Deep Learning)", "short": "A4 原题 PDF (3p)", "total": 3, "kind": "prob", "pair": "a4_ans"}, "a5_prob": {"title": "Assignment 5 · 原题 PDF (Unsupervised Algorithms)", "short": "A5 原题 PDF (3p)", "total": 3, "kind": "prob", "pair": "a5_ans"}, "a1_ans": {"title": "Assignment 1 · 解答参考 PDF", "short": "A1 答案参考 PDF (4p)", "total": 4, "kind": "ans", "pair": "a1_prob"}, "a2_ans": {"title": "Assignment 2 · 解答参考 PDF (含理论+编程报告)", "short": "A2 答案参考 PDF (8p)", "total": 8, "kind": "ans", "pair": "a2_prob"}, "a3_ans": {"title": "Assignment 3 · 解答参考 (理论 P1–8 + 编程附录)", "short": "A3 答案+编程附录 (18p)", "total": 18, "kind": "ans", "pair": "a3_prob"}, "a4_ans": {"title": "Assignment 4 · 解答参考 (理论 P1–3 + Task 2/3 算法附录)", "short": "A4 答案+算法附录 (11p)", "total": 11, "kind": "ans", "pair": "a4_prob"}, "a5_ans": {"title": "Assignment 5 · 解答参考 (手写推演 + 从零实现算法脚本)", "short": "A5 答案+源码 (已脱敏) (9p)", "total": 9, "kind": "ans", "pair": "a5_prob"}, "lec1": {"title": "Lec 1 · Introduction", "short": "Lec 1 · Introduction (82p)", "total": 82, "kind": "lec", "pair": null}, "lec2": {"title": "Lec 2 · Statistical Learning", "short": "Lec 2 · Statistical Learning (118p)", "total": 118, "kind": "lec", "pair": null}, "lec3": {"title": "Lec 3 · Supervised Learning", "short": "Lec 3 · Supervised Learning (124p)", "total": 124, "kind": "lec", "pair": null}, "lec4": {"title": "Lec 4 · Neural Networks", "short": "Lec 4 · Neural Networks (119p)", "total": 119, "kind": "lec", "pair": null}, "lec5": {"title": "Lec 5 · Deep Learning", "short": "Lec 5 · Deep Learning (182p)", "total": 182, "kind": "lec", "pair": null}, "lec6": {"title": "Lec 6 · Clustering", "short": "Lec 6 · Clustering (93p)", "total": 93, "kind": "lec", "pair": null}, "lec7": {"title": "Lec 7 · Density Estimation", "short": "Lec 7 · Density Estimation (104p)", "total": 104, "kind": "lec", "pair": null}, "lec8": {"title": "Lec 8 · Dimensionality Reduction", "short": "Lec 8 · Dimensionality Reduction (166p)", "total": 166, "kind": "lec", "pair": null}};
+  const modal = document.getElementById('ppt-modal');
+  const resizer = document.getElementById('ppt-resizer');
+  const stage = document.getElementById('ppt-stage');
+  const imgEl = document.getElementById('ppt-img');
+  const statusEl = document.getElementById('ppt-status');
+  const counterEl = document.getElementById('ppt-counter');
+  const titleEl = document.getElementById('ppt-topic-title');
+  const pairBtn = document.getElementById('ppt-pair-btn');
+  const docPicker = document.getElementById('ppt-doc-picker');
+  const scopeBtn = document.getElementById('ppt-scope-btn');
+  const fitBtn = document.getElementById('ppt-fit-btn');
+  const modeBtn = document.getElementById('ppt-mode-btn');
+  const zoomBtn = document.getElementById('ppt-zoom-btn');
+  const closeBtn = document.getElementById('ppt-close');
+  const prevBtn = document.getElementById('ppt-prev');
+  const nextBtn = document.getElementById('ppt-next');
+  const thumbsEl = document.getElementById('ppt-thumbs');
+  const rangeNoteEl = document.getElementById('ppt-range-note');
+  const floatTocBtn = document.getElementById('ppt-float-toc-btn');
+
+  let curDoc = 'a1_prob';
+  let curPages = [1];
+  let curLabel = 'P1';
+  let fullMode = false;
+  let fitWidthMode = true;
+  let centerMode = false;
+  let curPage = 1;
+  let activeBtnEl = null;
+
+  function pad3(n) { return String(n).padStart(3, '0'); }
+  function docSrc(docKey, pageNum) {
+    const meta = DOC_REGISTRY[docKey];
+    if (meta && meta.kind === 'lec') return 'slides/' + docKey + '/s' + pad3(pageNum) + '.webp';
+    return 'slides/assignments/' + docKey + '/s' + pad3(pageNum) + '.webp';
+  }
+
+  function parsePageList(spec, maxP) {
+    if (!spec) return [1];
+    const clean = String(spec).replace(/^(?:Pages?|Slides?|P|S)\s*/i, '').trim();
+    const nums = [];
+    clean.split(/[,、&+\s]+/).forEach(tok => {
+      if (!tok) return;
+      const m = tok.match(/^(\d+)\s*[-–—~至到]\s*(\d+)$/);
+      if (m) {
+        const a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        for (let k = Math.min(a, b); k <= Math.max(a, b); k++) {
+          if (k >= 1 && k <= maxP && !nums.includes(k)) nums.push(k);
+        }
+      } else {
+        const m2 = tok.match(/^(\d+)$/);
+        if (m2) {
+          const k = parseInt(m2[1], 10);
+          if (k >= 1 && k <= maxP && !nums.includes(k)) nums.push(k);
+        }
+      }
+    });
+    return nums.length ? nums : [1];
+  }
+
+  function activePages() {
+    const total = DOC_REGISTRY[curDoc].total;
+    if (fullMode) {
+      const all = [];
+      for (let i = 1; i <= total; i++) all.push(i);
+      return all;
+    }
+    return curPages;
+  }
+
+  function buildThumbs() {
+    const list = activePages();
+    const secSet = new Set(curPages);
+    thumbsEl.innerHTML = '';
+    list.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ppt-thumb' + (p === curPage ? ' active' : '');
+      btn.dataset.page = String(p);
+      const tImg = document.createElement('img');
+      tImg.loading = 'lazy';
+      tImg.src = docSrc(curDoc, p);
+      tImg.alt = curDoc + ' page ' + p;
+      const num = document.createElement('span');
+      num.className = 'ppt-thumb-num';
+      num.textContent = p;
+      btn.appendChild(tImg);
+      btn.appendChild(num);
+      btn.addEventListener('click', () => showPage(p));
+      thumbsEl.appendChild(btn);
+    });
+  }
+
+  function showPage(pNum) {
+    const meta = DOC_REGISTRY[curDoc];
+    const list = activePages();
+    if (!list.includes(pNum)) pNum = list[0];
+    curPage = pNum;
+    const pos = list.indexOf(curPage);
+    const prefix = meta.kind === 'lec' ? 'S' : 'P';
+    counterEl.textContent = curDoc.toUpperCase() + ' · ' + prefix + curPage + '/' + meta.total + (fullMode ? '' : ' (' + (pos + 1) + '/' + list.length + ')');
+    prevBtn.disabled = (pos <= 0);
+    nextBtn.disabled = (pos >= list.length - 1);
+    statusEl.textContent = '加载 ' + curDoc.toUpperCase() + ' 第 ' + curPage + ' 页...';
+    statusEl.style.display = 'block';
+    imgEl.style.opacity = '0.35';
+    imgEl.onload = () => { imgEl.style.opacity = '1'; statusEl.style.display = 'none'; };
+    imgEl.onerror = () => { imgEl.style.opacity = '1'; statusEl.textContent = '未找到 ' + docSrc(curDoc, curPage); };
+    imgEl.src = docSrc(curDoc, curPage);
+    stage.scrollTop = 0;
+
+    thumbsEl.querySelectorAll('.ppt-thumb').forEach(btn => {
+      const act = Number(btn.dataset.page) === curPage;
+      btn.classList.toggle('active', act);
+      if (act) btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    });
+
+    [pos - 1, pos + 1].forEach(ni => {
+      if (ni >= 0 && ni < list.length) {
+        const pre = new Image();
+        pre.src = docSrc(curDoc, list[ni]);
+      }
+    });
+  }
+
+  function updateUIState() {
+    const meta = DOC_REGISTRY[curDoc];
+    if (docPicker) docPicker.value = curDoc;
+    if (pairBtn) {
+      if (meta.pair && DOC_REGISTRY[meta.pair]) {
+        pairBtn.style.display = 'inline-block';
+        pairBtn.textContent = meta.kind === 'prob' ? '✅ 切到答案版' : '📄 切到原题';
+      } else {
+        pairBtn.style.display = 'none';
+      }
+    }
+    if (fullMode) {
+      scopeBtn.textContent = '仅看本题 (' + curLabel + ')';
+      scopeBtn.classList.add('active');
+      rangeNoteEl.textContent = meta.title + ' · 全套 ' + meta.total + ' 页';
+    } else {
+      scopeBtn.textContent = '看全份 (1–' + meta.total + ')';
+      scopeBtn.classList.remove('active');
+      rangeNoteEl.textContent = '定位：' + curLabel + '（共 ' + curPages.length + ' 页）';
+    }
+    stage.classList.toggle('fit-width', fitWidthMode);
+    if (fitBtn) {
+      fitBtn.textContent = fitWidthMode ? '↔ 适应宽度' : '⤢ 适应整页';
+      fitBtn.classList.toggle('active', fitWidthMode);
+    }
+  }
+
+  function syncDockBodyState() {
+    const isOpen = modal.classList.contains('open');
+    document.body.classList.toggle('ppt-docked', isOpen && !centerMode);
+    if (centerMode) {
+      modal.classList.add('center-mode');
+      modeBtn.textContent = '◧ 侧边分屏';
+      modeBtn.classList.add('active');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    } else {
+      modal.classList.remove('center-mode');
+      modeBtn.textContent = '⤢ 大图';
+      modeBtn.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openViewer(docKey, pagesSpec, titleText, startFull, btnEl) {
+    if (!DOC_REGISTRY[docKey]) return;
+    if (activeBtnEl) activeBtnEl.classList.remove('active-doc');
+    activeBtnEl = btnEl || null;
+    if (activeBtnEl) activeBtnEl.classList.add('active-doc');
+
+    const meta = DOC_REGISTRY[docKey];
+    curDoc = docKey;
+    curPages = parsePageList(pagesSpec, meta.total);
+    curLabel = pagesSpec ? String(pagesSpec) : ('1–' + meta.total);
+    fullMode = !!startFull;
+    fitWidthMode = meta.kind !== 'lec'; // Portrait A4 prob/ans fit-width scrollable; landscape slides fit-page
+    titleEl.textContent = titleText || meta.title;
+    stage.classList.remove('zoomed');
+    zoomBtn.classList.remove('active');
+    zoomBtn.textContent = '🔍 放大';
+    curPage = curPages[0];
+    modal.classList.add('open');
+    syncDockBodyState();
+    updateUIState();
+    buildThumbs();
+    showPage(curPage);
+  }
+
+  function closeViewer() {
+    modal.classList.remove('open');
+    centerMode = false;
+    syncDockBodyState();
+    document.body.classList.remove('ppt-show-toc');
+    if (activeBtnEl) { activeBtnEl.classList.remove('active-doc'); activeBtnEl = null; }
+  }
+
+  // Bind all .doc-btn triggers
+  document.querySelectorAll('.doc-btn[data-doc]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const docKey = btn.dataset.doc;
+      const pagesSpec = btn.dataset.pages || '';
+      const startFull = btn.dataset.full === 'true';
+      const card = btn.closest('.topic-card') || btn.closest('.assign-banner');
+      const heading = card ? card.querySelector('h3, h2') : null;
+      const title = btn.dataset.title || (heading ? heading.textContent.trim() : '');
+      openViewer(docKey, pagesSpec, title, startFull, btn);
+    });
+  });
+
+  const heroOpenBtn = document.getElementById('hero-doc-open');
+  if (heroOpenBtn) heroOpenBtn.addEventListener('click', () => openViewer('a1_prob', '1', 'Assignment 1 · 原题 PDF', true, null));
+
+  if (pairBtn) pairBtn.addEventListener('click', () => {
+    const meta = DOC_REGISTRY[curDoc];
+    if (meta && meta.pair && DOC_REGISTRY[meta.pair]) {
+      const pairMeta = DOC_REGISTRY[meta.pair];
+      openViewer(meta.pair, '1', pairMeta.title, true, null);
+    }
+  });
+
+  if (docPicker) docPicker.addEventListener('change', () => {
+    const nextDoc = docPicker.value;
+    if (DOC_REGISTRY[nextDoc]) {
+      openViewer(nextDoc, '1', DOC_REGISTRY[nextDoc].title, true, null);
+    }
+  });
+
+  scopeBtn.addEventListener('click', () => {
+    fullMode = !fullMode;
+    updateUIState();
+    buildThumbs();
+    showPage(curPage);
+  });
+  fitBtn.addEventListener('click', () => {
+    fitWidthMode = !fitWidthMode;
+    stage.classList.remove('zoomed');
+    zoomBtn.classList.remove('active');
+    updateUIState();
+  });
+  modeBtn.addEventListener('click', () => {
+    centerMode = !centerMode;
+    syncDockBodyState();
+  });
+  zoomBtn.addEventListener('click', () => {
+    const z = stage.classList.toggle('zoomed');
+    zoomBtn.classList.toggle('active', z);
+    zoomBtn.textContent = z ? '🔍 还原' : '🔍 放大';
+  });
+  prevBtn.addEventListener('click', () => {
+    const list = activePages();
+    const pos = list.indexOf(curPage);
+    if (pos > 0) showPage(list[pos - 1]);
+  });
+  nextBtn.addEventListener('click', () => {
+    const list = activePages();
+    const pos = list.indexOf(curPage);
+    if (pos >= 0 && pos < list.length - 1) showPage(list[pos + 1]);
+  });
+  closeBtn.addEventListener('click', closeViewer);
+
+  if (floatTocBtn) floatTocBtn.addEventListener('click', () => {
+    document.body.classList.toggle('ppt-show-toc');
+  });
+
+  // Drag resizer
+  if (resizer) {
+    let dragging = false;
+    resizer.addEventListener('mousedown', e => {
+      if (centerMode) return;
+      dragging = true;
+      document.body.style.userSelect = 'none';
+      e.preventDefault();
+    });
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      const w = Math.max(360, Math.min(window.innerWidth * 0.72, window.innerWidth - e.clientX));
+      document.documentElement.style.setProperty('--ppt-panel-w', Math.round(w) + 'px');
+    });
+    window.addEventListener('mouseup', () => {
+      if (dragging) { dragging = false; document.body.style.userSelect = ''; }
+    });
+  }
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeViewer();
+    else if (e.key === 'ArrowLeft') prevBtn.click();
+    else if (e.key === 'ArrowRight') nextBtn.click();
+    else if (e.key === 'z' || e.key === 'Z') zoomBtn.click();
+    else if (e.key === 'a' || e.key === 'A') scopeBtn.click();
+  });
+});
+
+  </script>
+  <script>
+
+/* ==================== Lab A1: Q3 Gradient Voting vs Q4 Ridge MAP ==================== */
+(function initLabA1() {
+  const canvas = document.getElementById('a1-gd-ridge-canvas');
+  const btnGd = document.getElementById('a1-m-gd');
+  const btnMap = document.getElementById('a1-m-map');
+  const ctrlX = document.getElementById('a1-ctrl-x');
+  const ctrlLam = document.getElementById('a1-ctrl-lam');
+  const slX3 = document.getElementById('a1-x3'), vX3 = document.getElementById('a1-x3-v');
+  const slLam = document.getElementById('a1-lam'), vLam = document.getElementById('a1-lam-v');
+  const readout = document.getElementById('a1-readout');
+  if (!canvas || !btnGd) return;
+
+  let mode = 'gd';
+
+  function draw() {
+    const w = 760, h = 255;
+    const ctx = setupHiDPICanvas(canvas, w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    if (mode === 'gd') {
+      const x3 = parseFloat(slX3.value);
+      vX3.textContent = x3.toFixed(1);
+      const pts = [
+        { name: '点 1 (x₁=1.0)', x: 1.0, y: 1.1 },
+        { name: '点 2 (x₂=2.0)', x: 2.0, y: 2.0 },
+        { name: '点 3 (x₃=' + x3.toFixed(1) + ')', x: x3, y: 2.8 }
+      ];
+      const th = 0.60;
+      const gConst = pts.map(p => (2 / 3) * (th - p.y));
+      const gLin = pts.map(p => (2 / 3) * p.x * (th * p.x - p.y));
+
+      // Left: Bar comparison of gradient contributions at theta=0.6
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('各样本对全梯度 ∂L/∂θ 的“投票权”对比（当前尝试 θ = 0.60）', 24, 24);
+
+      const zeroX = 330, scale = 92;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(zeroX, 42); ctx.lineTo(zeroX, 226); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillText('梯度贡献 = 0', zeroX, 240);
+
+      pts.forEach((p, idx) => {
+        const y0 = 56 + idx * 58;
+        ctx.fillStyle = '#1e293b'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(p.name + ' (y=' + p.y.toFixed(1) + ')', 24, y0 + 18);
+
+        // Bar 1: Constant model ŷ=θ
+        const w1 = Math.max(-200, Math.min(200, gConst[idx] * scale));
+        ctx.fillStyle = '#059669';
+        ctx.fillRect(w1 >= 0 ? zeroX : zeroX + w1, y0, Math.abs(w1), 16);
+        ctx.fillStyle = '#047857'; ctx.font = '10.5px monospace'; ctx.textAlign = w1 >= 0 ? 'left' : 'right';
+        ctx.fillText('ŷ=θ: ' + gConst[idx].toFixed(3), w1 >= 0 ? zeroX + w1 + 5 : zeroX + w1 - 5, y0 + 12);
+
+        // Bar 2: Linear model ŷ=θx
+        const w2 = Math.max(-200, Math.min(360, gLin[idx] * scale));
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(w2 >= 0 ? zeroX : zeroX + w2, y0 + 20, Math.abs(w2), 16);
+        ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = w2 >= 0 ? 'left' : 'right';
+        ctx.fillText('ŷ=θx: ' + gLin[idx].toFixed(3), w2 >= 0 ? zeroX + w2 + 5 : zeroX + w2 - 5, y0 + 32);
+      });
+
+      readout.textContent =
+        'Q3(a) 常数模型 ŷ=θ：每个样本仅靠残差 (θ-y_i)/N 贡献，等权 1/N。\n' +
+        'Q3(b) 线性模型 ŷ=θx_i：第 3 点梯度投票 = (2/3)·x₃·(0.6·x₃ - 2.8) = ' + gLin[2].toFixed(3) +
+        (x3 === 0 ? '（当 x₃=0 时投票权完全归零！）' : '（随 |x₃| 放大而成为高杠杆大股东！）');
+    } else {
+      const lam = parseFloat(slLam.value);
+      vLam.textContent = lam.toFixed(1);
+      // 2D MAP intersection geometry: X^T X = [[4, 1], [1, 3]], w_OLS = [2.2, 1.5]
+      const XTX = [[4, 1], [1, 3]], ols = [2.2, 1.5];
+      const rhs = [XTX[0][0] * ols[0] + XTX[0][1] * ols[1], XTX[1][0] * ols[0] + XTX[1][1] * ols[1]];
+      const a = XTX[0][0] + lam, b = XTX[0][1], d = XTX[1][1] + lam;
+      const det = a * d - b * b;
+      const wMap = [(d * rhs[0] - b * rhs[1]) / det, (-b * rhs[0] + a * rhs[1]) / det];
+
+      const padL = 56, pw = 420, ph = 205, padT = 20;
+      const tx = (x) => padL + ((x + 0.6) / 3.6) * pw;
+      const ty = (y) => padT + ph - ((y + 0.6) / 2.8) * ph;
+
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(padL, ty(0)); ctx.lineTo(padL + pw, ty(0)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx(0), padT); ctx.lineTo(tx(0), padT + ph); ctx.stroke();
+
+      // Prior circles N(0, I)
+      [0.6, 1.2, 1.8].forEach((r) => {
+        ctx.strokeStyle = 'rgba(5, 150, 105, 0.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 72; i++) {
+          const ang = (i / 72) * Math.PI * 2;
+          const px = tx(r * Math.cos(ang)), py = ty(r * Math.sin(ang));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Likelihood ellipses around w_OLS
+      [0.6, 1.5, 3.0].forEach((lv) => {
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)'; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 90; i++) {
+          const ang = (i / 90) * Math.PI * 2;
+          // approx parametric along principal axes
+          const u = Math.cos(ang) * Math.sqrt(lv / 4.6), v = Math.sin(ang) * Math.sqrt(lv / 2.4);
+          const dw1 = 0.85 * u - 0.52 * v, dw2 = 0.52 * u + 0.85 * v;
+          const px = tx(ols[0] + dw1), py = ty(ols[1] + dw2);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      });
+
+      // Shrinkage curve across lambda=0..15
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let l = 0; l <= 20; l += 0.5) {
+        const aa = 4 + l, dd = 3 + l, dt = aa * dd - 1;
+        const wx = (dd * rhs[0] - rhs[1]) / dt, wy = (-rhs[0] + aa * rhs[1]) / dt;
+        if (l === 0) ctx.moveTo(tx(wx), ty(wy)); else ctx.lineTo(tx(wx), ty(wy));
+      }
+      ctx.stroke();
+
+      // Points
+      ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.arc(tx(0), ty(0), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(tx(ols[0]), ty(ols[1]), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(tx(wMap[0]), ty(wMap[1]), 6.5, 0, Math.PI * 2); ctx.fill();
+
+      // Side Legend
+      drawRoundRect(ctx, 496, 20, 246, 205, 10);
+      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Ridge = MAP 双重力拔河', 512, 46);
+      ctx.font = '11.5px sans-serif';
+      ctx.fillStyle = '#2563eb'; ctx.fillText('● 蓝色椭圆：似然中心 w_OLS=(2.20, 1.50)', 512, 76);
+      ctx.fillStyle = '#059669'; ctx.fillText('● 绿色同心圆：高斯先验 N(0, I) 原点', 512, 102);
+      ctx.fillStyle = '#e11d48'; ctx.fillText('● 红点：w_MAP = (' + wMap[0].toFixed(3) + ', ' + wMap[1].toFixed(3) + ')', 512, 128);
+      ctx.fillStyle = '#475569';
+      ctx.fillText('噪声方差 λ=' + lam.toFixed(1) + ' 越大，数据越不可信，', 512, 162);
+      ctx.fillText('估计点越强力滑向先验原点 (0,0)！', 512, 182);
+
+      readout.textContent =
+        'Q4 解析式验证：w_MAP = (X^T X + λI)^(-1) X^T y = [' + wMap[0].toFixed(4) + ', ' + wMap[1].toFixed(4) + ']   |   ‖w_MAP‖₂ = ' + Math.hypot(wMap[0], wMap[1]).toFixed(4) + '\n' +
+        '当 λ=0 时等于无偏 OLS [2.2000, 1.5000]；当 λ 增大，后验众数严格向高斯先验零均值收缩！';
+    }
+  }
+
+  btnGd.addEventListener('click', () => {
+    mode = 'gd'; btnGd.classList.add('active'); btnMap.classList.remove('active');
+    ctrlX.style.display = 'flex'; ctrlLam.style.display = 'none'; draw();
+  });
+  btnMap.addEventListener('click', () => {
+    mode = 'map'; btnMap.classList.add('active'); btnGd.classList.remove('active');
+    ctrlX.style.display = 'none'; ctrlLam.style.display = 'flex'; draw();
+  });
+  slX3.addEventListener('input', draw);
+  slLam.addEventListener('input', draw);
+  draw();
+})();
+
+
+/* ==================== Lab A2: Q3 Bayes Error & GNB vs Q4 Quadratic Log-Odds ==================== */
+(function initLabA2() {
+  const canvas = document.getElementById('a2-gnb-error-canvas');
+  const btnUnif = document.getElementById('a2-m-unif');
+  const btnQuad = document.getElementById('a2-m-quad');
+  const ctrlOv = document.getElementById('a2-ctrl-ov');
+  const ctrlSig = document.getElementById('a2-ctrl-sig');
+  const slOv = document.getElementById('a2-ov'), vOv = document.getElementById('a2-ov-v');
+  const slS1 = document.getElementById('a2-s1'), vS1 = document.getElementById('a2-s1-v');
+  const readout = document.getElementById('a2-readout');
+  if (!canvas || !btnUnif) return;
+
+  let mode = 'unif';
+
+  function draw() {
+    const w = 760, h = 255;
+    const ctx = setupHiDPICanvas(canvas, w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 52, padR = 26, padT = 26, padB = 34;
+    const pw = w - padL - padR, ph = h - padT - padB;
+
+    if (mode === 'unif') {
+      const ov = parseFloat(slOv.value);
+      vOv.textContent = ov.toFixed(2);
+      const width = ov <= 0 ? 3.0 : 4.0;
+      const b0 = ov <= 0 ? -1.0 : 0.5 * (1 + ov);
+      const a0 = b0 - width;
+      const a1 = ov <= 0 ? 1.0 - ov : 0.5 * (1 - ov);
+      const b1 = a1 + width;
+      const ovLen = Math.max(0, Math.min(b0, b1) - Math.max(a0, a1));
+      const hDens = 1.0 / width;
+      const rStar = ovLen * 0.5 * hDens;
+
+      const xMin = -6, xMax = 6, yMin = 0, yMax = 0.52;
+      const tx = (x) => padL + ((x - xMin) / (xMax - xMin)) * pw;
+      const ty = (y) => padT + ph - ((y - yMin) / (yMax - yMin)) * ph;
+
+      ctx.strokeStyle = '#e2e8f0';
+      for (let gx = -6; gx <= 6; gx += 2) { ctx.beginPath(); ctx.moveTo(tx(gx), padT); ctx.lineTo(tx(gx), padT + ph); ctx.stroke(); }
+      ctx.strokeStyle = '#64748b'; ctx.strokeRect(padL, padT, pw, ph);
+
+      // Overlap shading
+      if (ovLen > 0) {
+        const ox1 = Math.max(a0, a1), ox2 = Math.min(b0, b1);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.fillRect(tx(ox1), ty(hDens), tx(ox2) - tx(ox1), ty(0) - ty(hDens));
+      }
+
+      // Draw uniform rectangles
+      function drawBox(ax, bx, col) {
+        ctx.strokeStyle = col; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(tx(ax), ty(0)); ctx.lineTo(tx(ax), ty(hDens));
+        ctx.lineTo(tx(bx), ty(hDens)); ctx.lineTo(tx(bx), ty(0));
+        ctx.stroke();
+      }
+      drawBox(a0, b0, '#1d4ed8');
+      drawBox(a1, b1, '#dc2626');
+
+      // Draw fitted infinite-data GNB Gaussians: mu=(a+b)/2, var=width^2/12
+      const varG = (width * width) / 12;
+      const sdG = Math.sqrt(varG);
+      function drawGauss(mu, col) {
+        ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 140; i++) {
+          const xv = xMin + (i / 140) * (xMax - xMin);
+          const gv = Math.exp(-((xv - mu) ** 2) / (2 * varG)) / (Math.sqrt(2 * Math.PI) * sdG);
+          if (i === 0) ctx.moveTo(tx(xv), ty(gv)); else ctx.lineTo(tx(xv), ty(gv));
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      const mu0 = 0.5 * (a0 + b0), mu1 = 0.5 * (a1 + b1);
+      drawGauss(mu0, '#059669');
+      drawGauss(mu1, '#7c3aed');
+
+      ctx.fillStyle = '#334155'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+      for (let gx = -6; gx <= 6; gx += 2) ctx.fillText(String(gx), tx(gx), padT + ph + 16);
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('━━ 真实 Uniform[a,b]     ┄┄ 无穷样本 GNB 拟合高斯 N((a+b)/2, L²/12)', padL + 8, padT + 16);
+
+      readout.textContent =
+        'p₀=Uniform[' + a0.toFixed(1) + ', ' + b0.toFixed(1) + '],  p₁=Uniform[' + a1.toFixed(1) + ', ' + b1.toFixed(1) + ']  |  重叠长度 = ' + ovLen.toFixed(2) +
+        '  |  不可避免误差 R* = ' + rStar.toFixed(4) + (Math.abs(rStar - 0.125) < 1e-4 ? ' (= 1/8, 精确复现 Q3(c)!)' : '') + '\n' +
+        '无限样本 GNB 拟合参数: μ₀=' + mu0.toFixed(2) + ', μ₁=' + mu1.toFixed(2) + ', σ²=' + varG.toFixed(2) +
+        (ovLen === 0 ? '  -> 虽有模型偏置但因分界在空隙中央, R_GNB = 0!' : '');
+    } else {
+      const s1 = parseFloat(slS1.value);
+      vS1.textContent = s1.toFixed(2);
+      const mu0 = -1.5, mu1 = 1.5, s0 = 1.0, pi = 0.5;
+      const aCoef = 0.5 / (s1 * s1) - 0.5 / (s0 * s0);
+      const bCoef = mu0 / (s0 * s0) - mu1 / (s1 * s1);
+      const cCoef = Math.log((1 - pi) / pi) + Math.log(s1 / s0) + (mu1 * mu1) / (2 * s1 * s1) - (mu0 * mu0) / (2 * s0 * s0);
+      const G = (x) => aCoef * x * x + bCoef * x + cCoef;
+
+      const xMin = -5, xMax = 5, yMin = -6, yMax = 6;
+      const tx = (x) => padL + ((x - xMin) / (xMax - xMin)) * pw;
+      const ty = (y) => padT + ph - ((y - yMin) / (yMax - yMin)) * ph;
+
+      ctx.strokeStyle = '#e2e8f0';
+      for (let gx = -4; gx <= 4; gx += 2) { ctx.beginPath(); ctx.moveTo(tx(gx), padT); ctx.lineTo(tx(gx), padT + ph); ctx.stroke(); }
+      ctx.strokeStyle = '#64748b'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(padL, ty(0)); ctx.lineTo(padL + pw, ty(0)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Plot G(x)
+      ctx.strokeStyle = Math.abs(aCoef) < 0.01 ? '#059669' : '#7c3aed';
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= 180; i++) {
+        const xv = xMin + (i / 180) * (xMax - xMin);
+        const yv = G(xv);
+        if (yv < yMin - 0.5 || yv > yMax + 0.5) { started = false; continue; }
+        if (!started) { ctx.moveTo(tx(xv), ty(yv)); started = true; }
+        else ctx.lineTo(tx(xv), ty(yv));
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = '#334155'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+      for (let gx = -4; gx <= 4; gx += 2) ctx.fillText(String(gx), tx(gx), padT + ph + 16);
+      ctx.fillText('决定界 G(x) = 0', padL + 60, ty(0) - 6);
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('对数几率函数 G(x) = a·x² + b·x + c （G(x)<0 判类 1，G(x)>0 判类 0）', padL + 10, padT + 16);
+
+      readout.textContent =
+        'Q4 解析系数: a = 1/(2σ₁²) - 1/(2σ₀²) = ' + aCoef.toFixed(4) + ',   b = ' + bCoef.toFixed(4) + ',   c = ' + cCoef.toFixed(4) + '\n' +
+        (Math.abs(aCoef) < 0.01
+          ? 'σ₁ = σ₀ = 1.00 ⇒ a = 0 平方项抵消！G(x) 是严格直线，完全等价于普通线性逻辑回归！'
+          : 'σ₁ ≠ σ₀ ⇒ a ≠ 0！G(x) 弯成二次抛物线，与 0 轴可产生两个交点，普通线性逻辑回归无法表达！');
+    }
+  }
+
+  btnUnif.addEventListener('click', () => {
+    mode = 'unif'; btnUnif.classList.add('active'); btnQuad.classList.remove('active');
+    ctrlOv.style.display = 'flex'; ctrlSig.style.display = 'none'; draw();
+  });
+  btnQuad.addEventListener('click', () => {
+    mode = 'quad'; btnQuad.classList.add('active'); btnUnif.classList.remove('active');
+    ctrlOv.style.display = 'none'; ctrlSig.style.display = 'flex'; draw();
+  });
+  slOv.addEventListener('input', draw);
+  slS1.addEventListener('input', draw);
+  draw();
+})();
+
+
+/* ==================== Lab A3: P1 4-Pt Hard SVM vs P3 5-Pt AdaBoost ==================== */
+(function initLabA3() {
+  const canvas = document.getElementById('a3-svm-ada-canvas');
+  const btnSvm = document.getElementById('a3-m-svm');
+  const btnAda = document.getElementById('a3-m-ada');
+  const ctrlSvm = document.getElementById('a3-ctrl-svm');
+  const ctrlAda = document.getElementById('a3-ctrl-ada');
+  const slTx = document.getElementById('a3-tx'), vTx = document.getElementById('a3-tx-v');
+  const slTy = document.getElementById('a3-ty'), vTy = document.getElementById('a3-ty-v');
+  const adaBtns = document.querySelectorAll('[data-ada-step]');
+  const readout = document.getElementById('a3-readout');
+  if (!canvas || !btnSvm) return;
+
+  let mode = 'svm';
+  let adaStep = 1;
+
+  function draw() {
+    const w = 760, h = 260;
+    const ctx = setupHiDPICanvas(canvas, w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    if (mode === 'svm') {
+      const testX = parseFloat(slTx.value), testY = parseFloat(slTy.value);
+      vTx.textContent = testX.toFixed(2);
+      vTy.textContent = testY.toFixed(2);
+
+      const padL = 48, pw = 400, ph = 205, padT = 20;
+      const tx = (x) => padL + (x / 4.5) * pw;
+      const ty = (y) => padT + ph - (y / 5.0) * ph;
+
+      // Region tint
+      ctx.save();
+      ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
+      ctx.beginPath(); ctx.moveTo(tx(0), ty(1)); ctx.lineTo(tx(4), ty(5)); ctx.lineTo(tx(0), ty(5)); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(225, 29, 72, 0.08)';
+      ctx.beginPath(); ctx.moveTo(tx(0), ty(1)); ctx.lineTo(tx(4), ty(5)); ctx.lineTo(tx(4.5), ty(5)); ctx.lineTo(tx(4.5), ty(0)); ctx.lineTo(tx(0), ty(0)); ctx.closePath(); ctx.fill();
+
+      // Margin & separating lines: -x1 + x2 - 1 = 0, +1 (x2=x1+2), -1 (x2=x1)
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(tx(0), ty(2)); ctx.lineTo(tx(3.5), ty(5.5)); ctx.stroke();
+      ctx.strokeStyle = '#e11d48';
+      ctx.beginPath(); ctx.moveTo(tx(0), ty(0)); ctx.lineTo(tx(4.5), ty(4.5)); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(tx(0), ty(1)); ctx.lineTo(tx(4), ty(5)); ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+
+      const pts = [
+        { x: 1, y: 3, c: 1, lbl: 'x₁(1,3)' }, { x: 2, y: 4, c: 1, lbl: 'x₂(2,4)' },
+        { x: 2, y: 2, c: -1, lbl: 'x₃(2,2)' }, { x: 3, y: 3, c: -1, lbl: 'x₄(3,3)' }
+      ];
+      pts.forEach((p) => {
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(tx(p.x), ty(p.y), 9, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = p.c === 1 ? '#2563eb' : '#e11d48';
+        ctx.beginPath(); ctx.arc(tx(p.x), ty(p.y), 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'left';
+        ctx.fillText(p.lbl, tx(p.x) + 10, ty(p.y) + 4);
+      });
+
+      // Test point
+      const gVal = -testX + testY - 1;
+      const geoDist = Math.abs(gVal) / Math.SQRT2;
+      ctx.fillStyle = gVal >= 0 ? '#059669' : '#d97706';
+      ctx.beginPath(); ctx.arc(tx(testX), ty(testY), 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6; ctx.stroke();
+
+      // Right info panel
+      drawRoundRect(ctx, 472, 20, 270, 205, 10);
+      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('P1 四点硬间隔 SVM 验证', 488, 44);
+      ctx.font = '11.5px monospace';
+      ctx.fillText('w = [-1, 1]^T,  b = -1', 488, 72);
+      ctx.fillText('边界方程: -x₁ + x₂ - 1 = 0', 488, 94);
+      ctx.fillText('全间隔宽 2/‖w‖ = √2 ≈ 1.4142', 488, 116);
+      ctx.fillStyle = gVal >= 0 ? '#059669' : '#d97706';
+      ctx.fillText('测试点 (' + testX.toFixed(2) + ', ' + testY.toFixed(2) + '):', 488, 150);
+      ctx.fillText('g(x) = ' + gVal.toFixed(3) + ' -> 类 ' + (gVal >= 0 ? '+1' : '-1'), 488, 172);
+      ctx.fillStyle = '#334155';
+      ctx.fillText('距超平面几何距离 = ' + geoDist.toFixed(3), 488, 194);
+
+      readout.textContent =
+        '最优乘子 α₁=α₂=α₃=α₄=0.5 还原 w=[-1, 1], b=-1；4 个点函数间隔均为 1，全部紧贴 ±1 间隔边上（金圈支持向量）。\n' +
+        '当前测试点 (' + testX.toFixed(2) + ', ' + testY.toFixed(2) + ') 决策分值 g(x) = ' + gVal.toFixed(3) + '（距离分离面 ' + geoDist.toFixed(3) + '）。';
+    } else {
+      // P3 5-pt AdaBoost
+      const data = [
+        { x: 1, y: 1 }, { x: 2, y: 1 }, { x: 3, y: -1 }, { x: 4, y: -1 }, { x: 5, y: 1 }
+      ];
+      const D = adaStep === 1 ? [0.2, 0.2, 0.2, 0.2, 0.2] : [0.125, 0.125, 0.125, 0.125, 0.5];
+      const padL = 56, pw = 660, yAxis = 135;
+      const tx = (x) => padL + ((x - 0.5) / 5.0) * pw;
+
+      ctx.strokeStyle = '#e2e8f0'; ctx.fillStyle = '#f8fafc'; ctx.fillRect(padL, 30, pw, 185);
+      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, 30, pw, 185);
+      ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(padL, yAxis); ctx.lineTo(padL + pw, yAxis); ctx.stroke();
+
+      if (adaStep === 1) {
+        // h1 threshold 2.5
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.10)'; ctx.fillRect(padL, 30, tx(2.5) - padL, 185);
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.10)'; ctx.fillRect(tx(2.5), 30, padL + pw - tx(2.5), 185);
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(tx(2.5), 30); ctx.lineTo(tx(2.5), 215); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Round 1 最优 h₁: θ=2.5, 左侧+1 | 右侧-1 (ε₁=0.2, α₁=0.6931)', tx(3), 50);
+      } else if (adaStep === 2) {
+        // h2 threshold 4.5
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.10)'; ctx.fillRect(padL, 30, tx(4.5) - padL, 185);
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.10)'; ctx.fillRect(tx(4.5), 30, padL + pw - tx(4.5), 185);
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(tx(4.5), 30); ctx.lineTo(tx(4.5), 215); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Round 2 最优 h₂: θ=4.5, 左侧-1 | 右侧+1 (拯救样本5, ε₂=0.25, α₂=0.5493)', tx(3), 50);
+      } else {
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('两轮叠加 F₂(x) = α₁h₁ + α₂h₂:  [1,2]=+0.144  |  [3,4]=-1.242  |  x₅=-0.144 (尚需第3轮)', tx(3), 50);
+      }
+
+      data.forEach((p, idx) => {
+        const px = tx(p.x), py = p.y === 1 ? yAxis - 26 : yAxis + 26;
+        const r = Math.sqrt(D[idx]) * 38;
+        const pred = adaStep === 1 ? (p.x <= 2.5 ? 1 : -1) : (adaStep === 2 ? (p.x <= 4.5 ? -1 : 1) : ((0.6931 * (p.x <= 2.5 ? 1 : -1) + 0.5493 * (p.x <= 4.5 ? -1 : 1)) >= 0 ? 1 : -1));
+        const err = pred !== p.y;
+
+        ctx.fillStyle = p.y === 1 ? '#2563eb' : '#e11d48';
+        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
+        if (err) {
+          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(px, py, r + 5, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('x' + (idx + 1) + ' (' + (p.y > 0 ? '+1' : '-1') + ')', px, yAxis + 4);
+        ctx.fillStyle = '#475569'; ctx.font = '10.5px monospace';
+        ctx.fillText('D=' + D[idx].toFixed(3) + (err ? ' ✗错分' : ' ✓'), px, py + (p.y > 0 ? -r - 8 : r + 15));
+      });
+
+      readout.textContent = adaStep === 1
+        ? 'Round 1 (均匀权重 D₁=0.2): h₁(x≤2.5→+1) 仅错分 x₅，ε₁=0.2, α₁=ln 2≈0.6931, Z₁=0.8。\n更新后 D₂ = (1/8, 1/8, 1/8, 1/8, 1/2) —— 错分点 x₅ 权重跳升为其余各点的 4 倍!'
+        : (adaStep === 2
+          ? 'Round 2 (重心 D₂): 若复用 h₁ 将误差 D₂(5)=0.5 (α=0 失效); 搜索后最优切分 h₂(x>4.5→+1) 牺牲权重共 0.25 的 x₁,x₂ 保住 0.50 的 x₅!'
+          : '两轮后 F₂(5) = -0.6931 + 0.5493 = -0.1438，仍须第 3 轮进一步修正才会 100% 全对——体现 Boosting 逐步纠偏过程!');
+    }
+  }
+
+  btnSvm.addEventListener('click', () => {
+    mode = 'svm'; btnSvm.classList.add('active'); btnAda.classList.remove('active');
+    ctrlSvm.style.display = 'flex'; ctrlAda.style.display = 'none'; draw();
+  });
+  btnAda.addEventListener('click', () => {
+    mode = 'ada'; btnAda.classList.add('active'); btnSvm.classList.remove('active');
+    ctrlSvm.style.display = 'none'; ctrlAda.style.display = 'flex'; draw();
+  });
+  slTx.addEventListener('input', draw);
+  slTy.addEventListener('input', draw);
+  adaBtns.forEach((b) => b.addEventListener('click', () => {
+    adaStep = parseInt(b.dataset.adaStep, 10);
+    adaBtns.forEach((x) => x.classList.toggle('active', x === b));
+    draw();
+  }));
+  draw();
+})();
+
+
+/* ==================== Lab A4: P1 4-3-2 BP Inspector vs P2 CNN RF Back-Projection ==================== */
+(function initLabA4() {
+  const canvas = document.getElementById('a4-fnn-rf-canvas');
+  const btnBp = document.getElementById('a4-m-bp');
+  const btnRf = document.getElementById('a4-m-rf');
+  const ctrlBp = document.getElementById('a4-ctrl-bp');
+  const ctrlRf = document.getElementById('a4-ctrl-rf');
+  const slAlp = document.getElementById('a4-alpha'), vAlp = document.getElementById('a4-alpha-v');
+  const rfBtns = document.querySelectorAll('[data-rf-lvl]');
+  const readout = document.getElementById('a4-readout');
+  if (!canvas || !btnBp) return;
+
+  let mode = 'bp', rfLvl = 1;
+  const z1 = [0.85, -0.50, -0.05];
+  const W2 = [[0.3, -0.2, 0.4], [-0.1, 0.4, -0.3]], b2 = [0.1, -0.1];
+
+  function draw() {
+    const w = 760, h = 260;
+    const ctx = setupHiDPICanvas(canvas, w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    if (mode === 'bp') {
+      const alp = parseFloat(slAlp.value);
+      vAlp.textContent = alp.toFixed(2);
+      const hAct = z1.map((z) => (z > 0 ? z : alp * z));
+      const fPrime = z1.map((z) => (z > 0 ? 1.0 : alp));
+      const z2 = [
+        W2[0][0] * hAct[0] + W2[0][1] * hAct[1] + W2[0][2] * hAct[2] + b2[0],
+        W2[1][0] * hAct[0] + W2[1][1] * hAct[1] + W2[1][2] * hAct[2] + b2[1]
+      ];
+      const e0 = Math.exp(z2[0]), e1 = Math.exp(z2[1]), sm = e0 + e1;
+      const yhat = [e0 / sm, e1 / sm];
+      const loss = -Math.log(yhat[0]);
+      const d2 = [yhat[0] - 1.0, yhat[1]];
+      const w2Td2 = [0, 1, 2].map((j) => W2[0][j] * d2[0] + W2[1][j] * d2[1]);
+      const d1 = w2Td2.map((v, j) => v * fPrime[j]);
+
+      // Network Diagram
+      const xs = [95, 315, 535], xInput = [1, -0.5, 0.5, 1];
+      const inY = [48, 100, 152, 204], hidY = [65, 130, 195], outY = [92, 168];
+
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.3;
+      inY.forEach((y1) => hidY.forEach((y2) => { ctx.beginPath(); ctx.moveTo(xs[0], y1); ctx.lineTo(xs[1], y2); ctx.stroke(); }));
+      hidY.forEach((y1, hi) => outY.forEach((y2, oi) => {
+        ctx.strokeStyle = d1[hi] === 0 ? '#fca5a5' : '#818cf8';
+        ctx.lineWidth = d1[hi] === 0 ? 1 : 1.8;
+        ctx.beginPath(); ctx.moveTo(xs[1], y1); ctx.lineTo(xs[2], y2); ctx.stroke();
+      }));
+
+      // Nodes
+      inY.forEach((y, i) => {
+        ctx.fillStyle = '#eff6ff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(xs[0], y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('x' + (i + 1) + '=' + xInput[i], xs[0], y + 4);
+      });
+      hidY.forEach((y, i) => {
+        const dead = fPrime[i] === 0;
+        ctx.fillStyle = dead ? '#fee2e2' : '#ecfdf5';
+        ctx.strokeStyle = dead ? '#ef4444' : '#059669';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(xs[1], y, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('h' + (i + 1) + '=' + hAct[i].toFixed(3), xs[1], y - 2);
+        ctx.fillStyle = dead ? '#b91c1c' : '#7c3aed';
+        ctx.fillText('δ=' + d1[i].toFixed(4), xs[1], y + 11);
+      });
+      outY.forEach((y, i) => {
+        ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(xs[2], y, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+        ctx.fillText('ŷ' + (i + 1) + '=' + yhat[i].toFixed(3), xs[2], y - 2);
+        ctx.fillStyle = '#b45309';
+        ctx.fillText('δ₂=' + d2[i].toFixed(3), xs[2], y + 11);
+      });
+
+      // Right formula card
+      drawRoundRect(ctx, 590, 32, 152, 192, 10);
+      ctx.fillStyle = '#f8fafc'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('前向与反传实时数值', 602, 56);
+      ctx.font = '10.5px monospace';
+      ctx.fillText('z₁=[+0.85,-0.50,-0.05]', 600, 82);
+      ctx.fillText('Loss L = ' + loss.toFixed(4), 600, 106);
+      ctx.fillText('δ₂ = [' + d2[0].toFixed(3) + ', ' + d2[1].toFixed(3) + ']', 600, 130);
+      ctx.fillStyle = alp === 0 ? '#dc2626' : '#059669';
+      ctx.fillText('h₂/h₃ 导数 = ' + alp.toFixed(2), 600, 158);
+      ctx.fillText(alp === 0 ? '⚠ ReLU负区死锁!' : '✓ 负区保留反传梯度', 600, 180);
+
+      readout.textContent =
+        'LeakyReLU(α=' + alp.toFixed(2) + '): h = [' + hAct.map((v) => v.toFixed(4)).join(', ') + ']   |   Softmax ŷ = [' + yhat.map((v) => v.toFixed(4)).join(', ') + ']   |   Loss = ' + loss.toFixed(4) + '\n' +
+        '隐藏层误差 δ₁ = [' + d1.map((v) => v.toFixed(4)).join(', ') + ']' + (alp === 0 ? ' —— 注意当 α=0 时负节点 z₁₂,z₁₃ 梯度彻底为 0 (Dead ReLU)!' : '');
+    } else {
+      // CNN Receptive Field Back-Projection on 32x32 grid
+      const cell = 6.2, gW = 32 * cell, gx0 = 36, gy0 = 30;
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('原图输入网格 (32 × 32 × 3)', gx0, 20);
+
+      for (let r = 0; r < 32; r++) {
+        for (let c = 0; c < 32; c++) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(gx0 + c * cell, gy0 + r * cell, cell, cell);
+          ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 0.5;
+          ctx.strokeRect(gx0 + c * cell, gy0 + r * cell, cell, cell);
+        }
+      }
+
+      const rfSize = rfLvl === 1 ? 3 : (rfLvl === 2 ? 4 : 8);
+      const startR = 12, startC = 12;
+      ctx.fillStyle = rfLvl === 1 ? 'rgba(37, 99, 235, 0.28)' : (rfLvl === 2 ? 'rgba(5, 150, 105, 0.28)' : 'rgba(217, 119, 6, 0.28)');
+      ctx.fillRect(gx0 + startC * cell, gy0 + startR * cell, rfSize * cell, rfSize * cell);
+      ctx.strokeStyle = rfLvl === 1 ? '#1d4ed8' : (rfLvl === 2 ? '#047857' : '#b45309');
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(gx0 + startC * cell, gy0 + startR * cell, rfSize * cell, rfSize * cell);
+
+      // Right chain boxes
+      const steps = [
+        { lbl: 'Layer 1 · Conv1 (3×3, s=1, p=1)', dim: '32×32×16 | Params: 448', rf: 'RF₁ = 1 + (3-1)×1 = 3,  j₁ = 1', active: rfLvl >= 1 },
+        { lbl: 'Layer 2 · Pool1 (2×2, s=2, p=0)', dim: '16×16×16 | Params: 0', rf: 'RF₂ = 3 + (2-1)×1 = 4,  j₂ = 2', active: rfLvl >= 2 },
+        { lbl: 'Layer 3 · Conv2 (3×3, s=1, p=0)', dim: '14×14×32 | Params: 4,640', rf: 'RF₃ = 4 + (3-1)×2 = 8,  j₃ = 2', active: rfLvl >= 3 }
+      ];
+      steps.forEach((st, i) => {
+        const y0 = 32 + i * 66;
+        drawRoundRect(ctx, 290, y0, 444, 54, 10);
+        ctx.fillStyle = st.active ? '#eff6ff' : '#f8fafc'; ctx.fill();
+        ctx.strokeStyle = st.active ? '#2563eb' : '#cbd5e1'; ctx.lineWidth = st.active ? 2 : 1; ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(st.lbl, 306, y0 + 21);
+        ctx.fillStyle = '#334155'; ctx.font = '11px monospace';
+        ctx.fillText(st.dim + '   |   ' + st.rf, 306, y0 + 41);
+      });
+
+      readout.textContent =
+        '当前反投影层: Layer ' + rfLvl + '   |   感受野边长 RF = ' + rfSize + ' × ' + rfSize + ' 原图像素\n' +
+        '关键点: 经过 Pool1 (stride=2) 后像素间距 j₂=2，因此 Conv2 的 3×3 核直接跳跨增加 (3-1)×2 = +4 像素，由 4×4 跃升至 8×8!';
+    }
+  }
+
+  btnBp.addEventListener('click', () => {
+    mode = 'bp'; btnBp.classList.add('active'); btnRf.classList.remove('active');
+    ctrlBp.style.display = 'flex'; ctrlRf.style.display = 'none'; draw();
+  });
+  btnRf.addEventListener('click', () => {
+    mode = 'rf'; btnRf.classList.add('active'); btnBp.classList.remove('active');
+    ctrlBp.style.display = 'none'; ctrlRf.style.display = 'flex'; draw();
+  });
+  slAlp.addEventListener('input', draw);
+  rfBtns.forEach((b) => b.addEventListener('click', () => {
+    rfLvl = parseInt(b.dataset.rfLvl, 10);
+    rfBtns.forEach((x) => x.classList.toggle('active', x === b));
+    draw();
+  }));
+  draw();
+})();
+
+
+/* ==================== Lab A5: 8-Pt K-means, Three-Coin EM, 15-Pt KDE & Mean Shift ==================== */
+(function initLabA5() {
+  const canvas = document.getElementById('a5-unsup-canvas');
+  const tabKm = document.getElementById('a5-tab-km'), tabEm = document.getElementById('a5-tab-em'), tabMs = document.getElementById('a5-tab-ms');
+  const grpKm = document.getElementById('a5-grp-km'), grpEm = document.getElementById('a5-grp-em'), grpMs = document.getElementById('a5-grp-ms');
+  const btnKmA = document.getElementById('a5-km-init-a'), btnKmB = document.getElementById('a5-km-init-b'), btnKmStep = document.getElementById('a5-km-step');
+  const btnEm0 = document.getElementById('a5-em-s0'), btnEm1 = document.getElementById('a5-em-s1'), btnEm2 = document.getElementById('a5-em-s2');
+  const msHBtns = document.querySelectorAll('[data-ms-h]');
+  const readout = document.getElementById('a5-readout');
+  if (!canvas || !tabKm) return;
+
+  let activeTab = 'km';
+  // A5 Q1 exact 8 points
+  const KM_PTS = [[1, 6], [3, 8], [7, 12], [8, 8], [10, 9], [11, 2], [12, 5], [12, 12]];
+  let kmInit = 'a', kmCents = [[3, 8], [1, 6]], kmAssign = [], kmIter = 0, kmDone = false;
+
+  // A5 Q2 exact 10 coin outcomes
+  const EM_Y = [1, 0, 1, 1, 0, 0, 1, 0, 0, 1];
+  let emChoice = 0;
+
+  // A5 Q3 exact 15 1D points
+  const MS_PTS = [-52, -41, -12, -5, 3, 7, 11, 18, 22, 27, 35, 43, 51, 58, 69];
+  let msH = 10;
+
+  function assignKm(cents) {
+    return KM_PTS.map((p) => {
+      const d0 = (p[0] - cents[0][0]) ** 2 + (p[1] - cents[0][1]) ** 2;
+      const d1 = (p[0] - cents[1][0]) ** 2 + (p[1] - cents[1][1]) ** 2;
+      return d0 <= d1 ? 0 : 1;
+    });
+  }
+  function sseKm(cents, asg) {
+    return KM_PTS.reduce((s, p, i) => s + (p[0] - cents[asg[i]][0]) ** 2 + (p[1] - cents[asg[i]][1]) ** 2, 0);
+  }
+  function resetKm(which) {
+    kmInit = which;
+    kmCents = which === 'a' ? [[3, 8], [1, 6]] : [[7, 12], [11, 2]];
+    kmAssign = assignKm(kmCents);
+    kmIter = 0; kmDone = false;
+    draw();
+  }
+  function stepKm() {
+    if (kmDone) return;
+    const nextC = [0, 1].map((k) => {
+      let sx = 0, sy = 0, cnt = 0;
+      KM_PTS.forEach((p, i) => { if (kmAssign[i] === k) { sx += p[0]; sy += p[1]; cnt++; } });
+      return cnt ? [sx / cnt, sy / cnt] : kmCents[k];
+    });
+    const nextA = assignKm(nextC);
+    kmIter++;
+    if (nextA.every((v, i) => v === kmAssign[i])) kmDone = true;
+    kmCents = nextC; kmAssign = nextA;
+    draw();
+  }
+
+  function runEm(th0) {
+    let [pi, p, q] = th0;
+    const hist = [];
+    const ll = (a, b, c) => EM_Y.reduce((s, y) => s + Math.log(a * (b ** y) * ((1 - b) ** (1 - y)) + (1 - a) * (c ** y) * ((1 - c) ** (1 - y))), 0);
+    hist.push({ it: 0, pi, p, q, l: ll(pi, p, q) });
+    for (let it = 1; it <= 5; it++) {
+      const mu = EM_Y.map((y) => {
+        const bTerm = pi * (p ** y) * ((1 - p) ** (1 - y));
+        const cTerm = (1 - pi) * (q ** y) * ((1 - q) ** (1 - y));
+        return bTerm / (bTerm + cTerm);
+      });
+      const sumMu = mu.reduce((s, v) => s + v, 0);
+      const sum1m = EM_Y.length - sumMu;
+      pi = sumMu / EM_Y.length;
+      p = mu.reduce((s, v, i) => s + v * EM_Y[i], 0) / sumMu;
+      q = mu.reduce((s, v, i) => s + (1 - v) * EM_Y[i], 0) / sum1m;
+      hist.push({ it, pi, p, q, l: ll(pi, p, q) });
+    }
+    return hist;
+  }
+
+  function runMeanShift(hVal) {
+    return MS_PTS.map((x0) => {
+      let x = x0;
+      for (let it = 0; it < 200; it++) {
+        let num = 0, den = 0;
+        MS_PTS.forEach((xi) => {
+          const wt = Math.exp(-((x - xi) ** 2) / (2 * hVal * hVal));
+          num += wt * xi; den += wt;
+        });
+        const nx = num / den;
+        if (Math.abs(nx - x) < 1e-6) { x = nx; break; }
+        x = nx;
+      }
+      return { x0, mode: x };
+    });
+  }
+
+  function draw() {
+    const w = 760, h = 265;
+    const ctx = setupHiDPICanvas(canvas, w, h);
+    ctx.clearRect(0, 0, w, h);
+
+    if (activeTab === 'km') {
+      const padL = 42, pw = 410, ph = 215, padT = 20;
+      const tx = (x) => padL + (x / 14) * pw;
+      const ty = (y) => padT + ph - (y / 14) * ph;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+
+      const cols = ['#2563eb', '#e11d48'];
+      KM_PTS.forEach((p, i) => {
+        const k = kmAssign[i], c = kmCents[k];
+        ctx.strokeStyle = cols[k]; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(tx(p[0]), ty(p[1])); ctx.lineTo(tx(c[0]), ty(c[1])); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = cols[k];
+        ctx.beginPath(); ctx.arc(tx(p[0]), ty(p[1]), 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
+        ctx.fillText('x' + (i + 1), tx(p[0]) + 7, ty(p[1]) + 3);
+      });
+      kmCents.forEach((c, k) => {
+        ctx.fillStyle = cols[k]; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tx(c[0]), ty(c[1]) - 8); ctx.lineTo(tx(c[0]) + 7, ty(c[1]));
+        ctx.lineTo(tx(c[0]), ty(c[1]) + 8); ctx.lineTo(tx(c[0]) - 7, ty(c[1]));
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      });
+
+      // Right: Elbow curve for k=1..5 from A5 Q1(c)
+      const elbow = [[1, 201.5], [2, 104.0], [3, 36.5], [4, 22.33], [5, 11.5]];
+      const rx0 = 480, ry0 = 36, rw = 260, rh = 180;
+      drawRoundRect(ctx, rx0 - 10, 20, rw + 20, 215, 10);
+      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Q1(c) K-means 肘部曲线 (k=1..5)', rx0 + 4, 38);
+      const gx0 = rx0 + 28, gy0 = 54, gw = rw - 42, gh = 148;
+      ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(gx0, gy0, gw, gh);
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      elbow.forEach(([k, s], idx) => {
+        const px = gx0 + ((k - 1) / 4) * gw, py = gy0 + gh - (s / 220) * gh;
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      elbow.forEach(([k, s]) => {
+        const px = gx0 + ((k - 1) / 4) * gw, py = gy0 + gh - (s / 220) * gh;
+        ctx.fillStyle = k === 3 ? '#059669' : '#0284c7';
+        ctx.beginPath(); ctx.arc(px, py, k === 3 ? 6 : 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#334155'; ctx.font = '9.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(s.toFixed(1), px, py - 8);
+        ctx.fillText('k=' + k, px, gy0 + gh + 14);
+      });
+
+      const curSSE = sseKm(kmCents, kmAssign);
+      readout.textContent =
+        'Q1 初值(' + kmInit + ') | 当前迭代 = ' + kmIter + (kmDone ? ' (已收敛 ✓)' : '') + ' | SSE = ' + curSSE.toFixed(4) + '\n' +
+        '质心 μ₁=(' + kmCents[0][0].toFixed(2) + ', ' + kmCents[0][1].toFixed(2) + '),  μ₂=(' + kmCents[1][0].toFixed(2) + ', ' + kmCents[1][1].toFixed(2) + ')';
+    } else if (activeTab === 'em') {
+      const starts = [[0.46, 0.55, 0.67], [0.5, 0.5, 0.5], [0.4, 0.6, 0.7]];
+      const th0 = starts[emChoice];
+      const hist = runEm(th0);
+      const last = hist[hist.length - 1];
+
+      // Draw parameter bar chart comparing start vs converged
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('三硬币 EM 收敛对比（对数似然 log P(Y|θ) 与平顶流形 πp + (1-π)q = 0.5）', 24, 26);
+
+      const names = ['π (选币B概率)', 'p (B正面率)', 'q (C正面率)', '混合正面率 πp+(1-π)q'];
+      const vals0 = [th0[0], th0[1], th0[2], th0[0] * th0[1] + (1 - th0[0]) * th0[2]];
+      const valsEnd = [last.pi, last.p, last.q, last.pi * last.p + (1 - last.pi) * last.q];
+
+      names.forEach((nm, i) => {
+        const y0 = 56 + i * 48;
+        ctx.fillStyle = '#1e293b'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(nm, 24, y0 + 18);
+        // start bar
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(210, y0, vals0[i] * 280, 14);
+        ctx.fillStyle = '#475569'; ctx.font = '10.5px monospace';
+        ctx.fillText('初值: ' + vals0[i].toFixed(4), 218 + vals0[i] * 280, y0 + 11);
+        // end bar
+        ctx.fillStyle = i === 3 ? '#059669' : '#2563eb'; ctx.fillRect(210, y0 + 18, valsEnd[i] * 280, 14);
+        ctx.fillStyle = i === 3 ? '#047857' : '#1d4ed8'; ctx.font = 'bold 10.5px monospace';
+        ctx.fillText('收敛: ' + valsEnd[i].toFixed(4), 218 + valsEnd[i] * 280, y0 + 29);
+      });
+
+      drawRoundRect(ctx, 575, 52, 166, 175, 10);
+      ctx.fillStyle = '#f8fafc'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText('对数似然检验', 590, 76);
+      ctx.font = '11px monospace';
+      ctx.fillText('初值 ll = ' + hist[0].l.toFixed(4), 590, 106);
+      ctx.fillStyle = '#059669';
+      ctx.fillText('终值 ll = ' + last.l.toFixed(4), 590, 130);
+      ctx.fillStyle = '#334155';
+      ctx.fillText('= 10·ln(0.5) 理论极大!', 590, 154);
+      ctx.fillText('Iter 1 即达平顶稳态', 590, 186);
+
+      readout.textContent =
+        '初值 θ⁰ = (' + th0.join(', ') + ')  -->  收敛 θ_hat = (' + last.pi.toFixed(4) + ', ' + last.p.toFixed(4) + ', ' + last.q.toFixed(4) + ')  |  Final log P = ' + last.l.toFixed(6) + '\n' +
+        (emChoice === 1 ? '注意 θ⁰=(0.5,0.5,0.5) 两枚硬币完全不可分辨，E步 μ_j 恒等于 0.5 引发对称死锁!' : '即使不同起点停在不同 (π,p,q)，但混合边际率都恰为 0.5000，印证“平顶岭面 + 局部收敛”。');
+    } else {
+      // KDE + Mean Shift 15 pts
+      const padL = 46, padR = 26, padT = 26, padB = 38;
+      const pw = w - padL - padR, ph = h - padT - padB;
+      const xMin = -80, xMax = 100;
+      const tx = (x) => padL + ((x - xMin) / (xMax - xMin)) * pw;
+
+      const vals = [];
+      let yMax = 0;
+      for (let i = 0; i <= 220; i++) {
+        const xv = xMin + (i / 220) * (xMax - xMin);
+        let fv = 0;
+        MS_PTS.forEach((xi) => { fv += Math.exp(-((xv - xi) ** 2) / (2 * msH * msH)); });
+        fv /= MS_PTS.length * msH * Math.sqrt(2 * Math.PI);
+        if (fv > yMax) yMax = fv;
+        vals.push([xv, fv]);
+      }
+      yMax *= 1.18;
+      const ty = (y) => padT + ph - (y / yMax) * ph;
+
+      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+      // Area + KDE curve
+      ctx.fillStyle = 'rgba(37, 99, 235, 0.12)';
+      ctx.beginPath(); ctx.moveTo(tx(xMin), ty(0));
+      vals.forEach(([xv, fv]) => ctx.lineTo(tx(xv), ty(fv)));
+      ctx.lineTo(tx(xMax), ty(0)); ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      vals.forEach(([xv, fv], i) => { if (i === 0) ctx.moveTo(tx(xv), ty(fv)); else ctx.lineTo(tx(xv), ty(fv)); });
+      ctx.stroke();
+
+      // Mean shift modes
+      const res = runMeanShift(msH);
+      const clusters = [];
+      res.forEach((item) => {
+        let found = clusters.find((c) => Math.abs(c.mode - item.mode) < 0.5);
+        if (!found) { found = { mode: item.mode, pts: [] }; clusters.push(found); }
+        found.pts.push(item.x0);
+      });
+      const pal = ['#059669', '#dc2626', '#7c3aed', '#d97706', '#0284c7', '#db2777'];
+      clusters.forEach((cl, ci) => {
+        const col = pal[ci % pal.length];
+        ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(tx(cl.mode), padT); ctx.lineTo(tx(cl.mode), padT + ph); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = col; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillText(cl.mode.toFixed(1), tx(cl.mode), padT + 14 + (ci % 2) * 12);
+        cl.pts.forEach((xp) => {
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(tx(xp), ty(0) - 6, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+
+      ctx.fillStyle = '#334155'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      [-60, -30, 0, 30, 60, 90].forEach((gx) => ctx.fillText(String(gx), tx(gx), padT + ph + 16));
+
+      readout.textContent =
+        '带宽 h = ' + msH + '   |   收敛簇数（峰数）= ' + clusters.length + ' 簇\n' +
+        '各吸引域收敛中心 (Modes): ' + clusters.map((c, idx) => 'C' + (idx + 1) + '=' + c.mode.toFixed(2) + ' (' + c.pts.length + '点)').join('  |  ');
+    }
+  }
+
+  function switchTab(t) {
+    activeTab = t;
+    tabKm.classList.toggle('active', t === 'km');
+    tabEm.classList.toggle('active', t === 'em');
+    tabMs.classList.toggle('active', t === 'ms');
+    grpKm.style.display = t === 'km' ? 'flex' : 'none';
+    grpEm.style.display = t === 'em' ? 'flex' : 'none';
+    grpMs.style.display = t === 'ms' ? 'flex' : 'none';
+    draw();
+  }
+  tabKm.addEventListener('click', () => switchTab('km'));
+  tabEm.addEventListener('click', () => switchTab('em'));
+  tabMs.addEventListener('click', () => switchTab('ms'));
+  btnKmA.addEventListener('click', () => { btnKmA.classList.add('active'); btnKmB.classList.remove('active'); resetKm('a'); });
+  btnKmB.addEventListener('click', () => { btnKmB.classList.add('active'); btnKmA.classList.remove('active'); resetKm('b'); });
+  btnKmStep.addEventListener('click', stepKm);
+  [btnEm0, btnEm1, btnEm2].forEach((b, idx) => b.addEventListener('click', () => {
+    emChoice = idx;
+    [btnEm0, btnEm1, btnEm2].forEach((x, xi) => x.classList.toggle('active', xi === idx));
+    draw();
+  }));
+  msHBtns.forEach((b) => b.addEventListener('click', () => {
+    msH = parseInt(b.dataset.msH, 10);
+    msHBtns.forEach((x) => x.classList.toggle('active', x === b));
+    draw();
+  }));
+
+  resetKm('a');
+})();
+
+  </script>
+</body>
+</html>
