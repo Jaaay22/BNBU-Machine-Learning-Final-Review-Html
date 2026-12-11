@@ -1615,6 +1615,9 @@
 
     // Expose lightweight helper for inspection/testing
     var navApi = initNavAndResume();
+    if (currentFileName() !== "index.html") {
+      initDockScrollLock();
+    }
 
     window.__AI_TUTOR__ = {
       open: function () {
@@ -1929,6 +1932,189 @@
       getReadingPos: getReadingPos,
       saveReadingPos: saveReadingPos
     };
+  }
+
+  // ===== Viewport Scroll Anchor Lock when Toggling / Resizing Slide Drawer =====
+  function initDockScrollLock() {
+    var pendingAnchor = null;
+    var resizerAnchor = null;
+    var lastTriggerEl = null;
+    var resizeRaf = 0;
+    var wasDocked = document.body.classList.contains("ppt-docked");
+
+    function instantScrollTo(y) {
+      var prev = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, Math.max(0, y));
+      document.documentElement.style.scrollBehavior = prev;
+    }
+
+    function captureAnchor(preferredEl) {
+      var mainEl = document.getElementById("main");
+      if (!mainEl) return null;
+
+      var target = preferredEl;
+      if (!target && lastTriggerEl && lastTriggerEl.isConnected && mainEl.contains(lastTriggerEl)) {
+        var lr = lastTriggerEl.getBoundingClientRect();
+        if (lr.bottom > 24 && lr.top < window.innerHeight - 24) {
+          target = lastTriggerEl;
+        }
+      }
+
+      if (target && mainEl.contains(target)) {
+        var pr = target.getBoundingClientRect();
+        if (pr.bottom > 0 && pr.top < window.innerHeight) {
+          return { el: target, top: pr.top, ts: Date.now() };
+        }
+        var hdr = target.closest(".topic-header") || target.closest(".topic-card");
+        if (hdr) {
+          var hr = hdr.getBoundingClientRect();
+          return { el: hdr, top: hr.top, ts: Date.now() };
+        }
+      }
+
+      var candidates = mainEl.querySelectorAll(
+        ".topic-header, .topic-card > p, .topic-card > ul > li, .callout, .topic-card"
+      );
+      var best = null;
+      var bestTop = Infinity;
+      for (var i = 0; i < candidates.length; i++) {
+        var el = candidates[i];
+        var r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (r.bottom > 48 && r.top < window.innerHeight * 0.65) {
+          if (r.top >= 20 && r.top < bestTop) {
+            best = { el: el, top: r.top, ts: Date.now() };
+            bestTop = r.top;
+          } else if (!best) {
+            best = { el: el, top: r.top, ts: Date.now() };
+          }
+        }
+      }
+      return best;
+    }
+
+    function applyAnchor(anchor) {
+      if (!anchor || !anchor.el || !anchor.el.isConnected) return;
+      var curTop = anchor.el.getBoundingClientRect().top;
+      var delta = curTop - anchor.top;
+      if (Math.abs(delta) > 1) {
+        instantScrollTo((window.scrollY || window.pageYOffset || 0) + delta);
+      }
+    }
+
+    function capturePending(preferredEl) {
+      pendingAnchor = captureAnchor(preferredEl);
+    }
+
+    document.addEventListener(
+      "mousedown",
+      function (e) {
+        if (!e.target || !e.target.closest) return;
+        var resizer = e.target.closest("#ppt-resizer");
+        if (resizer) {
+          resizerAnchor = captureAnchor(null);
+          return;
+        }
+        var badge = e.target.closest("#main .slide-badge, #main .doc-btn");
+        if (badge) {
+          lastTriggerEl = badge;
+          capturePending(badge);
+          return;
+        }
+        if (
+          e.target.closest(
+            "#ppt-close, #ppt-mode-btn, .ppt-sidebar-btn, #ppt-hero-open, #ppt-float-toc-btn"
+          )
+        ) {
+          capturePending(null);
+        }
+      },
+      true
+    );
+
+    document.addEventListener(
+      "click",
+      function (e) {
+        if (!e.target || !e.target.closest) return;
+        var badge = e.target.closest("#main .slide-badge, #main .doc-btn");
+        if (badge) {
+          lastTriggerEl = badge;
+          if (!pendingAnchor || Date.now() - pendingAnchor.ts > 400) {
+            capturePending(badge);
+          }
+          return;
+        }
+        if (
+          e.target.closest(
+            "#ppt-close, #ppt-mode-btn, .ppt-sidebar-btn, #ppt-hero-open, #ppt-float-toc-btn"
+          )
+        ) {
+          if (!pendingAnchor || Date.now() - pendingAnchor.ts > 400) {
+            capturePending(null);
+          }
+        }
+      },
+      true
+    );
+
+    document.addEventListener(
+      "keydown",
+      function (e) {
+        if (e.key === "Escape" && document.body.classList.contains("ppt-docked")) {
+          capturePending(null);
+        }
+      },
+      true
+    );
+
+    window.addEventListener(
+      "mousemove",
+      function () {
+        if (!resizerAnchor) return;
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(function () {
+          resizeRaf = 0;
+          applyAnchor(resizerAnchor);
+        });
+      },
+      true
+    );
+
+    window.addEventListener(
+      "mouseup",
+      function () {
+        if (resizerAnchor) {
+          applyAnchor(resizerAnchor);
+          resizerAnchor = null;
+        }
+        if (resizeRaf) {
+          cancelAnimationFrame(resizeRaf);
+          resizeRaf = 0;
+        }
+      },
+      true
+    );
+
+    var observer = new MutationObserver(function () {
+      var isDocked = document.body.classList.contains("ppt-docked");
+      if (isDocked === wasDocked) return;
+      wasDocked = isDocked;
+
+      var anchor = pendingAnchor;
+      pendingAnchor = null;
+      if (!anchor || Date.now() - anchor.ts > 1500) return;
+
+      applyAnchor(anchor);
+      requestAnimationFrame(function () {
+        applyAnchor(anchor);
+      });
+    });
+
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
   }
 
   if (document.readyState === "loading") {

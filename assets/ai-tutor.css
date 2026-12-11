@@ -1010,3 +1010,9 @@ body.ppt-docked #ds-resume-toast {
     transition: none !important;
   }
 }
+
+/* Prevent multi-frame reflow jitter when toggling the PPT split-screen drawer */
+#main,
+body.ppt-docked #main {
+  transition: none !important;
+}
