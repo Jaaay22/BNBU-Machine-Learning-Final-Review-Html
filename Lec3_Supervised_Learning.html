@@ -1649,6 +1649,12 @@ pre code, pre.code-block code {
     border-color: rgba(214, 170, 100, 0.32) !important;
   }
 }
+/* ===== 宽屏内容区放大，减少左右冗余留白 ===== */
+html { font-size: 17.5px; }
+#main { padding: 28px 24px 88px; }
+.container { max-width: 1240px; width: 100%; }
+body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
+@media (max-width: 1024px) { #main { padding: 68px 16px 72px; } }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
