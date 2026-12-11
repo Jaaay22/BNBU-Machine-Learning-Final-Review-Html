@@ -1413,6 +1413,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
 .svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
+.svg-figure svg text { font-family:var(--font-ui); letter-spacing:0; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -2262,17 +2263,17 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="69" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">Xᴰ (B 通道)</text>
 
       <!-- Kernels for output channel p -->
-      <text x="275" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">第 p 组三维核 Wᵖ ∈ ℝ^(U×V×D)</text>
+      <text x="275" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">第 p 组三维核 Wᵖ ∈ ℝ<tspan font-size="0.72em" dy="-0.42em">U×V×D</tspan></text>
       <line x1="110" y1="64" x2="178" y2="64" stroke="#4a403a" stroke-width="1.6" marker-end="url(#mc-arr)"/>
       <line x1="110" y1="126" x2="178" y2="126" stroke="#4a403a" stroke-width="1.6" marker-end="url(#mc-arr)"/>
       <line x1="110" y1="188" x2="178" y2="188" stroke="#4a403a" stroke-width="1.6" marker-end="url(#mc-arr)"/>
 
       <rect x="184" y="42" width="166" height="44" rx="8" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.5"/>
-      <text x="267" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#394769">⊗ 卷积核 W^(p,1) (U×V)</text>
+      <text x="267" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#394769">⊗ 卷积核 W<tspan font-size="0.72em" dy="-0.42em">(p,1)</tspan><tspan dy="0.3024em"> (U×V)</tspan></text>
       <rect x="184" y="104" width="166" height="44" rx="8" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.5"/>
-      <text x="267" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#394769">⊗ 卷积核 W^(p,2) (U×V)</text>
+      <text x="267" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="#394769">⊗ 卷积核 W<tspan font-size="0.72em" dy="-0.42em">(p,2)</tspan><tspan dy="0.3024em"> (U×V)</tspan></text>
       <rect x="184" y="166" width="166" height="44" rx="8" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.5"/>
-      <text x="267" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#394769">⊗ 卷积核 W^(p,D) (U×V)</text>
+      <text x="267" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#394769">⊗ 卷积核 W<tspan font-size="0.72em" dy="-0.42em">(p,D)</tspan><tspan dy="0.3024em"> (U×V)</tspan></text>
 
       <!-- Sum + bias + activation -->
       <line x1="350" y1="64" x2="430" y2="120" stroke="#4a403a" stroke-width="1.6" marker-end="url(#mc-arr)"/>
@@ -3090,13 +3091,13 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
 
       <!-- Step T -->
       <rect x="728" y="48" width="54" height="24" rx="5" fill="#f0dfe3" stroke="#7a2f3f" stroke-width="1.3"/>
-      <text x="755" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">y_T</text>
+      <text x="755" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">y<tspan font-size="0.72em" dy="0.3em">T</tspan></text>
       <line x1="755" y1="100" x2="755" y2="74" stroke="#5c1f2e" stroke-width="1.5" marker-end="url(#rnn-a)"/>
       <rect x="728" y="100" width="54" height="32" rx="7" fill="#ffffff" stroke="#4e608a" stroke-width="1.8"/>
-      <text x="755" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#394769">h_T (fW)</text>
+      <text x="755" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#394769">h<tspan font-size="0.72em" dy="0.3em">T</tspan><tspan dy="-0.216em"> (fW)</tspan></text>
       <line x1="755" y1="158" x2="755" y2="134" stroke="#5c1f2e" stroke-width="1.5" marker-end="url(#rnn-a)"/>
       <rect x="728" y="160" width="54" height="24" rx="5" fill="#f6eee0" stroke="#8a5614" stroke-width="1.3"/>
-      <text x="755" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e4410">x_T</text>
+      <text x="755" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e4410">x<tspan font-size="0.72em" dy="0.3em">T</tspan></text>
     </svg>
     <div class="svg-caption">图 5：对应 Slide 102–107——把 RNN 沿时间轴展开后，其实就是一个在时间维极深、且每个时间步复用同一组权重 $W$ 的前馈计算图！</div>
   </div>
@@ -4700,7 +4701,7 @@ function initBottleneckResNetLab() {
     ctx.fillStyle = '#347560';
     ctx.fillText('— ResNet: 1 + ∂ΣF/∂xₗ (无损直达浅层!)', px + 10, py + 18);
     ctx.fillStyle = '#b84733';
-    ctx.fillText('— Plain: α^(L-l) (浅层几乎消失)', px + 10, py + 36);
+    ctx.fillText('— Plain: αᴸ⁻ˡ (浅层几乎消失)', px + 10, py + 36);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#4a403a';
@@ -4985,7 +4986,7 @@ function initBpttLab() {
     ctx.fillStyle = '#5c1f2e';
     ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('反向传播梯度模长 ‖∂L_T / ∂h_(T-k)‖ ≈ (σ_max · tanh\')^k  (每步乘数 = ' + eff.toFixed(3) + ')', W / 2, 20);
+    ctx.fillText('反向传播梯度模长 ‖∂Lₜ / ∂hₜ₋ₖ‖ ≈ (σₘₐₓ · tanh\')ᵏ  (每步乘数 = ' + eff.toFixed(3) + ')', W / 2, 20);
 
     ctx.strokeStyle = '#d5c8b6';
     ctx.lineWidth = 1;
@@ -5214,7 +5215,7 @@ function initLstmLab() {
     ctx.fillStyle = '#394769';
     ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('② 跨 20 步梯度留存：LSTM (f^k) vs Vanilla RNN', 576, 22);
+    ctx.fillText('② 跨 20 步梯度留存：LSTM (fᵏ) vs Vanilla RNN', 576, 22);
 
     const px = 432, py = 46, pw = 304, ph = 186;
     ctx.strokeStyle = '#d5c8b6';
@@ -5235,7 +5236,7 @@ function initLstmLab() {
     });
 
     const steps = 20;
-    // Vanilla RNN baseline (0.72^k)
+    // Vanilla RNN baseline (0.72ᵏ)
     ctx.beginPath();
     for (let k = 0; k <= steps; k++) {
       const x = px + (k / steps) * pw;
@@ -5262,9 +5263,9 @@ function initLstmLab() {
     ctx.textAlign = 'left';
     ctx.font = 'bold 11.5px sans-serif';
     ctx.fillStyle = '#347560';
-    ctx.fillText('— LSTM 细胞高速路 (f^k, 当前 f=' + f.toFixed(2) + ')', px + 8, py + 18);
+    ctx.fillText('— LSTM 细胞高速路 (fᵏ, 当前 f=' + f.toFixed(2) + ')', px + 8, py + 18);
     ctx.fillStyle = '#b84733';
-    ctx.fillText('— Vanilla RNN 典型衰减 (0.72^k)', px + 8, py + 36);
+    ctx.fillText('— Vanilla RNN 典型衰减 (0.72ᵏ)', px + 8, py + 36);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#4a403a';

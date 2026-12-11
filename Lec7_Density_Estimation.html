@@ -1413,6 +1413,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
 .svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
+.svg-figure svg text { font-family:var(--font-ui); letter-spacing:0; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -1802,7 +1803,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="592" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#5c1f2e">7.4 高斯混合 GMM</text>
       <text x="592" y="64" text-anchor="middle" font-size="11" fill="#4a403a">多峰概率生成模型</text>
       <text x="592" y="81" text-anchor="middle" font-size="11" fill="#4a403a">三种协方差 + EM 求解</text>
-      <text x="592" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">软归属概率 γ_nk</text>
+      <text x="592" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">软归属概率 γ<tspan font-size="0.72em" dy="0.3em">nk</tspan></text>
       <text x="592" y="126" text-anchor="middle" font-size="10.5" fill="#6e6259">Slide 55–92</text>
 
       <line x1="664" y1="81" x2="687" y2="81" stroke="#4a403a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-road)"/>
@@ -2455,17 +2456,17 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="312" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5c1f2e">真实 log p(x; θ)</text>
       <!-- ELBO curve tangent at theta_t -->
       <path d="M 75 198 Q 165 72 285 180" fill="none" stroke="#4e608a" stroke-width="2.2" stroke-dasharray="5 3"/>
-      <text x="275" y="160" font-size="11" font-weight="700" fill="#394769">ELBO(q_{t+1}, θ)</text>
+      <text x="275" y="160" font-size="11" font-weight="700" fill="#394769">ELBO(q<tspan font-size="0.72em" dy="0.3em">t+1</tspan><tspan dy="-0.216em">, θ)</tspan></text>
       <!-- theta_t tangent point -->
       <line x1="126" y1="205" x2="126" y2="128" stroke="#9e9084" stroke-dasharray="3 3"/>
       <circle cx="126" cy="128" r="5" fill="#4e608a"/>
-      <text x="126" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">θ_t</text>
+      <text x="126" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">θ<tspan font-size="0.72em" dy="0.3em">t</tspan></text>
       <text x="86" y="118" font-size="10.5" font-weight="700" fill="#394769">E步: 贴紧</text>
       <!-- theta_{t+1} peak of ELBO -->
       <line x1="186" y1="205" x2="186" y2="94" stroke="#347560" stroke-dasharray="3 3"/>
       <circle cx="186" cy="116" r="5" fill="#347560"/>
       <circle cx="186" cy="94" r="5" fill="#b84733"/>
-      <text x="186" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">θ_{t+1}</text>
+      <text x="186" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">θ<tspan font-size="0.72em" dy="0.3em">t+1</tspan></text>
       <path d="M 134 128 Q 160 114 179 116" fill="none" stroke="#347560" stroke-width="1.8" marker-end="url(#arr-up)"/>
       <text x="232" y="108" font-size="10.5" font-weight="700" fill="#245445">M步: 顶到下界最高点</text>
 
@@ -2480,7 +2481,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="475" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">ELBO</text>
       <text x="475" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5614">KL &gt; 0</text>
       <line x1="442" y1="103" x2="508" y2="103" stroke="#b84733" stroke-width="2.2"/>
-      <text x="475" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">(a) 初始 θ_t</text>
+      <text x="475" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">(a) 初始 θ<tspan font-size="0.72em" dy="0.3em">t</tspan></text>
 
       <!-- Stage (b) E-step -->
       <rect x="570" y="103" width="54" height="95" rx="4" fill="#f0dfe3" stroke="#7a2f3f" stroke-width="1.5"/>
@@ -2495,7 +2496,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="719" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">ELBO↑↑</text>
       <text x="719" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5614">新KL≥0</text>
       <line x1="686" y1="52" x2="752" y2="52" stroke="#b84733" stroke-width="2.4"/>
-      <text x="719" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">(c) M步 θ_{t+1}</text>
+      <text x="719" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">(c) M步 θ<tspan font-size="0.72em" dy="0.3em">t+1</tspan></text>
 
       <!-- Reference dashed line showing log p rose -->
       <line x1="508" y1="103" x2="752" y2="103" stroke="#b84733" stroke-width="1.2" stroke-dasharray="4 3"/>
@@ -2640,8 +2641,8 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <!-- Step 1 box -->
       <rect x="28" y="54" width="175" height="122" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.5"/>
       <text x="115" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7a2f3f">Step 1: 选分量 z</text>
-      <text x="115" y="98" text-anchor="middle" font-size="11.5" fill="#4a403a">按混合权重 π = [π₁,...,π_K]</text>
-      <text x="115" y="116" text-anchor="middle" font-size="11.5" fill="#4a403a">以概率 P(w_i) = π_i 抽中</text>
+      <text x="115" y="98" text-anchor="middle" font-size="11.5" fill="#4a403a">按混合权重 π = [π₁,...,π<tspan font-size="0.72em" dy="0.3em">K</tspan><tspan dy="-0.216em">]</tspan></text>
+      <text x="115" y="116" text-anchor="middle" font-size="11.5" fill="#4a403a">以概率 P(w<tspan font-size="0.72em" dy="0.3em">i</tspan><tspan dy="-0.216em">) = π</tspan><tspan font-size="0.72em" dy="0.3em">i</tspan><tspan dy="-0.216em"> 抽中</tspan></text>
       <rect x="65" y="130" width="100" height="28" rx="6" fill="#7a2f3f"/>
       <text x="115" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">例如抽中 z = 2</text>
 
@@ -2670,11 +2671,11 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <!-- Nodes -->
       <text x="526" y="87" text-anchor="middle" font-size="15" font-weight="800" fill="#5c1f2e">π</text>
       <circle cx="619" cy="82" r="21" fill="#ffffff" stroke="#4a403a" stroke-width="1.8"/>
-      <text x="619" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#4a403a">z^(n)</text>
+      <text x="619" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#4a403a">z<tspan font-size="0.72em" dy="-0.42em">(n)</tspan></text>
       <circle cx="619" cy="146" r="21" fill="#f7e8e4" stroke="#b84733" stroke-width="1.8"/>
-      <text x="619" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#963424">x^(n)</text>
-      <text x="726" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4a403a">μ_k</text>
-      <text x="726" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4a403a">σ_k</text>
+      <text x="619" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#963424">x<tspan font-size="0.72em" dy="-0.42em">(n)</tspan></text>
+      <text x="726" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4a403a">μ<tspan font-size="0.72em" dy="0.3em">k</tspan></text>
+      <text x="726" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4a403a">σ<tspan font-size="0.72em" dy="0.3em">k</tspan></text>
       <!-- Arrows -->
       <line x1="540" y1="82" x2="594" y2="82" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
       <line x1="619" y1="103" x2="619" y2="122" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
@@ -2919,13 +2920,13 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="115" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">x₁</text>
       <text x="160" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">x₂</text>
       <text x="205" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">…</text>
-      <text x="250" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">x_D</text>
+      <text x="250" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">x<tspan font-size="0.72em" dy="0.3em">D</tspan></text>
       <text x="328" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">输入层 (D 维)</text>
-      <text x="188" y="148" font-size="10.5" font-weight="700" fill="#7a2f3f">权重向量 w_j</text>
+      <text x="188" y="148" font-size="10.5" font-weight="700" fill="#7a2f3f">权重向量 w<tspan font-size="0.72em" dy="0.3em">j</tspan></text>
 
       <!-- Right: Topological neighborhood Gaussian decay -->
       <rect x="405" y="10" width="375" height="200" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.4"/>
-      <text x="592" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#8a5614">拓扑邻域函数 T_{j,I(x)} 随时间收缩（Slide 100）</text>
+      <text x="592" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#8a5614">拓扑邻域函数 T<tspan font-size="0.72em" dy="0.3em">j,I(x)</tspan><tspan dy="-0.216em"> 随时间收缩（Slide 100）</tspan></text>
       <line x1="435" y1="172" x2="755" y2="172" stroke="#4a403a" stroke-width="1.5"/>
       <line x1="595" y1="172" x2="595" y2="50" stroke="#9e9084" stroke-dasharray="4 3"/>
       <!-- Wide early sigma(t=0) -->
@@ -4228,7 +4229,7 @@ function randNormal(rng) {
     ctx.fillRect(padL, by0, W - padL - padR, by1 - by0);
     ctx.strokeRect(padL, by0, W - padL - padR, by1 - by0);
     ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText('对数边际似然 Σ log p(x^(n)) 单调上升曲线', padL + 8, by0 - 6);
+    ctx.fillText('对数边际似然 Σ log p(x⁽ⁿ⁾) 单调上升曲线', padL + 8, by0 - 6);
 
     const hist = state.llHist;
     const minL = Math.min(...hist) - 1.5;

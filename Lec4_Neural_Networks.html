@@ -1413,6 +1413,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
 .svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
+.svg-figure svg text { font-family:var(--font-ui); letter-spacing:0; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -1793,7 +1794,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
 
       <rect x="650" y="14" width="176" height="58" rx="10" fill="#f6eee0" stroke="#8a5614" stroke-width="1.8"/>
       <text x="738" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#6e4410">4.4 BP 矩阵推导</text>
-      <text x="738" y="55" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 37–44 · 误差项 δ^(l)</text>
+      <text x="738" y="55" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 37–44 · 误差项 δ<tspan font-size="0.72em" dy="-0.42em">(l)</tspan></text>
 
       <!-- Connector down from 4.4 to 4.5 -->
       <path d="M 738 72 L 738 86 L 142 86 L 142 96" fill="none" stroke="#7a2f3f" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-road-blue)"/>
@@ -1892,7 +1893,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <circle cx="408" cy="144" r="15" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
       <text x="408" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">x₂</text>
       <circle cx="408" cy="182" r="15" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
-      <text x="408" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">x_d</text>
+      <text x="408" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">x<tspan font-size="0.72em" dy="0.3em">d</tspan></text>
 
       <!-- Edges to Sigma -->
       <line x1="423" y1="68" x2="532" y2="112" stroke="#8a5614" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
@@ -1902,7 +1903,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <line x1="423" y1="144" x2="530" y2="128" stroke="#4a403a" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
       <text x="475" y="135" font-size="12" font-weight="700" fill="#4a403a">w₂</text>
       <line x1="423" y1="182" x2="532" y2="136" stroke="#4a403a" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
-      <text x="478" y="174" font-size="12" font-weight="700" fill="#4a403a">w_d</text>
+      <text x="478" y="174" font-size="12" font-weight="700" fill="#4a403a">w<tspan font-size="0.72em" dy="0.3em">d</tspan></text>
 
       <!-- Sum node -->
       <circle cx="556" cy="124" r="22" fill="#f2f4f8" stroke="#4e608a" stroke-width="2"/>
@@ -2541,30 +2542,30 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <!-- Top legend -->
       <rect x="20" y="10" width="780" height="32" rx="8" fill="#f7f2ea" stroke="#e6ddd0"/>
       <line x1="46" y1="26" x2="86" y2="26" stroke="#347560" stroke-width="2.5" marker-end="url(#arr-bp-fwd)"/>
-      <text x="96" y="30" font-size="12.5" font-weight="700" fill="#245445">前向传播（绿）：逐层计算净输入 z^(l) 与活性值 a^(l)</text>
+      <text x="96" y="30" font-size="12.5" font-weight="700" fill="#245445">前向传播（绿）：逐层计算净输入 z<tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em"> 与活性值 a</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan></text>
       <line x1="440" y1="26" x2="480" y2="26" stroke="#b84733" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <text x="490" y="30" font-size="12.5" font-weight="700" fill="#963424">反向传播（红）：逐层回传误差项 δ^(l)</text>
+      <text x="490" y="30" font-size="12.5" font-weight="700" fill="#963424">反向传播（红）：逐层回传误差项 δ<tspan font-size="0.72em" dy="-0.42em">(l)</tspan></text>
 
       <!-- Layer l-1 -->
       <rect x="30" y="64" width="128" height="106" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
       <text x="94" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">第 l-1 层</text>
-      <text x="94" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#245445">输出 a^(l-1)</text>
-      <text x="94" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">维度 M_{l-1}</text>
-      <text x="94" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">误差 δ^(l-1)</text>
+      <text x="94" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#245445">输出 a<tspan font-size="0.72em" dy="-0.42em">(l-1)</tspan></text>
+      <text x="94" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">维度 M<tspan font-size="0.72em" dy="0.3em">l-1</tspan></text>
+      <text x="94" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">误差 δ<tspan font-size="0.72em" dy="-0.42em">(l-1)</tspan></text>
 
       <!-- Layer l -->
-      <rect x="258" y="64" width="194" height="106" rx="12" fill="#f2f4f8" stroke="#4e608a" stroke-width="2"/>
+      <rect x="240" y="64" width="230" height="106" rx="12" fill="#f2f4f8" stroke="#4e608a" stroke-width="2"/>
       <text x="355" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">第 l 层（当前层）</text>
-      <text x="355" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">z^(l)=W^(l)a^(l-1)+b^(l)</text>
-      <text x="355" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">a^(l) = f_l(z^(l))</text>
-      <text x="355" y="156" text-anchor="middle" font-size="11.8" font-weight="800" fill="#963424">δ^(l) = f'_l(z^(l)) ⊙ (W^(l+1))ᵀ δ^(l+1)</text>
+      <text x="355" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">z<tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em">=W</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em">a</tspan><tspan font-size="0.72em" dy="-0.42em">(l-1)</tspan><tspan dy="0.3024em">+b</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan></text>
+      <text x="355" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">a<tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em"> = f</tspan><tspan font-size="0.72em" dy="0.3em">l</tspan><tspan dy="-0.216em">(z</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em">)</tspan></text>
+      <text x="355" y="156" text-anchor="middle" font-size="11.8" font-weight="800" fill="#963424">δ<tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em"> = f'</tspan><tspan font-size="0.72em" dy="0.3em">l</tspan><tspan dy="-0.216em">(z</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em">) ⊙ (W</tspan><tspan font-size="0.72em" dy="-0.42em">(l+1)</tspan><tspan dy="0.3024em">)ᵀ δ</tspan><tspan font-size="0.72em" dy="-0.42em">(l+1)</tspan></text>
 
       <!-- Layer l+1 -->
       <rect x="552" y="64" width="132" height="106" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
       <text x="618" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">第 l+1 层</text>
-      <text x="618" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">z^(l+1), a^(l+1)</text>
-      <text x="618" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">维度 M_{l+1}</text>
-      <text x="618" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">误差 δ^(l+1)</text>
+      <text x="618" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">z<tspan font-size="0.72em" dy="-0.42em">(l+1)</tspan><tspan dy="0.3024em">, a</tspan><tspan font-size="0.72em" dy="-0.42em">(l+1)</tspan></text>
+      <text x="618" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">维度 M<tspan font-size="0.72em" dy="0.3em">l+1</tspan></text>
+      <text x="618" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">误差 δ<tspan font-size="0.72em" dy="-0.42em">(l+1)</tspan></text>
 
       <!-- Loss box -->
       <rect x="726" y="88" width="76" height="58" rx="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.8"/>
@@ -2572,22 +2573,22 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="764" y="133" text-anchor="middle" font-size="11" fill="#963424">标量输出</text>
 
       <!-- Forward arrows -->
-      <line x1="158" y1="98" x2="252" y2="98" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
-      <text x="205" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">W^(l), b^(l)</text>
-      <line x1="452" y1="98" x2="546" y2="98" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
-      <text x="499" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">W^(l+1)</text>
+      <line x1="158" y1="98" x2="234" y2="98" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
+      <text x="205" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">W<tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em">, b</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan></text>
+      <line x1="470" y1="98" x2="546" y2="98" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
+      <text x="499" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">W<tspan font-size="0.72em" dy="-0.42em">(l+1)</tspan></text>
       <line x1="684" y1="106" x2="721" y2="106" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
 
       <!-- Backward arrows -->
       <line x1="726" y1="132" x2="689" y2="132" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <line x1="552" y1="146" x2="458" y2="146" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <text x="505" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">(W^(l+1))ᵀ</text>
-      <line x1="258" y1="146" x2="164" y2="146" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <text x="211" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">(W^(l))ᵀ</text>
+      <line x1="552" y1="146" x2="476" y2="146" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
+      <text x="505" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">(W<tspan font-size="0.72em" dy="-0.42em">(l+1)</tspan><tspan dy="0.3024em">)ᵀ</tspan></text>
+      <line x1="240" y1="146" x2="164" y2="146" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
+      <text x="211" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">(W<tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em">)ᵀ</tspan></text>
 
       <!-- Bottom parameter gradient callout -->
-      <rect x="176" y="186" width="358" height="38" rx="9" fill="#f6eee0" stroke="#8a5614" stroke-width="1.6"/>
-      <text x="355" y="209" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6e4410">参数梯度汇总：∂L/∂W^(l) = δ^(l) (a^(l-1))ᵀ ， ∂L/∂b^(l) = δ^(l)</text>
+      <rect x="135" y="186" width="440" height="38" rx="9" fill="#f6eee0" stroke="#8a5614" stroke-width="1.6"/>
+      <text x="355" y="209" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6e4410">参数梯度汇总：∂L/∂W<tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em"> = δ</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em"> (a</tspan><tspan font-size="0.72em" dy="-0.42em">(l-1)</tspan><tspan dy="0.3024em">)ᵀ ， ∂L/∂b</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan><tspan dy="0.3024em"> = δ</tspan><tspan font-size="0.72em" dy="-0.42em">(l)</tspan></text>
       <line x1="355" y1="170" x2="355" y2="186" stroke="#8a5614" stroke-width="1.8"/>
     </svg>
     <div class="svg-caption">图 4-3：BP 算法核心信息流（对应 <code>Slide 41–43</code>）。前向算 $\mathbf{a}^{(l)}$ 并缓存，反向算 $\delta^{(l)}$ 并立即结合缓存的 $\mathbf{a}^{(l-1)}$ 算出权重梯度。</div>
@@ -3057,7 +3058,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="206" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">前向模式 Forward Mode：需 N 遍遍历</text>
       <rect x="34" y="54" width="66" height="24" rx="5" fill="#f0dfe3" stroke="#7a2f3f"/><text x="67" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">θ₁ (1遍)</text>
       <rect x="34" y="86" width="66" height="24" rx="5" fill="#e6ddd0" stroke="#9e9084"/><text x="67" y="102" text-anchor="middle" font-size="11.5" fill="#4a403a">θ₂ (2遍)</text>
-      <rect x="34" y="118" width="66" height="24" rx="5" fill="#e6ddd0" stroke="#9e9084"/><text x="67" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">… θ_N</text>
+      <rect x="34" y="118" width="66" height="24" rx="5" fill="#e6ddd0" stroke="#9e9084"/><text x="67" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">… θ<tspan font-size="0.72em" dy="0.3em">N</tspan></text>
       <rect x="160" y="66" width="110" height="62" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
       <text x="215" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">计算图 f</text>
       <text x="215" y="112" text-anchor="middle" font-size="11" fill="#4a403a">ℝᴺ → ℝᴹ</text>
@@ -3072,10 +3073,10 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="614" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#245445">反向模式 Reverse Mode (=BP)：仅需 M=1 遍！</text>
       <rect x="442" y="54" width="66" height="24" rx="5" fill="#f7e8e4" stroke="#b84733"/><text x="475" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">∂L/∂θ₁</text>
       <rect x="442" y="86" width="66" height="24" rx="5" fill="#f7e8e4" stroke="#b84733"/><text x="475" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">∂L/∂θ₂</text>
-      <rect x="442" y="118" width="66" height="24" rx="5" fill="#f7e8e4" stroke="#b84733"/><text x="475" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">∂L/∂θ_N</text>
+      <rect x="442" y="118" width="66" height="24" rx="5" fill="#f7e8e4" stroke="#b84733"/><text x="475" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">∂L/∂θ<tspan font-size="0.72em" dy="0.3em">N</tspan></text>
       <rect x="568" y="66" width="110" height="62" rx="10" fill="#f1f6f3" stroke="#347560" stroke-width="1.6"/>
       <text x="623" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">计算图 f</text>
-      <text x="623" y="112" text-anchor="middle" font-size="11" fill="#245445">缓存中间值 h_k</text>
+      <text x="623" y="112" text-anchor="middle" font-size="11" fill="#245445">缓存中间值 h<tspan font-size="0.72em" dy="0.3em">k</tspan></text>
       <circle cx="752" cy="97" r="22" fill="#f7e8e4" stroke="#b84733" stroke-width="2"/>
       <text x="752" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#963424">L (M=1)</text>
       <line x1="730" y1="97" x2="682" y2="97" stroke="#b84733" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-ad-r)"/>

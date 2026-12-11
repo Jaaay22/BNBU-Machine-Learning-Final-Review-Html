@@ -585,6 +585,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
 .svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
+.svg-figure svg text { font-family:var(--font-ui); letter-spacing:0; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -2707,7 +2708,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('P1 四点硬间隔 SVM 验证', 488, 44);
       ctx.font = '11.5px monospace';
-      ctx.fillText('w = [-1, 1]^T,  b = -1', 488, 72);
+      ctx.fillText('w = [-1, 1]ᵀ,  b = -1', 488, 72);
       ctx.fillText('边界方程: -x₁ + x₂ - 1 = 0', 488, 94);
       ctx.fillText('全间隔宽 2/‖w‖ = √2 ≈ 1.4142', 488, 116);
       ctx.fillStyle = gVal >= 0 ? '#347560' : '#8a5614';

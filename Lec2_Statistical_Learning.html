@@ -1413,6 +1413,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
 .svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
+.svg-figure svg text { font-family:var(--font-ui); letter-spacing:0; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -2027,7 +2028,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <!-- Left Box: ERM -->
       <rect x="20" y="24" width="215" height="160" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
       <text x="127" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="#7a2f3f">优化 Optimization</text>
-      <text x="127" y="74" text-anchor="middle" font-size="12.5" fill="#4a403a">降低经验风险 R_emp(f)</text>
+      <text x="127" y="74" text-anchor="middle" font-size="12.5" fill="#4a403a">降低经验风险 R<tspan font-size="0.72em" dy="0.3em">emp</tspan><tspan dy="-0.216em">(f)</tspan></text>
       <text x="127" y="102" text-anchor="middle" font-size="12" fill="#4a403a">• 梯度下降 GD / SGD</text>
       <text x="127" y="124" text-anchor="middle" font-size="12" fill="#4a403a">• 更强表达能力的模型</text>
       <text x="127" y="146" text-anchor="middle" font-size="12" fill="#4a403a">• 避免欠拟合 Underfitting</text>
@@ -2048,14 +2049,14 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <text x="412" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#347560">最佳泛化点</text>
       <!-- Generalization gap bracket -->
       <line x1="498" y1="74" x2="498" y2="142" stroke="#8a5614" stroke-width="2.4"/>
-      <text x="492" y="112" text-anchor="end" font-size="11" font-weight="700" fill="#8a5614">泛化误差 G_D</text>
+      <text x="492" y="112" text-anchor="end" font-size="11" font-weight="700" fill="#8a5614">泛化误差 G<tspan font-size="0.72em" dy="0.3em">D</tspan></text>
       <text x="348" y="152" font-size="11" fill="#7a2f3f">经验风险</text>
       <text x="462" y="47" font-size="11" fill="#b84733">期望风险</text>
 
       <!-- Right Box: Regularization -->
       <rect x="585" y="24" width="215" height="160" rx="12" fill="#f6eee0" stroke="#8a5614" stroke-width="1.6"/>
       <text x="692" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="#8a5614">正则化 Regularization</text>
-      <text x="692" y="74" text-anchor="middle" font-size="12.5" fill="#4a403a">压制泛化误差 G_D(f)</text>
+      <text x="692" y="74" text-anchor="middle" font-size="12.5" fill="#4a403a">压制泛化误差 G<tspan font-size="0.72em" dy="0.3em">D</tspan><tspan dy="-0.216em">(f)</tspan></text>
       <text x="692" y="100" text-anchor="middle" font-size="12" fill="#4a403a">• L1 / L2 范数约束 (权重衰减)</text>
       <text x="692" y="122" text-anchor="middle" font-size="12" fill="#4a403a">• 数据增强 Data Augmentation</text>
       <text x="692" y="144" text-anchor="middle" font-size="12" fill="#4a403a">• 早停 Early Stop / SGD / Dropout</text>
@@ -2152,7 +2153,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       </defs>
       <rect x="12" y="34" width="166" height="84" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
       <text x="95" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#7a2f3f">增广数据矩阵</text>
-      <text x="95" y="81" text-anchor="middle" font-size="12" fill="#4a403a">X ∈ R^((D+1)×N)</text>
+      <text x="95" y="81" text-anchor="middle" font-size="12" fill="#4a403a">X ∈ R<tspan font-size="0.72em" dy="-0.42em">(D+1)×N</tspan></text>
       <text x="95" y="101" text-anchor="middle" font-size="11.5" fill="#6e6259">每列是一条样本</text>
 
       <line x1="178" y1="76" x2="210" y2="76" stroke="#394769" stroke-width="2" marker-end="url(#arr-mat)"/>
@@ -2905,10 +2906,10 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <!-- Likelihood -->
       <rect x="270" y="20" width="210" height="136" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
       <text x="375" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#7a2f3f">似然 Likelihood p(y|X; w,σ)</text>
-      <text x="375" y="61" text-anchor="middle" font-size="11.5" fill="#4a403a">数据证据 — 拉向 w_ML</text>
+      <text x="375" y="61" text-anchor="middle" font-size="11.5" fill="#4a403a">数据证据 — 拉向 w<tspan font-size="0.72em" dy="0.3em">ML</tspan></text>
       <path d="M 290 134 Q 360 132 396 86 Q 416 64 434 90 Q 450 132 468 134" fill="rgba(122, 47, 63,0.16)" stroke="#7a2f3f" stroke-width="2.2"/>
       <line x1="415" y1="72" x2="415" y2="138" stroke="#7a2f3f" stroke-dasharray="3,3"/>
-      <text x="415" y="149" text-anchor="middle" font-size="11" fill="#7a2f3f">w_ML</text>
+      <text x="415" y="149" text-anchor="middle" font-size="11" fill="#7a2f3f">w<tspan font-size="0.72em" dy="0.3em">ML</tspan></text>
 
       <!-- Arrow to Posterior -->
       <line x1="484" y1="88" x2="522" y2="88" stroke="#8a3b4a" stroke-width="2.2" marker-end="url(#arr-bay)"/>
@@ -2917,11 +2918,11 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <!-- Posterior -->
       <rect x="526" y="20" width="280" height="136" rx="10" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.8"/>
       <text x="666" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">后验 Posterior p(w|X,y)</text>
-      <text x="666" y="61" text-anchor="middle" font-size="11.5" fill="#4a403a">折中拉扯：峰值即 w_MAP (λ = σ²/ν²)</text>
+      <text x="666" y="61" text-anchor="middle" font-size="11.5" fill="#4a403a">折中拉扯：峰值即 w<tspan font-size="0.72em" dy="0.3em">MAP</tspan><tspan dy="-0.216em"> (λ = σ²/ν²)</tspan></text>
       <path d="M 550 134 Q 630 132 666 78 Q 684 62 702 82 Q 732 132 786 134" fill="rgba(78, 96, 138,0.18)" stroke="#4e608a" stroke-width="2.6"/>
       <line x1="684" y1="68" x2="684" y2="138" stroke="#394769" stroke-width="1.6" stroke-dasharray="3,3"/>
       <circle cx="684" cy="70" r="4.5" fill="#b84733"/>
-      <text x="684" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#394769">w_MAP (介于 0 与 w_ML 之间)</text>
+      <text x="684" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#394769">w<tspan font-size="0.72em" dy="0.3em">MAP</tspan><tspan dy="-0.216em"> (介于 0 与 w</tspan><tspan font-size="0.72em" dy="0.3em">ML</tspan><tspan dy="-0.216em"> 之间)</tspan></text>
     </svg>
     <div class="svg-caption">图 2-4：贝叶斯估计与 MAP 原理图（Slide 103–105）——先验把权重往原点拽，似然把权重往数据拽，二者拔河后的最高峰就是最大后验解 $\mathbf{w}^{\text{MAP}}$！</div>
   </div>
@@ -4160,7 +4161,7 @@ function initLab3() {
 
     ctx.fillStyle = '#5c1f2e';
     ctx.font = 'bold 12.5px sans-serif';
-    ctx.fillText('② 采样直方图 vs 真实指数 PDF f(x)=λe^(-λx)', bx + 8, by - 8);
+    ctx.fillText('② 采样直方图 vs 真实指数 PDF f(x) = λ·exp(−λx)', bx + 8, by - 8);
 
     const nBins = 20;
     const binW = xMax / nBins;

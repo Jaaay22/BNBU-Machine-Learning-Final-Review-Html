@@ -1413,6 +1413,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
 .svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
+.svg-figure svg text { font-family:var(--font-ui); letter-spacing:0; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -2363,7 +2364,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <rect x="16" y="34" width="165" height="96" rx="12" fill="#f7f2ea" stroke="#6e6259" stroke-width="1.6"/>
       <text x="98" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#25201f">原始高维样本 x</text>
       <text x="98" y="86" text-anchor="middle" font-size="12" fill="#4a403a">维度 N (如 10,000)</text>
-      <text x="98" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b84733">M ≪ N ⇒ S_w 奇异!</text>
+      <text x="98" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b84733">M ≪ N ⇒ S<tspan font-size="0.72em" dy="0.3em">w</tspan><tspan dy="-0.216em"> 奇异!</tspan></text>
 
       <!-- Arrow 1: PCA -->
       <line x1="183" y1="82" x2="275" y2="82" stroke="#7a2f3f" stroke-width="2.4" marker-end="url(#arr-lda)"/>
@@ -2375,7 +2376,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <rect x="278" y="34" width="215" height="96" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
       <text x="385" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">中间主成分特征 y</text>
       <text x="385" y="86" text-anchor="middle" font-size="12" fill="#4a403a">维度 K ≤ M − C</text>
-      <text x="385" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#347560">此时 S_w 非奇异可逆 ✓</text>
+      <text x="385" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#347560">此时 S<tspan font-size="0.72em" dy="0.3em">w</tspan><tspan dy="-0.216em"> 非奇异可逆 ✓</tspan></text>
 
       <!-- Arrow 2: LDA -->
       <line x1="495" y1="82" x2="587" y2="82" stroke="#347560" stroke-width="2.4" marker-end="url(#arr-lda)"/>
@@ -2387,7 +2388,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
       <rect x="590" y="34" width="194" height="96" rx="12" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
       <text x="687" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#245445">判别特征 z (Fisherfaces)</text>
       <text x="687" y="86" text-anchor="middle" font-size="12" fill="#4a403a">维度最多 C − 1</text>
-      <text x="687" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">rank(S_w⁻¹S_B) ≤ C − 1</text>
+      <text x="687" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">rank(S<tspan font-size="0.72em" dy="0.3em">w</tspan><tspan dy="-0.216em">⁻¹S</tspan><tspan font-size="0.72em" dy="0.3em">B</tspan><tspan dy="-0.216em">) ≤ C − 1</tspan></text>
     </svg>
     <div class="svg-caption">图 8-2：解决 $M \ll N$ 类内散度矩阵奇异问题的经典两阶段流水线（Slide 57 &amp; Slide 60）</div>
   </div>
