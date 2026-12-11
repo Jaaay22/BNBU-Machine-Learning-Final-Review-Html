@@ -559,11 +559,12 @@ body[data-album="pxe"] .ai-bubble h4 { color: #e6b0bb; }
 .ai-bubble th {
   background: var(--ai-accent-tint);
 }
-.ai-bubble .katex-display {
+.ai-bubble .katex-display,
+.ai-math-block {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 4px 0;
-  margin: 0.4em 0;
+  margin: 0.45em 0;
 }
 
 .ai-reasoning {
@@ -689,8 +690,11 @@ body[data-album="pxe"] .ai-quote-meta { color: #e6b0bb; }
 }
 .ai-input {
   flex: 1;
-  min-height: 38px;
-  max-height: 110px;
+  box-sizing: border-box;
+  height: 40px;
+  min-height: 40px;
+  max-height: 112px;
+  overflow-y: hidden;
   resize: none;
   border-radius: 12px;
   border: 1px solid var(--ai-border);
@@ -698,8 +702,8 @@ body[data-album="pxe"] .ai-quote-meta { color: #e6b0bb; }
   color: var(--ai-ink);
   font-family: var(--ai-font-ui);
   font-size: 13.5px;
-  line-height: 1.45;
-  padding: 8px 11px;
+  line-height: 20px;
+  padding: 9px 12px;
 }
 .ai-input:focus {
   outline: none;

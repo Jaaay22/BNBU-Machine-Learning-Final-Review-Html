@@ -313,6 +313,21 @@
       .replace(/"/g, "&quot;");
   }
 
+  function renderLatex(expr, displayMode) {
+    var clean = String(expr || "").trim();
+    if (window.katex && typeof window.katex.renderToString === "function") {
+      try {
+        var rendered = window.katex.renderToString(clean, {
+          displayMode: !!displayMode,
+          throwOnError: false,
+          strict: false
+        });
+        return displayMode ? '<div class="ai-math-block">' + rendered + "</div>" : rendered;
+      } catch (e) {}
+    }
+    return displayMode ? "$$" + escapeHtml(clean) + "$$" : "$" + escapeHtml(clean) + "$";
+  }
+
   function renderMarkdown(md) {
     if (!md) return "";
     var placeholders = [];
@@ -329,20 +344,20 @@
       return hold("<pre><code>" + safeCode + "</code></pre>");
     });
 
-    // 2. Protect display math $$...$$ and \[...\]
+    // 2. Render & protect display math $$...$$ and \[...\]
     text = text.replace(/\$\$([\s\S]+?)\$\$/g, function (_, expr) {
-      return hold("$$" + escapeHtml(expr) + "$$");
+      return hold(renderLatex(expr, true));
     });
     text = text.replace(/\\\[([\s\S]+?)\\\]/g, function (_, expr) {
-      return hold("\\[" + escapeHtml(expr) + "\\]");
+      return hold(renderLatex(expr, true));
     });
 
-    // 3. Protect inline math \(...\) and $...$
+    // 3. Render & protect inline math \(...\) and $...$
     text = text.replace(/\\\((.+?)\\\)/g, function (_, expr) {
-      return hold("\\(" + escapeHtml(expr) + "\\)");
+      return hold(renderLatex(expr, false));
     });
     text = text.replace(/(^|[^\\$])\$([^\n$]+?)\$/g, function (_, pre, expr) {
-      return pre + hold("$" + escapeHtml(expr) + "$");
+      return pre + hold(renderLatex(expr, false));
     });
 
     // 4. Escape remaining HTML
@@ -843,7 +858,7 @@
       '      <button type="button" class="ai-quick-btn" data-q="帮我一步步拆解这里的数学公式符号含义和推导逻辑，用直觉解释每一项在干嘛。">拆解公式推导</button>' +
       "    </div>" +
       '    <div class="ai-input-row">' +
-      '      <textarea class="ai-input" id="ai-input" rows="1" placeholder="选中网页文字点 Quote，或直接输入你的问题（Enter 发送）"></textarea>' +
+      '      <textarea class="ai-input" id="ai-input" rows="1" placeholder="输入问题，或划词点 Quote"></textarea>' +
       '      <button type="button" class="ai-send-btn" id="ai-send-btn">发送</button>' +
       "    </div>" +
       "  </div>" +
@@ -1353,7 +1368,8 @@
       state.quote = null;
       renderQuoteBar();
       inputEl.value = "";
-      inputEl.style.height = "auto";
+      inputEl.style.height = "40px";
+      inputEl.style.overflowY = "hidden";
 
       // Prepare API conversation turns (last 10 messages)
       var apiMessages = hist.slice(-10).map(function (m) {
@@ -1405,10 +1421,12 @@
       sendBtn.classList.add("streaming");
 
       var renderQueued = false;
+      var rafId = 0;
       function scheduleStreamPaint() {
         if (renderQueued) return;
         renderQueued = true;
-        requestAnimationFrame(function () {
+        rafId = requestAnimationFrame(function () {
+          rafId = 0;
           renderQueued = false;
           if (assistantMsg.reasoning) {
             var rBox = activeNode.querySelector(".ai-reasoning");
@@ -1447,6 +1465,11 @@
             ((err && err.message) || "未知错误");
         }
       } finally {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        renderQueued = false;
         state.streaming = false;
         state.abortCtrl = null;
         sendBtn.textContent = "发送";
@@ -1496,8 +1519,10 @@
     });
 
     inputEl.addEventListener("input", function () {
-      inputEl.style.height = "auto";
-      inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + "px";
+      inputEl.style.height = "40px";
+      var nextH = Math.min(Math.max(inputEl.scrollHeight, 40), 112);
+      inputEl.style.height = nextH + "px";
+      inputEl.style.overflowY = inputEl.scrollHeight > 112 ? "auto" : "hidden";
     });
 
     inputEl.addEventListener("keydown", function (e) {
@@ -1604,6 +1629,13 @@
     };
 
     syncHeaderUI();
+
+    // If KaTeX scripts finished loading after buildUI(), re-render any visible bubbles
+    window.addEventListener("load", function () {
+      if (state.open && !state.settingsOpen) {
+        renderHistory();
+      }
+    });
   }
 
   if (document.readyState === "loading") {
