@@ -2,7 +2,26 @@
 
 Interactive single-file review guides for **DS4023 Machine Learning (2026–2027 Fall, BNBU)**, covering **Lecture 2–8 (906 slides, 100% coverage)**.
 
-**Online Portal:** https://zoil1122.github.io/BNBU-Machine-Learning-Final-Review-Html/
+**Online Portal (this fork):** https://jaaay22.github.io/BNBU-Machine-Learning-Final-Review-Html/
+
+> 本仓库 fork 自 [ZOIL1122/BNBU-Machine-Learning-Final-Review-Html](https://github.com/ZOIL1122/BNBU-Machine-Learning-Final-Review-Html)（原作者在线版：https://zoil1122.github.io/BNBU-Machine-Learning-Final-Review-Html/ ）。内容与交互逻辑沿用原项目，本 fork 仅重做了视觉样式。
+
+## 在线浏览 · Online Access
+
+| 入口 | 链接 |
+| :--- | :--- |
+| 总览首页 | https://jaaay22.github.io/BNBU-Machine-Learning-Final-Review-Html/ |
+| 突击复习版 | https://jaaay22.github.io/BNBU-Machine-Learning-Final-Review-Html/Final_Crash_Review_Ecco2k.html |
+| 平时作业复盘版 | https://jaaay22.github.io/BNBU-Machine-Learning-Final-Review-Html/Assignments_Review_Guide.html |
+
+直接用浏览器打开即可，无需安装；讲义页公式依赖 KaTeX CDN，首次加载需要联网。也可以克隆仓库后在本地打开任意 HTML 文件。
+
+## 本 fork 的视觉改版 · Visual Refresh
+
+- 参考 Apple Human Interface Guidelines 重做样式：低饱和酒红主色、暖纸色背景、古铜金辅色，浅色 / 深色模式跟随系统。
+- 正文使用衬线体（Songti SC / New York）提升长时间阅读的舒适度，界面控件保持无衬线体。
+- 玻璃质感仅用于导航栏、侧边栏和浮动控件，正文卡片保持不透明；系统开启“降低透明度”或“减少动态效果”时自动降级。
+- 已应用：`index.html`、`Lec2`–`Lec8`、`Assignments_Review_Guide.html`。`Final_Crash_Review_Ecco2k.html` 保留原有 Ecco2k 三专辑主题，未改动。
 
 ## 突击复习 & 平时作业专版 · Standalone Editions
 

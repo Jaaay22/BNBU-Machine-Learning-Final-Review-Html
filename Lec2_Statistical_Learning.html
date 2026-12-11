@@ -19,7 +19,7 @@
   --primary: #1e3a8a;
   --primary-mid: #2563eb;
   --primary-light: #dbeafe;
-  --accent: #4f46e5;
+  --accent: #8a3b4a;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
 
@@ -74,7 +74,7 @@ body {
 #progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+  background: linear-gradient(90deg, #2563eb 0%, #8a3b4a 55%, #7c3aed 100%);
   transition: width 0.08s linear;
 }
 
@@ -249,7 +249,7 @@ body {
 
 /* Hero Banner */
 .hero {
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #4f46e5 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #8a3b4a 100%);
   color: #ffffff;
   border-radius: 18px;
   padding: 34px 36px 30px;
@@ -1300,6 +1300,193 @@ body.ppt-docked #back-top {
 }
 /* PPT_SLIDE_VIEWER_CSS_END */
   </style>
+<style id="apple-skin">
+/* ===== Apple HIG 皮肤层（apple-design skill）：只覆盖视觉，不改结构与 JS ===== */
+:root {
+  color-scheme: light dark;
+  --bg:#f3eee6; --card:#fcf9f4; --surface:rgba(90,75,40,0.08);
+  --ink:#25201f; --ink-soft:rgba(40,35,25,0.86); --muted:rgba(52,46,36,0.76);
+  --primary:#6e2838; --primary-mid:#7a2f3f; --primary-light:rgba(122,47,63,0.09); --accent:#8a3b4a;
+  --border:rgba(60,50,30,0.12); --border-strong:rgba(60,50,30,0.26);
+  --intuition-bg:rgba(122,47,63,0.07);  --intuition-border:#8a3b4a; --intuition-title:#6e2838;
+  --math-bg:rgba(80,95,130,0.08);      --math-border:#6b7a9c;      --math-title:#46557a;
+  --example-bg:rgba(63,120,90,0.10);    --example-border:#5b9a7a;   --example-title:#2f6b4f;
+  --pitfall-bg:rgba(180,110,40,0.11);    --pitfall-border:#c08a45;   --pitfall-title:#8a4f12;
+  --radius:14px; --shadow-sm:0 1px 2px rgba(0,0,0,0.04); --shadow-md:0 1px 2px rgba(0,0,0,0.04);
+  --glass:rgba(252,249,244,0.72);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#131012; --card:#1c191b; --surface:rgba(255,255,255,0.08);
+    --ink:#e9e2dd; --ink-soft:rgba(233,226,221,0.84); --muted:rgba(233,226,221,0.62);
+    --primary:#e6b0bb; --primary-mid:#8c3d50; --primary-light:rgba(208,138,154,0.16); --accent:#d08a9a;
+    --border:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.2);
+    --intuition-bg:rgba(208,138,154,0.12); --intuition-border:#d08a9a; --intuition-title:#efc4cd;
+    --math-bg:rgba(147,163,199,0.13);      --math-border:#93a3c7;      --math-title:#b9c5e0;
+    --example-bg:rgba(110,190,150,0.13);    --example-border:#6fbf97;   --example-title:#9bd9b8;
+    --pitfall-bg:rgba(225,170,100,0.14);   --pitfall-border:#d6a05a;   --pitfall-title:#e8bd82;
+    --shadow-sm:none; --shadow-md:none; --glass:rgba(28,25,27,0.72);
+  }
+}
+body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.7; background:var(--bg); color:var(--ink); }
+h1,h2,h3,h4 { letter-spacing:-0.015em; }
+.hero h1, .section-divider h2, .topic-header h3 { font-family:ui-serif,"New York","Songti SC","Noto Serif SC",Georgia,serif; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+/* 进度条与导航：导航层可用材质 */
+#progress-track { background:transparent; height:3px; }
+#progress-bar { background:var(--accent); }
+#mobile-topbar { background:var(--glass); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid var(--border); }
+#menu-toggle { background:var(--surface); border:0; color:var(--primary); border-radius:999px; min-height:44px; padding:6px 16px; }
+#mobile-title { color:var(--ink); }
+
+/* 侧边栏 = 卡片分组列表 */
+#sidebar { background:var(--glass); -webkit-backdrop-filter:saturate(180%) blur(24px); backdrop-filter:saturate(180%) blur(24px); border-right:1px solid var(--border); }
+.sidebar-header { background:transparent; border-bottom:1px solid var(--border); }
+.course-tag { color:var(--primary); background:var(--primary-light); border-radius:999px; letter-spacing:0.03em; }
+.sidebar-title { color:var(--ink); }
+.sidebar-sub, .sidebar-footer { color:var(--muted); }
+#toc-search { background:var(--surface); border:0; border-radius:10px; color:var(--ink); min-height:36px; }
+#toc-search:focus { background:var(--surface); box-shadow:0 0 0 3px var(--primary-light); outline:none; }
+.toc-group-title { color:var(--muted); letter-spacing:0.02em; }
+.toc-link { color:var(--ink-soft); border-radius:10px; }
+.toc-link:hover { background:var(--surface); color:var(--ink); }
+.toc-link.active { background:var(--primary-light); color:var(--primary); font-weight:600; }
+.toc-slide-pill { background:var(--surface); color:var(--muted); border-radius:999px; }
+.toc-link.active .toc-slide-pill { background:var(--primary-light); color:var(--primary); }
+
+/* 首屏：大标题，无渐变 */
+.hero { background:radial-gradient(120% 140% at 100% 0%,#9a4a60 0%,transparent 55%),linear-gradient(135deg,#3a1822 0%,#6d2c3e 100%); color:#fff; border:0; border-radius:22px; box-shadow:none; }
+.hero::after { display:none; }
+.hero-kicker { color:#fff; background:rgba(255,255,255,0.16); border:0; border-radius:999px; }
+.hero h1 { color:#fff; font-weight:700; letter-spacing:-0.02em; }
+.hero-en, .hero p { color:rgba(255,255,255,0.86); opacity:1; }
+.hero-chip { background:rgba(255,255,255,0.16); color:#fff; border:0; border-radius:999px; }
+.ppt-hero-btn { background:#fff !important; color:#6e2838 !important; }
+.ppt-hero-btn { background:var(--primary-mid); color:#fff; border:0; border-radius:999px; min-height:44px; box-shadow:none; }
+.ppt-hero-btn:hover { filter:brightness(1.08); transform:none; background:var(--primary-mid); }
+
+/* 卡片 */
+.position-card, .topic-card, .quiz-card, .demo-box, .svg-figure, .table-wrap { background:var(--card); border:0; border-radius:var(--radius); box-shadow:var(--shadow-sm); }
+.position-card h2, .topic-header h3, .section-divider h2 { color:var(--ink); }
+.pipe-node { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; }
+.pipe-node.active { background:var(--primary-mid); color:#fff; }
+.pipe-arrow { color:var(--muted); }
+.section-divider { background:transparent; border:0; color:var(--ink); }
+.section-divider .sec-code { color:var(--primary); background:var(--primary-light); border-radius:999px; }
+.section-divider p { color:var(--muted); }
+.topic-card { transition:none; }
+.topic-card:hover { box-shadow:var(--shadow-sm); transform:none; }
+.topic-header { border-bottom:1px solid var(--border); }
+.topic-card { border-top:3px solid var(--accent); }
+.topic-header h3 { color:var(--primary); }
+.section-divider h2 { color:var(--primary); }
+.topic-card p, .topic-card li { color:var(--ink-soft); }
+.topic-card strong { color:var(--ink); }
+.term { color:var(--primary); background:var(--primary-light); border-radius:6px; }
+.slide-badge, .opt-badge { background:var(--surface); color:var(--muted); border:0; border-radius:999px; }
+.slide-badge:hover, .slide-badge.ppt-active-badge { background:var(--primary-mid); color:#fff; }
+
+/* 提示块：左侧色条 + 浅色填充 */
+.callout { border-radius:12px; border:0; border-left:4px solid var(--border-strong); }
+.callout-intuition { background:var(--intuition-bg); border-left-color:var(--intuition-border); }
+.callout-math { background:var(--math-bg); border-left-color:var(--math-border); }
+.callout-example { background:var(--example-bg); border-left-color:var(--example-border); }
+.callout-pitfall { background:var(--pitfall-bg); border-left-color:var(--pitfall-border); }
+.callout-intuition .callout-title { color:var(--intuition-title); }
+.callout-math .callout-title { color:var(--math-title); }
+.callout-example .callout-title { color:var(--example-title); }
+.callout-pitfall .callout-title { color:var(--pitfall-title); }
+.callout, .callout p, .callout li { color:var(--ink-soft); }
+
+details.derivation { background:var(--card); border:0; border-radius:12px; box-shadow:var(--shadow-sm); }
+details.derivation summary { color:var(--primary); background:transparent; }
+.derivation-body { border-top:1px solid var(--border); }
+
+/* 表格 */
+.data-table { border-collapse:collapse; }
+.data-table th { background:var(--surface); color:var(--ink); border:0; border-bottom:1px solid var(--border-strong); }
+.data-table td { color:var(--ink-soft); border:0; border-bottom:1px solid var(--border); }
+.data-table tr:nth-child(even) td { background:transparent; }
+code { background:var(--surface); color:var(--ink); border-radius:6px; }
+
+/* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
+.svg-figure, .demo-stage { }
+.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-caption, .demo-desc { color:var(--muted); }
+.demo-header { background:transparent; border-bottom:1px solid var(--border); }
+.demo-header h4 { color:var(--ink); }
+.demo-tag { background:var(--primary-light); color:var(--primary); border:0; border-radius:999px; }
+.demo-controls, .demo-readout { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; }
+.control-item { color:var(--ink-soft); }
+.control-item input[type="range"] { accent-color:var(--accent); }
+.demo-btn { background:var(--surface); color:var(--primary); border:0; border-radius:999px; min-height:36px; }
+.demo-btn:hover, .demo-btn.active { background:var(--primary-light); color:var(--primary); }
+.demo-btn.primary { background:var(--primary-mid); color:#fff; }
+.demo-btn.primary:hover { filter:brightness(1.08); background:var(--primary-mid); }
+
+/* 自测题 */
+.quiz-q { color:var(--ink); }
+.quiz-num { background:var(--primary-light); color:var(--primary); border-radius:999px; }
+.quiz-opt-btn { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; min-height:44px; }
+.quiz-opt-btn:hover { background:var(--primary-light); color:var(--ink); }
+.quiz-opt-btn.correct { background:var(--example-bg); color:var(--example-title); box-shadow:inset 0 0 0 2px var(--example-border); }
+.quiz-opt-btn.wrong { background:rgba(255,59,48,0.12); color:#c4281c; box-shadow:inset 0 0 0 2px #ff3b30; }
+@media (prefers-color-scheme: dark) { .quiz-opt-btn.wrong { color:#ff8a82; } }
+.quiz-toggle { background:transparent; color:var(--primary); border:0; min-height:44px; }
+.quiz-answer { background:var(--surface); color:var(--ink-soft); border-radius:10px; }
+
+#back-top { background:var(--glass); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--primary); border:1px solid var(--border); box-shadow:none; }
+#back-top:hover { background:var(--glass); transform:none; }
+.quiz-toggle:hover { background:var(--primary-light); }
+#ppt-float-toc-btn { background:var(--glass); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--primary); border:1px solid var(--border); border-radius:999px; min-height:44px; }
+#ppt-float-toc-btn:hover { background:var(--primary-light); }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding-bottom:4px; }
+/* ===== 玻璃质感（导航层/控件层） ===== */
+body { background-image:radial-gradient(60rem 38rem at 92% -8%,rgba(154,74,96,0.14),transparent 62%),radial-gradient(52rem 36rem at -8% 34%,rgba(70,130,110,0.10),transparent 62%); background-attachment:fixed; }
+.hero { position:relative; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 18px 40px -24px rgba(58,24,34,0.55); }
+.hero::after { display:block; content:""; position:absolute; right:-90px; top:-110px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle at 35% 35%,rgba(255,255,255,0.22),rgba(255,255,255,0.02) 70%); pointer-events:none; }
+.hero-chip { -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22),inset 0 1px 0 rgba(255,255,255,0.3); }
+#sidebar { box-shadow:inset -1px 0 0 rgba(255,255,255,0.35); }
+.topic-card, .position-card, .quiz-card, .demo-box { box-shadow:0 1px 0 rgba(255,255,255,0.7) inset,0 6px 22px -14px rgba(60,30,20,0.28); }
+.demo-btn:not(.primary), .quiz-toggle { -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+@media (prefers-color-scheme: dark) { .topic-card,.position-card,.quiz-card,.demo-box { box-shadow:0 1px 0 rgba(255,255,255,0.06) inset; } #sidebar { box-shadow:none; } }
+@media (prefers-reduced-transparency: reduce) { #sidebar,#mobile-topbar,#back-top,#ppt-float-toc-btn,.hero-chip { -webkit-backdrop-filter:none; backdrop-filter:none; } #sidebar,#mobile-topbar,#back-top,#ppt-float-toc-btn { background:var(--card); } }
+/* ===== 字体：正文衬线，界面控件无衬线 ===== */
+:root { --font-serif:ui-serif,"New York","Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif; --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+html { font-size:17px; }
+body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
+.topic-card p, .topic-card li, .callout p, .callout li, .quiz-answer, .position-card p, .hero p, .hero-en, .section-divider p { line-height:1.85; }
+.hero h1, .section-divider h2, .topic-header h3, .position-card h2 { font-family:var(--font-serif); font-weight:600; }
+#sidebar, #mobile-topbar, #back-top, #ppt-float-toc-btn, #ppt-modal, .toc-link, .toc-group-title, .toc-slide-pill, .sidebar-title, .sidebar-sub,
+.course-tag, .hero-kicker, .hero-chip, .ppt-hero-btn, .slide-badge, .opt-badge, .demo-btn, .demo-tag, .demo-controls, .control-item,
+.demo-readout, .demo-header h4, .quiz-num, .quiz-opt-btn, .quiz-toggle, .term, .pipe-node, .sec-code, .svg-caption, .data-table th,
+.data-table td, #toc-search, #menu-toggle, #mobile-title { font-family:var(--font-ui); letter-spacing:0; }
+.callout-title { font-family:var(--font-ui); letter-spacing:0; }
+/* ===== 质感升级：提示块圆点 / 去重 PPT 入口 / 流程条 / 标签 ===== */
+.callout-title { display:flex; align-items:baseline; gap:8px; }
+.callout-title::before { content:""; flex:none; width:9px; height:9px; border-radius:50%; background:currentColor; opacity:0.9; transform:translateY(-1px); box-shadow:0 0 0 4px color-mix(in srgb, currentColor 16%, transparent); }
+.ppt-hero-btn { display:none !important; }
+.pipeline-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+.pipe-arrow { display:none; }
+.pipeline-strip { align-items:stretch; }
+.pipe-node { white-space:normal; border-radius:12px; padding:8px 12px; line-height:1.4; text-align:left; }
+.pipe-node.active { background:var(--primary-mid); color:#fff; box-shadow:none; }
+.section-divider { display:flex; flex-direction:column; align-items:flex-start; border-left:3px solid var(--accent); padding:6px 0 6px 18px; margin-top:52px; }
+.section-divider .sec-code { display:inline-block; width:fit-content; font-family:var(--font-ui); letter-spacing:0.06em; }
+.topic-card { transition:box-shadow .25s ease, transform .25s ease; }
+.topic-card:hover { transform:translateY(-1px); box-shadow:0 1px 0 rgba(255,255,255,0.7) inset,0 14px 30px -18px rgba(90,30,45,0.32); }
+.hero::before { content:""; position:absolute; left:-80px; bottom:-120px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle,rgba(255,190,200,0.28),transparent 68%); filter:blur(24px); pointer-events:none; }
+.hero > * { position:relative; z-index:1; }
+#ppt-sidebar-btn-wrap, .ppt-sidebar-btn { background:var(--primary-light); color:var(--primary); border:0; border-radius:999px; }
+@media (prefers-color-scheme: dark) { .topic-card:hover { box-shadow:none; } }
+/* 分屏抽屉标题栏不再被挤压 */
+#ppt-topbar { flex-wrap:wrap; row-gap:8px; }
+.ppt-title-wrap { min-width:140px; flex:1 1 140px; }
+.ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+</style>
+
 </head>
 <body>
   <div id="progress-track"><div id="progress-bar"></div></div>
@@ -1503,7 +1690,7 @@ body.ppt-docked #back-top {
   <p>剥掉这些炫酷应用的外衣，你会发现它们的数学本质完全一样：<strong>机器学习 $\approx$ 构造一个从输入 $\mathbf{x}$ 到输出 $y$ 的映射函数（决策规则）$f^*(\mathbf{x})$</strong>！</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么一定要强调“独立同分布 (i.i.d.)”？</div>
+    <div class="callout-title">吴恩达式直觉：为什么一定要强调“独立同分布 (i.i.d.)”？</div>
     <p>在 <code>Slide 4</code> 中，课件给出了机器学习的正式定义：机器通过算法 $\mathcal{A}$，从大量训练样本 $\mathcal{D} = \{(\mathbf{x}^{(n)}, y^{(n)})\}_{n=1}^N$ 中，从候选函数集合 $\mathcal{F} = \{f_1(\mathbf{x}), f_2(\mathbf{x}), \dots\}$ 里挑出一个最优决策函数 $f^*(\mathbf{x})$，对未知测试样本给出预测 $\hat{y}$ 或条件概率 $\hat{p}(y \mid \mathbf{x})$。</p>
     <p>这里藏着一条极其关键的前提——训练集和测试集必须满足<strong>独立同分布</strong>（<span class="term">Independent and Identically Distributed, i.i.d.</span>），也就是都来自同一个未知的联合概率分布 $p(\mathbf{x}, y)$。你可以想象：如果你备考时刷的模拟卷（训练集）和正式期末考卷（测试集）来自同一套考纲（同分布），且每道题互不剧透（独立），你刷题学到的规律才能迁移到考场上！如果训练全考微积分、测试全考历史，再强的算法也无能为力。</p>
   </div>
@@ -1541,7 +1728,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解：从损失函数到期望风险与经验风险（Slide 7–9）</div>
+    <div class="callout-title">公式符号拆解：从损失函数到期望风险与经验风险（Slide 7–9）</div>
     <p>怎么评判参数 $\boldsymbol{\theta}$ 的好坏？首先（<code>Slide 7</code>），理想模型应对所有 $(\mathbf{x}, y) \in \mathcal{X} \times \mathcal{Y}$ 都满足 $|f(\mathbf{x}; \boldsymbol{\theta}^*) - y| \le \epsilon$。为了量化单条样本的“犯错程度”，我们引入非负实值<strong>损失函数</strong>（<span class="term">Loss Function</span>），回归里最常用的是<strong>二次/平方损失</strong>（<span class="term">Quadratic Loss</span>）：</p>
     $$\mathcal{L}(y, f(\mathbf{x}; \boldsymbol{\theta})) = \frac{1}{2}\big(y - f(\mathbf{x}; \boldsymbol{\theta})\big)^2$$
     <p>（别怕前面那个 $\frac{1}{2}$！它纯粹是为了等会儿求导时把指数 $2$ 消掉，让公式更干净。）</p>
@@ -1563,12 +1750,12 @@ body.ppt-docked #back-top {
   <p>既然要解 $\min_{\mathbf{x}} f(\mathbf{x})$（<code>Slide 10</code>），地形的形状至关重要：如果目标函数像一只光滑的大碗——即<strong>凸函数（<span class="term">Convex</span>，一元时二阶导数恒大于 0）</strong>——那么任何局部最低点都是全局最低点；如果是起伏不平的<strong>非凸函数（<span class="term">Non-convex</span>）</strong>，算法就可能掉进半山腰的局部极小值（<span class="term">Local Minimum</span>）里出不来。</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：蒙着眼睛下山如何走最快？</div>
+    <div class="callout-title">吴恩达式直觉：蒙着眼睛下山如何走最快？</div>
     <p>想象你被空投在一座雾蒙蒙的山坡上，你想尽快走到谷底。你看不见全局地图，但你能用脚感受脚下哪个方向最陡。数学告诉我们，<strong>梯度（Gradient）</strong>指向函数上升最快的方向，所以<strong>负梯度方向就是下山最陡的方向</strong>！这就是<strong>梯度下降法（<span class="term">Gradient Descent</span>，<code>Slide 11</code>）</strong>的核心思想。</p>
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 批量梯度下降更新公式与等高线几何（Slide 11–12）</div>
+    <div class="callout-title">批量梯度下降更新公式与等高线几何（Slide 11–12）</div>
     <p>在第 $t$ 步，把全体 $N$ 条训练样本的梯度平均起来，沿着负梯度迈出一步：</p>
     $$\boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \alpha \frac{\partial \mathcal{R}_{\mathcal{D}}(\boldsymbol{\theta})}{\partial \boldsymbol{\theta}} = \boldsymbol{\theta}_t - \alpha \frac{1}{N} \sum_{n=1}^{N} \frac{\partial \mathcal{L}\big(y^{(n)}, f(\mathbf{x}^{(n)}; \boldsymbol{\theta})\big)}{\partial \boldsymbol{\theta}}$$
     <ul>
@@ -1584,7 +1771,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：1D 抛物线手算 3 步感受学习率威力</div>
+    <div class="callout-title">极简数值实例：1D 抛物线手算 3 步感受学习率威力</div>
     <p>设损失函数 $J(\theta) = \theta^2$（导数 $J'(\theta) = 2\theta$，真实谷底 $\theta^* = 0$），从 $\theta_0 = 4$ 出发：</p>
     <ul>
       <li>若 $\alpha = 0.2$（合适）：$\theta_1 = 4 - 0.2(8) = 2.4 \to \theta_2 = 1.44 \to \theta_3 = 0.864$，平稳冲向 $0$；</li>
@@ -1608,7 +1795,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错避坑 &amp; Slide 14 灵魂拷问：为什么算法 2.1 用“验证集”而不是“单样本损失”判断停止？</div>
+    <div class="callout-title">易错避坑 &amp; Slide 14 灵魂拷问：为什么算法 2.1 用“验证集”而不是“单样本损失”判断停止？</div>
     <p>看看 <code>Slide 14</code> 的<strong>算法 2.1（随机梯度下降法）</strong>伪代码：每轮把训练集 $\mathcal{D}$ 随机打乱（shuffle），逐条样本更新参数，终止条件写成 <code>until 模型 f(x; θ) 在验证集 V 上的错误率不再下降</code>。Slide 上还特别问了一个大大的 <strong>Why?</strong></p>
     <p><strong>原因有两层</strong>：① 仅凭单条样本的损失波动根本无法判断全局是否收敛（它本来就在噪声里上下抖动）；② 更深一层，用独立的<strong>验证集（Validation Set）</strong>监控收敛，能同时顺带充当“早停刹车”，防止模型在训练集上死记硬背！</p>
   </div>
@@ -1652,7 +1839,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 泛化误差的定义（Slide 16）</div>
+    <div class="callout-title">泛化误差的定义（Slide 16）</div>
     <p>把模型在真实分布上的<strong>期望风险</strong> $\mathcal{R}(f)$ 与在训练集上的<strong>经验风险</strong> $\mathcal{R}_{\mathcal{D}}^{\text{emp}}(f)$ 做差，就得到<strong>泛化误差（<span class="term">Generalization Error</span>）</strong>：</p>
     $$\mathcal{G}_{\mathcal{D}}(f) = \mathcal{R}(f) - \mathcal{R}_{\mathcal{D}}^{\text{emp}}(f)$$
     <p>在真实任务中，因为期望风险不可见，我们常用测试集误差与训练集误差的差值来近似衡量泛化误差。<strong>机器学习的终极目标，是让经验风险和泛化误差同时都低！</strong></p>
@@ -1730,7 +1917,7 @@ body.ppt-docked #back-top {
   <p>进入 <strong>2.1 Linear Regression</strong>（<code>Slide 19–20</code>）：给定训练集 $\mathcal{D} = \{(\mathbf{x}^{(n)}, y^{(n)})\}_{n=1}^N$，其中每个样本的特征向量 $\mathbf{x}^{(n)} \in \mathbb{R}^D$，标签 $y^{(n)} \in \mathbb{R}$ 是<strong>连续变量</strong>（比如房价、温度、销量）。我们要找一个函数 $y = f(\mathbf{x}; \boldsymbol{\theta})$ 刻画 $\mathbf{x}$ 与 $y$ 的映射关系。</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 增广向量技巧与课件专属矩阵维度约定（Slide 21–22，务必看清转置！）</div>
+    <div class="callout-title">增广向量技巧与课件专属矩阵维度约定（Slide 21–22，务必看清转置！）</div>
     <p>原本的线性模型写成 $f(\mathbf{x}; \mathbf{w}, b) = \mathbf{w}^\top \mathbf{x} + b$，带着一个单独的偏置项 $b$ 每次求导都很啰嗦。<code>Slide 21</code> 用了一个极其优雅的<strong>增广（Augment）技巧</strong>：把常数 $1$ 拼到特征末尾，把 $b$ 拼到权重末尾：</p>
     $$\hat{\mathbf{x}} = \mathbf{x} \oplus 1 \triangleq \begin{bmatrix} x_1 \\ \vdots \\ x_D \\ 1 \end{bmatrix} \in \mathbb{R}^{D+1}, \qquad \hat{\mathbf{w}} = \mathbf{w} \oplus b \triangleq \begin{bmatrix} w_1 \\ \vdots \\ w_D \\ b \end{bmatrix} \in \mathbb{R}^{D+1}$$
     <p>之后简记为 $\mathbf{x}, \mathbf{w}$，模型瞬间瘦身成干净的内积：$f(\mathbf{x}; \mathbf{w}) = \mathbf{w}^\top \mathbf{x}$！</p>
@@ -1742,7 +1929,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错避坑：期末考试千万别把 $\mathbf{X}\mathbf{X}^\top$ 和 $\mathbf{X}^\top\mathbf{X}$ 写反！</div>
+    <div class="callout-title">易错避坑：期末考试千万别把 $\mathbf{X}\mathbf{X}^\top$ 和 $\mathbf{X}^\top\mathbf{X}$ 写反！</div>
     <p>不同教材对数据矩阵 $\mathbf{X}$ 的排法有两种流派：若每行是一个样本（$\mathbf{X} \in \mathbb{R}^{N \times (D+1)}$），正规方程是 $(\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{y}$；而<strong>本课程 PPT 采用每列是一个样本（$\mathbf{X} \in \mathbb{R}^{(D+1) \times N}$）</strong>，因此正规方程是 $(\mathbf{X}\mathbf{X}^\top)^{-1}\mathbf{X}\mathbf{y}$！检查秘诀：先看 $\mathbf{w}$ 维度是 $(D+1)\times 1$，所以求逆的方阵必须是 $(D+1)\times(D+1)$，一核对维度就绝不会写反！</p>
   </div>
 </article>
@@ -1762,7 +1949,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 正规方程（最小二乘法）与结构风险最小化（岭回归）推导（Slide 24–25）</div>
+    <div class="callout-title">正规方程（最小二乘法）与结构风险最小化（岭回归）推导（Slide 24–25）</div>
     <p>把上面公式套进 $\mathcal{R}(\mathbf{w}) = \frac{1}{2}\|\mathbf{y} - \mathbf{X}^\top \mathbf{w}\|^2$，得到 <code>Slide 24</code> 的<strong>最小二乘解析解（正规方程）</strong>：</p>
     $$\mathbf{w}^* = (\mathbf{X}\mathbf{X}^\top)^{-1}\mathbf{X}\mathbf{y} = \left(\sum_{n=1}^{N} \mathbf{x}^{(n)} (\mathbf{x}^{(n)})^\top\right)^{-1} \left(\sum_{n=1}^{N} \mathbf{x}^{(n)} y^{(n)}\right)$$
     <p>但这个公式有个硬前提：<strong>$\mathbf{X}\mathbf{X}^\top \in \mathbb{R}^{(D+1)\times(D+1)}$ 必须满秩可逆！</strong>当出现<strong>特征共线性</strong>（某两个特征高度线性相关）或<strong>样本数少于特征维数（$N \lt D+1$）</strong>时，$\mathbf{X}\mathbf{X}^\top$ 不可逆（或者近似奇异，数据一丁点抖动就导致逆矩阵爆炸）！</p>
@@ -1821,7 +2008,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：3 个点手算一次正规方程 $\mathbf{w}^* = (\mathbf{X}\mathbf{X}^\top)^{-1}\mathbf{X}\mathbf{y}$</div>
+    <div class="callout-title">极简数值实例：3 个点手算一次正规方程 $\mathbf{w}^* = (\mathbf{X}\mathbf{X}^\top)^{-1}\mathbf{X}\mathbf{y}$</div>
     <p>假设有 3 个样本点 $(x, y) \in \{(0, 1), (1, 3), (2, 5)\}$（显然真实规律是 $y = 2x + 1$）。按课件的列样本约定拼出增广矩阵：</p>
     $$\mathbf{X} = \begin{bmatrix} 0 & 1 & 2 \\ 1 & 1 & 1 \end{bmatrix}, \quad \mathbf{y} = \begin{bmatrix} 1 \\ 3 \\ 5 \end{bmatrix} \implies \mathbf{X}\mathbf{X}^\top = \begin{bmatrix} 5 & 3 \\ 3 & 3 \end{bmatrix}, \quad \mathbf{X}\mathbf{y} = \begin{bmatrix} 13 \\ 9 \end{bmatrix}$$
     <p>计算 $2\times 2$ 逆矩阵（行列式 $5\times 3 - 3\times 3 = 6$）：</p>
@@ -1837,7 +2024,7 @@ body.ppt-docked #back-top {
   </div>
   <p>现实里很多量并不是直线增长的——比如细菌繁殖、人口增长、房价指数，它们是指数曲线 $y = e^{\mathbf{w}^\top \mathbf{x} + b}$。难道线性回归就束手无策了吗？</p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：给标签戴上一副“对数眼镜”，弯的立刻变直！</div>
+    <div class="callout-title">吴恩达式直觉：给标签戴上一副“对数眼镜”，弯的立刻变直！</div>
     <p><code>Slide 26</code> 展示了一个超级巧妙的视角转换：虽然 $y$ 关于 $\mathbf{x}$ 是指数曲线，但只要对输出取自然对数 $y' = \ln y$，曲线瞬间拉直成标准的线性模型：</p>
     $$\ln y = \mathbf{w}^\top \mathbf{x} + b \quad \Longleftrightarrow \quad y = e^{\mathbf{w}^\top \mathbf{x} + b}$$
     <p>这就是<strong>对数线性回归（<span class="term">Log-Linear Regression</span>）</strong>：表面上你在做线性回归，实际上你在输入空间到输出空间之间学到了一个<strong>非线性映射</strong>！</p>
@@ -1864,7 +2051,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT 精确数据对比：见证 $M=9$ 的“系数大爆炸”与 L2 正则的“定海神针”（Slide 31–33）</div>
+    <div class="callout-title">原 PPT 精确数据对比：见证 $M=9$ 的“系数大爆炸”与 L2 正则的“定海神针”（Slide 31–33）</div>
     <p>为什么 $M=9$ 会剧烈震荡？<code>Slide 31</code> 掀开了盖子——为了强行穿过每一个噪点，高阶多项式把正负系数调到了千万级别来互相抵消！而 <code>Slide 32–33</code> 加上正则化项 $\hat{\mathcal{R}}(\mathbf{w}) = \frac{1}{2}\sum_{n=1}^N (y^{(n)} - \mathbf{w}^\top \phi(\mathbf{x}^{(n)}))^2 + \frac{\lambda}{2}\mathbf{w}^\top \mathbf{w}$ 后，系数瞬间冷静下来：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -1935,7 +2122,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 课件三大高频分布 + PDF 与 CDF 关系（Slide 37–40）</div>
+    <div class="callout-title">课件三大高频分布 + PDF 与 CDF 关系（Slide 37–40）</div>
     <p><strong>1. 离散随机变量（<span class="term">Discrete Random Variable</span>）</strong>用<strong>概率质量函数（PMF）</strong>刻画：</p>
     <ul>
       <li><strong>伯努利分布（<span class="term">Bernoulli Distribution</span>，<code>Slide 37</code>）</strong>：单次试验只有“发生($x=1$，概率 $\mu$)”和“不发生($x=0$，概率 $1-\mu$)”两种结果（如抛一次硬币、一次点击广告）：
@@ -1958,7 +2145,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错避坑：PDF 的纵坐标 $f(x)$ 可以大于 1 吗？</div>
+    <div class="callout-title">易错避坑：PDF 的纵坐标 $f(x)$ 可以大于 1 吗？</div>
     <p><strong>完全可以！</strong>很多同学会把 PDF 误当成概率，其实<strong>只有面积（积分）才是概率</strong>，$f(x)$ 是“概率密度”。看看 <code>Slide 39</code> 的高斯图：当标准差 $\sigma = 0.5$ 时，峰值 $p(0) = \frac{1}{\sqrt{2\pi}\times 0.5} \approx 0.798$；如果 $\sigma = 0.1$，峰值直接飙到 $3.99 \gt 1$！真正严格夹在 $[0, 1]$ 之间的是 <strong>CDF $F(x)$</strong> 以及区间积分 $P(a \le X \le b) = F(b) - F(a)$。</p>
   </div>
 </article>
@@ -1971,7 +2158,7 @@ body.ppt-docked #back-top {
   <p>现实中的一条机器学习样本绝不只含一个特征，而是由一组随机变量拼成的<strong>随机向量（<span class="term">Random Vector</span>，<code>Slide 41</code>）</strong> $\mathbf{X} = (X_1, X_2, \dots, X_n)$，它们的联合行为由<strong>多元联合分布</strong>描述：离散时是联合分布 $P(X_1=x_1,\dots,X_n=x_n)=p(x_1,\dots,x_n)$，连续时是联合密度 $f(x_1,\dots,x_n)$ 与多重积分的联合分布函数 $F(x_1,\dots,x_n) = \int_{-\infty}^{x_1}\cdots\int_{-\infty}^{x_n} f(t_1,\dots,t_n)\,dt_1\cdots dt_n$。</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：边缘分布是“把不关心的维度捏扁”，条件概率是“把世界缩小到已知圈子里”</div>
+    <div class="callout-title">吴恩达式直觉：边缘分布是“把不关心的维度捏扁”，条件概率是“把世界缩小到已知圈子里”</div>
     <p><strong>1. 边缘分布（<span class="term">Marginal Distribution</span>，<code>Slide 42</code>）</strong>：如果你手里有 $(X, Y)$ 的联合分布表，但此刻你只想知道 $X$ 自己的分布，不管 $Y$ 取啥——那就把 $Y$ 的所有可能取值加总（离散）或积掉（连续）！为什么叫“边缘”？因为把二维表格按行或按列求和，结果正好写在表格的<strong>边缘（Margin）</strong>上！</p>
     $$p_X(x_i) = \sum_j p(x_i, y_j), \qquad f_X(x) = \int_{-\infty}^{+\infty} f(x, y)\,dy$$
     <p><strong>2. 条件概率（<span class="term">Conditional Probability</span>，<code>Slide 43</code>）</strong>：在已知 $X = x$ 已经发生的条件下，$Y = y$ 发生的概率。从韦恩图（Venn Diagram）看，分母不再是整个宇宙，而是缩小到了事件 $X=x$ 那个圆圈里，分子则是交集 $p(x, y)$：</p>
@@ -1979,7 +2166,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT 精确手算实例：性别 × 行业联合分布表（Slide 44）</div>
+    <div class="callout-title">原 PPT 精确手算实例：性别 × 行业联合分布表（Slide 44）</div>
     <p>课件给出了如下的联合概率表，右侧和底部栏正是各自的<strong>边缘概率（Marginal Probability）</strong>：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -2014,7 +2201,7 @@ body.ppt-docked #back-top {
   </ol>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 逆变换采样为什么一定对？三行硬核证明（Slide 47）</div>
+    <div class="callout-title">逆变换采样为什么一定对？三行硬核证明（Slide 47）</div>
     <p>设目标随机变量 $X$ 的 CDF 为 $F$（连续且严格单调，因此可逆）。取 $U \sim \text{Uniform}(0, 1)$，定义 $Y = F^{-1}(U)$，我们来算 $Y$ 的 CDF：</p>
     $$\mathbb{P}(Y \le y) = \mathbb{P}\big(F^{-1}(U) \le y\big) = \mathbb{P}\big(U \le F(y)\big) = F(y)$$
     <p>最后一步是因为均匀分布满足 $\mathbb{P}(U \le u) = u$（$0 \le u \le 1$）！既然 $Y$ 和 $X$ 拥有<strong>一模一样的 CDF</strong>，那 $Y$ 就严格服从 $X$ 的分布！（若是离散分布没有严格反函数，用广义反函数 $F^{-1}(u) = \inf\{x : F(x) \ge u\}$，瞬间统一了第 2 步的区间切分法！）</p>
@@ -2079,7 +2266,7 @@ body.ppt-docked #back-top {
   $$\Pr(C = c_j \mid A_1 = a_1, \dots, A_{|A|} = a_{|A|})$$
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 贝叶斯定理四部件与“为什么需要朴素假设”（Slide 52–56）</div>
+    <div class="callout-title">贝叶斯定理四部件与“为什么需要朴素假设”（Slide 52–56）</div>
     <p>套用<strong>贝叶斯定理（<span class="term">Bayes' Rule</span>，<code>Slide 52</code>）</strong>，把难直接算的后验翻过来：</p>
     $$\underbrace{\Pr(C=c_j \mid A_1=a_1,\dots,A_{|A|}=a_{|A|})}_{\text{Posterior 后验}} = \frac{\overbrace{\Pr(A_1=a_1,\dots,A_{|A|}=a_{|A|} \mid C=c_j)}^{\text{Likelihood 似然}} \cdot \overbrace{\Pr(C=c_j)}^{\text{Prior 先验}}}{\underbrace{\sum_{r=1}^{|C|} \Pr(A_1=a_1,\dots,A_{|A|}=a_{|A|} \mid C=c_r)\Pr(C=c_r)}_{\text{Marginalization 边缘化分母 } \Pr(A_1=a_1,\dots,A_{|A|}=a_{|A|})}}$$
     <p>看 <code>Slide 53</code> 的卡壳点：分母对所有类别 $c_j$ 都一样，比较大小时可以直接扔掉；类先验 $\Pr(C=c_j)$ 只要数训练集中各类占比就行；<strong>真正的拦路虎是联合似然 $\Pr(A_1=a_1,\dots,A_{|A|}=a_{|A|} \mid C=c_j)$！</strong>如果用链式法则展开，100 个二值特征就有 $2^{100}$ 种组合，根本不可能有那么多训练数据去统计！</p>
@@ -2099,7 +2286,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT 完整 10 行表格手算实战（Slide 57–58）</div>
+    <div class="callout-title">原 PPT 完整 10 行表格手算实战（Slide 57–58）</div>
     <p>下面是 <code>Slide 57</code> 的全部 10 条训练数据（两个属性 $A \in \{m, g, h\}$、$B \in \{b, s, q\}$，类别 $C \in \{t, f\}$）：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -2127,7 +2314,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 实战三大暗坑与补丁（Slide 59–60，必考平滑公式！）</div>
+    <div class="callout-title">实战三大暗坑与补丁（Slide 59–60，必考平滑公式！）</div>
     <p>直接把上面的数数法搬到真实项目会遇到三个经典问题（<code>Slide 59</code>）：</p>
     <ol>
       <li><strong>零频灾难（Zero Counts）与平滑（<span class="term">Smoothing</span>）</strong>：只要测试样本里出现一个训练集中某类从未见过的属性值，对应的条件概率就是 $0$，连乘起来直接把整条公式“一票否决”清零！解决方法是<strong>拉普拉斯/加法平滑</strong>（常取 $\lambda = 1$）：
@@ -2154,7 +2341,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 文档的 MAP 决策规则与通用工作流（Slide 65–66）</div>
+    <div class="callout-title">文档的 MAP 决策规则与通用工作流（Slide 65–66）</div>
     <p>对一篇文档 $d$ 和候选类别 $c \in C$，我们追求<strong>最大后验类别（<span class="term">MAP, Maximum A Posteriori</span>）</strong>——即最有可能的类别（<code>Slide 65</code>）：</p>
     $$c_{\text{MAP}} = \arg\max_{c \in C} P(c \mid d) = \arg\max_{c \in C} \frac{P(d \mid c) P(c)}{P(d)} = \arg\max_{c \in C} P(d \mid c) P(c)$$
     <p>同样因为 $P(d)$ 与候选类别 $c$ 无关，直接扔掉分母！</p>
@@ -2174,7 +2361,7 @@ body.ppt-docked #back-top {
   <p><code>Slide 67–70</code> 用一个超级接地气的 5 句话小语料库，带你把文本分类的特征向量化和贝叶斯推理从头算到尾！先看 <code>Slide 67</code> 的抽象形式：每篇文档变成词频特征向量（如 Doc 1 为 <code>[Word1=2, Word2=0]</code>，标签 <code>1=属于 / 0=不属于</code>）。接着看 <code>Slide 68</code> 的真实文本数据集：</p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT 精确文本分类手算：这条关于 GPU 的广告属于计算机图形学吗？（Slide 68–70）</div>
+    <div class="callout-title">原 PPT 精确文本分类手算：这条关于 GPU 的广告属于计算机图形学吗？（Slide 68–70）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -2226,7 +2413,7 @@ body.ppt-docked #back-top {
   </ul>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：四套数据划分方案，按数据量大小对号入座（Slide 73–77）</div>
+    <div class="callout-title">吴恩达式直觉：四套数据划分方案，按数据量大小对号入座（Slide 73–77）</div>
     <p>铁律只有一条：<strong>训练集绝不能拿来测试，测试集绝不能拿来训练！</strong>（否则就像拿原题考自己，成绩虚高毫无意义。）根据数据集大小，课件介绍了四种标准考法：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -2253,7 +2440,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 经典考题：为什么 99% 的准确率可能等于“彻底废掉”？（Slide 79）</div>
+    <div class="callout-title">经典考题：为什么 99% 的准确率可能等于“彻底废掉”？（Slide 79）</div>
     <p>考虑网络入侵检测、金融反欺诈、罕见病筛查或文本专题挖掘——这些任务的共同点是<strong>类别极度不平衡（Skewed / Imbalanced Data）</strong>：比如 10,000 条网络流量里只有 <strong>1%（100 条）</strong> 是黑客入侵（我们最关心的<strong>正类 Positive Class</strong>），其余 99% 都是正常流量（<strong>负类 Negative Class</strong>）。</p>
     <p>现在我写一个一行代码的“摆烂分类器”：不管输入什么，永远闭着眼睛输出 <code>正常（负类）</code>。它的准确率是多少？<strong>高达 99%！</strong>但它抓住了几个黑客？<strong>0 个！</strong>因此在不平衡场景下，单看准确率极具欺骗性！</p>
   </div>
@@ -2272,7 +2459,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 精确率 (Precision) 与召回率 (Recall) 的一句话记忆法（Slide 81–82）</div>
+    <div class="callout-title">精确率 (Precision) 与召回率 (Recall) 的一句话记忆法（Slide 81–82）</div>
     $$p = \text{Precision (查准率)} = \frac{TP}{TP + FP}, \qquad r = \text{Recall (查全率)} = \frac{TP}{TP + FN}$$
     <ul>
       <li><strong>Precision $p$ 问的是“抓得准不准”</strong>：在你所有喊“抓到啦”的人（$TP+FP$）里，真坏人占多少？</li>
@@ -2318,7 +2505,7 @@ body.ppt-docked #back-top {
   <p>除了 P-R 曲线，机器学习论文和工业竞赛里出场率最高的王者是 <strong>ROC 曲线（<span class="term">Receiver Operating Characteristic Curve</span>，<code>Slide 86</code>）</strong>！它以<strong>假正例率（<span class="term">FPR</span>）</strong>为横轴，以<strong>真正例率（<span class="term">TPR</span>）</strong>为纵轴：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 TPR / FPR 与医学统计学里的 Sensitivity / Specificity 对应关系（Slide 86–89）</div>
+    <div class="callout-title">TPR / FPR 与医学统计学里的 Sensitivity / Specificity 对应关系（Slide 86–89）</div>
     $$\text{TPR} = \frac{TP}{TP + FN} = \text{Recall} = \text{Sensitivity (敏感度)}$$
     $$\text{TNR} = \frac{TN}{TN + FP} = \text{Specificity (特异度)}$$
     $$\text{FPR} = \frac{FP}{TN + FP} = 1 - \text{Specificity}$$
@@ -2385,7 +2572,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT 精确手画阶梯 ROC 曲线并手算 AUC（Slide 90–91）</div>
+    <div class="callout-title">原 PPT 精确手画阶梯 ROC 曲线并手算 AUC（Slide 90–91）</div>
     <p>现实测试集只有有限条样本，所以画出来的 ROC 曲线是一条<strong>阶梯折线</strong>（<code>Slide 90</code>）：把样本按模型打分从高到低排成一列，每把阈值往下移过一个样本，如果它是<strong>真实正例 (+)</strong>，曲线就<strong>向上爬一格</strong>（步长 $\frac{1}{m^+}$）；如果它是<strong>真实负例 (-)</strong>，曲线就<strong>向右走一格</strong>（步长 $\frac{1}{m^-}$）！</p>
     <p>看 <code>Slide 91</code> 的 10 条样本精确表格（共 $m^+=4$ 个正例、$m^-=6$ 个负例）：</p>
     <div class="table-wrap">
@@ -2417,7 +2604,7 @@ body.ppt-docked #back-top {
   <p>标准做法（例如决策树用叶节点的置信度作为 PE 分数）：给每个测试样本打出 PE 分数 → 按分数从高到低排序 → 均匀切成 $n$ 个桶（通常 <strong>10 个 Bin</strong>，每桶占 10% 客户）→ 统计每桶里真正成交的正例数并画出累积占比曲线——这就是<strong>提升分析与提升曲线（<span class="term">Lift Analysis &amp; Lift Curve</span>）</strong>！</p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT 经典商业决策题：卖手表该寄给几个桶才能赚最多钱？（Slide 94–96）</div>
+    <div class="callout-title">原 PPT 经典商业决策题：卖手表该寄给几个桶才能赚最多钱？（Slide 94–96）</div>
     <p><strong>商业背景（<code>Slide 94–95</code>）</strong>：我们要给潜在客户邮寄手表促销手册，每寄出 1 份材料加邮费成本 <strong>0.50 美元</strong>；每成功卖出一块手表毛利 <strong>5 美元</strong>。测试集共有 <strong>10,000</strong> 名客户，其中真实会购买的正例共 <strong>500</strong> 人（整体自然转化率仅 5%）。按分类器 PE 评分排序后等分为 10 个 Bin（每 Bin 恰好 <strong>1,000</strong> 人，即每多寄 1 个 Bin 的固定邮寄成本为 $1000 \times 0.50 = \mathbf{500\text{ 美元}}$，因此该 Bin 必须至少卖出 $\frac{500}{5} = \mathbf{100}$ 块表才能回本！）。</p>
     <p>下表完整还原了 <code>Slide 96</code> 里的全部 10 桶精确数据与逐桶利润结算：</p>
     <div class="table-wrap">
@@ -2486,7 +2673,7 @@ body.ppt-docked #back-top {
   $$p(y \mid \mathbf{x}; \mathbf{w}, \sigma) = \mathcal{N}(y;\; \mathbf{w}^\top \mathbf{x}, \sigma^2) = \frac{1}{\sqrt{2\pi}\sigma} \exp\!\left(-\frac{(y - \mathbf{w}^\top \mathbf{x})^2}{2\sigma^2}\right)$$
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：概率 (Probability) 和似然 (Likelihood) 到底有什么区别？（Slide 99–100）</div>
+    <div class="callout-title">吴恩达式直觉：概率 (Probability) 和似然 (Likelihood) 到底有什么区别？（Slide 99–100）</div>
     <p>很多同学看着同样的表达式 $p(x; w)$ 会发晕——其实就看<strong>谁是已知的、谁是自变量</strong>（<code>Slide 99</code>）：</p>
     <ul>
       <li><strong>概率（Probability）</strong>：<strong>参数 $w$ 固定已知</strong>，把 $x$ 当自变量，描述不同观测数据 $x$ 出现的可能性分布；</li>
@@ -2496,7 +2683,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 神奇大揭秘：高斯噪声下的 MLE 竟然严格等价于最小二乘 ERM！（Slide 101）</div>
+    <div class="callout-title">神奇大揭秘：高斯噪声下的 MLE 竟然严格等价于最小二乘 ERM！（Slide 101）</div>
     <p>把线性回归的 $N$ 条独立训练样本代入似然函数：</p>
     $$p(\mathbf{y} \mid \mathbf{X}; \mathbf{w}, \sigma) = \prod_{n=1}^{N} p(y^{(n)} \mid \mathbf{x}^{(n)}; \mathbf{w}, \sigma) = \prod_{n=1}^{N} \mathcal{N}\big(y^{(n)};\; \mathbf{w}^\top \mathbf{x}^{(n)}, \sigma^2\big)$$
     <p>取对数后令导数为零 $\dfrac{\partial \log p(\mathbf{y} \mid \mathbf{X}; \mathbf{w}, \sigma)}{\partial \mathbf{w}} = \mathbf{0}$，你猜最后解出来什么？</p>
@@ -2529,7 +2716,7 @@ body.ppt-docked #back-top {
     <svg viewBox="0 0 820 178" width="820" height="178" role="img" aria-label="贝叶斯先验与似然融合生成后验与MAP示意图">
       <defs>
         <marker id="arr-bay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a3b4a"/>
         </marker>
       </defs>
       <!-- Prior -->
@@ -2541,7 +2728,7 @@ body.ppt-docked #back-top {
       <text x="119" y="149" text-anchor="middle" font-size="11" fill="#047857">w = 0</text>
 
       <!-- Multiply sign -->
-      <text x="247" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#4f46e5">×</text>
+      <text x="247" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#8a3b4a">×</text>
 
       <!-- Likelihood -->
       <rect x="270" y="20" width="210" height="136" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
@@ -2552,8 +2739,8 @@ body.ppt-docked #back-top {
       <text x="415" y="149" text-anchor="middle" font-size="11" fill="#1d4ed8">w_ML</text>
 
       <!-- Arrow to Posterior -->
-      <line x1="484" y1="88" x2="522" y2="88" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-bay)"/>
-      <text x="503" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#4f46e5">∝</text>
+      <line x1="484" y1="88" x2="522" y2="88" stroke="#8a3b4a" stroke-width="2.2" marker-end="url(#arr-bay)"/>
+      <text x="503" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#8a3b4a">∝</text>
 
       <!-- Posterior -->
       <rect x="526" y="20" width="280" height="136" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
@@ -2568,7 +2755,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 贝叶斯线性回归与 MAP 推导出 L2 岭正则化（Slide 104–105）</div>
+    <div class="callout-title">贝叶斯线性回归与 MAP 推导出 L2 岭正则化（Slide 104–105）</div>
     <p>在<strong>贝叶斯线性回归（<span class="term">Bayesian Linear Regression</span>，<code>Slide 104</code>）</strong>中，我们给权重 $\mathbf{w}$ 赋予一个以原点为中心的各向同性高斯先验 $p(\mathbf{w}; \nu) = \mathcal{N}(\mathbf{w};\; \mathbf{0}, \nu^2 \mathbf{I})$（直觉上表达“在没看数据前，我相信参数应该比较小，不会动辄飙到几百万”）。</p>
     <p>完整的贝叶斯估计给出的是参数 $\mathbf{w}$ 的整个后验概率分布（区间估计）；如果工程上我们只想要一个最靠谱的单点最优值，就取后验分布的峰值——<strong>最大后验估计（<span class="term">Maximum A Posteriori, MAP</span>，<code>Slide 105</code>）</strong>：</p>
     $$\mathbf{w}^{\text{MAP}} = \arg\max_{\mathbf{w}} \; p(\mathbf{y} \mid \mathbf{X}; \mathbf{w}, \sigma)\, p(\mathbf{w}; \nu) = \arg\max_{\mathbf{w}} \left(-\frac{1}{2\sigma^2}\|\mathbf{y} - \mathbf{X}^\top \mathbf{w}\|^2 - \frac{1}{2\nu^2}\mathbf{w}^\top \mathbf{w}\right)$$
@@ -2646,7 +2833,7 @@ body.ppt-docked #back-top {
   <p>进入 <strong>2.6 Bias-Variance Decomposition</strong>（<code>Slide 107–108</code>）。回顾我们的老大难问题——<strong>模型选择（<span class="term">Model Selection</span>）</strong>：复杂模型拟合强但易过拟合，简单模型防过拟合但易欠拟合；我们既不能按“训练误差最低”来挑模型（否则永远选最复杂的那个），选模型时又<strong>看不见测试集</strong>！要想从理论上彻底理解泛化误差从哪来，必须对期望风险做一次外科手术式的<strong>偏差-方差分解</strong>！</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 期望误差的三项黄金分解（Slide 109–111，绝对重点！）</div>
+    <div class="callout-title">期望误差的三项黄金分解（Slide 109–111，绝对重点！）</div>
     <p>在平方损失下，期望风险为 $\mathcal{R}(f) = \mathbb{E}_{(\mathbf{x}, y) \sim p_r(\mathbf{x}, y)}\big[(y - f(\mathbf{x}))^2\big]$。记理论上机器学习能达到的<strong>最优模型（贝叶斯最优回归函数）</strong>为 $f^*(\mathbf{x}) = \mathbb{E}_{y \sim p_r(y \mid \mathbf{x})}[y]$。</p>
     <p><strong>第一刀（<code>Slide 109</code>）：剥离不可约噪声 $\epsilon$</strong></p>
     $$\mathcal{R}(f) = \mathbb{E}_{\mathbf{x} \sim p_r(\mathbf{x})}\big[(f(\mathbf{x}) - f^*(\mathbf{x}))^2\big] + \epsilon, \qquad \epsilon = \mathbb{E}_{(\mathbf{x}, y) \sim p_r(\mathbf{x}, y)}\big[(y - f^*(\mathbf{x}))^2\big]$$
@@ -2675,7 +2862,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：3 组训练集手算一次 $\text{Bias}^2$ 与 $\text{Variance}$</div>
+    <div class="callout-title">极简数值实例：3 组训练集手算一次 $\text{Bias}^2$ 与 $\text{Variance}$</div>
     <p>设某点 $x_0$ 的真实最优值是 $f^*(x_0) = 10$（噪声方差 $\epsilon = 1$）。我们换 3 批训练集分别训了两个模型，在 $x_0$ 处的预测如下：</p>
     <ul>
       <li><strong>简单模型 A（预测：7, 8, 6）</strong>：平均预测 $\bar{f}_A = 7$。
@@ -2844,7 +3031,7 @@ body.ppt-docked #back-top {
   <p>压轴的最后两页（<code>Slide 117–118</code>）回答了一个既现实又终极的理论问题：根据大数定律，当训练集大小 $|\mathcal{D}| \to \infty$ 时，泛化误差确实归零：$\lim_{|\mathcal{D}| \to \infty}\big(\mathcal{R}(f) - \mathcal{R}_{\mathcal{D}}^{\text{emp}}(f)\big) = 0$。但现实中我们永远只有<strong>有限条数据</strong>——我到底至少要收集多少条样本，才能放心上线模型呢？</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 PAC 可学习定义与样本复杂度下界公式（Slide 117–118）</div>
+    <div class="callout-title">PAC 可学习定义与样本复杂度下界公式（Slide 117–118）</div>
     <p><strong>PAC</strong> 的全称是 <strong><span class="term">Probably Approximately Correct</span>（可能近似正确）</strong>（<code>Slide 117</code>）：我们退一步不求“100% 绝对零误差”，而是要求模型以<strong>至少 $1 - \delta$ 的高概率（Probably）</strong>做到<strong>泛化差距不超过 $\epsilon$（Approximately Correct）</strong>：</p>
     $$P\Big(\big(\mathcal{R}(f) - \mathcal{R}_{\mathcal{D}}^{\text{emp}}(f)\big) \le \epsilon\Big) \ge 1 - \delta, \qquad 0 \lt \epsilon \lt 0.5,\quad 0 \lt \delta \lt 0.5$$
     <p>对于给定的容忍误差 $\epsilon$、置信失败率 $\delta$ 以及有限<strong>假设空间（<span class="term">Hypothesis Space</span>）</strong> $\mathcal{F}$（模型所有候选函数的集合，大小记为 $|\mathcal{F}|$），<code>Slide 118</code> 给出了经典的<strong>样本复杂度（<span class="term">Sample Complexity</span>）</strong>公式：</p>
@@ -2862,7 +3049,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：代入 PAC 公式算一次最低样本数！</div>
+    <div class="callout-title">极简数值实例：代入 PAC 公式算一次最低样本数！</div>
     <p>假设你的假设空间有 $|\mathcal{F}| = 1000$ 个候选分类器，你要求有 $95\%$ 的把握（$\delta = 0.05$）保证泛化差距不超过 $\epsilon = 0.05$：</p>
     $$n(0.05, 0.05) \ge \frac{1}{2 \times 0.05^2}\left(\ln 1000 + \ln \frac{2}{0.05}\right) = 200 \times (6.908 + 3.689) = 200 \times 10.597 \approx \mathbf{2{,}120\text{ 条样本}}$$
     <p>如果你想把容忍误差再砍一半到 $\epsilon = 0.025$，样本需求立刻翻 4 倍飙到约 <strong>8,478 条</strong>！这就是为什么在工程上盲目扩大模型假设空间却不扩充数据，注定会撞上过拟合南墙。</p>

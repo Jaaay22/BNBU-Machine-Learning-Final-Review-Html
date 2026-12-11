@@ -1300,6 +1300,200 @@ body.ppt-docked #back-top {
 }
 /* PPT_SLIDE_VIEWER_CSS_END */
   </style>
+<style id="apple-skin">
+/* ===== Apple HIG 皮肤层（apple-design skill）：只覆盖视觉，不改结构与 JS ===== */
+:root {
+  color-scheme: light dark;
+  --bg:#f3eee6; --card:#fcf9f4; --surface:rgba(90,75,40,0.08);
+  --ink:#25201f; --ink-soft:rgba(40,35,25,0.86); --muted:rgba(52,46,36,0.76);
+  --primary:#6e2838; --primary-mid:#7a2f3f; --primary-light:rgba(122,47,63,0.09); --accent:#8a3b4a;
+  --border:rgba(60,50,30,0.12); --border-strong:rgba(60,50,30,0.26);
+  --intuition-bg:rgba(122,47,63,0.07);  --intuition-border:#8a3b4a; --intuition-title:#6e2838;
+  --math-bg:rgba(80,95,130,0.08);      --math-border:#6b7a9c;      --math-title:#46557a;
+  --example-bg:rgba(63,120,90,0.10);    --example-border:#5b9a7a;   --example-title:#2f6b4f;
+  --pitfall-bg:rgba(180,110,40,0.11);    --pitfall-border:#c08a45;   --pitfall-title:#8a4f12;
+  --radius:14px; --shadow-sm:0 1px 2px rgba(0,0,0,0.04); --shadow-md:0 1px 2px rgba(0,0,0,0.04);
+  --glass:rgba(252,249,244,0.72);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#131012; --card:#1c191b; --surface:rgba(255,255,255,0.08);
+    --ink:#e9e2dd; --ink-soft:rgba(233,226,221,0.84); --muted:rgba(233,226,221,0.62);
+    --primary:#e6b0bb; --primary-mid:#8c3d50; --primary-light:rgba(208,138,154,0.16); --accent:#d08a9a;
+    --border:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.2);
+    --intuition-bg:rgba(208,138,154,0.12); --intuition-border:#d08a9a; --intuition-title:#efc4cd;
+    --math-bg:rgba(147,163,199,0.13);      --math-border:#93a3c7;      --math-title:#b9c5e0;
+    --example-bg:rgba(110,190,150,0.13);    --example-border:#6fbf97;   --example-title:#9bd9b8;
+    --pitfall-bg:rgba(225,170,100,0.14);   --pitfall-border:#d6a05a;   --pitfall-title:#e8bd82;
+    --shadow-sm:none; --shadow-md:none; --glass:rgba(28,25,27,0.72);
+  }
+}
+body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.7; background:var(--bg); color:var(--ink); }
+h1,h2,h3,h4 { letter-spacing:-0.015em; }
+.hero h1, .section-divider h2, .topic-header h3 { font-family:ui-serif,"New York","Songti SC","Noto Serif SC",Georgia,serif; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+/* 进度条与导航：导航层可用材质 */
+#progress-track { background:transparent; height:3px; }
+#progress-bar { background:var(--accent); }
+#mobile-topbar { background:var(--glass); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid var(--border); }
+#menu-toggle { background:var(--surface); border:0; color:var(--primary); border-radius:999px; min-height:44px; padding:6px 16px; }
+#mobile-title { color:var(--ink); }
+
+/* 侧边栏 = 卡片分组列表 */
+#sidebar { background:var(--glass); -webkit-backdrop-filter:saturate(180%) blur(24px); backdrop-filter:saturate(180%) blur(24px); border-right:1px solid var(--border); }
+.sidebar-header { background:transparent; border-bottom:1px solid var(--border); }
+.course-tag { color:var(--primary); background:var(--primary-light); border-radius:999px; letter-spacing:0.03em; }
+.sidebar-title { color:var(--ink); }
+.sidebar-sub, .sidebar-footer { color:var(--muted); }
+#toc-search { background:var(--surface); border:0; border-radius:10px; color:var(--ink); min-height:36px; }
+#toc-search:focus { background:var(--surface); box-shadow:0 0 0 3px var(--primary-light); outline:none; }
+.toc-group-title { color:var(--muted); letter-spacing:0.02em; }
+.toc-link { color:var(--ink-soft); border-radius:10px; }
+.toc-link:hover { background:var(--surface); color:var(--ink); }
+.toc-link.active { background:var(--primary-light); color:var(--primary); font-weight:600; }
+.toc-slide-pill { background:var(--surface); color:var(--muted); border-radius:999px; }
+.toc-link.active .toc-slide-pill { background:var(--primary-light); color:var(--primary); }
+
+/* 首屏：大标题，无渐变 */
+.hero { background:radial-gradient(120% 140% at 100% 0%,#9a4a60 0%,transparent 55%),linear-gradient(135deg,#3a1822 0%,#6d2c3e 100%); color:#fff; border:0; border-radius:22px; box-shadow:none; }
+.hero::after { display:none; }
+.hero-kicker { color:#fff; background:rgba(255,255,255,0.16); border:0; border-radius:999px; }
+.hero h1 { color:#fff; font-weight:700; letter-spacing:-0.02em; }
+.hero-en, .hero p { color:rgba(255,255,255,0.86); opacity:1; }
+.hero-chip { background:rgba(255,255,255,0.16); color:#fff; border:0; border-radius:999px; }
+.ppt-hero-btn { background:#fff !important; color:#6e2838 !important; }
+.ppt-hero-btn { background:var(--primary-mid); color:#fff; border:0; border-radius:999px; min-height:44px; box-shadow:none; }
+.ppt-hero-btn:hover { filter:brightness(1.08); transform:none; background:var(--primary-mid); }
+
+/* 卡片 */
+.position-card, .topic-card, .quiz-card, .demo-box, .svg-figure, .table-wrap { background:var(--card); border:0; border-radius:var(--radius); box-shadow:var(--shadow-sm); }
+.position-card h2, .topic-header h3, .section-divider h2 { color:var(--ink); }
+.pipe-node { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; }
+.pipe-node.active { background:var(--primary-mid); color:#fff; }
+.pipe-arrow { color:var(--muted); }
+.section-divider { background:transparent; border:0; color:var(--ink); }
+.section-divider .sec-code { color:var(--primary); background:var(--primary-light); border-radius:999px; }
+.section-divider p { color:var(--muted); }
+.topic-card { transition:none; }
+.topic-card:hover { box-shadow:var(--shadow-sm); transform:none; }
+.topic-header { border-bottom:1px solid var(--border); }
+.topic-card { border-top:3px solid var(--accent); }
+.topic-header h3 { color:var(--primary); }
+.section-divider h2 { color:var(--primary); }
+.topic-card p, .topic-card li { color:var(--ink-soft); }
+.topic-card strong { color:var(--ink); }
+.term { color:var(--primary); background:var(--primary-light); border-radius:6px; }
+.slide-badge, .opt-badge { background:var(--surface); color:var(--muted); border:0; border-radius:999px; }
+.slide-badge:hover, .slide-badge.ppt-active-badge { background:var(--primary-mid); color:#fff; }
+
+/* 提示块：左侧色条 + 浅色填充 */
+.callout { border-radius:12px; border:0; border-left:4px solid var(--border-strong); }
+.callout-intuition { background:var(--intuition-bg); border-left-color:var(--intuition-border); }
+.callout-math { background:var(--math-bg); border-left-color:var(--math-border); }
+.callout-example { background:var(--example-bg); border-left-color:var(--example-border); }
+.callout-pitfall { background:var(--pitfall-bg); border-left-color:var(--pitfall-border); }
+.callout-intuition .callout-title { color:var(--intuition-title); }
+.callout-math .callout-title { color:var(--math-title); }
+.callout-example .callout-title { color:var(--example-title); }
+.callout-pitfall .callout-title { color:var(--pitfall-title); }
+.callout, .callout p, .callout li { color:var(--ink-soft); }
+
+details.derivation { background:var(--card); border:0; border-radius:12px; box-shadow:var(--shadow-sm); }
+details.derivation summary { color:var(--primary); background:transparent; }
+.derivation-body { border-top:1px solid var(--border); }
+
+/* 表格 */
+.data-table { border-collapse:collapse; }
+.data-table th { background:var(--surface); color:var(--ink); border:0; border-bottom:1px solid var(--border-strong); }
+.data-table td { color:var(--ink-soft); border:0; border-bottom:1px solid var(--border); }
+.data-table tr:nth-child(even) td { background:transparent; }
+code { background:var(--surface); color:var(--ink); border-radius:6px; }
+
+/* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
+.svg-figure, .demo-stage { }
+.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-caption, .demo-desc { color:var(--muted); }
+.demo-header { background:transparent; border-bottom:1px solid var(--border); }
+.demo-header h4 { color:var(--ink); }
+.demo-tag { background:var(--primary-light); color:var(--primary); border:0; border-radius:999px; }
+.demo-controls, .demo-readout { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; }
+.control-item { color:var(--ink-soft); }
+.control-item input[type="range"] { accent-color:var(--accent); }
+.demo-btn { background:var(--surface); color:var(--primary); border:0; border-radius:999px; min-height:36px; }
+.demo-btn:hover, .demo-btn.active { background:var(--primary-light); color:var(--primary); }
+.demo-btn.primary { background:var(--primary-mid); color:#fff; }
+.demo-btn.primary:hover { filter:brightness(1.08); background:var(--primary-mid); }
+
+/* 自测题 */
+.quiz-q { color:var(--ink); }
+.quiz-num { background:var(--primary-light); color:var(--primary); border-radius:999px; }
+.quiz-opt-btn { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; min-height:44px; }
+.quiz-opt-btn:hover { background:var(--primary-light); color:var(--ink); }
+.quiz-opt-btn.correct { background:var(--example-bg); color:var(--example-title); box-shadow:inset 0 0 0 2px var(--example-border); }
+.quiz-opt-btn.wrong { background:rgba(255,59,48,0.12); color:#c4281c; box-shadow:inset 0 0 0 2px #ff3b30; }
+@media (prefers-color-scheme: dark) { .quiz-opt-btn.wrong { color:#ff8a82; } }
+.quiz-toggle { background:transparent; color:var(--primary); border:0; min-height:44px; }
+.quiz-answer { background:var(--surface); color:var(--ink-soft); border-radius:10px; }
+
+#back-top { background:var(--glass); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--primary); border:1px solid var(--border); box-shadow:none; }
+#back-top:hover { background:var(--glass); transform:none; }
+.quiz-toggle:hover { background:var(--primary-light); }
+#ppt-float-toc-btn { background:var(--glass); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--primary); border:1px solid var(--border); border-radius:999px; min-height:44px; }
+#ppt-float-toc-btn:hover { background:var(--primary-light); }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding-bottom:4px; }
+/* ===== 玻璃质感（导航层/控件层） ===== */
+body { background-image:radial-gradient(60rem 38rem at 92% -8%,rgba(154,74,96,0.14),transparent 62%),radial-gradient(52rem 36rem at -8% 34%,rgba(70,130,110,0.10),transparent 62%); background-attachment:fixed; }
+.hero { position:relative; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 18px 40px -24px rgba(58,24,34,0.55); }
+.hero::after { display:block; content:""; position:absolute; right:-90px; top:-110px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle at 35% 35%,rgba(255,255,255,0.22),rgba(255,255,255,0.02) 70%); pointer-events:none; }
+.hero-chip { -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22),inset 0 1px 0 rgba(255,255,255,0.3); }
+#sidebar { box-shadow:inset -1px 0 0 rgba(255,255,255,0.35); }
+.topic-card, .position-card, .quiz-card, .demo-box { box-shadow:0 1px 0 rgba(255,255,255,0.7) inset,0 6px 22px -14px rgba(60,30,20,0.28); }
+.demo-btn:not(.primary), .quiz-toggle { -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+@media (prefers-color-scheme: dark) { .topic-card,.position-card,.quiz-card,.demo-box { box-shadow:0 1px 0 rgba(255,255,255,0.06) inset; } #sidebar { box-shadow:none; } }
+@media (prefers-reduced-transparency: reduce) { #sidebar,#mobile-topbar,#back-top,#ppt-float-toc-btn,.hero-chip { -webkit-backdrop-filter:none; backdrop-filter:none; } #sidebar,#mobile-topbar,#back-top,#ppt-float-toc-btn { background:var(--card); } }
+/* ===== 字体：正文衬线，界面控件无衬线 ===== */
+:root { --font-serif:ui-serif,"New York","Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif; --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+html { font-size:17px; }
+body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
+.topic-card p, .topic-card li, .callout p, .callout li, .quiz-answer, .position-card p, .hero p, .hero-en, .section-divider p { line-height:1.85; }
+.hero h1, .section-divider h2, .topic-header h3, .position-card h2 { font-family:var(--font-serif); font-weight:600; }
+#sidebar, #mobile-topbar, #back-top, #ppt-float-toc-btn, #ppt-modal, .toc-link, .toc-group-title, .toc-slide-pill, .sidebar-title, .sidebar-sub,
+.course-tag, .hero-kicker, .hero-chip, .ppt-hero-btn, .slide-badge, .opt-badge, .demo-btn, .demo-tag, .demo-controls, .control-item,
+.demo-readout, .demo-header h4, .quiz-num, .quiz-opt-btn, .quiz-toggle, .term, .pipe-node, .sec-code, .svg-caption, .data-table th,
+.data-table td, #toc-search, #menu-toggle, #mobile-title { font-family:var(--font-ui); letter-spacing:0; }
+.callout-title { font-family:var(--font-ui); letter-spacing:0; }
+/* ===== 质感升级：提示块圆点 / 去重 PPT 入口 / 流程条 / 标签 ===== */
+.callout-title { display:flex; align-items:baseline; gap:8px; }
+.callout-title::before { content:""; flex:none; width:9px; height:9px; border-radius:50%; background:currentColor; opacity:0.9; transform:translateY(-1px); box-shadow:0 0 0 4px color-mix(in srgb, currentColor 16%, transparent); }
+.ppt-hero-btn { display:none !important; }
+.pipeline-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+.pipe-arrow { display:none; }
+.pipeline-strip { align-items:stretch; }
+.pipe-node { white-space:normal; border-radius:12px; padding:8px 12px; line-height:1.4; text-align:left; }
+.pipe-node.active { background:var(--primary-mid); color:#fff; box-shadow:none; }
+.section-divider { display:flex; flex-direction:column; align-items:flex-start; border-left:3px solid var(--accent); padding:6px 0 6px 18px; margin-top:52px; }
+.section-divider .sec-code { display:inline-block; width:fit-content; font-family:var(--font-ui); letter-spacing:0.06em; }
+.topic-card { transition:box-shadow .25s ease, transform .25s ease; }
+.topic-card:hover { transform:translateY(-1px); box-shadow:0 1px 0 rgba(255,255,255,0.7) inset,0 14px 30px -18px rgba(90,30,45,0.32); }
+.hero::before { content:""; position:absolute; left:-80px; bottom:-120px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle,rgba(255,190,200,0.28),transparent 68%); filter:blur(24px); pointer-events:none; }
+.hero > * { position:relative; z-index:1; }
+#ppt-sidebar-btn-wrap, .ppt-sidebar-btn { background:var(--primary-light); color:var(--primary); border:0; border-radius:999px; }
+@media (prefers-color-scheme: dark) { .topic-card:hover { box-shadow:none; } }
+/* 分屏抽屉标题栏不再被挤压 */
+#ppt-topbar { flex-wrap:wrap; row-gap:8px; }
+.ppt-title-wrap { min-width:140px; flex:1 1 140px; }
+.ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+</style>
+<style id="apple-skin-lec6">
+.bit-btn.v1 { background:var(--primary-mid) !important; border-color:var(--primary-mid) !important; color:#fff; }
+.matrix-tbl th { background:var(--primary-light) !important; color:var(--primary) !important; }
+.matrix-tbl td.diag { background:var(--primary-light) !important; color:var(--primary) !important; }
+.cm-input:focus { background:var(--primary-light) !important; }
+.mini-card { background:var(--surface) !important; color:var(--ink-soft); }
+.pseudo-box { background:#2a1a20 !important; color:#f0e6e1 !important; }
+</style>
 </head>
 <body>
   <div id="progress-track"><div id="progress-bar"></div></div>
@@ -2337,7 +2531,7 @@ body.ppt-docked #back-top {
         <div class="stage-flex" style="align-items:center;">
           <canvas id="lh-canvas" width="290" height="270"></canvas>
           <div style="flex:1;min-width:300px;max-width:440px;">
-            <div style="font-size:13.5px;font-weight:700;color:#1e3a8a;margin-bottom:8px;">点击下方格子切换 0 / 1（共 7 个二元属性）：</div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--primary);margin-bottom:8px;">点击下方格子切换 0 / 1（共 7 个二元属性）：</div>
             <table class="data-table" style="margin:0 0 10px;text-align:center;">
               <thead>
                 <tr><th>向量</th><th>f1</th><th>f2</th><th>f3</th><th>f4</th><th>f5</th><th>f6</th><th>f7</th></tr>
