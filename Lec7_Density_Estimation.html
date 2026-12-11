@@ -1484,6 +1484,171 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 #ppt-topbar { flex-wrap:wrap; row-gap:8px; }
 .ppt-title-wrap { min-width:140px; flex:1 1 140px; }
 .ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -1588,7 +1753,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     <span class="pipe-node">软聚类 / 图像分割 / 异常检测 / 分类</span>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式全局串联：为什么第 7 讲承上启下？</div>
+    <div class="callout-title">吴恩达式全局串联：为什么第 7 讲承上启下？</div>
     <p>回顾一下我们无监督学习的三部曲：<strong>Lecture 6（硬聚类）</strong>回答“哪些点彼此靠得近？”但无法告诉你某个点属于某类的<em>置信度</em>，也难以刻画椭圆或长条形分布；<strong>Lecture 7（本讲：密度估计）</strong>把问题提升了一个维度——如果我们能还原出数据的“海拔地形图” $p(\mathbf{x})$，那么<strong>爬山找山顶</strong>就是 <span class="term">Mean-Shift</span> 聚类，用<strong>多个高斯钟形山包叠加</strong>并用 <span class="term">EM</span> 拟合就是 <span class="term">GMM</span> 软聚类，而用一张<strong>弹性神经网格</strong>去贴合数据流形就是 <span class="term">SOM</span>。学完本讲的协方差矩阵 $\boldsymbol{\Sigma}$ 与高维灾难，我们就会顺理成章地迈入 <strong>Lecture 8（降维与特征提取）</strong>，去解决高维空间中密度估计“数据太稀疏”的根本难题！</p>
   </div>
   <div class="svg-figure">
@@ -1665,12 +1830,12 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：什么是极大似然（MLE）？</div>
+    <div class="callout-title">吴恩达式直觉：什么是极大似然（MLE）？</div>
     <p>想象你手里有一把已经收集好的身高数据，你想猜人群身高服从哪个高斯钟形曲线。MLE 的想法特别朴素：<strong>“哪一组参数 $\theta$ 让咱们手里已经看到的这批数据出现得最合情合理（概率最大），我就选哪一组！”</strong> 因为假设样本独立同分布（i.i.d.），总概率是所有样本概率的连乘 $\prod_{n=1}^N p(\mathbf{x}^{(n)};\theta)$；连乘容易下溢且难求导，所以我们取对数，把连乘变成极其友好的连加——这就是对数似然函数。</p>
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解：通用 MLE、多元正态分布与多项分布（Slide 5–7）</div>
+    <div class="callout-title">公式符号拆解：通用 MLE、多元正态分布与多项分布（Slide 5–7）</div>
     <p><strong>1. 通用对数似然与 MLE 目标（Slide 5）：</strong></p>
     $$\log p(\mathcal{D}; \theta) = \sum_{n=1}^{N} \log p(\mathbf{x}^{(n)}; \theta), \qquad \theta^{\text{ML}} = \arg\max_{\theta} \sum_{n=1}^{N} \log p(\mathbf{x}^{(n)}; \theta)$$
     <p><strong>2. 多元正态分布 MLE（Slide 6，对应教材 Eq. 9.29–9.32）：</strong> 设样本 $\mathbf{x} \in \mathbb{R}^D$ 服从均值 $\boldsymbol{\mu} \in \mathbb{R}^D$、协方差矩阵 $\boldsymbol{\Sigma} \in \mathbb{R}^{D\times D}$ 的正态分布：</p>
@@ -1697,7 +1862,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错提示：MLE 的方差是有偏估计</div>
+    <div class="callout-title">易错提示：MLE 的方差是有偏估计</div>
     <p>注意 Slide 6 中 $\boldsymbol{\Sigma}^{\text{ML}}$ 的分母是 $N$ 而不是无偏估计的 $N-1$。这是因为 $\boldsymbol{\mu}^{\text{ML}}$ 是用同一批数据算出来的，它天生比真实均值更贴近这批样本，从而略微低估了真实方差（$\mathbb{E}[\boldsymbol{\Sigma}^{\text{ML}}] = \frac{N-1}{N}\boldsymbol{\Sigma}$）。当样本量 $N$ 很大时两者几乎无差别。</p>
   </div>
 </article>
@@ -1717,7 +1882,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>于是，<strong>Slide 9–10</strong> 带我们转向<strong>非参数密度估计</strong>，并推导出贯穿直方图、KDE 与 KNN 的<strong>统一核心公式</strong>：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 从概率积分到核心公式 $p(\mathbf{x}) \approx \frac{K}{NV}$（Slide 9–10）</div>
+    <div class="callout-title">从概率积分到核心公式 $p(\mathbf{x}) \approx \frac{K}{NV}$（Slide 9–10）</div>
     <p>假设我们在点 $\mathbf{x}$ 附近画一个体积为 $V$ 的微小区域 $\mathcal{R}$。任意单个样本落入 $\mathcal{R}$ 的真实概率为：</p>
     $$P = \int_{\mathcal{R}} p(\mathbf{x})\, d\mathbf{x}$$
     <p>如果我们独立抽取 $N$ 个样本，其中恰好有 $K$ 个落入区域 $\mathcal{R}$ 的概率服从二项分布（均值 $\mathbb{E}[K] = NP$）：</p>
@@ -1732,7 +1897,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 细心排雷：原 PPT 第 9–10 页的两处小印刷笔误</div>
+    <div class="callout-title">细心排雷：原 PPT 第 9–10 页的两处小印刷笔误</div>
     <ul>
       <li><strong>Slide 9 公式图片</strong>：原图把二项分布的指数印成了 $(1-P)^{1-K}$，标准二项分布应为 $(1-P)^{N-K}$（总次数 $N$ 中有 $K$ 次落入、$N-K$ 次未落入）。</li>
       <li><strong>Slide 10 文字最后一句</strong>：原 PPT 写成了 “so that the number of samples falling into each area is <em>zero</em>”，这显然是笔误，正确含义应为“固定为 <strong>$K$</strong>”（见 Slide 17 原文：“so that the number of samples falling into the sphere is $K$”）。复习和考试时请牢记 KNN 是<strong>固定 $K$、自适应改变区域体积 $V$</strong>！</li>
@@ -1750,7 +1915,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>注意这里除以了 $\Delta_i$，保证了所有柱子的面积之和 $\sum_i p_i \Delta_i = \sum_i \frac{n_i}{N} = 1$，是一个合法的概率密度函数。</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：箱宽 $\Delta$ 就是正则化超参数（Slide 11 &amp; 13）</div>
+    <div class="callout-title">吴恩达式直觉：箱宽 $\Delta$ 就是正则化超参数（Slide 11 &amp; 13）</div>
     <p>看 Slide 11 经典的绿线（真实双峰密度）vs 蓝柱（直方图）对比图：箱宽 $\Delta$ 扮演的正是<strong>正则化器（width = regularizer）</strong>的角色！</p>
     <ul>
       <li><strong>$\Delta = 0.04$（过窄）</strong>：每个柱子里落的点 $K$ 很少，稍有采样波动柱子就忽高忽低，锯齿林立 —— 对应 <strong>Slide 13 的 Problem 1：Small $K$ 导致高方差（High Variance / 过拟合）</strong>。</li>
@@ -1781,7 +1946,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>为了消除直方图的格子边缘依赖，<strong>Slide 14</strong> 引入了著名的 <span class="term">Parzen Window（帕尔森窗 / 核密度估计）</span> 方法：以任意查询点 $\mathbf{x}$ 为中心，在 $D$ 维空间放置一个边长为 $H$ 的超立方体（体积 $V = H^D$），统计有多少样本 $\mathbf{x}^{(n)}$ 落在这个盒子里：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式拆解：从硬方盒 Parzen 窗到平滑高斯核（Slide 14–15）</div>
+    <div class="callout-title">公式拆解：从硬方盒 Parzen 窗到平滑高斯核（Slide 14–15）</div>
     <p><strong>1. 超立方体示性核（Slide 14）：</strong> 定义核函数 $\phi$ 判断样本 $\mathbf{z}$ 是否落在以 $\mathbf{x}$ 为中心、边长 $H$ 的超立方体内：</p>
     $$\phi\!\left(\frac{\mathbf{z} - \mathbf{x}}{H}\right) = \begin{cases} 1 &amp; \text{if } |z_i - x_i| \lt \frac{H}{2},\ 1 \le i \le D \\ 0 &amp; \text{else} \end{cases}$$
     <p>那么落在盒子里的样本数 $K = \sum_{n=1}^N \phi\!\left(\frac{\mathbf{x}^{(n)}-\mathbf{x}}{H}\right)$，代入 $p(\mathbf{x}) = \frac{K}{NV}$ 就得到：</p>
@@ -1792,7 +1957,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算实例：3 个样本点上的 1D 高斯 KDE</div>
+    <div class="callout-title">极简手算实例：3 个样本点上的 1D 高斯 KDE</div>
     <p>假设一维数据集只有 3 个样本 $\mathcal{D} = \{1.0,\ 2.0,\ 5.0\}$（$N=3$），选取高斯核带宽 $H = 1.0$。我们来手算测试点 $x = 2.0$ 处的估计密度 $p(2.0)$：</p>
     <ol>
       <li>计算归一化常数：$\frac{1}{\sqrt{2\pi}\cdot 1.0} \approx 0.39894$。</li>
@@ -1900,7 +2065,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错考点：KNN 密度估计其实不是严格的 PDF！</div>
+    <div class="callout-title">易错考点：KNN 密度估计其实不是严格的 PDF！</div>
     <p>有一个经典面试与考试陷阱：虽然 $p(\mathbf{x}) = \frac{K}{NV(\mathbf{x})}$ 看起来很像概率密度，但它在整个 $\mathbb{R}^D$ 空间上的积分其实会发散到 $+\infty$（因为当 $\|\mathbf{x}\| \to \infty$ 时，$V(\mathbf{x})$ 的增长阶数和积分测度相抵，衰减不够快）。不过在<strong>分类任务</strong>中我们只关心各类别后验概率的相对大小 $P(C_k \mid \mathbf{x}) = \frac{K_k}{K}$，归一化后完全合法！</p>
   </div>
 </article>
@@ -1919,11 +2084,11 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
   <p><strong>Slide 21–23</strong> 开启了本讲第二大主题：<span class="term">Mean-Shift（均值漂移）</span>。这是一种典型的<strong>非参数聚类（Non-parametric Clustering）</strong>算法，尤其在计算机视觉与图像分割领域大放异彩。</p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：把彩色图像变成一座起伏的“密度山脉”</div>
+    <div class="callout-title">吴恩达式直觉：把彩色图像变成一座起伏的“密度山脉”</div>
     <p>看 <strong>Slide 22</strong> 左边那张色彩斑斓的欧式街道照片：我们把图像里每一个像素的颜色映射到三维 $L^*u^*v^*$ 颜色空间，就会得到一团密集程度不均的散点云。接着，在点云上做核密度估计（KDE），我们就得到了一张立体的<strong>“归一化密度地形图”</strong>（Slide 22 右图）：红砖墙像素扎堆的地方拱起一座大山峰，蓝窗户扎堆的地方拱起另一座山峰……<strong>寻找聚类中心，本质上就是寻找这个非参数密度曲面的局部极大值——也就是“模态 / 山顶（Modes）”！</strong></p>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 核密度估计与高斯核记号（Slide 23）</div>
+    <div class="callout-title">核密度估计与高斯核记号（Slide 23）</div>
     <p><strong>Slide 23</strong> 复习了 Mean-Shift 背后的 KDE 表达式（以 1 维形式为例，带宽为 $h$，样本数 $n$）：</p>
     $$\hat{f}_h(x) = \frac{1}{nh}\sum_{i=1}^{n} K\!\left(\frac{x - x_i}{h}\right), \qquad K\!\left(\frac{x - x_i}{h}\right) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(x - x_i)^2}{2h^2}}$$
     <p>由于高斯核处处可微，密度曲面 $\hat{f}_h(\mathbf{x})$ 非常光滑——这意味着我们可以沿着它的<strong>梯度方向</strong>稳步向上攀登，直到梯度归零、站在山顶！</p>
@@ -1943,7 +2108,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ol>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 均值漂移向量公式与自适应步长秘密（Slide 31）</div>
+    <div class="callout-title">均值漂移向量公式与自适应步长秘密（Slide 31）</div>
     <p><strong>Slide 31</strong> 给出了简洁的 <strong>Simple Mean Shift Procedure</strong>：（1）计算均值漂移向量 $\mathbf{m}(\mathbf{x})$；（2）将核窗口平移 $\mathbf{x} \leftarrow \mathbf{x} + \mathbf{m}(\mathbf{x})$，即直接跳到加权质心处！其中：</p>
     $$\mathbf{m}(\mathbf{x}) = \left[\frac{\sum_{i=1}^{n} \mathbf{x}_i \, g\!\left(\frac{\|\mathbf{x} - \mathbf{x}_i\|^2}{h}\right)}{\sum_{i=1}^{n} g\!\left(\frac{\|\mathbf{x} - \mathbf{x}_i\|^2}{h}\right)} - \mathbf{x}\right], \qquad g(r) = -k'(r)$$
     <p><em>（符号说明：$k(\cdot)$ 是核函数 $K$ 的轮廓函数 profile，对于高斯核 $k(r) = e^{-r/2}$，它的负导数 $g(r) = -k'(r) = \frac{1}{2}e^{-r/2}$ 依然是高斯权重！在标准 Comaniciu &amp; Meer 记号中分母常写作 $h^2$，即 $\left\|\frac{\mathbf{x}-\mathbf{x}_i}{h}\right\|^2$，这里同步保留 Slide 31 原式的 $\frac{\|\mathbf{x}-\mathbf{x}_i\|^2}{h}$。）</em></p>
@@ -1963,7 +2128,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算实例：3 个二维点上走一步 Mean-Shift</div>
+    <div class="callout-title">极简手算实例：3 个二维点上走一步 Mean-Shift</div>
     <p>设有 3 个二维数据点 $\mathbf{x}_1=(0,0),\ \mathbf{x}_2=(1,0),\ \mathbf{x}_3=(2,2)$，当前窗口中心在 $\mathbf{x}=(0,0)$，取高斯轮廓 $g(r)=e^{-r}$ 且 $h=2$（按 Slide 31 记号计算 $g(\|\mathbf{x}-\mathbf{x}_i\|^2 / h)$）：</p>
     <ol>
       <li>算各点平方距离与权重：
@@ -2085,7 +2250,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 对比记忆：Mean-Shift vs K-Means（高频简答题！）</div>
+    <div class="callout-title">对比记忆：Mean-Shift vs K-Means（高频简答题！）</div>
     <p><strong>K-Means</strong> 需要提前猜簇数 $K$、假设簇呈球形、对均值拉偏（离群点）很敏感；<strong>Mean-Shift</strong> 不需要指定 $K$、能捕捉任意连通形状的吸引域、天然抗离群点，但需要选带宽 $h$，且当维度很高或样本极多时计算代价远高于 K-Means。</p>
   </div>
 </article>
@@ -2107,7 +2272,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>如果老师把完整成绩单发给我们：班里共有 $a$ 个 A、$b$ 个 B、$c$ 个 C、$d$ 个 D，如何求 $\mu$ 的极大似然估计？</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 完全观测情况的直接求导（Slide 43）</div>
+    <div class="callout-title">完全观测情况的直接求导（Slide 43）</div>
     <p>把这批成绩单的联合概率写出来（$K$ 为与 $\mu$ 无关的多项式组合常数）：</p>
     $$P(a, b, c, d \mid \mu) = K \left(\frac{1}{2}\right)^a (\mu)^b (2\mu)^c \left(\frac{1}{2} - 3\mu\right)^d$$
     <p>取对数并关于 $\mu$ 求偏导置零：</p>
@@ -2118,7 +2283,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 代入 PPT 原始表格验证（Slide 43）</div>
+    <div class="callout-title">代入 PPT 原始表格验证（Slide 43）</div>
     <p>原课件给出的成绩计数表为：$a = 14\ (A),\ b = 6\ (B),\ c = 9\ (C),\ d = 10\ (D)$。直接代入公式：</p>
     $$\mu^{\text{ML}} = \frac{6 + 9}{6(6 + 9 + 10)} = \frac{15}{6 \times 25} = \frac{15}{150} = \frac{1}{10} = \mathbf{0.1}$$
     <p><strong>吴恩达式敏锐观察</strong>：请注意，$a = 14$ 根本没出现在 $\mu^{\text{ML}}$ 的公式里！因为 $P(A)=\frac{1}{2}$ 是不含 $\mu$ 的常数，求导时 $a\log\frac{1}{2}$ 直接变成了 $0$。可是马上看下一页——一旦 $a$ 和 $b$ 被混在一起隐藏了，情况会发生惊人的变化！</p>
@@ -2133,7 +2298,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>现在把问题变难一步（<strong>Slide 44</strong>）：教务系统出故障了，我们<strong>看不到单独的 $a$ 和 $b$</strong>，只知道拿“高分（A 或 B）”的总人数是 $h = a + b$，以及 C 的人数 $c$ 和 D 的人数 $d$。此时怎么估计 $\mu$？</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：既然是“鸡生蛋、蛋生鸡”，那就轮流猜！（Slide 45）</div>
+    <div class="callout-title">吴恩达式直觉：既然是“鸡生蛋、蛋生鸡”，那就轮流猜！（Slide 45）</div>
     <p>你看，现在陷入了一个循环僵局：要算 $\mu^{\text{ML}} = \frac{b+c}{6(b+c+d)}$，我们需要知道 $b$；但要知道高分人数 $h$ 里有多少个 $b$，我们又需要知道比例 $P(A):P(B) = \frac{1}{2} : \mu$，也就是需要先知道 $\mu$！</p>
     <p><strong>EM（Expectation-Maximization，期望最大化）</strong>的破局哲学简单到令人拍案叫绝：<strong>先随便猜一个初始值 $\mu^{(0)}$，然后反复做两件事：</strong></p>
     <ul>
@@ -2143,7 +2308,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 成绩案例的精确 EM 迭代方程（Slide 45–46）</div>
+    <div class="callout-title">成绩案例的精确 EM 迭代方程（Slide 45–46）</div>
     <p>记第 $t$ 轮迭代的参数估计为 $\mu^{(t)}$，B 等级人数的期望估计为 $b^{(t)}$：</p>
     <ul>
       <li><strong>初始化</strong>：任选合法初值 $\mu^{(0)} \in (0, \frac{1}{6})$。</li>
@@ -2162,7 +2327,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 手算演示：以 $h=20,\ c=9,\ d=10$、初值 $\mu^{(0)} = 0.05$ 跑 4 轮 EM</div>
+    <div class="callout-title">手算演示：以 $h=20,\ c=9,\ d=10$、初值 $\mu^{(0)} = 0.05$ 跑 4 轮 EM</div>
     <p>延用 Slide 43 的班级数据，现在把 $a=14, b=6$ 合并隐藏成 $h=20$，保留 $c=9, d=10$。从猜测 $\mu^{(0)} = 0.05$ 出发：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -2208,7 +2373,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>这一组 8 页选修推导是机器学习中最优美的数学证明之一。别被满屏求和吓到，我们把它拆成<strong>“痛点 → 造梯子（ELBO）→ 贴紧曲线（E 步）→ 往上拉梯子（M 步）→ 收敛证明与 KL 解读”</strong>五步走！</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么直接最大化边际对数似然这么难？（Slide 47）</div>
+    <div class="callout-title">吴恩达式直觉：为什么直接最大化边际对数似然这么难？（Slide 47）</div>
     <p>在含隐变量的生成模型 $p(x, z; \theta)$ 中（Slide 47 图模型：参数 $\theta$ 同时生成隐变量 $z$ 与可观测样本 $x$，重复 $N$ 个 i.i.d. 样本），我们只能看到 $x$，看不到 $z$，所以只能最大化<strong>边际对数似然（Marginal Log-Likelihood）</strong>：</p>
     $$\mathcal{L}(\theta) = \sum_{i=1}^{N} \log p(x_i; \theta) = \sum_{i=1}^{N} \log \sum_{z_i} p(x_i, z_i; \theta)$$
     <p><strong>痛点在哪？</strong> $\log$ 外面套着一个<strong>求和号 $\sum_{z_i}$</strong>！学过微积分的都知道，$\log$ 里面是乘积很容易拆成加号，但 $\log$ 里面是<strong>加法</strong>时求导会变成一团相互耦合的分式，几乎不可能写出闭式解！</p>
@@ -2216,7 +2381,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 五步严密推导：从 Jensen 不等式到 ELBO 与 KL 散度（Slide 48–54）</div>
+    <div class="callout-title">五步严密推导：从 Jensen 不等式到 ELBO 与 KL 散度（Slide 48–54）</div>
     <p><strong>第一步：引入辅助分布 $q_i(z_i)$ 并应用 Jensen 不等式（Slide 48–49）</strong><br>
     对每个样本 $i$ 的隐变量 $z_i$，任取一个合法的概率分布 $q_i(z_i)$（满足 $q_i(z_i) \ge 0,\ \sum_{z_i} q_i(z_i)=1$），做一次“乘以 $q_i$ 再除以 $q_i$”的恒等变形：</p>
     $$\mathcal{L}(\theta) = \sum_{i=1}^{N} \log \sum_{z_i} q_i(z_i)\frac{p(x_i, z_i; \theta)}{q_i(z_i)} = \sum_{i=1}^{N} \log \mathbb{E}_{z_i \sim q_i}\!\left[\frac{p(x_i, z_i; \theta)}{q_i(z_i)}\right]$$
@@ -2347,7 +2512,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
   <p><strong>Slide 55–56</strong> 用 Andrew Moore 最广为流传的<strong>“走进酒吧（You walk into a bar）”</strong>笑话引出了整个 GMM 专题：</p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式故事还原：酒吧陌生人的“神转折”（Slide 56）</div>
+    <div class="callout-title">吴恩达式故事还原：酒吧陌生人的“神转折”（Slide 56）</div>
     <p>你走进一家酒吧，一个陌生人凑过来说：“我手里有来自 $K$ 个类别的数据，每个类 $i$ 都是标准球面高斯分布 $\mathcal{N}(\boldsymbol{\mu}_i, \sigma^2 I)$，先验概率 $P(w_i)$ 我也全都告诉你，帮我做个各均值 $\boldsymbol{\mu}_i$ 的极大似然估计吧！”<br>
     你心里一乐：“这太简单了，按类别分组求样本平均就行！”<br>
     陌生人嘿嘿一笑补了一刀：“哦对了，还有一件事——<strong>数据里没有任何一个样本带类别标签！</strong>”<br>
@@ -2356,7 +2521,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 
   <p>在解决“没有标签”之前，<strong>Slide 57–60</strong> 先复习了<strong>“假如有标签”的高斯贝叶斯分类器（Gaussian Bayes Classifier）</strong>作为基准参照：</p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 高斯贝叶斯分类器公式与两个真实数据集（Slide 57–60）</div>
+    <div class="callout-title">高斯贝叶斯分类器公式与两个真实数据集（Slide 57–60）</div>
     <p><strong>1. 贝叶斯分类器模型（Slide 57）：</strong> 设类别先验为 $P(y=i) = P(w_i) = p_i$，每个类别内部的特征条件分布为 $m$ 维多元高斯：</p>
     $$p(\mathbf{x} \mid y = i) = \mathcal{N}(\mathbf{x}; \boldsymbol{\mu}_i, \boldsymbol{\Sigma}_i) = \frac{1}{\sqrt{(2\pi)^m |\boldsymbol{\Sigma}_i|}}\exp\!\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu}_i)^T \boldsymbol{\Sigma}_i^{-1}(\mathbf{x}-\boldsymbol{\mu}_i)\right)$$
     <p>对新样本 $\mathbf{x}$，用贝叶斯定理算出它属于第 $i$ 类的后验概率 $P(y=i \mid \mathbf{x}) = \dfrac{p(\mathbf{x} \mid y=i) P(y=i)}{\sum_j p(\mathbf{x} \mid y=j) P(y=j)}$，选后验最大的类别即可！</p>
@@ -2447,7 +2612,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>回到 <strong>Slide 67</strong> 那张有四个明显点团的 2D 散点图：如果数据本身就是<strong>多峰、成团（Multimodal / Clumpy）</strong>的，单个高斯分布完全束手无策。解决办法自然而优雅——<strong>用 $K$ 个高斯分布按权重 $\pi_k$ 线性混合起来，这就是高斯混合模型（Gaussian Mixture Model, GMM）！</strong></p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 GMM 的数学定义与两步生成过程（Slide 68–74）</div>
+    <div class="callout-title">GMM 的数学定义与两步生成过程（Slide 68–74）</div>
     <p><strong>1. 一维 GMM（Slide 68–69）：</strong> 引入离散隐变量 $z \in \{1, \dots, K\}$ 表示“样本来自哪一个高斯分量”，其多项分布权重（混合系数）为 $\boldsymbol{\pi} = [\pi_1, \dots, \pi_K]$，满足 $p(z=k; \boldsymbol{\pi}) = \pi_k \ge 0$ 且 $\sum_{k=1}^K \pi_k = 1$。给定 $z=k$ 时，条件分布为第 $k$ 个高斯：</p>
     $$p(x \mid z=k; \mu_k, \sigma_k) = \mathcal{N}(x; \mu_k, \sigma_k) = \frac{1}{\sqrt{2\pi}\sigma_k}\exp\!\left(-\frac{(x-\mu_k)^2}{2\sigma_k^2}\right)$$
     <p>通过<strong>两步生成过程（Two-Step Generative Recipe）</strong>生成一个样本 $x$：① 先按多项分布 $p(z;\boldsymbol{\pi})$ 随机掷一枚带权重的 $K$ 面骰子选出分量 $z=k$；② 再从第 $k$ 个高斯 $\mathcal{N}(x;\mu_k,\sigma_k)$ 中采样出 $x$。对隐变量 $z$ 求和（边缘化），即得观测样本 $x$ 的总体概率密度函数：</p>
@@ -2527,7 +2692,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>又是熟悉的“$\log$ 里套求和”！毫不犹豫请出 7.3 节的 <strong>EM 引擎</strong>（<strong>Slide 77–80</strong>，对应教材算法 11.1 与公式 11.58、11.63–11.66）：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 GMM 的 E 步、M 步与完整训练循环（Slide 77–80）</div>
+    <div class="callout-title">GMM 的 E 步、M 步与完整训练循环（Slide 77–80）</div>
     <p><strong>1. E 步（Slide 77）——计算后验响应度（Responsibility）$\gamma_{nk}$：</strong><br>
     固定当前参数 $\pi, \mu, \sigma$，用贝叶斯公式计算第 $n$ 个样本由第 $k$ 个高斯分量生成的后验概率：</p>
     $$\gamma_{nk} \triangleq p(z^{(n)} = k \mid x^{(n)}) = \frac{p(z^{(n)}=k)\, p(x^{(n)} \mid z^{(n)}=k)}{p(x^{(n)})} = \frac{\pi_k \, \mathcal{N}(x^{(n)}; \mu_k, \sigma_k)}{\sum_{k'=1}^{K} \pi_{k'} \, \mathcal{N}(x^{(n)}; \mu_{k'}, \sigma_{k'})}$$
@@ -2555,7 +2720,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算实例：3 个一维样本跑完一轮 2-分量 GMM（看见“软归属”！）</div>
+    <div class="callout-title">极简手算实例：3 个一维样本跑完一轮 2-分量 GMM（看见“软归属”！）</div>
     <p>设数据集 $\mathcal{D} = \{1.0,\ 3.0,\ 5.0\}$（$N=3$），有两个高斯分量 $K=2$，初始化参数：$\pi_1=\pi_2=0.5$，$\mu_1=2.0,\ \mu_2=4.5$，$\sigma_1=\sigma_2=1.0$。</p>
     <p><strong>Step 1（E 步 · 算软响应度 $\gamma_{nk}$）：</strong> 利用 $\mathcal{N}(x;\mu,1) = 0.39894 \cdot e^{-\frac{1}{2}(x-\mu)^2}$：</p>
     <ul>
@@ -2611,7 +2776,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 
   <p>有了这个公式，<strong>只要你给我任意一组猜测 $(\mu_1, \mu_2)$，我就能算出一批无标签数据在这组参数下出现的对数似然！</strong> <strong>Slide 83–85</strong> 展示了模式识别圣经《Duda &amp; Hart》中极其著名的 25 点 1D 经典实验：</p>
   <div class="callout callout-example">
-    <div class="callout-title">🟢 Duda &amp; Hart 25 点实验核心数据与惊人发现（Slide 83–85）</div>
+    <div class="callout-title">Duda &amp; Hart 25 点实验核心数据与惊人发现（Slide 83–85）</div>
     <p><strong>实验设定（Slide 83）：</strong> 1D 数据，$2$ 个类 $w_1, w_2$，已知先验 $P(w_1) = \frac{1}{3},\ P(w_2) = \frac{2}{3}$，$\sigma = 1$；给定 25 个无标签样本（$x_1 = 0.608,\ x_2 = -1.590,\ x_3 = 0.235,\ x_4 = 3.949,\ \dots,\ x_{25} = -0.712$）。</p>
     <p>把对数似然 $\log P(x_1,\dots,x_{25} \mid \mu_1, \mu_2)$ 画在 $(\mu_1, \mu_2)$ 二维平面上，得到 Slide 84 那张著名的<strong>双峰等高线图</strong>：</p>
     <div class="table-wrap">
@@ -2627,7 +2792,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 深刻考点：为什么 GMM 的似然曲面天生是非凸、多局部峰的？</div>
+    <div class="callout-title">深刻考点：为什么 GMM 的似然曲面天生是非凸、多局部峰的？</div>
     <p>除了数据本身的重叠之外，哪怕只有 $K$ 个完全分离的簇，把 $K$ 个高斯分量的编号任意置换也有 $K!$ 种等价排列（称为<strong>标签对称性 / Label Switching</strong>）。当先验不相等时（如 $1/3$ vs $2/3$），对调角色会形成一高一低两个局部极大值；这也是为什么实践中跑 GMM 通常需要<strong>多次随机初始化（multi-start）</strong>，或先用 <strong>K-Means 跑几步提供好初值</strong>，再选对数似然最高的那次运行！</p>
   </div>
 </article>
@@ -2646,7 +2811,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 球面 GMM vs 一般多元 GMM 的完整 EM 更新公式（Slide 89 &amp; 91）</div>
+    <div class="callout-title">球面 GMM vs 一般多元 GMM 的完整 EM 更新公式（Slide 89 &amp; 91）</div>
     <p>沿用 Slide 89 与 91 的 Andrew Moore 记号：样本记为 $\mathbf{x}_k$（共 $R = N$ 条记录），分量记为 $w_1,\dots,w_c$，第 $t$ 轮参数集合记为 $\lambda_t$：</p>
     <p><strong>1. 球面 GMM 的 EM（Slide 89，只估均值 $\lambda_t = \{\boldsymbol{\mu}_1^{(t)}, \dots, \boldsymbol{\mu}_c^{(t)}\}$，先验 $p_i$ 与 $\sigma^2 I$ 已知）：</strong></p>
     <ul>
@@ -2673,7 +2838,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 实战避坑：GMM 奇异性 / 方差坍缩（Singularity / Variance Collapse）</div>
+    <div class="callout-title">实战避坑：GMM 奇异性 / 方差坍缩（Singularity / Variance Collapse）</div>
     <p>在无约束的一般 GMM 中，如果某一个高斯分量恰好只抓住了<strong>孤零零的单个样本点 $\mathbf{x}_k$</strong>，让 $\boldsymbol{\mu}_i = \mathbf{x}_k$ 且 $\boldsymbol{\Sigma}_i \to \mathbf{0}$，此时该点的高斯密度值 $\frac{1}{\sqrt{|\boldsymbol{\Sigma}_i|}}$ 会冲向 $+\infty$，导致对数似然虚高发散、协方差矩阵不可逆！工程中标准的修复方法是在 M 步给协方差矩阵对角线加上一个微小正则项 $\boldsymbol{\Sigma}_i \leftarrow \boldsymbol{\Sigma}_i + \epsilon I$（例如 $\epsilon = 10^{-6}$）。</p>
   </div>
 </article>
@@ -2706,7 +2871,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：把 SOM 想象成一张落进数据云里的“弹性渔网”</div>
+    <div class="callout-title">吴恩达式直觉：把 SOM 想象成一张落进数据云里的“弹性渔网”</div>
     <p>把 2D 网格上的 $N$ 个神经元想象成一张渔网的 $N$ 个绳结，每个绳结在输入空间里的位置就是它的权重向量 $\mathbf{w}_j$。每次我们从数据分布里抽一个样本点 $\mathbf{x}$，就像伸手揪住<strong>离 $\mathbf{x}$ 最近的那个绳结（胜出者 BMU）</strong>把它往 $\mathbf{x}$ 的方向拉一把！因为渔网的绳结彼此相连（<strong>协作邻域</strong>），被揪住的绳结会顺带着把周围一圈邻居绳结也拉过去一点，越近拉得越狠、越远几乎不动。反复拉扯几千次后，原本打成一团死结的渔网就会奇迹般地<strong>自动舒展开来，平平整整地铺满整个数据流形</strong>！</p>
   </div>
 
@@ -2779,7 +2944,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p><strong>Slide 99–103</strong> 完整给出了 SOM 的三组核心方程、两阶段收敛规律以及 5 步总算法：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 SOM 三大核心公式：竞争、协作与权重适应（Slide 99–101）</div>
+    <div class="callout-title">SOM 三大核心公式：竞争、协作与权重适应（Slide 99–101）</div>
     <p>设输入向量 $\mathbf{x} = (x_1, \dots, x_D)^T$，共 $N$ 个计算神经元，第 $j$ 个神经元的权重向量为 $\mathbf{w}_j = (w_{j1}, \dots, w_{jD})^T$：</p>
     <ol>
       <li><strong>竞争过程（Competitive Process，Slide 99）</strong>：用<strong>平方欧氏距离</strong>作为判别函数，寻找权重最接近 $\mathbf{x}$ 的获胜神经元 $I(\mathbf{x})$：
@@ -2795,7 +2960,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算实例：3 个一维网格神经元执行一步 SOM 竞争与更新</div>
+    <div class="callout-title">极简手算实例：3 个一维网格神经元执行一步 SOM 竞争与更新</div>
     <p>设 3 个神经元排成一条 1D 网格（编号 $j=1, 2, 3$），它们在 2D 输入空间中的权重向量分别为 $\mathbf{w}_1=(0,0),\ \mathbf{w}_2=(2,0),\ \mathbf{w}_3=(5,0)$。现输入样本 $\mathbf{x} = (1.6,\ 0.8)$，取当前学习率 $\eta = 0.5$，邻域半径 $\sigma = 1.0$：</p>
     <ol>
       <li><strong>竞争（算 $d_j(\mathbf{x})$）</strong>：

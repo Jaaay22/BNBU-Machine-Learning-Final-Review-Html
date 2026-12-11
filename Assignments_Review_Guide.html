@@ -656,6 +656,186 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 #ppt-topbar { flex-wrap:wrap; row-gap:8px; }
 .ppt-title-wrap { min-width:140px; flex:1 1 140px; }
 .ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+.doc-btn.lec {
+  background: rgba(80, 95, 130, 0.10) !important;
+  color: #46557a !important;
+  border-color: rgba(80, 95, 130, 0.24) !important;
+}
+.doc-btn.lec:hover, .doc-btn.lec.active-doc {
+  background: #46557a !important;
+  color: #ffffff !important;
+  border-color: #46557a !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.lec {
+    background: rgba(147, 163, 199, 0.16) !important;
+    color: #b9c5e0 !important;
+    border-color: rgba(147, 163, 199, 0.3) !important;
+  }
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>

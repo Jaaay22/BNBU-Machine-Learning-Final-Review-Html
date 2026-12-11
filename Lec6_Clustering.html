@@ -1484,6 +1484,171 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 #ppt-topbar { flex-wrap:wrap; row-gap:8px; }
 .ppt-title-wrap { min-width:140px; flex:1 1 140px; }
 .ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 <style id="apple-skin-lec6">
@@ -1492,7 +1657,10 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 .matrix-tbl td.diag { background:var(--primary-light) !important; color:var(--primary) !important; }
 .cm-input:focus { background:var(--primary-light) !important; }
 .mini-card { background:var(--surface) !important; color:var(--ink-soft); }
-.pseudo-box { background:#2a1a20 !important; color:#f0e6e1 !important; }
+.pseudo-box { background:#22161b !important; color:#f3ece7 !important; border:1px solid rgba(217,176,114,0.22) !important; }
+.pseudo-box .kw { color:#e6b0bb !important; }
+.pseudo-box .fn { color:#f3d9a8 !important; }
+.pseudo-box .cm { color:#b8a9a4 !important; }
 </style>
 </head>
 <body>
@@ -1755,7 +1923,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>在正式开讲前，课件用两页非常生动的对比帮我们切换思维频道（<code>Slide 4–5</code>）：在<strong>典型监督学习（Typical Supervised Learning）</strong>中，无论是拟合连续曲线的<span class="term">回归 (Regression)</span>，还是画出决策边界区分红绿点的<span class="term">分类 (Classification)</span>，我们手里都有成对的数据 $(\mathbf{x}, y)$，核心任务是构建从输入到输出的映射 $f: \mathbf{x} \to y$。</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：机器人分水果漫画的深意（Slide 5）</div>
+    <div class="callout-title">吴恩达式直觉：机器人分水果漫画的深意（Slide 5）</div>
     <p>原课件第 5 页画了一组经典漫画，特别值得细品：</p>
     <ul>
       <li><strong>监督学习</strong>就像老师举着苹果卡片考机器人：“这是香蕉吗？”“不是…”“这是苹果吗？”“对啦！”——每一步都有外部标准答案纠偏。</li>
@@ -1827,7 +1995,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>由于历史原因，人们常把“聚类”当作“无监督学习”的同义词，但 <code>Slide 9</code> 专门提醒了一句：其实<span class="term">关联规则挖掘 (Association Rule Mining)</span>（比如经典的“啤酒与尿布”）也是无监督学习，聚类只是无监督中最具代表性的分支之一。</p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 真实世界里聚类都在干什么？（Slide 10–14 全景扫描）</div>
+    <div class="callout-title">真实世界里聚类都在干什么？（Slide 10–14 全景扫描）</div>
     <p>如果二维平面上天然有三团分开的点（<code>Slide 10</code>），人眼一秒就能圈出 3 个自然簇。但放到真实商业与科研场景中，聚类的威力远不止画圈：</p>
     <ul>
       <li><strong>例 1 · T 恤尺码设计（Slide 11）</strong>：给每个顾客量体裁衣（tailor-made）成本太高，只做一个均码（one-size-fits-all）又没人合身。把顾客按身高体型聚成 <code>XS / S / M / L / XL / XXL</code> 或 <code>S / M / L</code> 几个簇，就是工业标准化的经济学最优解！</li>
@@ -1936,7 +2104,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>先建立严谨的数学记号（<code>Slide 16</code>）：设数据集 $D = \{\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_n\}$，其中每个样本点 $\mathbf{x}_i = (x_{i1}, x_{i2}, \dots, x_{ir}) \in \mathbb{R}^r$ 是 $r$ 维实数空间里的向量（$r$ 是特征/属性维度）。<span class="term">K-means</span> 是一种划分式算法：由用户预先指定簇的个数 $k$，算法把 $D$ 划分成 $k$ 个簇，每个簇由它的中心——<span class="term">质心 (Centroid)</span> 来代表。</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：“鸡生蛋、蛋生鸡”的优雅两步舞（Slide 17–18）</div>
+    <div class="callout-title">吴恩达式直觉：“鸡生蛋、蛋生鸡”的优雅两步舞（Slide 17–18）</div>
     <p>如果我知道每个簇的中心在哪儿，我立刻能把每个点分给离它最近的中心；反过来，如果我知道每个点属于哪个簇，我也能立刻算出每个簇的中心在哪儿！可现在两件事我都不知道怎么办？K-means 的天才之处在于<strong>“先瞎猜，再交替迭代”</strong>（<code>Slide 17</code> 的四格图）：</p>
     <ol>
       <li><strong>随机撒种子</strong>：随机挑 $k$ 个点作为初始均值/质心。</li>
@@ -1959,7 +2127,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解：SSE 目标函数与三大收敛判据（Slide 19）</div>
+    <div class="callout-title">公式符号拆解：SSE 目标函数与三大收敛判据（Slide 19）</div>
     <p>什么时候算“收敛”可以停下来？<code>Slide 19</code> 列出了三个等价或常用的停止准则（Stopping / convergence criterion）：</p>
     <ol>
       <li><strong>无（或极少）样本点重新分配</strong>到别的簇；</li>
@@ -1995,14 +2163,14 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p><code>Slide 20–21</code> 展示了一个经典的二维两簇手绘迭代过程：图 (A) 随机选出 2 个初始 <code>+</code> 质心；<strong>Iteration 1</strong> 的 (B) 按最近质心把点圈成左右两团、(C) 将两个 <code>+</code> 挪到各自的新均值中心；接着 <strong>Iteration 2</strong> 的 (D)(E) 和 <strong>Iteration 3</strong> 的 (F)(G) 继续微调边界，直到两团点与质心完全不再变化！</p>
   <p><code>Slide 22</code> 正式写出在欧氏空间（Euclidean space）下，K-means 每一步依赖的两个核心公式：</p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 质心均值与欧氏距离公式（Slide 22 Eq. 2 &amp; Eq. 3）</div>
+    <div class="callout-title">质心均值与欧氏距离公式（Slide 22 Eq. 2 &amp; Eq. 3）</div>
     $$\mathbf{m}_j = \frac{1}{|C_j|} \sum_{\mathbf{x}_i \in C_j} \mathbf{x}_i \tag{2}$$
     $$\text{dist}(\mathbf{x}_i, \mathbf{m}_j) = \|\mathbf{x}_i - \mathbf{m}_j\| = \sqrt{(x_{i1} - m_{j1})^2 + (x_{i2} - m_{j2})^2 + \dots + (x_{ir} - m_{jr})^2} \tag{3}$$
     <p>其中 $|C_j|$ 是簇 $C_j$ 中的样本总数。请注意 <code>Slide 22</code> 的第一句话：<em>K-means 可以用于任何“均值（mean）”有定义且可计算的数据集</em>——如果特征不是数值型（比如颜色、血型），没法算均值，那就得换别的算法。</p>
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算玩具例：4 个二维点跑一轮 K-means（k = 2）</div>
+    <div class="callout-title">极简手算玩具例：4 个二维点跑一轮 K-means（k = 2）</div>
     <p>假设有 4 个点：$A(1,1),\; B(2,1),\; C(4,3),\; D(5,4)$。初始随机选 $\mathbf{m}_1 = A(1,1)$，$\mathbf{m}_2 = B(2,1)$（故意选一对挨得很近的差种子，看它怎么自救！）：</p>
     <ol>
       <li><strong>Iteration 1 · Assign（算平方距离）</strong>：
@@ -2049,14 +2217,14 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>因为每次磁盘 I/O 扫描成本高，实践中要严格控制迭代上限（<code>Slide 23</code>：通常设为 $t \lt 50$ 次）。当然它并非大数据聚类的唯一解，还有专门的扩展算法如 <strong>BIRCH</strong>（Balanced Iterative Reducing and Clustering using Hierarchies）。</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 K-means 的两大王牌优势与隐藏前提（Slide 25）</div>
+    <div class="callout-title">K-means 的两大王牌优势与隐藏前提（Slide 25）</div>
     <ul>
       <li><strong>极简（Simple）</strong>：直觉清晰、代码寥寥十几行即可手写。</li>
       <li><strong>极快（Efficient）</strong>：时间复杂度为 $O(tkn)$（若计入维度 $r$ 则为 $O(tknr)$），其中 $n$ 是样本数、$k$ 是簇数、$t$ 是迭代次数。由于 $k$ 和 $t$ 通常远小于 $n$，K-means 被视为<strong>线性时间算法</strong>，这也是它成为工业界最流行聚类算法的根本原因。</li>
     </ul>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 必背考点：局部最优 vs 全局最优（Slide 25）</div>
+    <div class="callout-title">必背考点：局部最优 vs 全局最优（Slide 25）</div>
     <p>使用 SSE 目标函数时，K-means <strong>只能保证收敛到局部最优解（local optimum）</strong>！寻找全局最优（global optimum）是一个 NP-hard 组合优化问题，在大规模数据上计算复杂度过高，因此工程上常靠“多次随机初始化取 SSE 最小”来逼近全局最优。</p>
   </div>
 </article>
@@ -2182,7 +2350,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>进入 <strong>Chapter 6.2: Hierarchical Clustering</strong>（<code>Slide 38</code>）。和 K-means 必须一开始就拍板“我要分 $k$ 组”不同，<span class="term">层次聚类 (Hierarchical Clustering)</span> 会生成一系列层层嵌套的簇，画出来就是一棵像生物进化树一样的<span class="term">树状图 (Dendrogram)</span>（<code>Slide 39</code>）。比如 <code>Slide 39</code> 右下的树状图里，节点 <code>1, 2</code> 先合并成 <code>6</code>，<code>4, 5</code> 合并成 <code>6</code>，接着 <code>{1,2}</code> 又吸纳 <code>3</code> 变成 <code>8</code>，最后整合成根节点 <code>9</code>——只要在树的不同高度横切一刀，就能立刻得到不同数量的聚类结果！</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：自底向上“滚雪球” vs 自顶向下“切蛋糕”（Slide 40）</div>
+    <div class="callout-title">吴恩达式直觉：自底向上“滚雪球” vs 自顶向下“切蛋糕”（Slide 40）</div>
     <p>造一棵树有两种完全相反的方向（<code>Slide 40</code>）：</p>
     <ul>
       <li><strong>凝聚式 / 自底向上（Agglomerative, bottom-up）</strong>：一开始<strong>每个样本点自立门户成为 1 个单点簇</strong>，每一步找出距离最近的一对簇合并成更大的簇，直到所有样本合体成一个大根节点。工程和考试里最常用的是这一种！</li>
@@ -2230,7 +2398,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原课件 5 点演练复盘（Slide 44：Nested Clusters ↔ Dendrogram）</div>
+    <div class="callout-title">原课件 5 点演练复盘（Slide 44：Nested Clusters ↔ Dendrogram）</div>
     <p>对照 <code>Slide 44</code> 的 (A) 嵌套圈图和 (B) 树状图，我们一步步追踪 5 个点 $\{p_1, p_2, p_3, p_4, p_5\}$ 的“合体史”：</p>
     <ol>
       <li><strong>Step 1</strong>：$p_1$ 与 $p_2$ 距离最近 $\implies$ 合并成新簇 <strong>①</strong> $= \{p_1, p_2\}$（对应树状图最低的桥接高度 1）。</li>
@@ -2242,7 +2410,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 层次聚类的优缺点清单（Slide 45 必考！）</div>
+    <div class="callout-title">层次聚类的优缺点清单（Slide 45 必考！）</div>
     <ul>
       <li><strong>✅ 优点</strong>：实现简单、直观易懂（Simple to implement and easy to understand），且无需预先指定 $k$，树状图提供了完整的多尺度视图。</li>
       <li><strong>❌ 缺点 1 · 合并/分裂阈值难选</strong>：最后到底在树状图的哪一高度下刀（selection of merge/split points），并不容易确定。</li>
@@ -2372,7 +2540,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 层次聚类的算法复杂度与大规模应对（Slide 51 必记！）</div>
+    <div class="callout-title">层次聚类的算法复杂度与大规模应对（Slide 51 必记！）</div>
     <ul>
       <li>所有层次聚类算法的时间复杂度都<strong>至少为 $O(n^2)$</strong>（因为光算完所有两两样本距离就需要 $\frac{n(n-1)}{2}$ 次！）。</li>
       <li><strong>Single Link</strong>：可借最小生成树（Prim / SLINK 算法）做到 <strong>$O(n^2)$</strong>。</li>
@@ -2420,7 +2588,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>前面讨论的“簇间距离”都建立在最底层的<strong>点对点距离函数（Distance Function）</strong>之上（<code>Slide 52</code>，文献中也常叫相似度 <em>similarity</em> 或相异度 <em>dissimilarity</em>）。不同数据类型必须配不同的尺子！先看<strong>数值型属性（Numeric Attributes）</strong>（<code>Slide 53–55</code>）：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 闵可夫斯基距离（Minkowski Distance）一统江湖（Slide 53–55）</div>
+    <div class="callout-title">闵可夫斯基距离（Minkowski Distance）一统江湖（Slide 53–55）</div>
     <p>对于两个 $r$ 维数值向量 $\mathbf{x}_i = (x_{i1}, \dots, x_{ir})$ 和 $\mathbf{x}_j = (x_{j1}, \dots, x_{jr})$，当参数 $h$ 为正整数时，<strong>闵可夫斯基距离</strong>（<code>Slide 53</code>）定义为：</p>
     $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \left( |x_{i1} - x_{j1}|^h + |x_{i2} - x_{j2}|^h + \dots + |x_{ir} - x_{jr}|^h \right)^{\frac{1}{h}}$$
     <p style="font-size:13.5px;color:#64748b;margin-top:-6px;">（注：原课件 Slide 53 记法未显式写出绝对值号而直接写 $(x_{ik}-x_{jk})^h$，但对奇数 $h$ 如 $h=1$ 时必须加绝对值保证非负！）</p>
@@ -2486,7 +2654,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 对称二元 SMC vs 非对称二元 Jaccard（Slide 58–59 核心考点！）</div>
+    <div class="callout-title">对称二元 SMC vs 非对称二元 Jaccard（Slide 58–59 核心考点！）</div>
     <ul>
       <li><strong>对称二元属性（Symmetric Binary，Slide 58）</strong>：<code>0</code> 和 <code>1</code> <strong>同等重要</strong>（如性别：男和女同样常见、权重相同）。使用<strong>简单匹配系数（Simple Matching Coefficient, SMC）</strong>距离——即不匹配的比例：
         $$\text{dist}_{\text{SMC}}(\mathbf{x}_i, \mathbf{x}_j) = \frac{b + c}{a + b + c + d}$$</li>
@@ -2497,7 +2665,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原课件两大经典手算例（Slide 58 &amp; Slide 59）</div>
+    <div class="callout-title">原课件两大经典手算例（Slide 58 &amp; Slide 59）</div>
     <p><strong>例 A · 对称二元 SMC（Slide 58）</strong>：$\mathbf{x}_1 = [1,1,1,0,1,0,0]$，$\mathbf{x}_2 = [0,1,1,0,0,1,0]$。<br>
     逐位清点：同为 1 有第 2,3 位 $\implies a=2$；$(1,0)$ 有第 1,5 位 $\implies b=2$；$(0,1)$ 有第 6 位 $\implies c=1$；同为 0 有第 4,7 位 $\implies d=2$。<br>
     因此 SMC 距离为 $\text{dist}_{\text{SMC}} = \frac{2+1}{2+2+1+2} = \frac{3}{7} \approx 0.429$！（如果误用 Jaccard 踢掉 $d=2$，则会变成 $\frac{3}{5} = 0.600$！）</p>
@@ -2522,7 +2690,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
         <label class="control-item">
           Minkowski 参数 h:
           <input type="range" id="lh-slider" min="0" max="5" step="1" value="2" style="width:150px;">
-          <strong id="lh-val-label" style="color:#1d4ed8;min-width:95px;">h = 2 (欧氏)</strong>
+          <strong id="lh-val-label" style="color:var(--primary);min-width:95px;">h = 2 (欧氏)</strong>
         </label>
         <button class="demo-btn" id="bit-reset-ppt">还原 Slide 58 原例</button>
         <button class="demo-btn" id="bit-sparse-demo">模拟稀疏病历 (多 0-0)</button>
@@ -2554,7 +2722,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么不标准化就会让一个特征“独裁”？（Slide 62）</div>
+    <div class="callout-title">吴恩达式直觉：为什么不标准化就会让一个特征“独裁”？（Slide 62）</div>
     <p>来看 <code>Slide 62</code> 给出的震撼对比：假设有两个样本点 $\mathbf{x}_i = (0.1,\; 20)$ 和 $\mathbf{x}_j = (0.9,\; 720)$（比如第 1 维是转化率 0–1，第 2 维是年消费额 0–1000）。直接套欧氏距离会算出什么？</p>
     $$\text{dist}(\mathbf{x}_i, \mathbf{x}_j) = \sqrt{(0.9 - 0.1)^2 + (720 - 20)^2} = \sqrt{0.64 + 490000} = 700.000457$$
     <p>你看！第 1 维明明几乎从最小值 0.1 飙到了最大值 0.9（跨度高达 80%），但在总距离里只贡献了区区 <code>0.000457</code>，几乎被第 2 维的 <code>700</code> 完全碾压！所以<strong>在欧氏空间聚类前，必须对属性做标准化（Standardization），强制所有属性落入可比的数值尺度</strong>。</p>
@@ -2610,7 +2778,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>课件 <code>Slide 63–68</code> 按统计学中的<strong>四种测量尺度（Nominal / Ordinal / Interval / Ratio）</strong>，给出了每一类属性的标准变换方法：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 1. 区间标度属性（Interval-scaled Attributes，Slide 63–64）</div>
+    <div class="callout-title">1. 区间标度属性（Interval-scaled Attributes，Slide 63–64）</div>
     <p>实数线性刻度（例如年龄 10→20 与 40→50 差值意义等价）。两种核心标准化方法（设 $f$ 为当前属性）：</p>
     <ul>
       <li><strong>方法 A · 极差归一化（Range / Min-Max，Slide 63）</strong>：把值压缩到 $[0, 1]$：
@@ -2623,7 +2791,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 超级高频考场防坑：Slide 64 的 Z-score 用的是 MAD $s_f$，不是标准差 $\sigma_f$！</div>
+    <div class="callout-title">超级高频考场防坑：Slide 64 的 Z-score 用的是 MAD $s_f$，不是标准差 $\sigma_f$！</div>
     <p>仔细看 <code>Slide 64</code> 原文！平时统计课学的 Z-score 分母往往是标准差 $\sigma_f = \sqrt{\frac{1}{n}\sum (x_{kf}-m_f)^2}$，但在本课程课件（源自数据挖掘经典教材）中，分母 $s_f$ 明确定义为<strong>平均绝对偏差（Mean Absolute Deviation, MAD）</strong>：$s_f = \frac{1}{n}\sum_{k=1}^n |x_{kf} - m_f|$！原因在于 MAD 没有对大偏差做平方，因此<strong>对离群点（Outliers）更加稳健</strong>。期中/期末手算题务必按课件的 MAD $s_f$ 计算！</p>
   </div>
 
@@ -2686,7 +2854,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 拆解混合属性距离公式的指示符 $\delta_{ij}^{(f)}$ 与单维距离 $d_{ij}^{(f)}$（Slide 72 必考！）</div>
+    <div class="callout-title">拆解混合属性距离公式的指示符 $\delta_{ij}^{(f)}$ 与单维距离 $d_{ij}^{(f)}$（Slide 72 必考！）</div>
     <ul>
       <li><strong>指示变量 $\delta_{ij}^{(f)} \in \{0, 1\}$</strong>：当且仅当样本 $i$ 和 $j$ 在属性 $f$ 上<strong>均非缺失</strong>时 $\delta_{ij}^{(f)} = 1$，否则为 $0$。<strong>关键特例</strong>：如果属性 $f$ 是<strong>非对称二元属性</strong>且两样本正好都是 <code>0–0</code> 匹配，也强制置 $\delta_{ij}^{(f)} = 0$（完美继承 Jaccard 剔除 $d$ 的原则！）。若所有属性 $\delta_{ij}^{(f)}$ 全为 0，则无法计算，需设默认值或删去样本。</li>
       <li><strong>单维归一化距离 $d_{ij}^{(f)} \in [0, 1]$</strong>：
@@ -2700,7 +2868,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算例：混合属性样本距离计算</div>
+    <div class="callout-title">极简手算例：混合属性样本距离计算</div>
     <p>比较两位患者 $\mathbf{x}_1$ 和 $\mathbf{x}_2$ 的 4 个属性：① 年龄（区间，范围 20–60）：30 vs 50；② 性别（对称二元）：男(1) vs 男(1)；③ 罕见病检测（非对称二元）：阴性(0) vs 阴性(0)；④ 血型（标称）：A vs B。</p>
     <ul>
       <li>$f_1$（年龄）：非缺失 $\delta^{(1)}=1$，$d^{(1)} = \frac{|30-50|}{60-20} = 0.5$；</li>
@@ -2769,7 +2937,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 外部真值评估：熵 (Entropy) 与 纯度 (Purity) 精确公式（Slide 76–78 必考！）</div>
+    <div class="callout-title">外部真值评估：熵 (Entropy) 与 纯度 (Purity) 精确公式（Slide 76–78 必考！）</div>
     <p>借用一份带真实类别标签 $C = \{c_1, c_2, \dots, c_k\}$ 的数据集 $D$，<strong>先藏起标签跑聚类</strong>得到 $k$ 个互不相交的簇 $D_1, D_2, \dots, D_k$，再翻开标签统计每个簇里各真实类别的占比 $\text{Pr}_i(c_j) = \frac{|D_i \cap c_j|}{|D_i|}$：</p>
     <ul>
       <li><strong>单簇熵与总熵（Entropy，Slide 77 Eq. 29–30）</strong>——衡量簇内“混乱程度”，<strong>越小越好（理想为 0）</strong>：
@@ -2783,7 +2951,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原课件 Example 14 逐行手算验算（Slide 79：900 篇文档三主题聚类）</div>
+    <div class="callout-title">原课件 Example 14 逐行手算验算（Slide 79：900 篇文档三主题聚类）</div>
     <p>数据集 $D$ 有 900 篇文档，涵盖 Science、Sports、Politics 三个主题各 300 篇。藏起标签聚成 3 簇后得到如下混淆矩阵（与 <code>Slide 79</code> 完全一致）：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -2804,7 +2972,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 评估体系的三大清醒认知（Slide 80–82）</div>
+    <div class="callout-title">评估体系的三大清醒认知（Slide 80–82）</div>
     <ul>
       <li><strong>外部真值不能打包票（Slide 80）</strong>：在带标签基准数据集上 Entropy 低、Purity 高，只给我们对算法的信心，并不保证它在你真正没有标签的业务数据上也一定最好。</li>
       <li><strong>内部指标也要防退化（Slide 81）</strong>：单看类内凝聚度（Cohesion, SSE）只要疯狂增大 $k$ 就能降到 0；所以必须同时看类间分离度（Separation）以及专家业务判断。</li>
@@ -2869,13 +3037,13 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么不能直接最小化跨边数 $\text{cut}(A, B)$？（Slide 86）</div>
+    <div class="callout-title">吴恩达式直觉：为什么不能直接最小化跨边数 $\text{cut}(A, B)$？（Slide 86）</div>
     <p>你可能会说：“那我直接最小化被剪断的边数 $\text{cut}(A, B)$（即 <em>Minimum Cut</em>）不就行了吗？”<br>
     千万小心！如果图边缘挂着一个只连了 1 条边的孤僻小节点，Min-Cut 会偷懒把这 1 个节点单独剪下来当 $A$、其余 999 个点全归 $B$——跨边数才 1，但它根本不是有意义的聚类！为了防止算法偷懒“切边角料”，<strong>Shi &amp; Malik (1997)</strong> 提出了大名鼎鼎的<span class="term">归一化割 (Normalized Cut, NCut)</span>：</p>
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Normalized Cut 公式拆解（Slide 86 核心！）</div>
+    <div class="callout-title">Normalized Cut 公式拆解（Slide 86 核心！）</div>
     $$\text{ncut}(A, B) = \frac{\text{cut}(A, B)}{\text{vol}(A)} + \frac{\text{cut}(A, B)}{\text{vol}(B)}$$
     <ul>
       <li>$\text{cut}(A, B) = \sum_{i \in A,\, j \in B} w_{ij}$：集合 $A$ 与集合 $B$ 之间所有跨组边的总权重（无权图里就是被剪断的边数）。</li>
@@ -2894,7 +3062,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>看到“矩阵特征值、特征向量、图谱（Spectrum）”，很多同学心里先发怵。别怕，<code>Slide 87–88</code> 用了一个极接地气的视角把矩阵乘法 $A\mathbf{x}$ 讲得明明白白！</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：$A\mathbf{x}$ 到底在图上干了什么？（Slide 87–88）</div>
+    <div class="callout-title">吴恩达式直觉：$A\mathbf{x}$ 到底在图上干了什么？（Slide 87–88）</div>
     <p>设 $A$ 是无向图 $G$ 的<span class="term">邻接矩阵 (Adjacency Matrix)</span>：$A_{ij} = 1$ 当且仅当 $(i, j) \in E$ 之间有边，否则 $A_{ij} = 0$。再把向量 $\mathbf{x} = (x_1, x_2, \dots, x_n)^T \in \mathbb{R}^n$ 想象成<strong>贴在每个节点上的一个数值/标签</strong>（比如温度或观点值）。现在算 $\mathbf{y} = A\mathbf{x}$，看它的第 $i$ 个分量：</p>
     $$y_i = \sum_{j=1}^{n} A_{ij}\, x_j = \sum_{(i, j) \in E} x_j$$
     <p>太直观了！<strong>$(A\mathbf{x})_i$ 就是节点 $i$ 的所有邻居标签值之和</strong>，然后把它作为节点 $i$ 的新值！而特征方程 $A\mathbf{x} = \lambda \mathbf{x}$ 找的正是那些在“邻居求和扩散”下<strong>整体分布形状不变、只按比例 $\lambda$ 缩放</strong>的固有振动模式！把这些特征值按大小排序 $\Lambda = \{\lambda_1 \le \lambda_2 \le \dots \le \lambda_n\}$ 及对应的特征向量集合，就称为图的<span class="term">谱 (Spectrum)</span>（<code>Slide 88</code>）。</p>
@@ -2916,7 +3084,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>下面我们紧扣 <code>Slide 90–92</code>，把原课件里那个著名的 <strong>6 节点双三角图</strong>从头到尾完整跑一遍！图中有 6 个节点 $\{1,2,3,4,5,6\}$ 和 8 条边：左侧三角 $(1,2),(1,3),(2,3)$，右侧三角 $(4,5),(4,6),(5,6)$，中间由两条桥边 $(1,5)$ 和 $(3,4)$ 相连。</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Stage 1（Slide 90）：构建拉普拉斯矩阵 $L = D - A$</div>
+    <div class="callout-title">Stage 1（Slide 90）：构建拉普拉斯矩阵 $L = D - A$</div>
     <p>定义<span class="term">度矩阵 (Degree Matrix)</span> $D$ 为对角矩阵（$D_{ii} = \text{deg}(i)$，此处各节点度为 $3,2,3,3,3,2$），<span class="term">拉普拉斯矩阵 (Laplacian Matrix)</span> 定义为 $L = D - A$：<strong>对角线放节点度数，有边相连处放 $-1$，无边放 $0$</strong>（每一行之和必然等于 $0$！）：</p>
     <div class="table-wrap">
       <table class="matrix-tbl">
@@ -2947,7 +3115,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 Stage 2 &amp; Stage 3（Slide 91–92）：特征分解与 1D 投影切割全过程</div>
+    <div class="callout-title">Stage 2 &amp; Stage 3（Slide 91–92）：特征分解与 1D 投影切割全过程</div>
     <p><strong>Stage 2 · 特征分解（Slide 91）</strong>：解 $L\mathbf{x} = \lambda \mathbf{x}$ 得到 6 个特征值（从小到大）：$\lambda = \{0.0,\; \mathbf{1.0},\; 3.0,\; 3.0,\; 4.0,\; 5.0\}$。</p>
     <ul>
       <li>$\lambda_1 = 0.0$：对应常向量 $\frac{1}{\sqrt{6}}(1,1,1,1,1,1)^T \approx (0.4, 0.4, 0.4, 0.4, 0.4, 0.4)^T$（无分割信息）。</li>
@@ -3069,7 +3237,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 谱聚类的优缺点与真实应用场景（Slide 93 收官总结）</div>
+    <div class="callout-title">谱聚类的优缺点与真实应用场景（Slide 93 收官总结）</div>
     <div class="dual-grid" style="margin:6px 0 0;">
       <div class="mini-card" style="background:#ffffff;">
         <h4>✅ 优势（Pros）</h4>

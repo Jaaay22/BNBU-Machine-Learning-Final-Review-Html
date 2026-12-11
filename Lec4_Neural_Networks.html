@@ -1484,6 +1484,171 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 #ppt-topbar { flex-wrap:wrap; row-gap:8px; }
 .ppt-title-wrap { min-width:140px; flex:1 1 140px; }
 .ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -1668,7 +1833,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：人工神经元其实就是“加权投票 + 裁判打分”</div>
+    <div class="callout-title">吴恩达式直觉：人工神经元其实就是“加权投票 + 裁判打分”</div>
     <p>
       别被“仿生神经网络”的高大上名字吓住！在数学上，一个<strong>人工神经元（<span class="term">Artificial Neuron</span>）</strong>（<code>Slide 6</code>）只做两件非常朴素的事：第一步，把每个输入特征 $x_i$ 乘上它的重要性权重 $w_i$ 再加上偏置 $b$，算出一个<strong>净输入（<span class="term">Net Input</span>）</strong> $z$——这本质上就是一个最普通的线性模型；第二步，把 $z$ 送进一个非线性函数 $f(\cdot)$ 加工一下，得到最终的<strong>活性值（<span class="term">Activity Value / Activation</span>）</strong> $a$。
     </p>
@@ -1755,7 +1920,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式拆解：单个神经元的完整计算</div>
+    <div class="callout-title">公式拆解：单个神经元的完整计算</div>
     $$z = \sum_{i=1}^{d} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b, \qquad a = f(z)$$
     <ul>
       <li>$\mathbf{x} = (x_1, \dots, x_d)^\top \in \mathbb{R}^d$：输入特征向量；$\mathbf{w} = (w_1, \dots, w_d)^\top \in \mathbb{R}^d$：权重向量；$b \in \mathbb{R}$：偏置项（相当于给输入拼一个恒为 $1$ 的特征）。</li>
@@ -1793,7 +1958,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Sigmoid 函数定义与极简导数</div>
+    <div class="callout-title">Sigmoid 函数定义与极简导数</div>
     $$\sigma(x) = \frac{1}{1 + e^{-x}}, \qquad \sigma'(x) = \sigma(x)\bigl(1 - \sigma(x)\bigr)$$
     <p>注意这个极其漂亮的性质：一旦前向传播算出了 $\sigma(x)$，反向求导根本不需要重新算指数，直接用 $\sigma(1-\sigma)$ 就能秒出导数！但最大值出现在 $x=0$ 处，也只有 $\sigma'(0) = 0.5 \times 0.5 = 0.25$。</p>
   </div>
@@ -1810,7 +1975,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </details>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 死穴一：饱和神经元会“杀死”梯度（Slide 10）</div>
+    <div class="callout-title">死穴一：饱和神经元会“杀死”梯度（Slide 10）</div>
     <p>
       反向传播经过一个 Sigmoid 门时，链式法则是 $\frac{\partial L}{\partial x} = \frac{\partial \sigma}{\partial x} \cdot \frac{\partial L}{\partial \sigma}$。我们把课件 <code>Slide 10</code> 提问的三个具体数值代入算一遍：
     </p>
@@ -1822,7 +1987,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 死穴二：非零中心输出引发梯度下降“之字形（Zig-Zag）”震荡（Slide 11）</div>
+    <div class="callout-title">死穴二：非零中心输出引发梯度下降“之字形（Zig-Zag）”震荡（Slide 11）</div>
     <p>
       这是初学者最容易卡壳、但 <code>Slide 11</code> 讲得非常精妙的一页！请看下一层神经元的计算 $f\bigl(\sum_i w_i x_i + b\bigr)$，它对权重向量 $\mathbf{w}$ 的偏导为：
       $$\frac{\partial f}{\partial \mathbf{w}} = f'\!\left(\sum_i w_i x_i + b\right) \cdot (x_1, x_2, \dots, x_d)^\top$$
@@ -1898,7 +2063,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算对照：同样输入 $x = -10, 0, +10$，各激活函数放行多少梯度？</div>
+    <div class="callout-title">极简手算对照：同样输入 $x = -10, 0, +10$，各激活函数放行多少梯度？</div>
     <p>假设上游回传梯度 $\frac{\partial L}{\partial a} = 1.0$，对比进入神经元前的梯度 $\frac{\partial L}{\partial x} = f'(x) \cdot 1.0$：</p>
     <ul>
       <li><strong>Sigmoid</strong>：$x=-10 \to 0.000045$（死）；$x=0 \to 0.25$；$x=+10 \to 0.000045$（死）。</li>
@@ -1927,14 +2092,14 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
       <strong>GeLU 高斯误差线性单元（<code>Slide 19</code>）</strong>：
       $$\text{gelu}(x) = x \, P(X \le x) = \frac{x}{2}\left(1 + \operatorname{erf}\!\left(\frac{x}{\sqrt{2}}\right)\right) \approx x\,\sigma(1.702x), \qquad X \sim \mathcal{N}(0, 1)$$
       <div class="callout callout-intuition">
-        <div class="callout-title">🔵 吴恩达式直觉：GeLU = “看输入脸色”的随机 Dropout 期望</div>
+        <div class="callout-title">吴恩达式直觉：GeLU = “看输入脸色”的随机 Dropout 期望</div>
         <p>想象你在神经元输出端抛硬币决定把 $x$ 乘以 $1$（保留）还是 $0$（丢弃），但这枚硬币不是盲目 50/50 乱抛，而是<strong>数据依赖（<span class="term">Data-dependent Dropout</span>）</strong>：$x$ 越大，留下的概率 $\Phi(x) = P(X \le x)$ 越接近 $1$；$x$ 越负，越容易被置零。对这种随机门控取数学期望，就得到了光滑的 GeLU！它如今已是 <strong>BERT、GPT、ViT</strong> 等 Transformer 架构的标配。</p>
       </div>
     </li>
   </ul>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 实战选型铁律（Slide 20：In Practice）</div>
+    <div class="callout-title">实战选型铁律（Slide 20：In Practice）</div>
     <ul>
       <li><strong>首选默认</strong>：别纠结，隐藏层直接上 <strong>ReLU</strong>！（Don't think too hard. Just use ReLU.）</li>
       <li><strong>压榨最后 0.1% 精度</strong>：再尝试 <strong>Leaky ReLU / ELU / GeLU</strong>。</li>
@@ -2170,7 +2335,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 权威符号约定表（对应 Slide 29 &amp; Slide 30，务必牢记维度！）</div>
+    <div class="callout-title">权威符号约定表（对应 Slide 29 &amp; Slide 30，务必牢记维度！）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -2193,7 +2358,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 玩具数值手算：一个 2-2-1 的 ReLU 前馈网络前向传播</div>
+    <div class="callout-title">玩具数值手算：一个 2-2-1 的 ReLU 前馈网络前向传播</div>
     <p>设输入 $\mathbf{x}=\mathbf{a}^{(0)}=\begin{bmatrix}1\\-2\end{bmatrix}$，第一层（$M_1=2, M_0=2$）权重 $W^{(1)}=\begin{bmatrix}2 &amp; -1 \\ -1 &amp; 1\end{bmatrix}, \mathbf{b}^{(1)}=\begin{bmatrix}0 \\ 1\end{bmatrix}$，隐藏层用 ReLU：</p>
     <ul>
       <li><strong>第 1 层净输入</strong>：$\mathbf{z}^{(1)} = W^{(1)}\mathbf{a}^{(0)} + \mathbf{b}^{(1)} = \begin{bmatrix}2(1)+(-1)(-2)+0 \\ (-1)(1)+1(-2)+1\end{bmatrix} = \begin{bmatrix}4 \\ -2\end{bmatrix}$。</li>
@@ -2213,7 +2378,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 定理 4.1：通用近似定理（Slide 31）</div>
+    <div class="callout-title">定理 4.1：通用近似定理（Slide 31）</div>
     <p>令 $\varphi(\cdot)$ 是一个非常数、有界、单调递增的连续函数（如 Sigmoid），$\mathcal{I}_d = [0,1]^d$ 是 $d$ 维单位超立方体。对于定义在 $\mathcal{I}_d$ 上的<strong>任意连续函数</strong> $f \in C(\mathcal{I}_d)$ 以及任意精度 $\epsilon \gt 0$，总存在足够大的隐藏神经元数量 $m$ 与参数 $v_i, b_i \in \mathbb{R}, \mathbf{w}_i \in \mathbb{R}^d$，使得单隐藏层网络：</p>
     $$F(\mathbf{x}) = \sum_{i=1}^{m} v_i\,\varphi(\mathbf{w}_i^\top \mathbf{x} + b_i) \quad \text{满足} \quad |F(\mathbf{x}) - f(\mathbf{x})| \lt \epsilon,\;\forall \mathbf{x} \in \mathcal{I}_d.$$
     <p><strong>Slide 31 思考题解答</strong>：<em>“两层 ReLU 网络能否模拟任意有界闭集连续函数？”</em>——<strong>可以！</strong>虽然 ReLU 无界，但把两个偏移略微不同的 ReLU 相减就能造出斜坡或“小山包（帽函数）”，把足够多段折线拼接起来就能以任意精度逼近任何连续曲线！（下方实验室立刻亲手试一试！）</p>
@@ -2264,7 +2429,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 完整目标函数：交叉熵 + Frobenius 范数正则化（Slide 34–35）</div>
+    <div class="callout-title">完整目标函数：交叉熵 + Frobenius 范数正则化（Slide 34–35）</div>
     $$\hat{\mathbf{y}} = \operatorname{softmax}(\mathbf{z}^{(L)}), \qquad \mathcal{L}(\mathbf{y}, \hat{\mathbf{y}}) = -\mathbf{y}^\top \log \hat{\mathbf{y}}$$
     <p>在包含 $N$ 个样本的数据集 $\mathcal{D} = \{(\mathbf{x}^{(n)}, \mathbf{y}^{(n)})\}_{n=1}^N$ 上，带 L2 权重衰减的结构风险函数为（<code>Slide 35</code>）：</p>
     $$\mathcal{R}(W, \mathbf{b}) = \frac{1}{N}\sum_{n=1}^{N}\mathcal{L}\bigl(\mathbf{y}^{(n)}, \hat{\mathbf{y}}^{(n)}\bigr) + \frac{1}{2}\lambda \|W\|_F^2$$
@@ -2301,7 +2466,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 课件约定：分母布局（Denominator Layout，列向量优先，Slide 38–39）</div>
+    <div class="callout-title">课件约定：分母布局（Denominator Layout，列向量优先，Slide 38–39）</div>
     <p><strong>核心口诀：“行听分母的，列听分子的”！</strong></p>
     <ul>
       <li><strong>标量 $y \in \mathbb{R}$ 对列向量 $\mathbf{x} \in \mathbb{R}^p$ 求导</strong>：结果保持和分母 $\mathbf{x}$ 一样的列向量形状：
@@ -2330,7 +2495,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 避坑提示：为什么 $\frac{\partial \mathbf{z}^{(l+1)}}{\partial \mathbf{a}^{(l)}} = (W^{(l+1)})^\top$ 而不是 $W^{(l+1)}$？</div>
+    <div class="callout-title">避坑提示：为什么 $\frac{\partial \mathbf{z}^{(l+1)}}{\partial \mathbf{a}^{(l)}} = (W^{(l+1)})^\top$ 而不是 $W^{(l+1)}$？</div>
     <p>
       因为 $\mathbf{z}^{(l+1)} = W^{(l+1)}\mathbf{a}^{(l)} + \mathbf{b}^{(l+1)}$ 中，$W^{(l+1)}$ 的形状是 $M_{l+1} \times M_l$。但在分母布局下，$\frac{\partial \mathbf{z}^{(l+1)}}{\partial \mathbf{a}^{(l)}}$ 必须满足“行数=分母 $\mathbf{a}^{(l)}$ 的维数 $M_l$，列数=分子 $\mathbf{z}^{(l+1)}$ 的维数 $M_{l+1}$”，所以形状必须是 $M_l \times M_{l+1}$——恰好是 $(W^{(l+1)})^\top$！用维度检查法，你永远不会写错转置！
     </p>
@@ -2347,7 +2512,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：什么是“误差项 $\delta^{(l)}$”？</div>
+    <div class="callout-title">吴恩达式直觉：什么是“误差项 $\delta^{(l)}$”？</div>
     <p>
       你可以把 $\delta^{(l)} \triangleq \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{(l)}} \in \mathbb{R}^{M_l}$ 想象成第 $l$ 层每个神经元的<strong>“问责单 / 敏感度信号”</strong>：如果第 $l$ 层某个神经元的净输入 $z_i^{(l)}$ 稍微多加了一点点，最终的总损失 $\mathcal{L}$ 会变大多少？
     </p>
@@ -2422,7 +2587,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 BP 四大核心公式总览（Slide 41–43，期末必考！）</div>
+    <div class="callout-title">BP 四大核心公式总览（Slide 41–43，期末必考！）</div>
     <p>（注：课件 <code>Slide 41</code> 用 $m^{(l)}$ 指代第 $l$ 层神经元个数，即 $m^{(l)} = M_l$。）</p>
     $$\begin{aligned}
     \text{① 误差项定义：}\quad &amp; \delta^{(l)} \triangleq \frac{\partial \mathcal{L}(\mathbf{y}, \hat{\mathbf{y}})}{\partial \mathbf{z}^{(l)}} \in \mathbb{R}^{M_l} \\[6pt]
@@ -2495,7 +2660,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 CS231n 例 1 逐页手算：$f(x,y,z) = (x+y)z$，取 $x=-2,\; y=5,\; z=-4$（Slide 46–51）</div>
+    <div class="callout-title">CS231n 例 1 逐页手算：$f(x,y,z) = (x+y)z$，取 $x=-2,\; y=5,\; z=-4$（Slide 46–51）</div>
     <p>把复合运算拆成两个简单门：$q = x + y$（局部偏导 $\frac{\partial q}{\partial x} = 1,\; \frac{\partial q}{\partial y} = 1$）与 $f = qz$（局部偏导 $\frac{\partial f}{\partial q} = z,\; \frac{\partial f}{\partial z} = q$）。</p>
     <ul>
       <li><strong>前向传播（绿色，从左到右，<code>Slide 46</code>）</strong>：$q = -2 + 5 = \mathbf{3}$，接着 $f = 3 \times (-4) = \mathbf{-12}$。</li>
@@ -2512,7 +2677,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 核心心法：只看眼前的“一亩三分地”（Slide 52）</div>
+    <div class="callout-title">核心心法：只看眼前的“一亩三分地”（Slide 52）</div>
     <p>
       <code>Slide 52</code> 提炼出了整个深度学习框架（PyTorch/TensorFlow）之所以能轻松扩展到千亿参数的终极秘诀：<strong>每个计算节点 $f$ 根本不需要知道整张神经网络长什么样！</strong>
     </p>
@@ -2560,7 +2725,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 超级门化简技巧：计算图并不唯一！（Slide 68–70）</div>
+    <div class="callout-title">超级门化简技巧：计算图并不唯一！（Slide 68–70）</div>
     <p>
       你看上面把 <code>*-1</code> → <code>exp</code> → <code>+1</code> → <code>1/x</code> 拆成了整整 4 个小门，来回算了 4 次才把上游的 $1.00$ 变成 $0.20$。但 <code>Slide 68–70</code> 告诉我们：<strong>只要你会写组合块的解析导数，就能把多个小门打包成一个“超级门（Macro Gate）”！</strong>
     </p>
@@ -2739,7 +2904,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 4D ReLU 向量反向传播实例：为什么绝不显式构造 Jacobian？（Slide 89–91）</div>
+    <div class="callout-title">4D ReLU 向量反向传播实例：为什么绝不显式构造 Jacobian？（Slide 89–91）</div>
     <p>设逐元素激活 $f(\mathbf{x}) = \max(0, \mathbf{x})$，输入 $\mathbf{x} = [1, -2, 3, -1]^\top$，前向输出 $\mathbf{z} = [1, 0, 3, 0]^\top$，上游传回梯度 $\frac{\partial L}{\partial \mathbf{z}} = [4, -1, 5, 9]^\top$：</p>
     $$\frac{\partial L}{\partial \mathbf{x}} = \underbrace{\begin{bmatrix}1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0\end{bmatrix}}_{\text{稀疏对角阵 }\partial \mathbf{z}/\partial \mathbf{x}} \begin{bmatrix}4 \\ -1 \\ 5 \\ 9\end{bmatrix} = \begin{bmatrix}4 \\ 0 \\ 5 \\ 0\end{bmatrix}$$
     <p><strong>工程顿悟（<code>Slide 90–91</code>）</strong>：因为逐元素算子的 Jacobian 非对角元全是 $0$，如果 $\mathbf{x}$ 是 4096 维特征向量，显式建一个 $4096 \times 4096$ 的大矩阵纯属浪费内存！实际代码中我们采用<strong>隐式乘法（<span class="term">Implicit Multiplication</span>）</strong>——只写一句逐元素掩码即可：</p>
@@ -2757,7 +2922,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 256 GB 显存爆炸警报（Slide 96 原例计算！）</div>
+    <div class="callout-title">256 GB 显存爆炸警报（Slide 96 原例计算！）</div>
     <p>
       在一个再普通不过的神经网络全连接层里，设批大小 $N = 64$，输入与输出特征维度 $D = M = 4096$：
       $$\text{Jacobian }\frac{\partial Y}{\partial X}\text{ 大小} = (N \times D) \times (N \times M) = (64 \times 4096)^2 = 262{,}144^2 \approx 6.87 \times 10^{10}\text{ 个浮点数}$$
@@ -2766,7 +2931,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 矩阵乘法 $Y = XW$ 反向传播黄金公式与维度记忆法（Slide 97–102）</div>
+    <div class="callout-title">矩阵乘法 $Y = XW$ 反向传播黄金公式与维度记忆法（Slide 97–102）</div>
     $$\underbrace{\frac{\partial L}{\partial X}}_{[N \times D]} = \underbrace{\left(\frac{\partial L}{\partial Y}\right)}_{[N \times M]} \underbrace{W^\top}_{[M \times D]}, \qquad \underbrace{\frac{\partial L}{\partial W}}_{[D \times M]} = \underbrace{X^\top}_{[D \times N]} \underbrace{\left(\frac{\partial L}{\partial Y}\right)}_{[N \times M]}$$
     <p><strong>Slide 102 神级记忆口诀</strong>：<em>“These formulas are easy to remember: they are the only way to make shapes match up!”</em>——想拼出 $[N \times D]$，手里只有 $[N \times M]$ 的 $\frac{\partial L}{\partial Y}$ 和 $[D \times M]$ 的 $W$，把 $W$ 转置成 $[M \times D]$ 放在右边是<strong>唯一能让矩阵乘法合法且输出形状精确等于 $[N \times D]$ 的组合</strong>！同理 $\frac{\partial L}{\partial W}$ 也是唯一组合！</p>
   </div>
@@ -2834,7 +2999,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 课件原例完整拆解：$f(x; w, b) = \dfrac{1}{\exp(-(wx+b)) + 1}$ 在 $x=1,\; w=0,\; b=0$ 处求导（Slide 104–105）</div>
+    <div class="callout-title">课件原例完整拆解：$f(x; w, b) = \dfrac{1}{\exp(-(wx+b)) + 1}$ 在 $x=1,\; w=0,\; b=0$ 处求导（Slide 104–105）</div>
     <p>将复合函数拆为 6 步基本运算 $h_1 \to h_6$，逐一算出前向值与局部偏导：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -2857,7 +3022,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 核心灵魂拷问：同样算这一串乘积，为什么深度学习非要用“反向模式”？（Slide 106–108）</div>
+    <div class="callout-title">核心灵魂拷问：同样算这一串乘积，为什么深度学习非要用“反向模式”？（Slide 106–108）</div>
     <p>
       仔细看上面那串连乘：你可以<strong>从右往左</strong>（沿着前向方向累乘，即<strong>前向模式 <span class="term">Forward Mode</span></strong>，<code>Slide 107</code>），也可以<strong>从左往右</strong>（逆着前向方向累乘，即<strong>反向模式 <span class="term">Backward / Reverse Mode</span></strong>，<code>Slide 108</code>）：
     </p>
@@ -2936,7 +3101,7 @@ print("Gradient at a=2.0:", a.grad)   # 输出: tensor(64.)
 </code></pre>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 手算验证 Slide 109：为什么 <code>a.grad</code> 精确等于 <code>64.0</code>？</div>
+    <div class="callout-title">手算验证 Slide 109：为什么 <code>a.grad</code> 精确等于 <code>64.0</code>？</div>
     <p>注意变量 $a$ 通过<strong>两条路径</strong>（<code>a → x → z</code> 和 <code>a → y → z</code>，正是前面学过的 <strong>Copy Gate 梯度累加</strong>！）同时影响了最终标量 $z$：</p>
     $$\frac{\partial z}{\partial a} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial a} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial a} = 2 \cdot 2 + 3 \cdot (10a) = 4 + 30a \xrightarrow{a=2.0} 4 + 60 = \mathbf{64.0}$$
     <p>顺手验证 <code>b.grad</code>：$\frac{\partial z}{\partial b} = 2\cdot 3 + 3\cdot(9b^2) = 6 + 27b^2 \xrightarrow{b=1.0} \mathbf{33.0}$！PyTorch 在后台悄悄建好计算图，调用 <code>z.backward()</code> 一瞬间把两条路径的梯度全算完并自动累加！</p>
@@ -3077,7 +3242,7 @@ loss = model.evaluate(X_test, Y_test, batch_size=32)
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 终极总结：神经网络优化的“四大难点”与“三大需求”（Slide 119）</div>
+    <div class="callout-title">终极总结：神经网络优化的“四大难点”与“三大需求”（Slide 119）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>

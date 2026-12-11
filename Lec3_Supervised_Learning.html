@@ -1484,6 +1484,171 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 #ppt-topbar { flex-wrap:wrap; row-gap:8px; }
 .ppt-title-wrap { min-width:140px; flex:1 1 140px; }
 .ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -1708,7 +1873,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     Chapter 3.1（Slide 4–5）围绕<strong>逻辑回归</strong>展开四大主线：<em>分类定义 → 损失函数与梯度 → 多分类扩展 → 正则化</em>。先从最基础的<strong>二分类（<span class="term">Binary Classification</span>）</strong>说起（Slide 6）：
   </p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：生活中的“是 / 否”判断</div>
+    <div class="callout-title">吴恩达式直觉：生活中的“是 / 否”判断</div>
     <p>
       在二分类问题里，标签 $y$ 只有两种取值：$y \in \{0, 1\}$。我们通常把 <code>0</code> 称为<strong>负类（<span class="term">Negative Class</span>）</strong>，表示“不具备某种属性”；把 <code>1</code> 称为<strong>正类（<span class="term">Positive Class</span>）</strong>，表示“检测到了我们要找的目标”。课件给出了三个经典例子：
     </p>
@@ -1731,7 +1896,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     刚学完线性回归时，一个很自然的想法是：“既然 $y$ 是 0 或 1，我直接拿线性回归 $h_\theta(x) = \theta^T x$ 拟合数据，再画一条 0.5 的阈值线不就行了吗？”——即若 $h_\theta(x) \ge 0.5$ 预测 $y=1$，若 $h_\theta(x) \lt 0.5$ 预测 $y=0$（Slide 7）。
   </p>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错避坑：线性回归做分类的两个致命硬伤</div>
+    <div class="callout-title">易错避坑：线性回归做分类的两个致命硬伤</div>
     <ol>
       <li><strong>对极端离群点极度敏感（Slide 7 肿瘤例子）</strong>：假设原本 8 个肿瘤样本被一条粉红直线在 $h_\theta(x)=0.5$ 处完美切开。此时，医院新来了一位肿瘤<strong>非常巨大</strong>的恶性患者（横轴极右侧，明显 $y=1$）。线性回归为了照顾这个极远的点（不让它的平方误差爆表），会被迫把整条直线“压平”往右拉！结果 $h_\theta(x)=0.5$ 对应的肿瘤大小阈值被大幅右移——原本明明是恶性的中等肿瘤，突然被误判成了良性！</li>
       <li><strong>输出越界失去意义（Slide 8）</strong>：明明真实标签 $y \in \{0, 1\}$，但线性回归的输出 $h_\theta(x) = \theta^T x$ 完全可能算出 $h_\theta(x) \gt 1$（比如 3.8）或者 $h_\theta(x) \lt 0$（比如 -1.5）。我们迫切需要一个新模型，保证无论输入 $x$ 多极端，输出始终被优雅地压缩在 $0 \le h_\theta(x) \le 1$ 之间！</li>
@@ -1820,7 +1985,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     为了把任意实数范围的线性打分 $z = \theta^T x \in (-\infty, +\infty)$ 优雅地映射进 $[0, 1]$，我们在线性模型外面套一层 <strong>Sigmoid 函数</strong>（又称 <strong>Logistic 函数</strong>，Slide 9）。这也是“逻辑回归”这个名字的由来——虽然带着“回归”二字，但它本质上是<strong>输出概率的分类算法</strong>！
   </p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式拆解：逻辑回归假设函数与条件概率</div>
+    <div class="callout-title">公式拆解：逻辑回归假设函数与条件概率</div>
     $$h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}, \quad \text{其中 } g(z) = \frac{1}{1 + e^{-z}}$$
     <ul>
       <li>当 $z = 0$ 时，$e^0 = 1 \implies g(0) = 0.5$，恰好是 S 形曲线的对称中心；</li>
@@ -1833,7 +1998,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     </ul>
   </div>
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例（Slide 10 肿瘤诊断）</div>
+    <div class="callout-title">极简数值实例（Slide 10 肿瘤诊断）</div>
     <p>
       假设输入特征向量为 $x = \begin{bmatrix} x_0 \\ x_1 \end{bmatrix} = \begin{bmatrix} 1 \\ \text{tumorSize} \end{bmatrix}$（这里 $x_0 = 1$ 是常数偏置项）。若模型算出 $h_\theta(x) = 0.7$，那么医生可以直接告诉病人：“根据当前肿瘤大小，该肿瘤为恶性的概率估计为 <strong>70%</strong>，为良性的概率为 <strong>30%</strong>。”——相比冷冰冰的 0/1 硬标签，概率输出在医疗与风控场景中价值连城。
     </p>
@@ -1850,7 +2015,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     拿到概率 $h_\theta(x)$ 后，如果最终必须给出离散类别预测（比如以 $0.5$ 为分界线），什么时候 $h_\theta(x) \ge 0.5$ 呢？看看 Sigmoid 曲线（Slide 11）：只要输入 $z \ge 0$，就有 $g(z) \ge 0.5$！于是分类规则瞬间化简成一个极其清爽的几何条件：
   </p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 决策边界的几何本质</div>
+    <div class="callout-title">决策边界的几何本质</div>
     <ul>
       <li>预测 $y = 1$ $\iff$ $h_\theta(x) \ge 0.5$ $\iff$ $\theta^T x \ge 0$</li>
       <li>预测 $y = 0$ $\iff$ $h_\theta(x) \lt 0.5$ $\iff$ $\theta^T x \lt 0$</li>
@@ -1858,7 +2023,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     </ul>
   </div>
   <div class="callout callout-example">
-    <div class="callout-title">🟢 课件两大经典手算案例（Slide 12 &amp; Slide 13）</div>
+    <div class="callout-title">课件两大经典手算案例（Slide 12 &amp; Slide 13）</div>
     <ul>
       <li><strong>案例 A：线性决策边界（Slide 12）</strong><br>
         设 $h_\theta(x) = g(\theta_0 + \theta_1 x_1 + \theta_2 x_2)$，若参数为 $\theta_0 = -3, \theta_1 = 1, \theta_2 = 1$，则预测 $y=1$ 的条件是：
@@ -1871,7 +2036,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     </ul>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错避坑：决策边界是谁的属性？</div>
+    <div class="callout-title">易错避坑：决策边界是谁的属性？</div>
     <p>
       很多同学误以为“决策边界是训练数据集本身的属性”。错！<strong>决策边界是假设函数 $h_\theta(x)$ 及其参数 $\theta$ 的属性</strong>——一旦参数 $\theta$ 确定，哪怕你把训练集全遮住，边界 $\theta^T x = 0$ 就已经唯一确定了；训练集的作用只是在训练阶段帮你把合适的 $\theta$ 拟合出来。
     </p>
@@ -1888,7 +2053,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     明确了假设函数 $h_\theta(x) = \frac{1}{1+e^{-\theta^T x}}$（Slide 14–15，给定 $m$ 个样本 $\{(x^{(1)},y^{(1)}),\dots,(x^{(m)},y^{(m)})\}$ 且 $x_0=1, y\in\{0,1\}$），接下来的核心问题是：<strong>如何选择最优参数 $\theta$？</strong>
   </p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么不能照搬线性回归的平方误差（Slide 16）？</div>
+    <div class="callout-title">吴恩达式直觉：为什么不能照搬线性回归的平方误差（Slide 16）？</div>
     <p>
       如果直接套用线性回归的均方误差 $J(\theta) = \frac{1}{m}\sum_{i=1}^m \frac{1}{2}(h_\theta(x^{(i)}) - y^{(i)})^2$，由于 $h_\theta(x)$ 里嵌套了高度非线性的 Sigmoid 函数，整个代价函数 $J(\theta)$ 会变成波浪起伏的<strong>非凸函数（<span class="term">Non-convex</span>）</strong>，布满无数局部极小值（local optima），梯度下降很容易掉进半山腰的小坑里出不来！<br>
       我们需要重新设计一个<strong>凸函数（<span class="term">Convex</span>）</strong>——像一只光滑的“大碗”，保证梯度下降无论从哪出发，都能稳稳滑向唯一的全局最优解！
@@ -1896,7 +2061,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解：单样本对数损失（Slide 17–20）</div>
+    <div class="callout-title">公式符号拆解：单样本对数损失（Slide 17–20）</div>
     <p>把单个样本的惩罚按真实标签 $y$ 分成两种情况（Slide 17–18）：</p>
     $$\text{Cost}(h_\theta(x), y) = \begin{cases} -\log\big(h_\theta(x)\big) & \text{if } y = 1 \\ -\log\big(1 - h_\theta(x)\big) & \text{if } y = 0 \end{cases}$$
     <ul>
@@ -1912,7 +2077,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：直观感受“自信犯错”的代价</div>
+    <div class="callout-title">极简数值实例：直观感受“自信犯错”的代价</div>
     <p>假设真实标签 $y = 1$（这里用自然对数 $\ln$）：</p>
     <ul>
       <li>模型预测 $h_\theta(x) = 0.9$（猜对了且比较自信）：$\text{Cost} = -\ln(0.9) \approx 0.105$（惩罚极轻）；</li>
@@ -1957,7 +2122,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     既然 $J(\theta)$ 是光滑的凸函数，我们就可以放心地请出老朋友<strong>梯度下降（<span class="term">Gradient Descent</span>）</strong>来求解 $\min_\theta J(\theta)$。令人拍案叫绝的是，当你把那么复杂的对数损失函数对 $\theta_j$ 求完偏导，化简后的更新公式竟然跟线性回归长得<strong>一字不差</strong>！
   </p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 逻辑回归梯度下降同步更新公式（Slide 21）</div>
+    <div class="callout-title">逻辑回归梯度下降同步更新公式（Slide 21）</div>
     $$\text{Repeat } \left\{ \quad \theta_j := \theta_j - \alpha \frac{1}{m}\sum_{i=1}^{m}\Big(h_\theta(x^{(i)}) - y^{(i)}\Big) x_j^{(i)} \quad \right\} \quad (\text{simultaneously update all } \theta_j)$$
     <p>核心区别藏在 $h_\theta(x)$ 的定义里：线性回归中 $h_\theta(x) = \theta^T x$，而逻辑回归中 $h_\theta(x) = \frac{1}{1+e^{-\theta^T x}}$！</p>
   </div>
@@ -1988,7 +2153,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     现实世界很少只有“非黑即白”的二选一（Slide 22–24）：邮件自动归档（Work / Friends / Family / Hobby）、医学诊断（Not ill / Cold / Flu / Coro-V）、天气预报（Sunny / Cloudy / Rain / Snow），标签往往有 $K \ge 3$ 个类别。怎么把二分类的逻辑回归推广到多分类呢？
   </p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：拆成 $K$ 场“你 vs 全世界”的比赛（Slide 25–26）</div>
+    <div class="callout-title">吴恩达式直觉：拆成 $K$ 场“你 vs 全世界”的比赛（Slide 25–26）</div>
     <p>
       <strong>One-vs-All（也称 <span class="term">One-vs-Rest, OvR</span>）</strong>的思路极其朴素：假设有 3 类（三角形 Class 1、方块 Class 2、叉号 Class 3），我们分别训练 <strong>3 个独立的二分类逻辑回归</strong>：
     </p>
@@ -2003,7 +2168,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     </p>
   </div>
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：3 分类 OvR 决策</div>
+    <div class="callout-title">极简数值实例：3 分类 OvR 决策</div>
     <p>
       输入一位患者的症状特征 $x$，3 个 OvR 分类器分别输出：$h_\theta^{(1)}(\text{Not ill})=0.12$，$h_\theta^{(2)}(\text{Cold})=0.74$，$h_\theta^{(3)}(\text{Flu})=0.28$。注意这 3 个独立分类器的概率之和不一定等于 1（这里是 $1.14$），但我们只需取最大者 $\max_i h_\theta^{(i)}(x) = 0.74$，因此预测为 <strong>Cold（Class 2）</strong>。
     </p>
@@ -2052,7 +2217,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     </table>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 如何对抗过拟合？（Slide 30–31）</div>
+    <div class="callout-title">如何对抗过拟合？（Slide 30–31）</div>
     <p>
       当你面对房价预测里的 100 个特征（面积 $x_1$、卧室数 $x_2$、楼层 $x_3$、房龄 $x_4$、社区收入 $x_5$、厨房大小 $x_6$……直到 $x_{100}$，Slide 30），肉眼画图已经不可能了。Slide 31 总结了两大核心武器：
     </p>
@@ -2070,7 +2235,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     <div class="badge-group"><span class="slide-badge">Slide 32–39</span></div>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：给高次项套上“巨额罚款”（Slide 32–33）</div>
+    <div class="callout-title">吴恩达式直觉：给高次项套上“巨额罚款”（Slide 32–33）</div>
     <p>
       假设我们的 4 次多项式 $\theta_0 + \theta_1 x + \theta_2 x^2 + \theta_3 x^3 + \theta_4 x^4$ 过拟合了，但我们又不想删掉特征。怎么办？我们在代价函数里故意加上两笔天价罚款（Slide 32）：
       $$\min_\theta \frac{1}{2m}\sum_{i=1}^{m}\big(h_\theta(x^{(i)}) - y^{(i)}\big)^2 + \color{#dc2626}{1000\,\theta_3^2 + 1000\,\theta_4^2}$$
@@ -2080,7 +2245,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式拆解：正则化代价函数与梯度下降（Slide 33–39）</div>
+    <div class="callout-title">公式拆解：正则化代价函数与梯度下降（Slide 33–39）</div>
     <p><strong>1. 正则化线性回归（Slide 33–34, 37）</strong>：</p>
     $$J(\theta) = \frac{1}{2m}\left[\sum_{i=1}^{m}\big(h_\theta(x^{(i)}) - y^{(i)}\big)^2 + \lambda \sum_{j=1}^{n} \theta_j^2\right]$$
     <p>其中 $\lambda \ge 0$ 是<strong>正则化参数（<span class="term">Regularization Parameter</span>）</strong>，用来在“拟合训练数据（控偏差）”和“保持参数短小平滑（控方差）”两个目标之间走钢丝（Slide 34）。对应的梯度下降更新为（Slide 37）：</p>
@@ -2093,7 +2258,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 高频考点双连击（Slide 33, 35–36）</div>
+    <div class="callout-title">高频考点双连击（Slide 33, 35–36）</div>
     <ul>
       <li><strong>考点 1：为什么求和从 $j=1$ 开始，不惩罚 $\theta_0$？</strong> $\theta_0$ 是截距项（偏置），它只负责曲线上下平移，不决定曲线的弯曲复杂程度；惩罚 $\theta_0$ 只会强迫曲线硬往原点挤，工程惯例从 $j=1$ 开始惩罚（即便不小心加了影响通常也很小，但考试写公式务必从 $j=1$ 起！）。</li>
       <li><strong>考点 2（Slide 35–36 随堂测验原题）：如果把 $\lambda$ 设得极大（如 $\lambda = 10^{10}$）会怎样？</strong><br>
@@ -2152,7 +2317,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     在特征空间中，一个线性二分类器可以用超平面 $\mathbf{w}^T \mathbf{x} + b = 0$ 表示，决策规则是 $f(\mathbf{x}) = \mathrm{sign}(\mathbf{w}^T \mathbf{x} + b)$（落在超平面一侧 $\mathbf{w}^T\mathbf{x}+b \gt 0$ 判为 $+1$，另一侧 $\lt 0$ 判为 $-1$）。当两类数据线性可分时，存在<strong>无穷多条</strong>直线都能把训练集 100% 分开（Slide 43）——哪一条才是<strong>最优的</strong>？
   </p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：在两座悬崖之间修一条“最宽的安全走廊”（Slide 44–46）</div>
+    <div class="callout-title">吴恩达式直觉：在两座悬崖之间修一条“最宽的安全走廊”（Slide 44–46）</div>
     <p>
       想象你走在红蓝两队士兵之间。如果分界线贴着红队太近，将来来了一个稍微带点测量噪声的新红队样本，它就会越线被误判成蓝队！<br>
       最稳妥的分界线，应该<strong>离两边最近的训练样本都尽可能远</strong>！在 SVM 术语中（Slide 44–46）：
@@ -2164,7 +2329,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     </ul>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 关键洞察（Slide 45）：为什么“只有支持向量重要”？</div>
+    <div class="callout-title">关键洞察（Slide 45）：为什么“只有支持向量重要”？</div>
     <p>
       无论从几何直觉还是计算学习理论（<strong>PAC 理论，<span class="term">Probably Approximately Correct</span></strong>）来看，最大化间隔都能收紧泛化误差上界。更神奇的是：<strong>最终的最优超平面完全由极少数的支持向量决定，其余远离边界的训练样本哪怕全删掉（只要不越进走廊里），超平面也不会挪动哪怕一毫米！</strong> 这种稀疏性是 SVM 区别于逻辑回归（所有样本都参与贡献梯度）的本质特征之一。
     </p>
@@ -2246,7 +2411,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 一步步推导硬间隔 SVM 原始优化问题（Slide 48–51）</div>
+    <div class="callout-title">一步步推导硬间隔 SVM 原始优化问题（Slide 48–51）</div>
     <ol>
       <li><strong>点到超平面的欧氏距离（Slide 48）</strong>：任意点 $\mathbf{x}$ 到超平面 $\mathcal{H} = \{\mathbf{x} \mid \mathbf{w}^T \mathbf{x} + b = 0\}$ 的距离为：
         $$d = \frac{|\mathbf{w}^T \mathbf{x} + b|}{\|\mathbf{w}\|}$$
@@ -2264,7 +2429,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：3 个点手算硬间隔 SVM</div>
+    <div class="callout-title">极简数值实例：3 个点手算硬间隔 SVM</div>
     <p>
       设平面上有 3 个样本：正例 $\mathbf{x}_1 = (3, 3), y_1 = +1$；正例 $\mathbf{x}_2 = (4, 3), y_2 = +1$；负例 $\mathbf{x}_3 = (1, 1), y_3 = -1$。<br>
       显而易见，连接 $\mathbf{x}_1(3,3)$ 和 $\mathbf{x}_3(1,1)$ 的垂直平分线是 $x_1 + x_2 = 4$，即先试 $\tilde{\mathbf{w}} = (1, 1)^T, \tilde{b} = -4$。代入 $\mathbf{x}_1$ 得 $3+3-4 = +2$，代入 $\mathbf{x}_3$ 得 $1+1-4 = -2$。按尺度不变性除以 2，使最近点正好等于 $\pm 1$：
@@ -2287,14 +2452,14 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 第一步：等式约束的拉格朗日乘子法（Slide 52–53）</div>
+    <div class="callout-title">第一步：等式约束的拉格朗日乘子法（Slide 52–53）</div>
     <p>对于只含等式约束的问题 $\min_w f(w) \ \text{s.t.}\ h_i(w)=0\ (i=1,\dots,l)$，构造<strong>拉格朗日函数（<span class="term">Lagrangian</span>）</strong>：</p>
     $$\mathcal{L}(w, \beta) = f(w) + \sum_{i=1}^{l} \beta_i h_i(w)$$
     <p>其中 $\beta_i$ 称为<strong>拉格朗日乘子（<span class="term">Lagrange Multipliers</span>）</strong>。令所有偏导数为零 $\frac{\partial \mathcal{L}}{\partial w} = 0, \frac{\partial \mathcal{L}}{\partial \beta_i} = 0$，即可找出临界点（Critical Points）。</p>
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 课件原题手算全流程（Slide 53）</div>
+    <div class="callout-title">课件原题手算全流程（Slide 53）</div>
     <p><strong>题目</strong>：求函数 $f(x, y) = 3x - 4y$ 在椭圆约束 $x^2 + 3y^2 - 129 = 0$ 下的最大值与最小值。</p>
     <ol>
       <li>写拉格朗日函数：$\mathcal{L}(x, y, \beta) = 3x - 4y + \beta(x^2 + 3y^2 - 129)$。</li>
@@ -2309,7 +2474,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 第二步：不等式约束 &amp; 从原始问题到对偶问题（Slide 54–59）</div>
+    <div class="callout-title">第二步：不等式约束 &amp; 从原始问题到对偶问题（Slide 54–59）</div>
     <p>
       面对同时含不等式 $g_i(w) \le 0$ 与等式 $h_i(w) = 0$ 的广义原始问题（<strong>Primal Problem</strong>，Slide 56），我们引入两组乘子 $\alpha_i \ge 0$ 与 $\beta_i$，构造广义拉格朗日函数：
       $$\mathcal{L}(w, \alpha, \beta) = f(w) + \sum_{i=1}^{k}\alpha_i g_i(w) + \sum_{i=1}^{l}\beta_i h_i(w)$$
@@ -2327,7 +2492,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 弱对偶 vs 强对偶（Slide 54–55, 58–59）</div>
+    <div class="callout-title">弱对偶 vs 强对偶（Slide 54–55, 58–59）</div>
     <ul>
       <li><strong>弱对偶性（<span class="term">Weak Duality</span>）永远成立</strong>：$d^* \le p^*$（“鸡头总不超过凤尾”），即对偶问题的最大值恒为原始问题最小值的下界，二者之差 $p^* - d^*$ 称为<strong>对偶间隙（<span class="term">Duality Gap</span>）</strong>（Slide 55 左图）。</li>
       <li><strong>对偶问题总是凹的（Concave Maximization）</strong>：因为 $\mathcal{L}(w,\alpha,\beta)$ 关于 $(\alpha,\beta)$ 是仿射函数（<span class="term">Affine</span>，形如 $A^T x + b$），一组仿射函数的逐点下确界 $\min_w \mathcal{L}$ 必然是凹函数——无论原问题是否凸，对偶最大化都是极好解的凸优化问题！</li>
@@ -2346,7 +2511,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     强对偶成立时，最优解 $(w^*, \alpha^*, \beta^*)$ 必须同时满足五条黄金法则——<strong>KKT 条件（<span class="term">Karush–Kuhn–Tucker Conditions</span>，Slide 60）</strong>：
   </p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 五条 KKT 条件（重点盯紧第 3 条！）</div>
+    <div class="callout-title">五条 KKT 条件（重点盯紧第 3 条！）</div>
     <ol>
       <li>稳定点条件：$\frac{\partial}{\partial w_j}\mathcal{L}(w^*, \alpha^*, \beta^*) = 0,\ \forall j$</li>
       <li>原始等式可行：$\frac{\partial}{\partial \beta_i}\mathcal{L}(w^*, \alpha^*, \beta^*) = 0 \iff h_i(w^*) = 0,\ \forall i$</li>
@@ -2385,7 +2550,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </details>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 如何高效求解对偶 QP？SMO 算法（Slide 64）</div>
+    <div class="callout-title">如何高效求解对偶 QP？SMO 算法（Slide 64）</div>
     <p>
       标准二次规划（<span class="term">Quadratic Programming, QP</span>）在大样本时矩阵规模为 $m \times m$，内存与耗时都很可观。John Platt 提出的 <strong>SMO（<span class="term">Sequential Minimal Optimization</span>，序列最小优化）</strong>巧妙利用了等式约束 $\sum_{i=1}^m \alpha_i y_i = 0$——如果只动 1 个 $\alpha_i$ 会破坏等式约束，所以 SMO 每次只挑<strong>一对</strong>变量 $(\alpha_i, \alpha_j)$！
     </p>
@@ -2423,14 +2588,14 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：给违规样本一张“罚单”（Slide 70–71）</div>
+    <div class="callout-title">吴恩达式直觉：给违规样本一张“罚单”（Slide 70–71）</div>
     <p>
       既然绝对“零容忍”太死板，我们就改用<strong>软间隔（<span class="term">Soft Margin</span>）</strong>：允许少数样本进入间隔走廊甚至被分错，但<strong>绝不是免费放纵</strong>——我们为每个样本 $i$ 引入一个非负的<strong>松弛变量（<span class="term">Slack Variable</span>）$\xi_i \ge 0$</strong>，度量它违反间隔的程度，再把所有“违规总额”乘以罚款单价 $C$ 加进目标函数！
     </p>
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 软间隔原始 QP &amp; 合页损失（Hinge Loss）等价视角（Slide 71–73）</div>
+    <div class="callout-title">软间隔原始 QP &amp; 合页损失（Hinge Loss）等价视角（Slide 71–73）</div>
     <p><strong>视角一：带松弛变量的凸二次规划（Slide 71–72）</strong></p>
     $$\min_{\mathbf{w}, b, \xi} \frac{1}{2}\|\mathbf{w}\|^2 + C \sum_{i=1}^{m} \xi_i \qquad \text{s.t.} \quad y_i(\mathbf{w}^T\mathbf{x}_i + b) \ge 1 - \xi_i,\quad \xi_i \ge 0,\quad \forall i=1,\dots,m$$
     <p>其中 $y_i = +1$ 对应 $\mathbf{w}^T\mathbf{x}_i+b \ge 1-\xi_i$，$y_i=-1$ 对应 $\mathbf{w}^T\mathbf{x}_i+b \le -(1-\xi_i)$。一旦发生真正分类错误（越过决策面 $\mathbf{w}^T\mathbf{x}_i+b=0$），必然有 $\xi_i \gt 1$！</p>
@@ -2441,7 +2606,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 超级高频考点：惩罚系数 $C$ 调大 vs 调小（Slide 73）</div>
+    <div class="callout-title">超级高频考点：惩罚系数 $C$ 调大 vs 调小（Slide 73）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -2476,7 +2641,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     软间隔引入了 $m$ 个新变量 $\xi_i$ 和 $m$ 条新不等式 $-\xi_i \le 0$，但令人惊喜的是，写出它的对偶问题后，<strong>所有 $\xi_i$ 竟然神秘消失了</strong>，唯一的变化仅仅是给 $\alpha_i$ 戴上了一顶“上限帽子 $C$”（Slide 74–75）！
   </p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 软间隔对偶 QP 与 KKT 条件（Slide 74–77）</div>
+    <div class="callout-title">软间隔对偶 QP 与 KKT 条件（Slide 74–77）</div>
     <p>引入两组非负乘子 $\alpha_i \ge 0$（对应 $1-\xi_i-y_i(\mathbf{w}^T\mathbf{x}_i+b)\le 0$）与 $\mu_i \ge 0$（对应 $-\xi_i \le 0$），构造拉格朗日函数（Slide 74）：</p>
     $$\mathcal{L}(\mathbf{w}, b, \xi, \alpha, \mu) = \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^m \xi_i + \sum_{i=1}^m \alpha_i\big[1 - \xi_i - y_i(\mathbf{w}^T\mathbf{x}_i+b)\big] - \sum_{i=1}^m \mu_i \xi_i$$
     <p>令对 $\mathbf{w}, b, \xi_i$ 的偏导为零：$\mathbf{w} = \sum \alpha_i y_i \mathbf{x}_i$，$\sum \alpha_i y_i = 0$，以及最关键的一条：</p>
@@ -2578,7 +2743,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 Slide 78 逐点标准答案与判读口诀</div>
+    <div class="callout-title">Slide 78 逐点标准答案与判读口诀</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -2635,7 +2800,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：低维切不开，拍桌子把点“震”到三维空间一刀切！（Slide 79–81）</div>
+    <div class="callout-title">吴恩达式直觉：低维切不开，拍桌子把点“震”到三维空间一刀切！（Slide 79–81）</div>
     <p>
       把二维平面 $\mathbb{R}^2$ 上缠在一起的红蓝豆子，通过映射 $\varphi: \mathbb{R}^n \to \mathcal{H},\ \mathbf{x} \mapsto \varphi(\mathbf{x})$ 抛到更高的三维空间 $\mathcal{H}$ 里（比如给平面上每个点加上一个高度坐标 $x_1^2 + x_2^2$）。神奇的事情发生了：在 2D 里必须画圆圈才能分开的点，到了 3D 里，<strong>一张平直的纸板（线性超平面）就能干净利落地一刀切开</strong>！再把切痕投影回 2D，就是一条完美的非线性圆/曲线边界！
     </p>
@@ -2711,14 +2876,14 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 从显式升维到“捷径内积”（Slide 81–83）</div>
+    <div class="callout-title">从显式升维到“捷径内积”（Slide 81–83）</div>
     <p>把特征空间换成 $\varphi(\mathbf{x})$ 后，观察前面推导出的<strong>对偶问题与预测函数（Slide 82）</strong>：</p>
     $$\max_\alpha \sum_{i=1}^m \alpha_i - \frac{1}{2}\sum_{i=1}^m\sum_{j=1}^m \alpha_i\alpha_j y_i y_j\, \color{#7c3aed}{\varphi(\mathbf{x}_i)^T\varphi(\mathbf{x}_j)}, \qquad h(\mathbf{x}) = \mathrm{sign}\left(\sum_{i=1}^m \alpha_i y_i\, \color{#7c3aed}{\varphi(\mathbf{x}_i)^T\varphi(\mathbf{x})} + b\right)$$
     <p><strong>天大的好消息</strong>：整个训练和预测过程<strong>从来不需要单独知道 $\varphi(\mathbf{x})$ 的坐标</strong>，它只关心高维空间里的<strong>内积 $\varphi(\mathbf{x}_i)^T \varphi(\mathbf{x}_j)$</strong>！</p>
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 Slide 83 神奇捷径：算 2D 内积平方 = 算 3D 映射内积！</div>
+    <div class="callout-title">Slide 83 神奇捷径：算 2D 内积平方 = 算 3D 映射内积！</div>
     <p>
       设 $\mathbf{x} = (x_1, x_2)^T \in \mathbb{R}^2$，将其映射到 3 维空间 $\varphi(\mathbf{x}) = (x_1^2,\; \sqrt{2}x_1 x_2,\; x_2^2)^T$。算两个 3 维向量的内积：
       $$\varphi(\mathbf{x})^T \varphi(\mathbf{y}) = x_1^2 y_1^2 + 2 x_1 x_2 y_1 y_2 + x_2^2 y_2^2 = (x_1 y_1 + x_2 y_2)^2 = (\mathbf{x}^T \mathbf{y})^2$$
@@ -2741,7 +2906,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 多项式核的计算奇迹（Slide 86–88 含笔记组合数公式）</div>
+    <div class="callout-title">多项式核的计算奇迹（Slide 86–88 含笔记组合数公式）</div>
     <ul>
       <li><strong>齐次二次核（Slide 86）</strong>：$\kappa(\mathbf{x},\mathbf{y}) = (\mathbf{x}^T\mathbf{y})^2 = \sum_{i,j=1}^n (x_i x_j)(y_i y_j)$。显式算 $\varphi(\mathbf{x})^T\varphi(\mathbf{y})$ 需要 $O(n^2)$ 次运算，而用核函数只需算一次 $n$ 维点积再平方，时间复杂度瞬间降到 <strong>$O(n)$</strong>！</li>
       <li><strong>非齐次二次核（Slide 87）</strong>：$\kappa(\mathbf{x},\mathbf{y}) = (\mathbf{x}^T\mathbf{y} + c)^2 = \sum_{i,j=1}^n (x_i x_j)(y_i y_j) + \sum_{i=1}^n (\sqrt{2c}x_i)(\sqrt{2c}y_i) + c^2$，自动囊括所有二次项、一次项与常数项！</li>
@@ -2751,7 +2916,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 核函数的另一种直觉视角：非线性“相似度尺子”与无穷维高斯核（Slide 89–91）</div>
+    <div class="callout-title">核函数的另一种直觉视角：非线性“相似度尺子”与无穷维高斯核（Slide 89–91）</div>
     <p>
       换个角度看（Slide 89）：如果 $\mathbf{x}$ 和 $\mathbf{y}$ 很像，它们的特征内积 $\kappa(\mathbf{x},\mathbf{y})$ 就大；如果差得很远（近乎正交），内积就趋近于 $0$。所以<strong>核函数本质上是衡量两个样本有多相似的函数</strong>！顺着这个思路，我们构造出实战中最常用的<strong>高斯核 / 径向基函数核（<span class="term">Gaussian / RBF Kernel</span>，Slide 90）</strong>：
       $$\kappa(\mathbf{x}, \mathbf{y}) = \exp\!\left(-\frac{\|\mathbf{x} - \mathbf{y}\|^2}{2\sigma^2}\right) = \exp\!\left(-\gamma \|\mathbf{x} - \mathbf{y}\|^2\right), \quad \text{其中 } \gamma = \frac{1}{2\sigma^2}$$
@@ -2774,7 +2939,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 两大工程铁律（Slide 92 笔记 &amp; Slide 93）</div>
+    <div class="callout-title">两大工程铁律（Slide 92 笔记 &amp; Slide 93）</div>
     <ol>
       <li><strong>使用核技巧前必须做特征缩放（<span class="term">Feature Scaling</span>，Slide 93）！</strong><br>
         为什么？看看 RBF 核里的 $\|\mathbf{x} - \mathbf{y}\|^2 = \sum_k (x_k - y_k)^2$！假如特征 1 是“房屋面积（0–3000 平方英尺）”，特征 2 是“卧室数（1–5 间）”，如果不做标准化，$(x_1-y_1)^2$ 动辄百万，瞬间把卧室数的贡献彻底淹没！多项式核与内积同理。</li>
@@ -2790,7 +2955,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 吴恩达 / LIBSVM 实战选核指南（Slide 94，记 $n=$ 特征数，$m=$ 样本数）</div>
+    <div class="callout-title">吴恩达 / LIBSVM 实战选核指南（Slide 94，记 $n=$ 特征数，$m=$ 样本数）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -2864,7 +3029,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     进入 Chapter 3.4（Slide 95–96），<strong>集成学习（<span class="term">Ensemble Learning</span>）</strong>又称多分类器系统或“委员会学习（Committee-Based Learning）”。其实我们在生活中天天都在用集成学习：做重大手术前咨询多位医生、买大件商品前翻看大量用户评价、招聘员工前向多位推荐人做背调（Slide 96）——因为“群体的理性共识”几乎总是比单个人的拍脑袋更稳妥！
   </p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 核心概念拆解（Slide 97–103）</div>
+    <div class="callout-title">核心概念拆解（Slide 97–103）</div>
     <ul>
       <li><strong>基学习器 / 弱学习器（<span class="term">Base / Weak Learner</span>，Slide 97）</strong>：哪怕单个弱学习器只比瞎猜（50% 准确率）稍微好一点点，集成学习也有魔力把它们提升成极其精准的<strong>强学习器（<span class="term">Strong Learner</span>）</strong>！</li>
       <li><strong>同质 vs 异质集成（Slide 98）</strong>：
@@ -2976,7 +3141,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Bagging 完整算法与两大核心定理（Slide 104–109）</div>
+    <div class="callout-title">Bagging 完整算法与两大核心定理（Slide 104–109）</div>
     <p><strong>1. 自助采样 63.2% 定理（Slide 104）</strong>：从含 $m$ 个样本的 $D$ 中<strong>有放回</strong>抽样 $m$ 次构成采样集 $D_t$（大小仍为 $m$）。任意某个样本在单次抽取中<strong>没被抽中</strong>的概率是 $1 - \frac{1}{m}$，连续 $m$ 次都没被抽中的概率为：</p>
     $$\lim_{m \to \infty}\left(1 - \frac{1}{m}\right)^m = \frac{1}{e} \approx 0.368$$
     <p>因此，每个自助采样集中大约包含初始训练集 <strong>$1 - 0.368 = 63.2\%$</strong> 的不重复样本，剩下约 <strong>36.8% 的包外样本（Out-Of-Bag, OOB）</strong>从未出现——正好可以直接免费拿来做验证集估计泛化误差！</p>
@@ -2996,7 +3161,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </details>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 什么时候 Bagging 管用？什么时候不管用？（Slide 110）</div>
+    <div class="callout-title">什么时候 Bagging 管用？什么时候不管用？（Slide 110）</div>
     <ul>
       <li><strong>最适合（Bagging Helps）</strong>：搭配<strong>高方差、容易过拟合、对训练数据变动高度敏感</strong>的基模型（如未剪枝的深层决策树、复杂神经网络）——单棵树本来偏差就很低，Bagging 帮它大幅削去方差，如虎添翼！</li>
       <li><strong>基本没用（Bagging Does NOT Help Much）</strong>：搭配<strong>高偏差、对数据变化很钝感</strong>的稳定简单模型（如线性分类器、单层树桩）——求平均不能降偏差，反而白白耗费 $T$ 倍算力！</li>
@@ -3041,7 +3206,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     <strong>随机森林（<span class="term">Random Forest, RF</span>）</strong>被周志华《机器学习》（西瓜书）誉为“代表集成学习技术水平的方法”，简单、容易实现、计算开销小，却在无数真实表格任务中战绩辉煌（Slide 111 讲师笔记）。其实它只是在“决策树 Bagging”的基础上动了一个极其聪明的小手术！
   </p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 双重随机性：不仅对样本做 Bagging，还在每个节点对特征做 Bagging！（Slide 111）</div>
+    <div class="callout-title">双重随机性：不仅对样本做 Bagging，还在每个节点对特征做 Bagging！（Slide 111）</div>
     <p>
       想象数据里有一个特别霸道的强特征（比如预测贷款违约时的“历史逾期次数”）。如果只用普通 Bagging，虽然每棵树拿到的自助样本略有不同，但几乎每棵树的根节点都会抢着选这个霸道特征来切分——结果 100 棵树长得像亲兄弟一样高度相似（相关性 $\rho$ 很大）！<br>
       <strong>随机森林的破解绝招</strong>：
@@ -3053,7 +3218,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     <p>这样一来，霸道特征在很多节点被“轮休”，其他有价值的次强特征得以出头，树与树之间的差异度大幅提升（相关性 $\rho$ 猛降），整体集成的方差上限被进一步压穿！</p>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 两大反直觉必考亮点（Slide 112 曲线与笔记精要）</div>
+    <div class="callout-title">两大反直觉必考亮点（Slide 112 曲线与笔记精要）</div>
     <p>对照 Slide 112 展示的 <code>glass</code> 与 <code>auto-mpg</code> 两个数据集的测试误差收敛曲线（横轴为基分类器数量 $10^0 \to 10^3$），务必牢记两点：</p>
     <ol>
       <li><strong>“先输后赢”现象</strong>：当集成里只有 <strong>1 棵树（$T=1$）</strong>时，随机森林的测试误差往往<strong>比普通 Bagging 更高（起点差一点）</strong>——很好理解，因为每次分裂只准看一小部分特征，单棵“随机型决策树”的个体战斗力确实弱于看全特征的“确定型决策树”。但随着树的数量增加到 $10 \sim 100+$，<strong>随机森林会反超并收敛到更低的泛化误差</strong>！</li>
@@ -3072,7 +3237,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
     前面看到 Bagging 是大家各学各的、平行投票，主要用来降方差；那如果我们手头只有特别弱的基学习器（比如只能切一刀的<strong>单层决策树桩 <span class="term">Decision Stump</span></strong>，本身<strong>高偏差</strong>），Bagging 就束手无策了。此时，另一大王者家族——<strong>Boosting（提升法）</strong>闪亮登场（Slide 113）！
   </p>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：像学霸刷“错题本”一样串行迭代！（Slide 113–116）</div>
+    <div class="callout-title">吴恩达式直觉：像学霸刷“错题本”一样串行迭代！（Slide 113–116）</div>
     <p>
       Boosting 的哲学极具画面感——<strong>让后面的弱学习器专门死磕前面学长做错的难题</strong>（Slide 113–116）：
     </p>
@@ -3087,7 +3252,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 AdaBoost 标准算法框图与三大公式拆解（Slide 117）</div>
+    <div class="callout-title">AdaBoost 标准算法框图与三大公式拆解（Slide 117）</div>
     <p><strong>输入</strong>：训练集 $D = \{(x^{(1)},y^{(1)}),\dots,(x^{(m)},y^{(m)})\}$（$y^{(i)}\in\{+1,-1\}$），基学习算法 $\mathcal{L}$，轮数 $T$。</p>
     <p><strong>初始化</strong>：$D_1(i) = \frac{1}{m},\quad i = 1, 2, \dots, m$。</p>
     <p><strong>对每轮 $t = 1, 2, \dots, T$ 执行</strong>：</p>
@@ -3119,7 +3284,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原始数据集与初始权重（Slide 118）</div>
+    <div class="callout-title">原始数据集与初始权重（Slide 118）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -3136,7 +3301,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 逐轮精确手算全记录（严格对齐 Slide 119–122 数值）</div>
+    <div class="callout-title">逐轮精确手算全记录（严格对齐 Slide 119–122 数值）</div>
     <ul>
       <li><strong>第 1 轮（Round 1，Slide 119）</strong>：
         <ul>
@@ -3224,7 +3389,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 AdaBoost 的本质：前向分步最小化指数损失函数（Slide 123）</div>
+    <div class="callout-title">AdaBoost 的本质：前向分步最小化指数损失函数（Slide 123）</div>
     $$l_{\exp}(H \mid D) = \sum_{i=1}^{m} \exp\!\Big(-y^{(i)} H(x^{(i)})\Big), \qquad \text{其中 } H(x) = \sum_{t=1}^{T} \alpha_t h_t(x)$$
     <p>由于每一轮都是在之前累计模型 $H_{t-1}$ 的基础上，贪婪寻找新的 $\alpha_t h_t$ 来最大限度压低整体指数损失，因此 <strong>Boosting 能够逐轮大幅降低模型的偏差（<span class="term">Bias</span>）</strong>，把很弱的基模型一步步抬成拟合极强的分类器！</p>
   </div>
@@ -3292,7 +3457,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 终极背诵表：Bagging vs Boosting 全维度对比（Slide 124）</div>
+    <div class="callout-title">终极背诵表：Bagging vs Boosting 全维度对比（Slide 124）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>

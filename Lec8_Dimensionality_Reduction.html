@@ -1484,6 +1484,171 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 #ppt-topbar { flex-wrap:wrap; row-gap:8px; }
 .ppt-title-wrap { min-width:140px; flex:1 1 140px; }
 .ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -1733,7 +1898,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么要学这么多降维方法？</div>
+    <div class="callout-title">吴恩达式直觉：为什么要学这么多降维方法？</div>
     <p>你可以把高维数据想象成<strong>一本揉成一团、还写满冗余笔记的厚书</strong>。如果你只需要把书压平存进背包（数据压缩、去噪），<strong>PCA</strong> 是最快、最保真的一刀切；如果你的目标是按类别整理书架（分类任务），<strong>LDA</strong> 会利用书脊上的标签帮你找到最容易区分的视角；如果你想把书拆成“人物、地点、情节”几个可解释的独立部件，<strong>NMF</strong> 能帮你做到；但如果书页本来就是卷成瑞士卷的，一刀切下去会把不同页的字印在一起，这时就必须请出 <strong>Isomap、LLE 和 t-SNE</strong>，沿着纸面小心翼翼地把它展开！</p>
   </div>
 </article>
@@ -1765,7 +1930,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ol>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：拍一张“信息量最大”的 2D 照片</div>
+    <div class="callout-title">吴恩达式直觉：拍一张“信息量最大”的 2D 照片</div>
     <p>想象你手里拿着一个 3D 茶杯，需要拍一张 2D 照片向朋友介绍它。如果你从茶杯正上方拍，只能看到一个圆，完全看不出杯把和杯身高度——这就叫<strong>投影方差太小、信息丢失严重</strong>。如果你从侧面拍，杯身、杯口和把手舒展得最开，轮廓最清晰——这就是 <strong>PCA 寻找第一主成分的直觉</strong>：找一个观察角度，让数据云在画面上“伸展得最宽”！</p>
   </div>
 </article>
@@ -1783,7 +1948,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ol>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解 &amp; 推导：为什么解刚好是协方差矩阵的特征向量？</div>
+    <div class="callout-title">公式符号拆解 &amp; 推导：为什么解刚好是协方差矩阵的特征向量？</div>
     <p>设协方差矩阵 $C$（或 <code>Slide 11–12</code> 中的 $\Sigma$）的特征值与单位特征向量对为 $(\lambda_i, u_i)$，按降序排列：</p>
     $$\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_m \ge 0, \qquad \|u_i\|_2 = 1$$
     <p><code>Slide 9</code> 直接给出了优雅的结论：<strong>最优投影方向就是特征向量 $a_i = u_i$，且投影后的方差恰好等于对应的特征值 $\mathrm{Var}(Y_i) = \lambda_i$！</strong></p>
@@ -1829,7 +1994,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：换一组好基，3 个坐标秒变 1 个坐标！（Slide 16）</div>
+    <div class="callout-title">极简数值实例：换一组好基，3 个坐标秒变 1 个坐标！（Slide 16）</div>
     <p>看课件 <code>Slide 16</code> 举的这个极其传神的小例子：在 3D 空间中，有一个向量 $x = [3, 3, 3]^T$。</p>
     <ul>
       <li>在<strong>标准基</strong> $v_1=[1,0,0]^T, v_2=[0,1,0]^T, v_3=[0,0,1]^T$ 下，$x_v = 3v_1 + 3v_2 + 3v_3$，3 个坐标全非零，缺一不可！</li>
@@ -1850,7 +2015,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ol>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错避坑：Slide 18 / 31 中 $C = \frac{1}{M}\sum \Phi_n \Phi_n^T = AA^T$ 的常数系数</div>
+    <div class="callout-title">易错避坑：Slide 18 / 31 中 $C = \frac{1}{M}\sum \Phi_n \Phi_n^T = AA^T$ 的常数系数</div>
     <p>细心的同学会发现课件 <code>Slide 18</code> 和 <code>Slide 31</code> 写成了 $C = \frac{1}{M}\sum_{n=1}^M \Phi_n \Phi_n^T = AA^T$（未显式写出 $AA^T$ 前面的 $\frac{1}{M}$）。别慌！把矩阵乘以正标量 $\frac{1}{M}$ 只会把所有特征值同比例缩小 $M$ 倍，<strong>特征向量 $u_i$ 和方差占比 $\frac{\sum_{i=1}^K \lambda_i}{\sum_{i=1}^N \lambda_i}$ 完全不变</strong>！但在算具体方差数值（如 <code>Slide 25</code>）时，记得一定要除以样本数 $M$（MLE）或 $M-1$（无偏估计）。</p>
   </div>
 </article>
@@ -1947,7 +2112,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>现在我们来把课件 <code>Slide 25–26</code> 中的 <strong>10 点 2D 数值例题</strong>亲手算一遍（前 5 个点采样自 $\mathcal{N}([2,2]^T, I)$，后 5 个点采样自 $\mathcal{N}([5,2]^T, I)$），看看公式落到真实数字上是什么感觉！</p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 完整数值实例：Slide 25–26 的 10 个二维样本</div>
+    <div class="callout-title">完整数值实例：Slide 25–26 的 10 个二维样本</div>
     <p>原始 10 个二维列向量分别为：</p>
     <p>$x_1=[3.03, 2.82]^T,\; x_2=[0.88, 3.49]^T,\; x_3=[3.26, 2.46]^T,\; x_4=[2.66, 1.79]^T\text{*},\; x_5=[1.93, 2.62]^T$；<br>
        $x_6=[4.80, 2.18]^T,\; x_7=[4.78, 0.97]^T,\; x_8=[4.69, 2.94]^T,\; x_9=[5.02, 2.30]^T,\; x_{10}=[5.05, 2.13]^T$。<br>
@@ -1985,7 +2150,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错避坑：PCA 并不总是适合分类任务！（Slide 27）</div>
+    <div class="callout-title">易错避坑：PCA 并不总是适合分类任务！（Slide 27）</div>
     <p>看看 <code>Slide 27</code> 那张经典的警示图：假设平面上有两类数据（Class 1 和 Class 2），它们分别沿着水平方向拉得很长，却在垂直方向彼此平行隔开。</p>
     <ul>
       <li>因为 <strong>PCA 完全不看类别标签</strong>，它只顾着找整体方差最大的方向——于是毫不犹豫地选了<strong>水平方向 $x_1$（主成分方向）</strong>。结果两类投影到 $x_1$ 上严重重叠，根本分不开！</li>
@@ -2005,7 +2170,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   $$\hat{\Phi} = \sum_{j=1}^K w_j u_j, \qquad w_j = u_j^T \Phi \quad (K \ll N^2)$$
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 关键算法技巧：协方差矩阵大到爆内存怎么办？用 $A^T A$ 代替 $AA^T$！（Slide 30–33）</div>
+    <div class="callout-title">关键算法技巧：协方差矩阵大到爆内存怎么办？用 $A^T A$ 代替 $AA^T$！（Slide 30–33）</div>
     <p>假设训练集只有 $M = 100$ 张 $128 \times 128$ 的人脸（先对齐居中且大小一致，<code>Slide 30</code>）。计算平均脸 $\Psi = \frac{1}{M}\sum_{i=1}^M \Gamma_i$，中心化 $\Phi_i = \Gamma_i - \Psi$，拼成 $N^2 \times M$ 的矩阵 $A = [\Phi_1, \Phi_2, \dots, \Phi_M]$（<code>Slide 31</code>）。</p>
     <p>此时直接构造协方差矩阵 $AA^T$ 的大小是 <strong>$16,384 \times 16,384$</strong>（超过 2.68 亿个元素！），在 1991 年甚至今天直接做特征分解都极度低效（$O(N^6)$）。而 Turk &amp; Pentland 用了一个绝妙的线性代数恒等变换（<code>Slide 32–33</code>）：转而计算极小的 $M \times M$ 矩阵 <strong>$A^T A$</strong>（这里仅 $100 \times 100$）！</p>
 
@@ -2066,7 +2231,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 细节进阶：为什么马氏距离（Mahalanobis）比欧氏距离更适合算 <code>difs</code>？（Slide 37）</div>
+    <div class="callout-title">细节进阶：为什么马氏距离（Mahalanobis）比欧氏距离更适合算 <code>difs</code>？（Slide 37）</div>
     <p>在计算 `difs` 时，直接用普通欧氏距离会默认每个特征脸轴权重相同；而事实上第一特征脸的方差 $\lambda_1$ 极大（往往包含了光照变化），后面特征脸方差 $\lambda_i$ 较小却记录了精细五官。<strong>马氏距离（<span class="term">Mahalanobis Distance</span>）</strong>按特征值倒数归一化，让各个主轴上的变化被同等对待：</p>
     $$\|\Omega - \Omega^k\|_{\text{Mahalanobis}}^2 = \sum_{i=1}^K \frac{1}{\lambda_i}(w_i - w_i^k)^2$$
   </div>
@@ -2115,12 +2280,12 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>还记得上一节 <code>Slide 27</code> 那两团平行拉长的点云吗？PCA 只关心“总体方差最大”，根本不管样本分属哪一类，因此投影后可能把不同类别揉成一团。<strong>线性判别分析（<span class="term">Linear Discriminant Analysis, LDA</span>）</strong>则是典型的<strong>有监督降维（<span class="term">Supervised Learning</span>）</strong>（<code>Slide 46–47</code>）：它寻找一组线性投影方向，使得投影后<strong>不同类别的中心相距越远越好，同时同一类别内部越紧凑越好</strong>！</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：拍合影怎么站位才好认人？</div>
+    <div class="callout-title">吴恩达式直觉：拍合影怎么站位才好认人？</div>
     <p>假如操场上有红队和蓝队两群人。为了在一张一维照片（一条直线）上把两队分得清清楚楚，我们希望满足两个愿望：第一，<strong>红队队长和蓝队队长站得越远越好</strong>（类间散度大）；第二，<strong>每个队的队员都紧挨着自己队长站成一小团，不要满场乱跑</strong>（类内散度小）。把这两个愿望写成分数形式 $\frac{\text{类间距离}}{\text{类内松散度}}$ 并让它最大化，这就是 <strong>Fisher 判别比</strong> 的全部精髓！</p>
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解 &amp; 推导：三大散度矩阵与 Fisher 判别比（Slide 48–55）</div>
+    <div class="callout-title">公式符号拆解 &amp; 推导：三大散度矩阵与 Fisher 判别比（Slide 48–55）</div>
     <p>给定来自 $K$（或 $C$）个类别的 $n$ 个 $m$ 维训练样本 $x_1, \dots, x_n$，第 $i$ 类 $\omega_i$ 有 $n_i$ 个样本（$\sum_{i=1}^K n_i = n$）。记全局均值 $u = \frac{1}{n}\sum_{i=1}^n x_i$，第 $i$ 类均值 $u_i = \frac{1}{n_i}\sum_{x \in \omega_i} x$，课件 <code>Slide 48–49</code> 定义了三个核心散度矩阵（<span class="term">Scatter Matrix</span>）：</p>
     <ul>
       <li><strong>类间散度矩阵（<span class="term">Between-Class Scatter Matrix</span>）</strong>：$B = S_B = \sum_{i=1}^K n_i (u_i - u)(u_i - u)^T$（衡量各类均值偏离总均值的程度）。</li>
@@ -2152,7 +2317,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值实例：4 点二分类手算 $S_W, S_B$ 与 Fisher 方向</div>
+    <div class="callout-title">极简数值实例：4 点二分类手算 $S_W, S_B$ 与 Fisher 方向</div>
     <p>设两类样本在 2D 平面中横向拉长、纵向隔开（模拟 <code>Slide 27</code>）：<br>
        类别 1：$x_1=[0,0]^T, x_2=[4,0]^T \implies \mu_1=[2,0]^T$；<br>
        类别 2：$x_3=[0,2]^T, x_4=[4,2]^T \implies \mu_2=[2,2]^T$；总均值 $\mu=[2,1]^T$。</p>
@@ -2280,7 +2445,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>看到这里，你可能会想：“既然 LDA 利用了标签信息，那以后只要做分类，闭着眼无脑用 LDA 就完事了吧？”——<strong>千万别掉进这个思维定势！</strong>课件 <code>Slide 67–71</code> 专门引入了另一篇 IEEE TPAMI 2001 颠覆性名作 <strong>A. Martinez &amp; A. Kak, <em>"PCA versus LDA"</em></strong>，用 AR 人脸库（含不同表情、光照、墨镜、围巾遮挡，<code>Slide 68</code>）狠狠打破了“LDA 永远优于 PCA”的神话！</p>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 核心反直觉结论 &amp; 考试必背（Slide 67–71）</div>
+    <div class="callout-title">核心反直觉结论 &amp; 考试必背（Slide 67–71）</div>
     <ul>
       <li><strong>小训练集（<span class="term">Small Training Set</span>，<code>Slide 69</code>）→ PCA 反而经常击败 LDA！</strong><br>
       为什么？因为 LDA 需要按类别分别估计每个类的均值 $\mu_i$ 和类内协方差 $S_W$。当每个类只有寥寥两三张训练样本时，估计出的 $S_W$ 噪声极大、严重<strong>过拟合</strong>于这几张样本的偶然特征，导致求出的判别轴反而偏了！反倒是无监督的 PCA 利用全部样本估计整体协方差，方差更稳；如果再把主要编码光照的前 3 个主成分去掉（图中的 <code>PCA w/o 3</code>），准确率往往稳稳压过 LDA！</li>
@@ -2366,7 +2531,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>既然加上了非负约束 $W \ge 0, H \ge 0$，我们不能再像 PCA 那样靠 SVD 一步闭式求解了。<strong>Daniel Lee &amp; H. Sebastian Seung (NeurIPS 2000)</strong> 提出了两种最经典的非负矩阵近似代价函数（<code>Slide 76–77</code>）：</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 两大目标函数与乘法更新定理（Slide 76–78 完整公式）</div>
+    <div class="callout-title">两大目标函数与乘法更新定理（Slide 76–78 完整公式）</div>
     <p><strong>问题 1：欧氏距离平方代价（<span class="term">Euclidean Distance Cost</span>）</strong></p>
     $$\min_{W, H \ge 0} \; \|V - WH\|_F^2 = \sum_{i, \mu} \left(V_{i\mu} - (WH)_{i\mu}\right)^2$$
     <p><strong>定理 1（Theorem 1 — 欧氏乘法更新规则）</strong>：在以下更新下，$\|V - WH\|^2$ 单调不增，且当且仅当 $(W, H)$ 处于驻点时保持不变：</p>
@@ -2380,7 +2545,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：乘法更新规则为什么这么“神奇”？</div>
+    <div class="callout-title">吴恩达式直觉：乘法更新规则为什么这么“神奇”？</div>
     <p>如果用普通梯度下降 $H \leftarrow H - \eta \nabla_H$，步长 $\eta$ 稍微大一点，矩阵元素就会掉进负数区域，破坏非负性！而 Lee &amp; Seung 的<strong>乘法更新（<span class="term">Multiplicative Update</span>）</strong>巧妙地把梯度下降的步长选成了一个自适应分式，结果减法完全消失，变成“原值 × (正数 / 正数)”：</p>
     <ul>
       <li><strong>天然保非负</strong>：只要初值 $W, H \gt 0$，乘以正比率后永远 $\ge 0$，且<strong>无需手动调学习率 $\eta$</strong>！</li>
@@ -2428,7 +2593,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 NMF 的两大局限性（Slide 83）</div>
+    <div class="callout-title">NMF 的两大局限性（Slide 83）</div>
     <ol>
       <li><strong>浅层单级结构，难以表达复杂物体的多层部件</strong>：复杂对象往往需要“像素 → 边缘 → 五官 → 人脸 → 场景”的<strong>多层层次化隐变量模型（<span class="term">Hierarchical Models</span>）</strong>（这正是第 5 讲深度神经网络擅长的！），单层 NMF 无法自动学出层级部件。</li>
       <li><strong>缺乏部件间的“句法/空间”统计依赖（<span class="term">No Syntactic Relationships</span>）</strong>：NMF 只假设隐变量非负，却对其相互间的统计依赖关系不做任何假设——它知道人脸由“两只眼 + 一个鼻 + 一张嘴”组成，却不知道“眼睛应该长在鼻子上方、嘴在鼻子下方”这种结构句法！</li>
@@ -2459,7 +2624,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p><strong>多维缩放（<span class="term">MDS</span>，<code>Slide 89–92</code>）</strong>的目标无比直观：给定任意对象间的<strong>成对相异度矩阵（<span class="term">Dissimilarity Matrix</span>）$D = (d_{ij})$</strong>（甚至不必满足严格距离公理），在低维空间（如 $p=2$ 或 $3$）重构出坐标 $x_1, \dots, x_n \in \mathbb{R}^p$，使得自然欧氏距离 $\|x_i - x_j\|_2 \approx d_{ij}$。MDS 分为三大家族：<strong>经典 MDS（cMDS）、度量 MDS（Metric MDS）、非度量 MDS（Non-metric MDS）</strong>。</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 距离公理与“非欧氏距离”反例（Slide 90–92）</div>
+    <div class="callout-title">距离公理与“非欧氏距离”反例（Slide 90–92）</div>
     <p>数学上，一个距离函数 $d(x,y)$ 被称为<strong>度量（<span class="term">Metric</span>）</strong>，当且仅当满足 4 条公理（<code>Slide 90</code>）：<br>
     ① 非负性 $d(x,y) \ge 0$；② 同一性 $d(x,y)=0 \iff x=y$；③ 对称性 $d(x,y)=d(y,x)$；④ 三角不等式 $d(x,z) \le d(x,y) + d(y,z)$。</p>
     <p>但请注意一个极易踩的坑（<code>Slide 91–92</code>）：<strong>满足度量公理的距离，未必是欧氏距离（<span class="term">Euclidean Distance</span>）</strong>！如果对任意维度 $p$ 都不存在坐标点能精确实现 $\|x_i - x_j\|_2 = d_{ij}$，它就是<strong>非欧氏距离（<span class="term">Non-Euclidean Distance</span>）</strong>。</p>
@@ -2487,12 +2652,12 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>好，现在进入本讲最赏心悦目的一段线性代数推导（<code>Slide 93–99</code>）！假设我们手头只有 $n \times n$ 的欧氏距离矩阵 $D = (d_{ij})$，完全不知道原始坐标 $X = [x_1, \dots, x_n] \in \mathbb{R}^{q \times n}$。怎么从“距离”魔术般地反推出“坐标”呢？</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：从“距离”通向“坐标”的桥梁是内积矩阵 $B = X^T X$</div>
+    <div class="callout-title">吴恩达式直觉：从“距离”通向“坐标”的桥梁是内积矩阵 $B = X^T X$</div>
     <p>直接从距离反推坐标有一个小麻烦：把整张地图随便平移（$X^* = X + c$）或旋转，所有点之间的距离完全不变（解不唯一，<code>Slide 93</code>）！所以我们先优雅地钉死原点——强迫所有点的重心落在原点（<strong>中心化约束</strong> $\sum_{i=1}^n x_{ik} = 0$）。一旦中心化，我们就能通过“行平均、列平均、总平均”把距离平方 $d_{ij}^2$ 中的未知平方项 $b_{ii}, b_{jj}$ 彻底消掉，精准还原出<strong>内积（Gram）矩阵 $B = X^T X$</strong>！有了对称矩阵 $B$，做一次特征分解 $B = V \Lambda V^T$，开个根号就把坐标 $X = \Lambda^{1/2} V^T$ 拎出来了！</p>
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解 &amp; 推导：双中心化公式与 cMDS 算法（Slide 93–99）</div>
+    <div class="callout-title">公式符号拆解 &amp; 推导：双中心化公式与 cMDS 算法（Slide 93–99）</div>
     <p>记内积（Gram）矩阵 $B = X^T X \in \mathbb{R}^{n \times n}$，其元素为 $b_{ij} = x_i^T x_j$（<code>Slide 94</code>）。由距离平方展开公式：</p>
     $$d_{ij}^2 = \|x_i - x_j\|_2^2 = x_i^T x_i + x_j^T x_j - 2 x_i^T x_j = b_{ii} + b_{jj} - 2 b_{ij} \tag{2}$$
     <p>结合中心化约束 $\sum_{i=1}^n x_{ik} = 0$，我们一步步算出 <strong>双中心化（<span class="term">Double Centering</span>）</strong>公式（<code>Slide 95–96</code>）：</p>
@@ -2559,7 +2724,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简手算实例：3 点等边/直角三角距离还原坐标</div>
+    <div class="callout-title">极简手算实例：3 点等边/直角三角距离还原坐标</div>
     <p>假设有 3 个城市 A、B、C，只知道它们两两距离为 $d_{AB} = 2, \; d_{AC} = 2, \; d_{BC} = 2\sqrt{2}$（其实是个等腰直角三角形，但算法完全不知道坐标！）。平方矩阵为：</p>
     $$D^{(2)} = \begin{bmatrix} 0 & 4 & 4 \\ 4 & 0 & 8 \\ 4 & 8 & 0 \end{bmatrix}$$
     <ol>
@@ -2571,7 +2736,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 黄金考点：cMDS 的六大性质——以及它与 PCA 的深刻等价！（Slide 99）</div>
+    <div class="callout-title">黄金考点：cMDS 的六大性质——以及它与 PCA 的深刻等价！（Slide 99）</div>
     <ul>
       <li>输出的低维坐标天然<strong>中心化</strong>，且坐标轴严格按方差从大到小排序。</li>
       <li><strong>核心定理</strong>：当输入距离矩阵 $D$ 来自原始高维数据的<strong>欧氏距离</strong>时，经典 MDS 降到 $p$ 维的结果与 <strong>PCA 降到 $p$ 维的结果完全等价</strong>（最多相差正交旋转/镜像反射）！原因是 $X^T X$（cMDS 分解的 $n \times n$ Gram 矩阵）与 $X X^T$（PCA 分解的 $D \times D$ 协方差矩阵）共享完全相同的非零特征值！</li>
@@ -2643,7 +2808,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么 Sammon 映射要给分母除以 $d_{ij}$？</div>
+    <div class="callout-title">吴恩达式直觉：为什么 Sammon 映射要给分母除以 $d_{ij}$？</div>
     <p>假设两对样本都出现了 $1$ 厘米的映射误差：一对原本相距 $100$ 厘米（误差才 $1\%$，无伤大雅），另一对原本紧挨着只相距 $2$ 厘米（误差高达 $50\%$，邻居关系彻底毁了！）。普通 MDS 对两者扣一样的分，于是为了迁就遥远的离群点，把紧挨着的一大团点挤成一坨黑点（看 <code>Slide 103</code> 左图）；而 Sammon 映射除以 $d_{ij}$ 后，近邻错一点就重罚，立刻把挤成一团的局部结构舒展开来（<code>Slide 103</code> 右图）！这个“重局部、轻全局”的思想，马上就会把我们引向流形学习与 t-SNE！</p>
   </div>
 </article>
@@ -2665,7 +2830,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p><strong>流形学习（<span class="term">Manifold Learning</span>，<code>Slide 108</code>）</strong>借鉴了拓扑学中<strong>流形（<span class="term">Manifold</span>）</strong>的经典概念：所谓流形，就是<strong>“局部与欧氏空间同胚（<span class="term">Locally Homeomorphic to Euclidean Space</span>）”</strong>的空间。听起来很玄乎，其实举一个例子你就秒懂——<strong>地球表面就是一个 2D 球面流形</strong>！从全局看地球是弯的，但在你家小区方圆 1 公里内，地面几乎是平的，完全可以用普通欧氏直线距离量尺寸！</p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：蚂蚁爬卷尺——欧氏直线距离 vs 测地线距离（Slide 109–110）</div>
+    <div class="callout-title">吴恩达式直觉：蚂蚁爬卷尺——欧氏直线距离 vs 测地线距离（Slide 109–110）</div>
     <p>想象一只不能飞、只能在曲面纸上爬行的蚂蚁（看 <code>Slide 109</code> 的 1-4-6 卷曲线和 <code>Slide 110</code> 的 3D 瑞士卷红线）：</p>
     <ul>
       <li>在 3D 空间里，点 1 和点 6 上下挨得很近（<strong>欧氏直线距离很小</strong>），但那得“打洞穿墙”才能过去；</li>
@@ -2802,7 +2967,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 深刻洞察：Isomap 依然无法“凭空生成”新图像！（Slide 118–119）</div>
+    <div class="callout-title">深刻洞察：Isomap 依然无法“凭空生成”新图像！（Slide 118–119）</div>
     <p><code>Slide 118</code> 展示了 Isomap 成功在 4096 维雕像人脸数据上自动发现的 2D 本真流形（横轴是左右转头，纵轴是上下俯仰）。接着 <code>Slide 119</code> 对比了<strong>线性插值 vs Isomap 路径</strong>（人脸 A、手腕旋转 B、手写数字 `2` 到 `9` C）：</p>
     <ul>
       <li><strong>线性方法（PCA 等）做插值</strong>：只是把最左图和最右图像素逐点做加权平均，结果中间图出现双影重影的“幽灵残像”！</li>
@@ -2827,12 +2992,12 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>Isomap 为了保住“全局测地距离”，不得不构建全源最短路径矩阵并做稠密矩阵特征分解，既怕短路又费算力。<strong>局部线性嵌入（<span class="term">Locally Linear Embedding, LLE</span>，Roweis &amp; Saul, Science 2000）</strong>提出了一个截然不同的巧妙想法（<code>Slide 120–122</code>）：<strong>既然流形在每个点的极小邻域内近似是个平坦的小纸片，我们何不只保住每个点和它最近几个邻居之间的“局部几何拼图关系”？</strong></p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：怎么用“不依赖坐标系”的方式记住局部几何？</div>
+    <div class="callout-title">吴恩达式直觉：怎么用“不依赖坐标系”的方式记住局部几何？</div>
     <p>假设在平面上，点 $x_i$ 刚好位于邻居 $x_1, x_2, x_3$ 组成的三角形重心处，即 $x_i = \frac{1}{3} x_1 + \frac{1}{3} x_2 + \frac{1}{3} x_3$。奇妙的事情发生了：<strong>无论你把这张小纸片平移、旋转还是等比例缩放，这三个权重 $(\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ 永远纹丝不动！</strong>（只要满足权重和为 1：$\sum_j w_{ij} = 1$）。这就是所谓的<strong>无坐标局部几何表示（<span class="term">Coordinate-Free Local Configuration</span>）</strong>！</p>
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 LLE 两步核心优化公式（Slide 121–126）</div>
+    <div class="callout-title">LLE 两步核心优化公式（Slide 121–126）</div>
     <p><strong>为什么不反过来从低维 $z$ 算权重再去重构高维 $x$？（<code>Slide 123</code>）</strong>——那样每次更新 $z$ 都得回高维空间重新算一遍重构误差，是非凸且极慢的难题！</p>
     <p><strong>LLE 的天才反转（<code>Slide 124–126</code>）</strong>：高维空间<strong>只用一次</strong>！先把局部权重 $W$ 算出来并<strong>彻底锁死</strong>，再去低维空间找一组满足相同权重关系的坐标 $Z = (z_1, \dots, z_n)$：</p>
     <ol>
@@ -2854,7 +3019,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 LLE 的致命软肋：坍缩问题（Collapse Problem）与“优化错了目标”（Slide 127–130）</div>
+    <div class="callout-title">LLE 的致命软肋：坍缩问题（Collapse Problem）与“优化错了目标”（Slide 127–130）</div>
     <p>仔细想一想：在 Step 2 中，如果我们不加单位方差约束 $Z Z^T = I$ 会怎样？<strong>把所有点全部堆在原点 $z_1 = z_2 = \dots = z_n = \mathbf{0}$！</strong>因为 $0 - \sum w_{ij} \cdot 0 = 0$，代价瞬间变成完美的 $0$！（这就是<strong>坍缩问题 <span class="term">Collapse Problem</span></strong>，<code>Slide 127</code>）。</p>
     <p>加上单位方差约束 $Z Z^T = I$ 就万事大吉了吗？<strong>并不是！LLE 照样能“钻空子作弊”</strong>（<code>Slide 128–129</code>）：</p>
     <ul>
@@ -2873,7 +3038,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>既然 LLE 缺乏“把远点推开”的斥力，而普通 MDS 又太在乎超大距离，Hinton &amp; Roweis (2002) 提出了一个充满物理直觉与概率美感的框架——<strong>随机邻域嵌入（<span class="term">Stochastic Neighbor Embedding, SNE</span>）</strong>（<code>Slide 131–139</code>）：<strong>别再用硬邦邦的“前 $K$ 个邻居”切一刀，也别死磕精确距离数值；我们把高维距离转化为“点 $i$ 随机挑选点 $j$ 做邻居的概率 $p_{j|i}$”，再让低维空间里的邻居概率 $q_{j|i}$ 尽量逼近 $p_{j|i}$！</strong></p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 SNE 四大核心公式：概率定义、KL 代价、弹簧梯度与困惑度（Slide 133–139）</div>
+    <div class="callout-title">SNE 四大核心公式：概率定义、KL 代价、弹簧梯度与困惑度（Slide 133–139）</div>
     <p><strong>1. 高维条件近邻概率（<code>Slide 133–134</code>）</strong>：以点 $x_i$ 为中心放一个高斯核（带宽为 $\sigma_i$），它选中 $x_j$ 作为邻居的概率为（且 $p_{i|i}=0$）：</p>
     $$p_{j|i} = \frac{\exp\!\left(-d_{ij}^2 / 2\sigma_i^2\right)}{\sum_{k \ne i} \exp\!\left(-d_{ik}^2 / 2\sigma_i^2\right)}$$
     <p>一旦算完所有 $p_{j|i}$，就可以<strong>直接扔掉原始高维坐标</strong>（<code>Slide 134</code>）——也就是说 SNE 同样适用于任意给定的成对相异度矩阵！</p>
@@ -2923,7 +3088,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>由于 SNE/Symmetric SNE 的 KL 损失是高度非凸的，直接梯度下降容易把不同簇“卡死”在半路上（看 <code>Slide 146</code> 5000 张 MNIST 数字的 30 维 PCA 编码用 SNE 嵌入后，虽然分出了 10 类，但中心区域仍显得有些拥挤黏连）。因此 Hinton 在 <code>Slide 147–148</code> 倾囊相授了<strong>四大工程优化秘籍</strong>：</p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 Hinton 的四大 SNE / t-SNE 优化秘籍（Slide 147–148）</div>
+    <div class="callout-title">Hinton 的四大 SNE / t-SNE 优化秘籍（Slide 147–148）</div>
     <ol>
       <li><strong>模拟退火（<span class="term">Simulated Annealing</span>）</strong>：每次更新后给 $z_i$ 加上一点高斯随机噪声，并随迭代逐步降温减小噪声。关键要在“高温等离子体（hot plasma）刚要凝聚出全局结构”的临界温度多停留一会儿，避免过早锁死在糟糕的局部最优！</li>
       <li><strong>动量 + 自适应步长（<span class="term">Momentum &amp; Adaptive Global Step-size</span>）</strong>：尤其在优化后期，加上动量能显著加速穿越平坦峡谷。</li>
@@ -2952,7 +3117,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 图平滑度正则项 $S = \mathbf{y}^T L \mathbf{y}$ 与谱聚类的血缘（Slide 154–155）</div>
+    <div class="callout-title">图平滑度正则项 $S = \mathbf{y}^T L \mathbf{y}$ 与谱聚类的血缘（Slide 154–155）</div>
     <p>拉普拉斯特征映射的灵魂是一个极其简洁的<strong>图平滑度度量（<span class="term">Smoothness</span>）</strong>：</p>
     $$S = \frac{1}{2} \sum_{i,j} w_{i,j} (y^i - y^j)^2 = \mathbf{y}^T L \mathbf{y}, \qquad L = D - W$$
     <ul>
@@ -2976,7 +3141,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   <p>先看看前面所有方法（Isomap、LLE 甚至普通 SNE）面对真实复杂数据（如 MNIST 手写数字和 COIL-20 物体旋转库）时的共同噩梦（<code>Slide 156</code>）：<strong>相似的数据确实被拉近了，但不同类别的数据却死死挤在一起发生“拥挤/坍缩”（<span class="term">Different data may collapse / Crowding Problem</span>）！</strong>为什么？因为在高维空间（如 784 维），一个点周围可以同时塞下成百上千个彼此等距的中等距离邻居（球体积随维度指数爆炸）；可一旦拍扁到 2D 纸面上，中等距离的地方根本没有那么多空间装下它们！为了迎合高斯分布极速衰减的尾巴，所有不那么近的点只好被迫挤在中心一团！</p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 t-SNE 的天才一笔：低维用自由度为 1 的 Student-$t$（柯西）重尾分布！（Slide 157–158）</div>
+    <div class="callout-title">t-SNE 的天才一笔：低维用自由度为 1 的 Student-$t$（柯西）重尾分布！（Slide 157–158）</div>
     <p>回顾概率框架（<code>Slide 157</code>）：分别计算高维相似度 $S(x^i, x^j)$ 和低维相似度 $S'(z^i, z^j)$，归一化为概率 $P(x^j|x^i) = \frac{S(x^i, x^j)}{\sum_{k \ne i} S(x^i, x^k)}$ 与 $Q(z^j|z^i) = \frac{S'(z^i, z^j)}{\sum_{k \ne i} S'(z^i, z^k)}$，最小化 KL 散度 $L = \sum_i \mathrm{KL}(P(\cdot|x^i) \| Q(\cdot|z^i))$。</p>
     <p><strong>唯一、却彻底改变命运的改动（<code>Slide 158</code>）</strong>：</p>
     <ul>
@@ -2993,7 +3158,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数字一眼看破“重尾如何把不同类推开”！</div>
+    <div class="callout-title">极简数字一眼看破“重尾如何把不同类推开”！</div>
     <p>假设高维空间中两个属于不同类别的点处于中等距离 $d_{\text{high}} = 2$，对应的高斯相似度为 $S = e^{-2^2} = e^{-4} \approx \mathbf{0.0183}$。现在我们要在低维空间里给它们安排一个距离 $d_{\text{low}}$，让低维相似度 $S'(d_{\text{low}})$ 也大约等于 $0.0183$：</p>
     <ul>
       <li>在 <strong>SNE（低维高斯）</strong>里：解 $e^{-d_{\text{low}}^2} = 0.0183 \implies d_{\text{low}} = \mathbf{2.00}$。远点依然挨得很近，全挤在一块！</li>
@@ -3040,7 +3205,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 第 8 讲终极总复习对照表（考前 1 分钟速查）</div>
+    <div class="callout-title">第 8 讲终极总复习对照表（考前 1 分钟速查）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>

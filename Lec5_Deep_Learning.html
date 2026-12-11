@@ -1484,6 +1484,171 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
 #ppt-topbar { flex-wrap:wrap; row-gap:8px; }
 .ppt-title-wrap { min-width:140px; flex:1 1 140px; }
 .ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
@@ -1691,7 +1856,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么全连接网络在图像面前会“水土不服”？</div>
+    <div class="callout-title">吴恩达式直觉：为什么全连接网络在图像面前会“水土不服”？</div>
     <p>
       想象你有一张非常小的灰度图，分辨率只有 $100 \times 100$（课件 <strong>Slide 5</strong> 备注中的例子）。把它拉直成一维向量喂给全连接层，输入就有 $10{,}000$ 维；如果第一个隐藏层也有 $10{,}000$ 个神经元，光是这一层的权重矩阵就有 $10^4 \times 10^4 = 10^8$（<strong>一亿个参数</strong>）！
       参数一多，不仅算力吃不消，更致命的是你需要海量训练样本，否则模型立刻<strong>过拟合（<span class="term">Overfitting</span>）</strong>，而且对输入里的微小像素抖动极度敏感。
@@ -1770,7 +1935,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 考点提示：CNN 的核心哲学</div>
+    <div class="callout-title">考点提示：CNN 的核心哲学</div>
     <p>
       在考试中如果问“CNN 相比全连接 FNN 解决了哪两个问题，靠哪三个结构机制”，请务必精确回答：解决了<strong>参数过多易过拟合</strong>和<strong>难以捕获局部不变性</strong>；靠的是<strong>局部连接、权重共享、空间/时间次采样</strong>。另外别忘了，CNN 本身依然属于 <em>Feedforward Neural Network (FNN)</em>！
     </p>
@@ -1791,7 +1956,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解：一维离散卷积（Slide 10–11）</div>
+    <div class="callout-title">公式符号拆解：一维离散卷积（Slide 10–11）</div>
     <p>别被求和号吓到，我们先把 3 步回声写开，再浓缩成一个紧凑的通用公式：</p>
     $$y_t = 1 \cdot x_t + \frac{1}{2} \cdot x_{t-1} + \frac{1}{4} \cdot x_{t-2} = w_1 x_t + w_2 x_{t-1} + w_3 x_{t-2} = \sum_{k=1}^{3} w_k \cdot x_{t - k + 1}$$
     <p>推广到长度为 $K$ 的任意<strong>滤波器（<span class="term">Filter</span>）</strong>或<strong>卷积核（<span class="term">Convolution Kernel</span>）</strong> $\mathbf{w} = [w_1, w_2, \dots, w_K]$，输入序列 $\mathbf{x}$ 与 $\mathbf{w}$ 的卷积记作 $\mathbf{y} = \mathbf{x} * \mathbf{w}$，其第 $t$ 个输出为：</p>
@@ -1803,7 +1968,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简数值手算：原 PPT Slide 11 的 <code>[-1, 0, 1]</code> 实例</div>
+    <div class="callout-title">极简数值手算：原 PPT Slide 11 的 <code>[-1, 0, 1]</code> 实例</div>
     <p>
       输入序列 $\mathbf{x} = [1,\; 1,\; 2,\; -1,\; 1,\; -3,\; 1]$（长度 $M=7$），滤波器 $\mathbf{w} = [w_1, w_2, w_3] = [-1,\; 0,\; 1]$（长度 $K=3$）。
     </p>
@@ -1834,7 +1999,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式拆解：用卷积近似一阶/二阶微分与高/低频滤波（Slide 12–13）</div>
+    <div class="callout-title">公式拆解：用卷积近似一阶/二阶微分与高/低频滤波（Slide 12–13）</div>
     <ul>
       <li><strong>近似一阶微分（中心差分）</strong>：当卷积核 $\mathbf{w} = [\tfrac{1}{2},\; 0,\; -\tfrac{1}{2}]$ 时（注意翻转后左为 $-\tfrac{1}{2}$、右为 $+\tfrac{1}{2}$）：
         $$x'(t) \approx \frac{x(t+1) - x(t-1)}{2}$$
@@ -1852,7 +2017,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT Slide 13 对比实验：同一段信号，两种滤波器</div>
+    <div class="callout-title">原 PPT Slide 13 对比实验：同一段信号，两种滤波器</div>
     <p>
       给定输入信号 $\mathbf{x} = [1,\; 1,\; \mathbf{-1},\; 1,\; 1,\; 1,\; \mathbf{-1},\; 1,\; 1]$（注意到第 3、7 位有两个剧烈的向下尖峰）：
     </p>
@@ -1869,7 +2034,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   $$M_{\text{out}} = \frac{M + 2P - K}{S} + 1$$
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT Slide 14 数值验证：步长 $S=2$ 与零填充 $P=1$</div>
+    <div class="callout-title">原 PPT Slide 14 数值验证：步长 $S=2$ 与零填充 $P=1$</div>
     <p>继续用 Slide 11 的序列 $\mathbf{x} = [1, 1, 2, -1, 1, -3, 1]$ ($M=7$) 和核 $\mathbf{w}=[-1, 0, 1]$ ($K=3$，翻转后为 $[1, 0, -1]$)：</p>
     <ul>
       <li><strong>(a) 步长 $S = 2, P = 0$</strong>：窗口每次向右跳 2 格，只滑 3 次（第 1、3、5 窗），输出长度 $(7-3)/2 + 1 = 3$，结果为 $[-1,\; 1,\; 0]$。步长的作用就是<strong>压缩序列长度（下采样）</strong>。</li>
@@ -1925,7 +2090,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式拆解：二维卷积与 180° 翻转（Slide 16）</div>
+    <div class="callout-title">公式拆解：二维卷积与 180° 翻转（Slide 16）</div>
     $$y_{ij} = \sum_{u=1}^{U} \sum_{v=1}^{V} w_{uv} \, x_{i - u + 1,\; j - v + 1}$$
     <p>
       注意行下标 $i-u+1$ 和列下标 $j-v+1$ 同时在往回走——这在几何上等价于把卷积核矩阵 $\mathbf{W}$ <strong>先上下翻转、再左右翻转（即旋转 $180^\circ$）</strong>，然后再与图像对应小块做逐元素乘加！
@@ -1933,7 +2098,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT Slide 16 数值核对：$5\times 5$ 矩阵与 $3\times 3$ 核</div>
+    <div class="callout-title">原 PPT Slide 16 数值核对：$5\times 5$ 矩阵与 $3\times 3$ 核</div>
     <p>
       Slide 16 给出了核 $\mathbf{W} = \begin{bmatrix}1 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & -1\end{bmatrix}$。旋转 $180^\circ$ 后，左上角变成 $\mathbf{-1}$，右下角变成 $\mathbf{+1}$！
       于是滑到 $5\times 5$ 输入矩阵右上角 $3\times 3$ 子块 $\begin{bmatrix}1 & 1 & 1\\ -3 & 0 & 1\\ 1 & -1 & 0\end{bmatrix}$ 时，计算为：$(-1)\times 1 + (+1)\times 0 = \mathbf{-1}$，正好对应输出矩阵第 1 行第 3 列的 $-1$！整个 $3\times 3$ 输出为 $\begin{bmatrix}0 & -2 & -1\\ 2 & 2 & 4\\ -1 & 0 & 0\end{bmatrix}$。
@@ -1965,7 +2130,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么要给图片“镶一圈 0 边框”？（Slide 28–30）</div>
+    <div class="callout-title">吴恩达式直觉：为什么要给图片“镶一圈 0 边框”？（Slide 28–30）</div>
     <p>
       解决方法非常简单粗暴却极其有效：<strong>在边界外围补零（<span class="term">Zero Padding</span>）</strong>！
       在 <strong>Slide 28–29</strong> 中，我们在 $7\times 7$ 输入四周各补 $P=1$ 圈 $0$（输入视觉上变成 $9\times 9$），再用 $3\times 3$、$S=1$ 扫描：
@@ -2045,7 +2210,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么深度学习里大家都用“互相关”冒充“卷积”？（Slide 35）</div>
+    <div class="callout-title">吴恩达式直觉：为什么深度学习里大家都用“互相关”冒充“卷积”？（Slide 35）</div>
     <p>
       还记得刚才做数学卷积时，我们费劲把核旋转 $180^\circ$ 吗？在神经网络里，卷积核的权重本来就是随机初始化、靠梯度下降学出来的！你旋转 $180^\circ$ 学出一套权重 $\mathbf{W}$，和不旋转直接学出 $\operatorname{rot180}(\mathbf{W})$，表达能力<strong>一模一样</strong>，旋转纯属多此一举！
     </p>
@@ -2061,7 +2226,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式符号拆解：多通道输入 $\to$ 多特征图输出（Slide 36–39）</div>
+    <div class="callout-title">公式符号拆解：多通道输入 $\to$ 多特征图输出（Slide 36–39）</div>
     <p>假设输入特征映射组 $\mathbf{X}$ 的形状为 $M \times N \times D$（高 $M$、宽 $N$、输入深度/通道数 $D$），我们要输出 $P$ 张特征映射（<span class="term">Feature Maps</span>），形状为 $M' \times N' \times P$：</p>
     $$\mathbf{Z}^p = \mathbf{W}^p \otimes \mathbf{X} + b^p = \sum_{d=1}^{D} \mathbf{W}^{p,d} \otimes \mathbf{X}^d + b^p, \qquad \mathbf{Y}^p = f(\mathbf{Z}^p)$$
     <ul>
@@ -2133,7 +2298,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT Slide 38 经典综合实例：RGB 3 通道 $\to$ 2 通道输出</div>
+    <div class="callout-title">原 PPT Slide 38 经典综合实例：RGB 3 通道 $\to$ 2 通道输出</div>
     <p>
       <strong>Slide 38</strong> 展示了工业界最标准的多通道卷积场景（原图来自 CS231n 动画）：
     </p>
@@ -2157,7 +2322,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 完整手算演示（Slide 40 提问 $\to$ Slide 41–42 解答）</div>
+    <div class="callout-title">完整手算演示（Slide 40 提问 $\to$ Slide 41–42 解答）</div>
     <p>
       <strong>题目条件</strong>：输入体积（<span class="term">Input Volume</span>）为 $32 \times 32 \times 3$；该卷积层使用 <strong>10 个</strong> $5 \times 5 \times 3$ 的滤波器，步长 $S = 1$，零填充 $P = 2$。请问：
       (1) 输出体积尺寸是多少？ (2) 这一层共有多少个可学习参数？
@@ -2178,7 +2343,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 高频避坑：算参数量最容易漏掉哪两件事？</div>
+    <div class="callout-title">高频避坑：算参数量最容易漏掉哪两件事？</div>
     <ol>
       <li><strong>漏乘输入通道数 $D$</strong>：看到 “10 个 $5\times 5$ 滤波器” 时，一定要检查输入深度是不是 $3$（或上一层的通道数），每个三维核实际是 $5\times 5\times D$！</li>
       <li><strong>漏加偏置 $+1$</strong>：没有 BatchNorm 折叠的常规题里，每个输出通道都带一个标量偏置 $b^p$，所以是 $(U\times V\times D + 1)\times P$，而不是 $U\times V\times D\times P$。</li>
@@ -2200,7 +2365,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 感受野递推公式（Slide 44–45）</div>
+    <div class="callout-title">感受野递推公式（Slide 44–45）</div>
     <p>
       千万分清两个概念：<strong>“在上一层中的感受野”</strong>（永远是 $K\times K$）与<strong>“在原始输入图像中的感受野”</strong>！
       如果每层都用大小为 $K\times K$、步长为 $1$ 的卷积，那么每多叠加一层，你在原图上能“看到”的边长就会向外扩张 $K - 1$ 格。叠加 $L$ 层后，输出单元在原图中的感受野大小为：
@@ -2218,7 +2383,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 原 PPT Slide 46–48：最大汇聚（Max Pooling）手算与汇总</div>
+    <div class="callout-title">原 PPT Slide 46–48：最大汇聚（Max Pooling）手算与汇总</div>
     <p>
       <strong>Slide 47</strong> 给出了最经典的 $4\times 4$ 单通道切片做 $2\times 2$、步长 $S=2$ 的 <strong>Max Pooling</strong>：
     </p>
@@ -2252,7 +2417,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：CNN 到底在“看”什么？（表征学习 Slide 50–51）</div>
+    <div class="callout-title">吴恩达式直觉：CNN 到底在“看”什么？（表征学习 Slide 50–51）</div>
     <p>
       <strong>Slide 50</strong>（VGG-16 可视化）与 <strong>Slide 51</strong>（一辆白色轿车在 <code>CONV-RELU-POOL</code> 逐层流过的特征图）展示了深度学习最迷人的现象——<strong>层次化表征学习（<span class="term">Hierarchical Representation Learning</span>）</strong>：
     </p>
@@ -2264,7 +2429,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 开放思考题（Slide 52）：CNN 的“局部性假设”永远合理吗？</div>
+    <div class="callout-title">开放思考题（Slide 52）：CNN 的“局部性假设”永远合理吗？</div>
     <p>
       <strong>Slide 52</strong> 抛出了一个极具前沿眼光的灵魂问题：<em>Is CNN's Locality Hypothesis Reasonable? How to improve?</em>
       局部连接假设“相邻像素强相关、远距离像素靠层层堆叠慢慢联系”，这在中小规模数据上是非常强的归纳偏置；但面对<strong>全局长距离依赖</strong>（例如判断画面左边的人和右边的球是否构成“踢球”动作），CNN 必须堆很深才能建立联系。
@@ -2292,7 +2457,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：想扩大视野却不想丢分辨率？想把小图变大图？</div>
+    <div class="callout-title">吴恩达式直觉：想扩大视野却不想丢分辨率？想把小图变大图？</div>
     <ul>
       <li><strong>痛点 1（Slide 54）：如何扩大输出单元的感受野？</strong>传统做法无非三条路：① 增大卷积核尺寸（参数暴涨）；② 堆更多层（算力暴涨）；③ 先做 Pooling 下采样（会丢失精细空间位置，对像素级语义分割是灾难）。
         于是人们发明了<strong>空洞卷积 / 膨胀卷积（<span class="term">Atrous / Dilated Convolution</span>）</strong>：在 $3\times 3$ 卷积核的权重之间“塞进空格（洞）”，例如膨胀率（dilation rate）$r=2$ 时，核里依然只有 <strong>9 个非零参数</strong>，却能横跨 $5\times 5$ 的大视野！总结成一句话：<strong>感受野变大，参数量不增，分辨率不丢！</strong></li>
@@ -2302,7 +2467,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 有效卷积核尺寸公式（空洞卷积）</div>
+    <div class="callout-title">有效卷积核尺寸公式（空洞卷积）</div>
     <p>对于原大小 $K \times K$、膨胀率为 $r$（每两个权重间插 $r-1$ 个零）的空洞卷积，其等效覆盖边长为：</p>
     $$K_{\text{eff}} = K + (K - 1)(r - 1) = r(K - 1) + 1$$
     <p>例如 $K=3, r=1$（普通卷积）$\Rightarrow 3\times 3$；$K=3, r=2 \Rightarrow 5\times 5$；$K=3, r=3 \Rightarrow 7\times 7$ —— 参数永远只有 $9$ 个！</p>
@@ -2351,7 +2516,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 LeNet-5 逐层手算解剖（Slide 57，含原 PPT 备注精确数字！）</div>
+    <div class="callout-title">LeNet-5 逐层手算解剖（Slide 57，含原 PPT 备注精确数字！）</div>
     <p>
       <strong>LeNet-5</strong>（Yann LeCun 等）是早期最成功的 7 层 CNN（不含输入层），1990 年代被美国众多银行用来识别支票上的手写数字。它的结构是：
       <code>Input (32×32) → C1 (6@28×28) → S2 (6@14×14) → C3 (16@10×10) → S4 (16@5×5) → C5 (120) → F6 (84) → Output (10)</code>。
@@ -2379,7 +2544,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 AlexNet（Slide 59–61）四大创新与双路架构细节</div>
+    <div class="callout-title">AlexNet（Slide 59–61）四大创新与双路架构细节</div>
     <p><strong>AlexNet</strong> 是第一个现代深度 CNN（<strong>5 层卷积 + 3 层汇聚 + 3 层全连接</strong>），奠定了现代深度学习的四大标配：<strong>GPU 并行训练</strong>、<strong>ReLU 激活函数</strong>（缓解梯度消失、加速收敛）、<strong>Dropout 防过拟合</strong>、<strong>数据增强（Data Augmentation）</strong>。</p>
     <p>因为 2012 年单块 GTX 580 显存只有 3GB 装不下，<strong>Slide 60</strong> 展示的 AlexNet 被迫拆成了上下<strong>双路 GPU 并行</strong>（如今显存充足已很少见）：</p>
     <ul>
@@ -2408,7 +2573,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：卷积核尺寸不知道选多大？小孩才做选择，Inception 全都要！</div>
+    <div class="callout-title">吴恩达式直觉：卷积核尺寸不知道选多大？小孩才做选择，Inception 全都要！</div>
     <p>
       <strong>Slide 63</strong> 提出了一个实战老大难：同一张图里，狗可能占满屏幕（需要大核 $5\times 5$），也可能只占一小角（需要小核 $1\times 1$ 或 $3\times 3$），到底该设多大的卷积核？
     </p>
@@ -2421,7 +2586,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Inception v3 的卷积分解技巧（Slide 64）</div>
+    <div class="callout-title">Inception v3 的卷积分解技巧（Slide 64）</div>
     <p>到了 <strong>Inception Module v3</strong>，研究者把“小核替大核、省参数省算力”推向了极致：</p>
     <ol>
       <li><strong>用 2 层连续 $3\times 3$ 替换 1 层 $5\times 5$</strong>：感受野完全一样（$1 + 2\times(3-1) = 5$），但参数量从 $5^2 = 25$ 降为 $2\times 3^2 = 18$（节省 28%），还多了一次 ReLU 非线性！</li>
@@ -2443,7 +2608,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 必考辨析：为什么退化问题“不是过拟合”？</div>
+    <div class="callout-title">必考辨析：为什么退化问题“不是过拟合”？</div>
     <p>
       如果 56 层是过拟合，那么它的<strong>训练误差应该更低</strong>、测试误差更高。但 Slide 65 左右两张曲线清清楚楚地显示：56 层的 <em>Training Error</em> 和 <em>Test Error</em> <strong>双双变差</strong>！
       按理说，56 层网络只要前 20 层照抄 20 层网络、后 36 层学会“原样输出（恒等映射 $h(\mathbf{x})=\mathbf{x}$）”，训练误差就绝不可能比 20 层差。这说明：<strong>直接让多层非线性卷积去硬拟合恒等映射，在优化上极其困难！</strong>
@@ -2455,7 +2620,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 残差分解、Bottleneck 降维手算与梯度高速公路推导（Slide 67–69）</div>
+    <div class="callout-title">残差分解、Bottleneck 降维手算与梯度高速公路推导（Slide 67–69）</div>
     <p>与其强迫一堆卷积层直接拟合目标映射 $h(\mathbf{x})$，不如把它拆成“<strong>恒等函数 + 残差函数</strong>”（<strong>Slide 67</strong>）：</p>
     $$h(\mathbf{x}) = \underbrace{\mathbf{x}}_{\text{恒等函数}} + \underbrace{\big(h(\mathbf{x}) - \mathbf{x}\big)}_{\text{残差函数 } f(\mathbf{x}, \theta)}$$
     <p>现在网络只需要学习差值 $f(\mathbf{x}, \theta)$：如果这一层其实啥都不用干，只要把权重推向 $0$ 就能轻松实现完美的恒等映射 $h(\mathbf{x})=\mathbf{x}$！</p>
@@ -2654,7 +2819,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：从离散的 N-gram 到连续的词向量滑窗（Slide 81–82）</div>
+    <div class="callout-title">吴恩达式直觉：从离散的 N-gram 到连续的词向量滑窗（Slide 81–82）</div>
     <p>
       早期 NLP 靠 <strong>N-gram</strong> 提取局部短语（如 <strong>Slide 81</strong> 的 <code>"i hate cigarettes with a passion"</code> 切出 Unigrams、Bigrams、Trigrams），但词表太大时 $N$ 稍微大一点就会遭遇灾难性的<strong>数据稀疏问题</strong>。
     </p>
@@ -2665,7 +2830,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 必考等价性（Slide 82 备注）：文本卷积的两种视角完全等价！</div>
+    <div class="callout-title">必考等价性（Slide 82 备注）：文本卷积的两种视角完全等价！</div>
     <p>对于长度 $n$、词向量维度 $d$ 的句子矩阵，窗口覆盖 $K$ 个词的文本卷积有两种等价理解：</p>
     <ul>
       <li><strong>视角一（1D 卷积）</strong>：序列长度为 $n$，输入通道数为 $d$，一维卷积核长度为 $K$（每个核参数量 $K \times d + 1$）。</li>
@@ -2747,7 +2912,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 TextCNN 核心机制解读（Slide 83–84）</div>
+    <div class="callout-title">TextCNN 核心机制解读（Slide 83–84）</div>
     <p>
       <strong>Yoon Kim (2014)</strong> 的经典论文（Slide 83，例句 <code>"wait for the video and do n't rent it"</code>）配合 <strong>Slide 84</strong> 的具体数值例句 <code>"I love the movie very much !"</code>，完美展示了 TextCNN 如何搞定<strong>不定长文本分类</strong>：
     </p>
@@ -2778,7 +2943,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：没有记忆的网络，连一句话都读不懂！</div>
+    <div class="callout-title">吴恩达式直觉：没有记忆的网络，连一句话都读不懂！</div>
     <p>
       设想你在读两句话：<em>“苹果发布了新手机”</em> 和 <em>“我吃了一个苹果”</em>。单看“苹果”这个当前输入 $x_t$，你根本分不清它是科技公司还是水果——你必须记住前面读过的词！
       从计算理论的角度（<strong>Slide 90–92</strong>），现实中很多问题需要<strong>内部状态记忆</strong>：
@@ -2795,7 +2960,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 早期加记忆的两套方案：TDNN 与 AR / NARX（Slide 93–95）</div>
+    <div class="callout-title">早期加记忆的两套方案：TDNN 与 AR / NARX（Slide 93–95）</div>
     <ol>
       <li><strong>时延神经网络（<span class="term">Time Delay Neural Network, TDNN</span>, Slide 93）</strong>：在 FNN 每个非输出层旁外挂若干延时单元（$z^{-1}$），把过去 $K$ 个时刻的神经元活性值存起来一并喂给下一层：
         $$\mathbf{h}_t^{(l)} = f\!\left(\mathbf{h}_t^{(l-1)},\; \mathbf{h}_{t-1}^{(l-1)},\; \dots,\; \mathbf{h}_{t-K}^{(l-1)}\right)$$
@@ -2809,7 +2974,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 思考伏笔（衔接 Slide 102 备注）：TDNN/NARX 相比 RNN 差在哪？</div>
+    <div class="callout-title">思考伏笔（衔接 Slide 102 备注）：TDNN/NARX 相比 RNN 差在哪？</div>
     <p>
       TDNN 和 NARX 的记忆长度被超参数 $K$、$K_x$、$K_y$ <strong>硬生生写死了</strong>（如果关键线索出现在 $K+1$ 步之前就彻底失忆），而且窗口越大参数越多！有没有办法用<strong>固定大小的一小块隐藏状态</strong>，理论上滚雪球般记住任意长度的历史？答案就是下一节的 <strong>RNN 自反馈回路</strong>！
     </p>
@@ -2930,7 +3095,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Vanilla / Elman RNN 递推公式与矩阵维度精解（Slide 103–108）</div>
+    <div class="callout-title">Vanilla / Elman RNN 递推公式与矩阵维度精解（Slide 103–108）</div>
     <p>
       <strong>图灵完备性（Slide 103 备注）</strong>：Siegelmann &amp; Sontag (1995) 证明，<strong>RNN 是图灵完全等价的</strong>！对比一下：FNN 能模拟任意<em>函数</em>，而 RNN 能模拟任意<em>程序（计算过程）</em>！它在<strong>时间维上很深</strong>，而在<strong>非时间维上很浅</strong>。
     </p>
@@ -2946,7 +3111,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简 2 步数值手算：亲手跑一遍 Vanilla RNN 前向传播！</div>
+    <div class="callout-title">极简 2 步数值手算：亲手跑一遍 Vanilla RNN 前向传播！</div>
     <p>
       设 $M=2,\; D=2$，初始隐藏状态 $\mathbf{h}_0 = [0,\; 0]^T$，偏置 $\mathbf{b}=\mathbf{0}$，权重为：
       $$\mathbf{W}_{hh} = \begin{bmatrix}0.5 & 0\\ 0 & 0.5\end{bmatrix}, \quad \mathbf{W}_{xh} = \begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}$$
@@ -2973,7 +3138,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 范式一：Many-to-One / Sequence-to-Class（Slide 114–117）</div>
+    <div class="callout-title">范式一：Many-to-One / Sequence-to-Class（Slide 114–117）</div>
     <p>整个输入序列读完后，只做<strong>一次全局分类决策</strong>（损失 $L$ 只计算在最终输出 $\hat{y}$ 上，<strong>Slide 114–115</strong>）。<strong>Slide 116</strong> 给出了汇总隐藏状态的<strong>两种标准模式</strong>：</p>
     <ul>
       <li><strong>(a) 正常模式（取末尾状态）</strong>：$\hat{y} = g(\mathbf{h}_T)$ —— 赌最后一个时刻的 $\mathbf{h}_T$ 已经浓缩了整句话的精华。</li>
@@ -2983,7 +3148,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 范式二：Synchronous Many-to-Many（Slide 118–123）</div>
+    <div class="callout-title">范式二：Synchronous Many-to-Many（Slide 118–123）</div>
     <p>输入多长、输出就多长，每个时刻 $t \in [1, T]$ 都有自己的输出 $\hat{y}_t = g(\mathbf{h}_t)$ 和瞬时损失 $\mathcal{L}_t$，总损失是各步损失之和 $L = \sum_{t=1}^{T} L_t$（<strong>Slide 118–121</strong>）。</p>
     <p>这是自然语言处理中<strong>序列标注（<span class="term">Sequence Labeling</span>）</strong>的主战场：</p>
     <ul>
@@ -3011,7 +3176,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </ul>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 范式四：Asynchronous Seq2Seq = Many-to-One + One-to-Many（Slide 128–131）</div>
+    <div class="callout-title">范式四：Asynchronous Seq2Seq = Many-to-One + One-to-Many（Slide 128–131）</div>
     <p>
       <strong>Slide 128–129</strong> 引入了 Sutskever et al. (NIPS 2014) 里程碑式的 <strong>Sequence-to-Sequence (Encoder-Decoder)</strong> 架构：它把刚才学的两个积木头尾相接！
     </p>
@@ -3074,7 +3239,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：为什么连乘同一个数 50 次会酿成惨案？</div>
+    <div class="callout-title">吴恩达式直觉：为什么连乘同一个数 50 次会酿成惨案？</div>
     <p>
       把一个普通数字连续自乘 50 次试试看：
       如果这个数是 $1.2$，$1.2^{50} \approx \mathbf{9{,}100}$ —— 瞬间冲上天（<strong>梯度爆炸 <span class="term">Exploding Gradients</span></strong>）；
@@ -3084,7 +3249,7 @@ body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 BPTT 梯度流完整推导与奇异值判据（Slide 133–145）</div>
+    <div class="callout-title">BPTT 梯度流完整推导与奇异值判据（Slide 133–145）</div>
     <p>
       先把拼接形式写清楚（<strong>Slide 133–134</strong>）：把 $\mathbf{h}_{t-1} \in \mathbb{R}^D$ 和 $\mathbf{x}_t \in \mathbb{R}^M$ 竖着拼（<code>stack</code>）在一起，用一个大矩阵 $\mathbf{W} = [\mathbf{W}_{hh},\; \mathbf{W}_{hx}] \in \mathbb{R}^{D \times (M+D)}$ 乘它：
       $$\mathbf{h}_t = \tanh(\mathbf{W}_{hh}\mathbf{h}_{t-1} + \mathbf{W}_{xh}\mathbf{x}_t) = \tanh\!\left(\mathbf{W}\begin{pmatrix}\mathbf{h}_{t-1}\\ \mathbf{x}_t\end{pmatrix}\right)$$
@@ -3172,7 +3337,7 @@ if grad_norm &gt; threshold:
   </ul>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：如果把循环边改成“加法”，行不行？（Slide 148 思维推演）</div>
+    <div class="callout-title">吴恩达式直觉：如果把循环边改成“加法”，行不行？（Slide 148 思维推演）</div>
     <p>刚刚我们在 ResNet 里见识过“加法恒等连接”的威力！于是 <strong>Slide 148</strong> 带着我们做了两步超精彩的思想实验：</p>
     <ol>
       <li><strong>尝试一：把循环边变成纯线性累加</strong>：
@@ -3202,7 +3367,7 @@ if grad_norm &gt; threshold:
   </p>
 
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达式直觉：把 LSTM 想象成一位带着“长期笔记本”的聪明读者</div>
+    <div class="callout-title">吴恩达式直觉：把 LSTM 想象成一位带着“长期笔记本”的聪明读者</div>
     <p>
       普通 RNN 只有一个短期草稿本 $\mathbf{h}_t$，每读一个新词就整页重写，旧笔记很快糊成一团。
       <strong>LSTM（Long Short-Term Memory, Slide 151–152）</strong> 把状态优雅地拆成了两条轨道：
@@ -3221,7 +3386,7 @@ if grad_norm &gt; threshold:
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 公式对照：教材展开式（Slide 151）与 CS231n 矩阵紧凑式（Slide 152–158）</div>
+    <div class="callout-title">公式对照：教材展开式（Slide 151）与 CS231n 矩阵紧凑式（Slide 152–158）</div>
     <p><strong>写法一：逐门展开式（Slide 151，方便背诵每个门的含义）</strong></p>
     $$\begin{aligned}
     \mathbf{i}_t &= \sigma(\mathbf{W}_i \mathbf{x}_t + \mathbf{U}_i \mathbf{h}_{t-1} + \mathbf{b}_i), &
@@ -3238,7 +3403,7 @@ if grad_norm &gt; threshold:
   </div>
 
   <div class="callout callout-example">
-    <div class="callout-title">🟢 极简 1D 数值手算：一秒看懂 LSTM 门控是如何“保记忆 + 写新知”的！</div>
+    <div class="callout-title">极简 1D 数值手算：一秒看懂 LSTM 门控是如何“保记忆 + 写新知”的！</div>
     <p>
       假设某维记忆通道上一刻存着一个重要信息 $c_{t-1} = 1.0$。此刻算出的四个门数值为：
       遗忘门 $f_t = \mathbf{0.9}$（几乎全保留），输入门 $i_t = \mathbf{0.5}$（写入一半），候选内容 $g_t = \mathbf{0.8}$，输出门 $o_t = \mathbf{0.7}$。
@@ -3263,7 +3428,7 @@ if grad_norm &gt; threshold:
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 LSTM 细胞状态梯度高速公路推导（Slide 159–160）</div>
+    <div class="callout-title">LSTM 细胞状态梯度高速公路推导（Slide 159–160）</div>
     <p>紧盯着主干更新公式 $\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \mathbf{g}_t$，对上游回传的梯度 $\frac{\partial \mathcal{L}}{\partial \mathbf{c}_t}$ 向左求一步反传：</p>
     $$\frac{\partial \mathcal{L}}{\partial \mathbf{c}_{t-1}} = \frac{\partial \mathcal{L}}{\partial \mathbf{c}_t} \odot \mathbf{f}_t + \text{（通过 } \mathbf{h}_{t-1} \text{ 经 } f,i,g,o \text{ 绕行的次路径）}$$
     <details class="derivation" open>
@@ -3279,7 +3444,7 @@ if grad_norm &gt; threshold:
   </div>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 灵魂拷问（Slide 161，必考概念辨析！）：LSTM 彻底解决梯度消失/爆炸了吗？</div>
+    <div class="callout-title">灵魂拷问（Slide 161，必考概念辨析！）：LSTM 彻底解决梯度消失/爆炸了吗？</div>
     <p>
       <strong>答案：NO！没有保证（Doesn't guarantee）！</strong>
       <strong>Slide 161</strong> 写得一针见血：
@@ -3359,7 +3524,7 @@ if grad_norm &gt; threshold:
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 GRU 精简哲学与完整公式（Slide 163–164）</div>
+    <div class="callout-title">GRU 精简哲学与完整公式（Slide 163–164）</div>
     <p>GRU 做了两项大刀阔斧的合并：① <strong>把细胞状态 $\mathbf{c}_t$ 和隐藏状态 $\mathbf{h}_t$ 合二为一</strong>（只保留 $\mathbf{h}_t$）；② <strong>用单一的更新门 $\mathbf{z}_t$ 联动代替遗忘门和输入门</strong>（旧记忆权重为 $\mathbf{z}_t$，新候选权重直接为 $1 - \mathbf{z}_t$），再配一个<strong>重置门 $\mathbf{r}_t$</strong> 控制计算候选状态时参考多少过去信息：</p>
     $$\begin{aligned}
     \mathbf{r}_t &= \sigma(\mathbf{W}_r \mathbf{x}_t + \mathbf{U}_r \mathbf{h}_{t-1} + \mathbf{b}_r) && \text{（重置门 Reset Gate）} \\
@@ -3379,7 +3544,7 @@ if grad_norm &gt; threshold:
   </ul>
 
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 必背全景总结：RNN 优缺点权衡（RNN Tradeoffs, Slide 166）</div>
+    <div class="callout-title">必背全景总结：RNN 优缺点权衡（RNN Tradeoffs, Slide 166）</div>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -3537,7 +3702,7 @@ if grad_norm &gt; threshold:
   </p>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 皇冠明珠：语言模型（Language Model, Slide 171–172）</div>
+    <div class="callout-title">皇冠明珠：语言模型（Language Model, Slide 171–172）</div>
     <p>
       <strong>什么是语言模型？</strong>说白了就是给任意一句话打一个<strong>概率分（合理性分数）</strong>！看看 <strong>Slide 171</strong> 的三个绝妙例句：
       <code>“! 在报那猫告做只”</code>（语法崩坏，概率 $\approx 0$） $\lt$ <code>“那只猫在作报告！”</code>（语法通顺但离谱，概率低） $\lt$ <code>“那个人在作报告！”</code>（最自然，概率最高）！
