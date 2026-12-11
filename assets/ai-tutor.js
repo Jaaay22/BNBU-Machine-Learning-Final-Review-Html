@@ -4,6 +4,7 @@
   var CONFIG_KEY = "ds4023_ai_config_v1";
   var HISTORY_KEY = "ds4023_ai_history_v1";
   var GEOM_KEY = "ds4023_ai_geom_v1";
+  var POS_KEY = "ds4023_reading_pos_v1";
 
   var PROVIDERS = {
     openai: {
@@ -1613,6 +1614,8 @@
     });
 
     // Expose lightweight helper for inspection/testing
+    var navApi = initNavAndResume();
+
     window.__AI_TUTOR__ = {
       open: function () {
         openPanel();
@@ -1625,7 +1628,9 @@
       searchKB: searchKB,
       getConfig: function () {
         return config;
-      }
+      },
+      getReadingPos: navApi.getReadingPos,
+      saveReadingPos: navApi.saveReadingPos
     };
 
     syncHeaderUI();
@@ -1636,6 +1641,294 @@
         renderHistory();
       }
     });
+  }
+
+  // ===== Home Navigation & PowerPoint-Style Resume Last Position =====
+  function formatRelativeTime(ts) {
+    if (!ts) return "";
+    var diff = Math.max(0, Date.now() - ts);
+    var sec = Math.floor(diff / 1000);
+    if (sec < 60) return "刚刚";
+    var min = Math.floor(sec / 60);
+    if (min < 60) return min + " 分钟前";
+    var hr = Math.floor(min / 60);
+    if (hr < 24) return hr + " 小时前";
+    var day = Math.floor(hr / 24);
+    if (day === 1) return "昨天";
+    return day + " 天前";
+  }
+
+  function initNavAndResume() {
+    var file = currentFileName();
+    var isHome = file === "index.html";
+    var homeIconSvg =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>' +
+      "</svg>";
+
+    function detectCurrentPosition() {
+      var y = Math.round(window.scrollY || window.pageYOffset || 0);
+      var cards = document.querySelectorAll(".topic-card");
+      var activeCard = null;
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (r.top <= 180) {
+          activeCard = cards[i];
+        } else if (!activeCard && r.top < window.innerHeight * 0.7) {
+          activeCard = cards[i];
+        }
+      }
+      var title = "";
+      var slides = "";
+      var anchor = "";
+      if (activeCard) {
+        anchor = activeCard.id || "";
+        var hEl = activeCard.querySelector(".topic-header h2, .topic-header h3, h3, h2");
+        if (hEl) title = hEl.textContent.replace(/\s+/g, " ").trim();
+        var bEl = activeCard.querySelector(".slide-badge, .doc-btn");
+        if (bEl) slides = bEl.textContent.replace(/📽/g, "").replace(/\s+/g, " ").trim();
+      }
+      var courseEl = document.querySelector(".sidebar-title");
+      var course = courseEl
+        ? courseEl.textContent.replace(/\s+/g, " ").trim()
+        : document.title.split("—")[0].trim();
+      return {
+        file: file,
+        y: y,
+        anchor: anchor,
+        title: title || course,
+        slides: slides,
+        course: course,
+        ts: Date.now()
+      };
+    }
+
+    function getReadingPos() {
+      var data = loadJSON(POS_KEY, { pages: {}, last: null });
+      if (!data.pages || typeof data.pages !== "object") data.pages = {};
+      return data;
+    }
+
+    function saveReadingPos(force) {
+      if (isHome) return null;
+      var y = Math.round(window.scrollY || window.pageYOffset || 0);
+      if (y < 160 && !force) return null;
+      if (y < 160) return null;
+      var entry = detectCurrentPosition();
+      var store = getReadingPos();
+      store.pages[file] = {
+        y: entry.y,
+        anchor: entry.anchor,
+        title: entry.title,
+        slides: entry.slides,
+        course: entry.course,
+        ts: entry.ts
+      };
+      store.last = entry;
+      saveJSON(POS_KEY, store);
+      return entry;
+    }
+
+    // 1. Add Back-to-Home buttons on all chapter/guide pages
+    if (!isHome) {
+      var sidebarHeader = document.querySelector(".sidebar-header");
+      if (sidebarHeader && !sidebarHeader.querySelector(".ds-home-btn")) {
+        var homeBtn = document.createElement("a");
+        homeBtn.className = "ds-home-btn";
+        homeBtn.href = "index.html";
+        homeBtn.setAttribute("aria-label", "返回总览首页");
+        homeBtn.innerHTML = homeIconSvg + "<span>返回总览首页</span>";
+        homeBtn.addEventListener("click", function () {
+          saveReadingPos(true);
+        });
+        sidebarHeader.insertBefore(homeBtn, sidebarHeader.firstChild);
+      }
+
+      var mobileTopbar = document.getElementById("mobile-topbar");
+      if (mobileTopbar && !mobileTopbar.querySelector(".ds-mobile-home")) {
+        var mHome = document.createElement("a");
+        mHome.className = "ds-mobile-home";
+        mHome.href = "index.html";
+        mHome.setAttribute("aria-label", "返回总览首页");
+        mHome.innerHTML = homeIconSvg + "<span>首页</span>";
+        mHome.addEventListener("click", function () {
+          saveReadingPos(true);
+        });
+        mobileTopbar.appendChild(mHome);
+      }
+
+      if (!document.getElementById("ds-float-home")) {
+        var fHome = document.createElement("a");
+        fHome.id = "ds-float-home";
+        fHome.href = "index.html";
+        fHome.setAttribute("aria-label", "返回总览首页");
+        fHome.innerHTML = homeIconSvg + "<span>首页</span>";
+        fHome.addEventListener("click", function () {
+          saveReadingPos(true);
+        });
+        document.body.appendChild(fHome);
+      }
+    }
+
+    // 2. Scroll tracking (never overwrite saved position with y < 160 on initial load)
+    var hasUserScrolled = false;
+    var scrollTimer = null;
+    var activeToastDismiss = null;
+    var resumeTargetY = 0;
+
+    if (!isHome) {
+      window.addEventListener(
+        "scroll",
+        function () {
+          var curY = window.scrollY || window.pageYOffset || 0;
+          if (curY >= 160) hasUserScrolled = true;
+          if (activeToastDismiss && resumeTargetY >= 160 && curY >= resumeTargetY - 120) {
+            activeToastDismiss();
+          }
+          if (!hasUserScrolled) return;
+          if (scrollTimer) return;
+          scrollTimer = setTimeout(function () {
+            scrollTimer = null;
+            saveReadingPos(false);
+          }, 400);
+        },
+        { passive: true }
+      );
+
+      var flushSave = function () {
+        if (hasUserScrolled || (window.scrollY || 0) >= 160) {
+          saveReadingPos(true);
+        }
+      };
+      window.addEventListener("pagehide", flushSave);
+      window.addEventListener("beforeunload", flushSave);
+    }
+
+    function jumpToSaved(entry) {
+      if (!entry || typeof entry.y !== "number") return;
+      window.scrollTo({ top: entry.y, behavior: "smooth" });
+      if (entry.anchor) {
+        var card = document.getElementById(entry.anchor);
+        if (card) {
+          card.classList.add("ds-resume-highlight");
+          setTimeout(function () {
+            card.classList.remove("ds-resume-highlight");
+          }, 1800);
+        }
+      }
+    }
+
+    function showResumeToast(opts) {
+      var existing = document.getElementById("ds-resume-toast");
+      if (existing) existing.remove();
+
+      var toast = document.createElement("aside");
+      toast.id = "ds-resume-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      toast.innerHTML =
+        '<div class="ds-resume-ico" aria-hidden="true">' +
+        '  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' +
+        "  </svg>" +
+        "</div>" +
+        '<div class="ds-resume-body">' +
+        '  <div class="ds-resume-title"><span></span><span class="ds-resume-time"></span></div>' +
+        '  <div class="ds-resume-sub"></div>' +
+        "</div>" +
+        '<button type="button" class="ds-resume-go"></button>' +
+        '<button type="button" class="ds-resume-close" title="关闭" aria-label="关闭通知">×</button>';
+
+      toast.querySelector(".ds-resume-title span:first-child").textContent = opts.title;
+      toast.querySelector(".ds-resume-time").textContent = opts.time || "";
+      toast.querySelector(".ds-resume-sub").textContent = opts.sub || "";
+      var goBtn = toast.querySelector(".ds-resume-go");
+      goBtn.textContent = opts.ctaText || "回到上次位置";
+
+      var autoTimer = null;
+      function dismiss() {
+        clearTimeout(autoTimer);
+        activeToastDismiss = null;
+        toast.classList.remove("visible");
+        setTimeout(function () {
+          if (toast.parentNode) toast.remove();
+        }, 220);
+      }
+      activeToastDismiss = dismiss;
+
+      goBtn.addEventListener("click", function () {
+        dismiss();
+        if (typeof opts.onGo === "function") opts.onGo();
+      });
+      toast.querySelector(".ds-resume-close").addEventListener("click", dismiss);
+
+      toast.addEventListener("mouseenter", function () {
+        clearTimeout(autoTimer);
+      });
+      toast.addEventListener("mouseleave", function () {
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(dismiss, 5000);
+      });
+
+      document.body.appendChild(toast);
+      requestAnimationFrame(function () {
+        toast.classList.add("visible");
+      });
+      autoTimer = setTimeout(dismiss, 12000);
+    }
+
+    // 3. Trigger auto-resume (?resume=1) or show PowerPoint-style toast
+    var store = getReadingPos();
+    var params = new URLSearchParams(window.location.search || "");
+    if (!isHome) {
+      var saved = store.pages[file];
+      if (params.get("resume") === "1" && saved && saved.y >= 160) {
+        if (window.history && window.history.replaceState) {
+          params.delete("resume");
+          var qs = params.toString();
+          var cleanUrl =
+            window.location.pathname + (qs ? "?" + qs : "") + (window.location.hash || "");
+          window.history.replaceState(null, "", cleanUrl);
+        }
+        setTimeout(function () {
+          jumpToSaved(saved);
+        }, 140);
+      } else if (
+        !window.location.hash &&
+        saved &&
+        saved.y >= 160 &&
+        (window.scrollY || 0) < 120
+      ) {
+        resumeTargetY = saved.y;
+        showResumeToast({
+          title: "欢迎回来 · 回到上次位置",
+          time: formatRelativeTime(saved.ts),
+          sub: [saved.title, saved.slides].filter(Boolean).join(" · "),
+          ctaText: "回到上次位置",
+          onGo: function () {
+            jumpToSaved(saved);
+          }
+        });
+      }
+    } else {
+      var last = store.last;
+      if (last && last.file && last.file !== "index.html" && last.y >= 160) {
+        showResumeToast({
+          title: "继续上次复习",
+          time: formatRelativeTime(last.ts),
+          sub: [last.course, last.title, last.slides].filter(Boolean).join(" · "),
+          ctaText: "继续阅读 →",
+          onGo: function () {
+            window.location.href = last.file + "?resume=1";
+          }
+        });
+      }
+    }
+
+    return {
+      getReadingPos: getReadingPos,
+      saveReadingPos: saveReadingPos
+    };
   }
 
   if (document.readyState === "loading") {
