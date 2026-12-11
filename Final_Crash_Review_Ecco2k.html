@@ -1259,6 +1259,38 @@ body.ppt-docked #back-top {
   #main { margin: 0 !important; padding: 0 !important; }
   .topic-card, .exam-card { box-shadow: none; break-inside: avoid; }
 }
+#ecco-backdrop[hidden], .ecco-studio[hidden] { display: none !important; }
+.ecco-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ecco-easter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.ecco-easter-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+body[data-album="pxe"] .ecco-easter-btn:hover {
+  color: #070914;
+}
 
   </style>
 <style id="apple-skin">
@@ -1373,7 +1405,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
-.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -1675,12 +1707,32 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
 }
 @media (prefers-color-scheme: dark) {
   .ext-badge { background: rgba(214, 170, 100, 0.16) !important; color: #e0be86 !important; border-color: rgba(214, 170, 100, 0.32) !important; }
+  .ecco-easter-btn { background: rgba(214, 170, 100, 0.16); color: #e0be86; border-color: rgba(214, 170, 100, 0.34); }
+}
+.ecco-easter-btn {
+  border-color: rgba(176, 128, 52, 0.34);
+  background: rgba(176, 128, 52, 0.12);
+  color: #7a5316;
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+.ecco-easter-btn:hover {
+  background: #7a5316;
+  border-color: #7a5316;
+  color: #ffffff;
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
   <link rel="stylesheet" href="assets/ai-tutor.css">
 </head>
 <body>
+  <!-- Easter Egg: Ecco2k Backdrop (hidden by default; activated via sidebar button) -->
+  <div id="ecco-backdrop" aria-hidden="true" hidden>
+    <div id="ecco-photo-layer"></div>
+    <div id="ecco-scan-grid"></div>
+    <div id="ecco-vignette"></div>
+    <div id="ecco-e-watermark"></div>
+  </div>
 
   <div id="progress-track"><div id="progress-bar"></div></div>
 
@@ -1692,10 +1744,29 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
 
   <aside id="sidebar" aria-label="考纲突击目录">
     <div class="sidebar-header">
-      <div class="course-tag">DS4023 · FINAL CRASH</div>
+      <div class="ecco-tag-row">
+        <div class="course-tag">DS4023 · FINAL CRASH</div>
+        <button type="button" id="ecco-easter-toggle" class="ecco-easter-btn" aria-pressed="false" title="彩蛋：切换至 Ecco2k 视觉皮肤">℮ Ecco2k 彩蛋</button>
+      </div>
       <h1 class="sidebar-title">考纲突击复习 &amp; 模拟考卷</h1>
       <div class="sidebar-sub">Lec 1–8 核心 + 拓展考点 · 100' 真题模拟</div>
       <input id="toc-search" type="search" placeholder="筛选考点或 Slide (如 LSTM, 3-2)..." aria-label="筛选目录">
+
+      <div class="ecco-studio" id="ecco-studio" hidden>
+        <div class="studio-row">
+          <span>Ecco2k 专辑视觉主题</span>
+          <span>背景 <span id="ecco-op-val">20%</span></span>
+        </div>
+        <div class="album-pills">
+          <button type="button" class="album-btn active" data-album="e">℮ 银白</button>
+          <button type="button" class="album-btn" data-album="pxe">PXE 紫蓝</button>
+          <button type="button" class="album-btn" data-album="crest">Crest 幻境</button>
+        </div>
+        <div class="opacity-row">
+          <span>显影</span>
+          <input id="ecco-op-slider" type="range" min="0" max="45" value="20" step="1" aria-label="调整 Ecco2k 背景透明度">
+        </div>
+      </div>
     </div>
 
     <nav class="toc-scroll">
@@ -3174,6 +3245,66 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   if (overlay) overlay.addEventListener('click', closeDrawer);
 
+  // Easter Egg: Ecco2k Theme Toggle + Album Studio (default OFF -> unified site theme)
+  const appleSkin = document.getElementById('apple-skin');
+  const easterBtn = document.getElementById('ecco-easter-toggle');
+  const eccoBackdrop = document.getElementById('ecco-backdrop');
+  const eccoStudio = document.getElementById('ecco-studio');
+  const albumBtns = document.querySelectorAll('.album-btn');
+  const opSlider = document.getElementById('ecco-op-slider');
+  const opVal = document.getElementById('ecco-op-val');
+  let easterOn = false;
+  let currentAlbum = 'e';
+
+  try {
+    const savedAlb = localStorage.getItem('ecco_album_pref');
+    if (savedAlb && ['e', 'pxe', 'crest'].includes(savedAlb)) currentAlbum = savedAlb;
+  } catch (e) {}
+
+  function applyAlbum(album) {
+    currentAlbum = album;
+    if (easterOn) {
+      document.body.setAttribute('data-album', album);
+    }
+    albumBtns.forEach(b => b.classList.toggle('active', b.dataset.album === album));
+    try { localStorage.setItem('ecco_album_pref', album); } catch (e) {}
+  }
+
+  function applyOpacity(pct) {
+    const v = Math.max(0, Math.min(45, Number(pct)));
+    document.documentElement.style.setProperty('--ecco-img-opacity', (v / 100).toFixed(2));
+    if (opVal) opVal.textContent = v + '%';
+    try { localStorage.setItem('ecco_bg_opacity', String(v)); } catch (e) {}
+  }
+
+  function setEasterEgg(on) {
+    easterOn = !!on;
+    if (appleSkin) appleSkin.disabled = easterOn;
+    if (eccoBackdrop) eccoBackdrop.hidden = !easterOn;
+    if (eccoStudio) eccoStudio.hidden = !easterOn;
+    if (easterBtn) {
+      easterBtn.setAttribute('aria-pressed', easterOn ? 'true' : 'false');
+      easterBtn.textContent = easterOn ? '退出 Ecco2k 彩蛋' : '℮ Ecco2k 彩蛋';
+    }
+    if (easterOn) {
+      document.body.setAttribute('data-album', currentAlbum);
+      albumBtns.forEach(b => b.classList.toggle('active', b.dataset.album === currentAlbum));
+      if (opSlider) applyOpacity(opSlider.value);
+    } else {
+      document.body.removeAttribute('data-album');
+    }
+  }
+
+  if (easterBtn) {
+    easterBtn.addEventListener('click', () => setEasterEgg(!easterOn));
+  }
+  albumBtns.forEach(btn => btn.addEventListener('click', () => applyAlbum(btn.dataset.album)));
+  if (opSlider) opSlider.addEventListener('input', () => applyOpacity(opSlider.value));
+  try {
+    const savedOp = localStorage.getItem('ecco_bg_opacity');
+    if (savedOp !== null && opSlider) { opSlider.value = savedOp; }
+  } catch (e) {}
+
   // TOC Filter & ScrollSpy
   const searchInput = document.getElementById('toc-search');
   if (searchInput) {
@@ -3527,7 +3658,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ty = (y) => padT + ph - ((y - yMin) / (yMax - yMin)) * ph;
 
     // Grid
-    ctx.strokeStyle = '#e2e8f0';
+    ctx.strokeStyle = '#e6ddd0';
     ctx.lineWidth = 1;
     for (let gx = -2; gx <= 2; gx += 1) {
       ctx.beginPath(); ctx.moveTo(tx(gx), padT); ctx.lineTo(tx(gx), padT + ph); ctx.stroke();
@@ -3537,12 +3668,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Axes
-    ctx.strokeStyle = '#64748b';
+    ctx.strokeStyle = '#6e6259';
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(padL, ty(0)); ctx.lineTo(padL + pw, ty(0)); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(tx(0), padT); ctx.lineTo(tx(0), padT + ph); ctx.stroke();
 
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = '#4a403a';
     ctx.font = '11px ui-monospace, monospace';
     ctx.textAlign = 'center';
     for (let gx = -2; gx <= 2; gx++) ctx.fillText(String(gx), tx(gx), padT + ph + 16);
@@ -3552,7 +3683,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillText('J(θ)=θ²', padL + 48, padT + 12);
 
     // Parabola
-    ctx.strokeStyle = '#0f172a';
+    ctx.strokeStyle = '#25201f';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     for (let i = 0; i <= 160; i++) {
@@ -3579,9 +3710,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Optimum target
-    ctx.fillStyle = '#10b981';
+    ctx.fillStyle = '#347560';
     ctx.beginPath(); ctx.arc(tx(0), ty(0), 5.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#047857';
+    ctx.fillStyle = '#245445';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('最优 θ*=0', tx(0) + 8, ty(0) - 6);
@@ -3592,7 +3723,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const x2 = Math.max(-2.32, Math.min(2.32, path[t + 1]));
       const y2 = Math.min(path[t + 1] * path[t + 1], yMax);
 
-      ctx.strokeStyle = mode === 'sgd' ? '#7c3aed' : (diverged || alpha >= 1.0 ? '#e11d48' : '#0284c7');
+      ctx.strokeStyle = mode === 'sgd' ? '#4e608a' : (diverged || alpha >= 1.0 ? '#b84733' : '#964154');
       ctx.lineWidth = 1.9;
       ctx.setLineDash([4, 3]);
       ctx.beginPath(); ctx.moveTo(tx(x1), ty(y1)); ctx.lineTo(tx(x2), ty(y2)); ctx.stroke();
@@ -3618,8 +3749,8 @@ document.addEventListener('DOMContentLoaded', () => {
     path.forEach((th, idx) => {
       const cx = Math.max(-2.32, Math.min(2.32, th));
       const cy = Math.min(th * th, yMax);
-      ctx.fillStyle = idx === 0 ? '#f59e0b' : (idx === path.length - 1 && diverged ? '#e11d48' : '#0284c7');
-      if (mode === 'sgd' && idx > 0) ctx.fillStyle = '#7c3aed';
+      ctx.fillStyle = idx === 0 ? '#a87024' : (idx === path.length - 1 && diverged ? '#b84733' : '#964154');
+      if (mode === 'sgd' && idx > 0) ctx.fillStyle = '#4e608a';
       ctx.beginPath(); ctx.arc(tx(cx), ty(cy), idx === 0 ? 5.5 : 3.8, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke();
     });
@@ -3641,11 +3772,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     drawRoundRect(ctx, w - 260, 12, 246, 44, 8);
-    ctx.fillStyle = diverged || alpha >= 1.0 ? 'rgba(254, 226, 226, 0.92)' : 'rgba(241, 245, 249, 0.92)';
+    ctx.fillStyle = diverged || alpha >= 1.0 ? 'rgba(247, 232, 228, 0.92)' : 'rgba(247, 242, 234, 0.92)';
     ctx.fill();
-    ctx.strokeStyle = diverged || alpha >= 1.0 ? '#fca5a5' : '#cbd5e1';
+    ctx.strokeStyle = diverged || alpha >= 1.0 ? '#dca093' : '#d5c8b6';
     ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = diverged || alpha >= 1.0 ? '#b91c1c' : '#0f172a';
+    ctx.fillStyle = diverged || alpha >= 1.0 ? '#963424' : '#25201f';
     ctx.font = 'bold 11.5px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(mode === 'sgd' ? '模式: SGD (带随机噪声)' : '模式: Batch GD (精确梯度 2θ)', w - 248, 30);
@@ -3829,20 +3960,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const xv = xMin + ((px - padL + stepPx * 0.5) / pw) * (xMax - xMin);
         const yv = yMax - ((py - padT + stepPx * 0.5) / ph) * (yMax - yMin);
         const f = w1 * xv + w2 * yv + b;
-        if (Math.abs(f) <= 1) ctx.fillStyle = 'rgba(250, 204, 21, 0.14)';
-        else if (f > 0) ctx.fillStyle = 'rgba(56, 189, 248, 0.09)';
-        else ctx.fillStyle = 'rgba(244, 63, 94, 0.09)';
+        if (Math.abs(f) <= 1) ctx.fillStyle = 'rgba(168, 112, 36, 0.14)';
+        else if (f > 0) ctx.fillStyle = 'rgba(150, 65, 84, 0.09)';
+        else ctx.fillStyle = 'rgba(184, 71, 51, 0.09)';
         ctx.fillRect(px, py, stepPx + 0.5, stepPx + 0.5);
       }
     }
 
     // Grid & frame
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
     for (let gx = 0; gx <= 10; gx += 2) { ctx.beginPath(); ctx.moveTo(tx(gx), padT); ctx.lineTo(tx(gx), padT + ph); ctx.stroke(); }
     for (let gy = 0; gy <= 8; gy += 2) { ctx.beginPath(); ctx.moveTo(padL, ty(gy)); ctx.lineTo(padL + pw, ty(gy)); ctx.stroke(); }
-    ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+    ctx.strokeStyle = '#9e9084'; ctx.strokeRect(padL, padT, pw, ph);
 
-    ctx.fillStyle = '#475569'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#4a403a'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center';
     for (let gx = 0; gx <= 10; gx += 2) ctx.fillText(String(gx), tx(gx), padT + ph + 16);
     ctx.textAlign = 'right';
     for (let gy = 0; gy <= 8; gy += 2) ctx.fillText(String(gy), padL - 8, ty(gy) + 4);
@@ -3871,9 +4002,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    drawHyperLine(1, '#0284c7', 1.6, [6, 5]);
-    drawHyperLine(-1, '#e11d48', 1.6, [6, 5]);
-    drawHyperLine(0, '#0f172a', 2.6, []);
+    drawHyperLine(1, '#964154', 1.6, [6, 5]);
+    drawHyperLine(-1, '#b84733', 1.6, [6, 5]);
+    drawHyperLine(0, '#25201f', 2.6, []);
 
     // Points & slack
     let svCount = 0, slackSum = 0;
@@ -3888,22 +4019,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if (xi > 0.03) {
         const dist = xi / wNorm;
         const dirX = (p.c * w1) / wNorm, dirY = (p.c * w2) / wNorm;
-        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.6; ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 1.6; ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(tx(p.x), ty(p.y)); ctx.lineTo(tx(p.x + dirX * dist), ty(p.y + dirY * dist)); ctx.stroke();
         ctx.setLineDash([]);
       }
 
       if (isSV) {
-        ctx.strokeStyle = '#f59e0b';
+        ctx.strokeStyle = '#a87024';
         ctx.lineWidth = 2.6;
         ctx.beginPath(); ctx.arc(tx(p.x), ty(p.y), 9.5, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.fillStyle = p.c === 1 ? '#0284c7' : '#e11d48';
+      ctx.fillStyle = p.c === 1 ? '#964154' : '#b84733';
       ctx.beginPath(); ctx.arc(tx(p.x), ty(p.y), p.outlier ? 6.5 : 5.5, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
 
       if (p.outlier) {
-        ctx.fillStyle = '#b45309'; ctx.font = 'bold 10.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#8a5614'; ctx.font = 'bold 10.5px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText(xi > 0.05 ? '离群点 ξ=' + xi.toFixed(2) : '离群点(已贴合)', tx(p.x) + 11, ty(p.y) + 4);
       }
     });
@@ -3911,8 +4042,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Legend box
     drawRoundRect(ctx, w - 216, 28, 184, 54, 8);
     ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('● +1 类   ● -1 类   ◯ 支持向量', w - 204, 48);
     ctx.font = '11px ui-monospace, monospace';
     ctx.fillText('Margin 2/‖w‖ = ' + margin.toFixed(2), w - 204, 68);
@@ -3977,19 +4108,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const gridW = eff * cell;
     const inX0 = 36, inY0 = Math.round((h - gridW) / 2) + 8;
 
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('输入特征图 + Padding (' + eff + '×' + eff + '×' + Cin + ')', inX0, inY0 - 12);
 
     for (let r = 0; r < eff; r++) {
       for (let c = 0; c < eff; c++) {
         const isPad = r < P || r >= N + P || c < P || c >= N + P;
-        ctx.fillStyle = isPad ? '#f1f5f9' : '#e0f2fe';
+        ctx.fillStyle = isPad ? '#f7f2ea' : '#e0f2fe';
         ctx.fillRect(inX0 + c * cell, inY0 + r * cell, cell, cell);
-        ctx.strokeStyle = isPad ? '#cbd5e1' : '#7dd3fc';
+        ctx.strokeStyle = isPad ? '#d5c8b6' : '#7dd3fc';
         ctx.lineWidth = 1;
         ctx.strokeRect(inX0 + c * cell, inY0 + r * cell, cell, cell);
         if (isPad && cell >= 12) {
-          ctx.fillStyle = '#94a3b8'; ctx.font = '9px monospace'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#9e9084'; ctx.font = '9px monospace'; ctx.textAlign = 'center';
           ctx.fillText('0', inX0 + c * cell + cell / 2, inY0 + r * cell + cell / 2 + 3);
         }
       }
@@ -4008,42 +4139,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
     ctx.fillRect(inX0 + wc * cell, inY0 + wr * cell, F * cell, F * cell);
-    ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 2.5;
     ctx.strokeRect(inX0 + wc * cell, inY0 + wr * cell, F * cell, F * cell);
 
     // Show overhang if !fits
     if (!fits && eff > F) {
       const rem = rawNum % S;
-      ctx.fillStyle = 'rgba(225, 29, 72, 0.22)';
+      ctx.fillStyle = 'rgba(184, 71, 51, 0.22)';
       ctx.fillRect(inX0 + (eff - rem) * cell, inY0, rem * cell, gridW);
     }
 
     // Middle kernel info
     const midX = 310;
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('滑动卷积核', midX + 35, 68);
     drawRoundRect(ctx, midX - 24, 80, 118, 72, 10);
-    ctx.fillStyle = '#fef3c7'; ctx.fill();
-    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#92400e'; ctx.font = 'bold 12px monospace';
+    ctx.fillStyle = '#f6eee0'; ctx.fill();
+    ctx.strokeStyle = '#a87024'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#6e4410'; ctx.font = 'bold 12px monospace';
     ctx.fillText(F + '×' + F + '×' + Cin + ' × ' + Cout, midX + 35, 105);
     ctx.font = '11px sans-serif';
     ctx.fillText('步长 S=' + S + ', P=' + P, midX + 35, 125);
     ctx.fillText('每核+1 bias', midX + 35, 142);
 
-    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#964154'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.moveTo(midX - 50, 116); ctx.lineTo(midX - 28, 116); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(midX + 98, 116); ctx.lineTo(midX + 126, 116); ctx.stroke();
-    ctx.fillStyle = '#0284c7';
+    ctx.fillStyle = '#964154';
     ctx.beginPath(); ctx.moveTo(midX + 132, 116); ctx.lineTo(midX + 123, 111); ctx.lineTo(midX + 123, 121); ctx.closePath(); ctx.fill();
 
     // Right: Output Feature Map Grid (O x O) + 3D Cout depth stack
     const outX0 = 468;
     if (!fits) {
       drawRoundRect(ctx, outX0, 74, 250, 84, 10);
-      ctx.fillStyle = '#fee2e2'; ctx.fill();
-      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = '#b91c1c'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#f7e8e4'; ctx.fill();
+      ctx.strokeStyle = '#b84733'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#963424'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText("⚠ Doesn't fit! 非整除尺寸", outX0 + 125, 106);
       ctx.font = '11.5px monospace';
       ctx.fillText('(' + N + ' + 2×' + P + ' - ' + F + ')/' + S + ' + 1 = ' + Ofloat.toFixed(2), outX0 + 125, 132);
@@ -4052,24 +4183,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const oGridW = O * oCell;
       const oY0 = Math.round((h - oGridW) / 2) + 8;
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('输出体积: ' + O + '×' + O + '×' + Cout, outX0, oY0 - 12);
 
       // Stack shadows representing Cout channels
       const stackShow = Math.min(4, Cout - 1);
       for (let d = stackShow; d >= 1; d--) {
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.fillStyle = 'rgba(158, 144, 132, 0.25)';
         ctx.fillRect(outX0 + d * 6, oY0 - d * 5, oGridW, oGridW);
-        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
+        ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1;
         ctx.strokeRect(outX0 + d * 6, oY0 - d * 5, oGridW, oGridW);
       }
 
       for (let r = 0; r < O; r++) {
         for (let c = 0; c < O; c++) {
           const active = r === outR && c === outC;
-          ctx.fillStyle = active ? '#10b981' : '#ecfdf5';
+          ctx.fillStyle = active ? '#347560' : '#f1f6f3';
           ctx.fillRect(outX0 + c * oCell, oY0 + r * oCell, oCell, oCell);
-          ctx.strokeStyle = active ? '#047857' : '#6ee7b7';
+          ctx.strokeStyle = active ? '#245445' : '#9cc2b4';
           ctx.lineWidth = active ? 2 : 1;
           ctx.strokeRect(outX0 + c * oCell, oY0 + r * oCell, oCell, oCell);
         }
@@ -4123,68 +4254,68 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Left Half: LSTM Highway Schematic
     drawRoundRect(ctx, 14, 14, 348, 212, 12);
-    ctx.fillStyle = '#f8fafc'; ctx.fill();
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#f7f2ea'; ctx.fill();
+    ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1.2; ctx.stroke();
 
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('LSTM 细胞内部实时状态图', 28, 36);
 
     // Highway line
-    ctx.strokeStyle = ft >= 0.85 ? '#059669' : '#0284c7';
+    ctx.strokeStyle = ft >= 0.85 ? '#347560' : '#964154';
     ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(30, 76); ctx.lineTo(342, 76); ctx.stroke();
 
     // f_t node
     drawRoundRect(ctx, 88, 56, 76, 40, 8);
-    ctx.fillStyle = '#dbeafe'; ctx.fill(); ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#f0dfe3'; ctx.fill(); ctx.strokeStyle = '#964154'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = '#0c4a6e'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'center';
     ctx.fillText('× f=' + ft.toFixed(2), 126, 80);
 
     // + node & input write branch
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    ctx.strokeStyle = '#6e6259'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(214, 145); ctx.lineTo(214, 92); ctx.stroke();
     drawRoundRect(ctx, 174, 142, 82, 36, 8);
-    ctx.fillStyle = '#fef3c7'; ctx.fill(); ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#92400e'; ctx.font = 'bold 11px monospace';
+    ctx.fillStyle = '#f6eee0'; ctx.fill(); ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#6e4410'; ctx.font = 'bold 11px monospace';
     ctx.fillText('i·g=' + (it * gt).toFixed(2), 215, 164);
 
-    ctx.fillStyle = '#059669';
+    ctx.fillStyle = '#347560';
     ctx.beginPath(); ctx.arc(214, 76, 13, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15px sans-serif'; ctx.fillText('+', 214, 81);
 
     // Labels for c0 and ct
-    ctx.fillStyle = '#334155'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'left';
     ctx.fillText('c₀=' + c0.toFixed(1), 24, 62);
     ctx.textAlign = 'right';
     ctx.fillText('cₜ=' + ct.toFixed(3), 344, 62);
 
     // Output branch -> h_t
-    ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#4e608a'; ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(276, 76); ctx.lineTo(276, 165); ctx.lineTo(342, 165); ctx.stroke();
     drawRoundRect(ctx, 244, 114, 64, 30, 7);
-    ctx.fillStyle = '#f3e8ff'; ctx.fill(); ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.fillStyle = '#5b21b6'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#f2f4f8'; ctx.fill(); ctx.strokeStyle = '#4e608a'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = '#394769'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
     ctx.fillText('×o=' + ot.toFixed(2), 276, 133);
 
-    ctx.fillStyle = '#5b21b6'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#394769'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'right';
     ctx.fillText('hₜ=' + ht.toFixed(3), 346, 192);
 
     // Right Half: 20-step gradient retention chart
     const gx0 = 408, gy0 = 36, gw = 326, gh = 160;
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('跨 k 步反传梯度留存率 (LSTM fₜᵏ vs Vanilla 0.45ᵏ)', gx0, 24);
 
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
     for (let yv = 0; yv <= 1.01; yv += 0.25) {
       const py = gy0 + gh - yv * gh;
       ctx.beginPath(); ctx.moveTo(gx0, py); ctx.lineTo(gx0 + gw, py); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '10px monospace'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#6e6259'; ctx.font = '10px monospace'; ctx.textAlign = 'right';
       ctx.fillText(yv.toFixed(2), gx0 - 6, py + 3);
     }
-    ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(gx0, gy0, gw, gh);
+    ctx.strokeStyle = '#9e9084'; ctx.strokeRect(gx0, gy0, gw, gh);
 
     // Vanilla RNN curve (0.45^k)
-    ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = '#b84733'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]);
     ctx.beginPath();
     for (let k = 0; k <= 20; k++) {
       const x = gx0 + (k / 20) * gw;
@@ -4194,7 +4325,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.stroke(); ctx.setLineDash([]);
 
     // LSTM curve (ft^k)
-    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+    ctx.strokeStyle = '#964154'; ctx.lineWidth = 3;
     ctx.beginPath();
     for (let k = 0; k <= 20; k++) {
       const x = gx0 + (k / 20) * gw;
@@ -4203,13 +4334,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     ctx.stroke();
 
-    ctx.fillStyle = '#475569'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#4a403a'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
     [0, 5, 10, 15, 20].forEach((k) => ctx.fillText('k=' + k, gx0 + (k / 20) * gw, gy0 + gh + 16));
 
     // Legend
-    ctx.fillStyle = '#0284c7'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#964154'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
     ctx.fillText('━━ LSTM (fₜ=' + ft.toFixed(2) + '): k=20 → ' + (Math.pow(ft, 20) * 100).toFixed(1) + '%', gx0 + gw - 6, gy0 + 18);
-    ctx.fillStyle = '#e11d48';
+    ctx.fillStyle = '#b84733';
     ctx.fillText('┄┄ Vanilla (0.45ᵏ): k=20 → ' + Math.pow(0.45, 20).toExponential(1), gx0 + gw - 6, gy0 + 36);
 
     readout.textContent =
@@ -4234,7 +4365,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const readout = document.getElementById('km-readout');
   if (!canvas || !stepBtn) return;
 
-  const COLORS = ['#0284c7', '#e11d48', '#059669'];
+  const COLORS = ['#964154', '#b84733', '#347560'];
 
   const SCENARIOS = {
     normal: {
@@ -4371,11 +4502,11 @@ document.addEventListener('DOMContentLoaded', () => {
           const d = (xv - c[0]) ** 2 + (yv - c[1]) ** 2;
           if (d < bestD) { bestD = d; best = k; }
         });
-        ctx.fillStyle = best === 0 ? 'rgba(2,132,199,0.08)' : (best === 1 ? 'rgba(225,29,72,0.08)' : 'rgba(5,150,105,0.08)');
+        ctx.fillStyle = best === 0 ? 'rgba(150, 65, 84,0.08)' : (best === 1 ? 'rgba(184, 71, 51,0.08)' : 'rgba(52, 117, 96,0.08)');
         ctx.fillRect(px, py, stepPx + 0.5, stepPx + 0.5);
       }
     }
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(padL, padT, pw, ph);
+    ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1; ctx.strokeRect(padL, padT, pw, ph);
 
     // Connections & points
     sc.pts.forEach((p, i) => {
@@ -4394,27 +4525,27 @@ document.addEventListener('DOMContentLoaded', () => {
     centroids.forEach((c, k) => {
       const cx = tx(c[0]), cy = ty(c[1]);
       ctx.fillStyle = COLORS[k];
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#25201f'; ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(cx, cy - 9); ctx.lineTo(cx + 8, cy); ctx.lineTo(cx, cy + 9); ctx.lineTo(cx - 8, cy);
       ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
       ctx.fillText('μ' + (k + 1), cx + 10, cy + 4);
     });
 
     // Right panel: SSE Curve
     const rx0 = 524, ry0 = 36, rw = 216, rh = 172;
     drawRoundRect(ctx, rx0 - 12, 18, rw + 24, 212, 10);
-    ctx.fillStyle = '#f8fafc'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#f7f2ea'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1; ctx.stroke();
 
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('SSE 单调下降曲线 (Step ' + stepNum + ')', rx0, 36);
 
     const sseMax = Math.max(sseHist[0] * 1.1, 1);
     const px0 = rx0 + 18, py0 = 52, gW = rw - 24, gH = 148;
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(px0, py0, gW, gH);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(px0, py0, gW, gH);
 
-    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#964154'; ctx.lineWidth = 2.5;
     ctx.beginPath();
     const denom = Math.max(sseHist.length - 1, 1);
     sseHist.forEach((v, idx) => {
@@ -4427,9 +4558,9 @@ document.addEventListener('DOMContentLoaded', () => {
     sseHist.forEach((v, idx) => {
       const x = px0 + (idx / Math.max(denom, 5)) * gW;
       const y = py0 + gH - (v / sseMax) * gH;
-      ctx.fillStyle = '#0284c7';
+      ctx.fillStyle = '#964154';
       ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#334155'; ctx.font = '9.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#4a403a'; ctx.font = '9.5px monospace'; ctx.textAlign = 'center';
       ctx.fillText(v.toFixed(1), x, Math.max(py0 + 11, y - 7));
     });
 
@@ -4532,16 +4663,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const tx = (x) => cx0 + x * scale;
     const ty = (y) => cy0 - y * scale;
 
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(padL, padT, pw, ph);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(padL, padT, pw, ph);
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(padL, padT, pw, ph);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(padL, padT, pw, ph);
+    ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(padL, cy0); ctx.lineTo(padL + pw, cy0); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(cx0, padT); ctx.lineTo(cx0, padT + ph); ctx.stroke();
 
     // Draw projection axis line clipped
     ctx.save();
     ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
-    ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = '#964154'; ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(tx(-5 * ux), ty(-5 * uy));
     ctx.lineTo(tx(5 * ux), ty(5 * uy));
@@ -4558,16 +4689,16 @@ document.addEventListener('DOMContentLoaded', () => {
         mseRec += (px - rx) ** 2 + (py - ry) ** 2;
 
         // Reconstruction error segment
-        ctx.strokeStyle = '#e11d48'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = '#b84733'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(tx(px), ty(py)); ctx.lineTo(tx(rx), ty(ry)); ctx.stroke();
         ctx.setLineDash([]);
 
         // Projected foot dot
-        ctx.fillStyle = '#0284c7';
+        ctx.fillStyle = '#964154';
         ctx.beginPath(); ctx.arc(tx(rx), ty(ry), 3.6, 0, Math.PI * 2); ctx.fill();
 
         // Original dot
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#25201f';
         ctx.beginPath(); ctx.arc(tx(px), ty(py), 4.8, 0, Math.PI * 2); ctx.fill();
       });
       varTot /= PCA_PTS.length; varProj /= PCA_PTS.length; mseRec /= PCA_PTS.length;
@@ -4575,25 +4706,25 @@ document.addEventListener('DOMContentLoaded', () => {
       // Right bar comparison: Conservation Law Var_proj + MSE_rec = Var_tot
       const rx0 = 478, bw = 264;
       drawRoundRect(ctx, rx0, 18, bw, 215, 10);
-      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('直角分解守恒定理 (Var + Err = Const)', rx0 + 14, 42);
 
       const barW = bw - 28;
       const fracP = varProj / varTot, fracE = mseRec / varTot;
-      ctx.fillStyle = '#0284c7';
+      ctx.fillStyle = '#964154';
       ctx.fillRect(rx0 + 14, 68, barW * fracP, 26);
-      ctx.fillStyle = '#e11d48';
+      ctx.fillStyle = '#b84733';
       ctx.fillRect(rx0 + 14 + barW * fracP, 68, barW * fracE, 26);
-      ctx.strokeStyle = '#334155'; ctx.strokeRect(rx0 + 14, 68, barW, 26);
+      ctx.strokeStyle = '#4a403a'; ctx.strokeRect(rx0 + 14, 68, barW, 26);
 
-      ctx.fillStyle = '#0284c7'; ctx.font = 'bold 11.5px monospace';
+      ctx.fillStyle = '#964154'; ctx.font = 'bold 11.5px monospace';
       ctx.fillText('投影方差 (保留): ' + varProj.toFixed(3) + ' (' + (fracP * 100).toFixed(1) + '%)', rx0 + 14, 122);
-      ctx.fillStyle = '#e11d48';
+      ctx.fillStyle = '#b84733';
       ctx.fillText('重构误差 (丢失): ' + mseRec.toFixed(3) + ' (' + (fracE * 100).toFixed(1) + '%)', rx0 + 14, 146);
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#25201f';
       ctx.fillText('恒等总方差之和 : ' + varTot.toFixed(3) + ' (100.0%)', rx0 + 14, 174);
-      ctx.fillStyle = '#059669'; ctx.font = '11px sans-serif';
+      ctx.fillStyle = '#347560'; ctx.font = '11px sans-serif';
       ctx.fillText('最佳 PC1 角度 ≈ ' + getBestPCAAngle() + '° (最大方差 / 最小重构误差)', rx0 + 14, 206);
 
       readout.textContent =
@@ -4607,12 +4738,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const rx = z * ux, ry = z * uy;
         if (p.c === 1) proj1.push(z); else proj2.push(z);
 
-        ctx.strokeStyle = p.c === 1 ? 'rgba(2,132,199,0.35)' : 'rgba(225,29,72,0.35)';
+        ctx.strokeStyle = p.c === 1 ? 'rgba(150, 65, 84,0.35)' : 'rgba(184, 71, 51,0.35)';
         ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(tx(p.x), ty(p.y)); ctx.lineTo(tx(rx), ty(ry)); ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = p.c === 1 ? '#0284c7' : '#e11d48';
+        ctx.fillStyle = p.c === 1 ? '#964154' : '#b84733';
         ctx.beginPath(); ctx.arc(tx(rx), ty(ry), 3.2, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(tx(p.x), ty(p.y), 5.0, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.stroke();
@@ -4631,26 +4762,26 @@ document.addEventListener('DOMContentLoaded', () => {
       // Right 1D histogram/strip plot
       const rx0 = 478, bw = 264;
       drawRoundRect(ctx, rx0, 18, bw, 215, 10);
-      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('1D 投影后类别可分性对比', rx0 + 14, 42);
 
       const sx0 = rx0 + 24, swPx = bw - 48, syBase = 104;
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#6e6259'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(sx0, syBase); ctx.lineTo(sx0 + swPx, syBase); ctx.stroke();
 
       const mapZ = (z) => sx0 + ((z + 3.2) / 6.4) * swPx;
       proj1.forEach((z) => {
-        ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(mapZ(z), syBase - 14, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#964154'; ctx.beginPath(); ctx.arc(mapZ(z), syBase - 14, 4.5, 0, Math.PI * 2); ctx.fill();
       });
       proj2.forEach((z) => {
-        ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(mapZ(z), syBase + 14, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#b84733'; ctx.beginPath(); ctx.arc(mapZ(z), syBase + 14, 4.5, 0, Math.PI * 2); ctx.fill();
       });
 
-      ctx.fillStyle = separable ? '#059669' : '#e11d48';
+      ctx.fillStyle = separable ? '#347560' : '#b84733';
       ctx.font = 'bold 12px sans-serif';
       ctx.fillText(separable ? '✓ 投影完全分离! (LDA 最优)' : '✗ 两类混叠不可分! (如 PCA +45°)', rx0 + 14, 158);
-      ctx.fillStyle = '#334155'; ctx.font = '11px monospace';
+      ctx.fillStyle = '#4a403a'; ctx.font = '11px monospace';
       ctx.fillText('Fisher 判别比 J(w) = ' + fisherJ.toFixed(3), rx0 + 14, 182);
       ctx.fillText('PCA主轴≈+45°(混叠) vs LDA≈' + getBestLDAAngle() + '°', rx0 + 14, 204);
 

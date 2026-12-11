@@ -1412,7 +1412,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
-.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -1766,86 +1766,86 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 860 250" width="860" height="250" role="img" aria-label="Lecture 3 章节演进路线图">
       <defs>
         <marker id="rm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2f3f"/>
         </marker>
         <linearGradient id="rm-g1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#eff6ff"/>
-          <stop offset="100%" stop-color="#dbeafe"/>
+          <stop offset="0%" stop-color="#f8f0f2"/>
+          <stop offset="100%" stop-color="#f0dfe3"/>
         </linearGradient>
         <linearGradient id="rm-g2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f5f3ff"/>
-          <stop offset="100%" stop-color="#ede9fe"/>
+          <stop offset="0%" stop-color="#f2f4f8"/>
+          <stop offset="100%" stop-color="#e5eaf2"/>
         </linearGradient>
         <linearGradient id="rm-g3" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ecfdf5"/>
-          <stop offset="100%" stop-color="#d1fae5"/>
+          <stop offset="0%" stop-color="#f1f6f3"/>
+          <stop offset="100%" stop-color="#e5efe9"/>
         </linearGradient>
         <linearGradient id="rm-g4" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fff7ed"/>
-          <stop offset="100%" stop-color="#ffedd5"/>
+          <stop offset="0%" stop-color="#f6eee0"/>
+          <stop offset="100%" stop-color="#f6eee0"/>
         </linearGradient>
       </defs>
 
       <!-- Pillar 1 -->
-      <rect x="14" y="24" width="186" height="176" rx="14" fill="url(#rm-g1)" stroke="#3b82f6" stroke-width="1.6"/>
-      <text x="107" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">PART 3.1 · Slide 1–39</text>
-      <text x="107" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">逻辑回归 &amp; 正则化</text>
-      <line x1="30" y1="82" x2="184" y2="82" stroke="#93c5fd" stroke-width="1"/>
-      <text x="107" y="103" text-anchor="middle" font-size="12" fill="#334155">Sigmoid 概率输出 [0,1]</text>
-      <text x="107" y="123" text-anchor="middle" font-size="12" fill="#334155">凸对数损失 Log-Loss</text>
-      <text x="107" y="143" text-anchor="middle" font-size="12" fill="#334155">One-vs-All 多分类</text>
-      <text x="107" y="163" text-anchor="middle" font-size="12" fill="#334155">L2 正则化防过拟合</text>
-      <rect x="44" y="176" width="126" height="18" rx="9" fill="#2563eb"/>
+      <rect x="14" y="24" width="186" height="176" rx="14" fill="url(#rm-g1)" stroke="#964154" stroke-width="1.6"/>
+      <text x="107" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#7a2f3f">PART 3.1 · Slide 1–39</text>
+      <text x="107" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#25201f">逻辑回归 &amp; 正则化</text>
+      <line x1="30" y1="82" x2="184" y2="82" stroke="#d9b5be" stroke-width="1"/>
+      <text x="107" y="103" text-anchor="middle" font-size="12" fill="#4a403a">Sigmoid 概率输出 [0,1]</text>
+      <text x="107" y="123" text-anchor="middle" font-size="12" fill="#4a403a">凸对数损失 Log-Loss</text>
+      <text x="107" y="143" text-anchor="middle" font-size="12" fill="#4a403a">One-vs-All 多分类</text>
+      <text x="107" y="163" text-anchor="middle" font-size="12" fill="#4a403a">L2 正则化防过拟合</text>
+      <rect x="44" y="176" width="126" height="18" rx="9" fill="#7a2f3f"/>
       <text x="107" y="189" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">视角：条件概率建模</text>
 
       <!-- Arrow 1->2 -->
-      <line x1="202" y1="112" x2="224" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#rm-arrow)"/>
+      <line x1="202" y1="112" x2="224" y2="112" stroke="#7a2f3f" stroke-width="2" marker-end="url(#rm-arrow)"/>
 
       <!-- Pillar 2 -->
-      <rect x="229" y="24" width="186" height="176" rx="14" fill="url(#rm-g2)" stroke="#7c3aed" stroke-width="1.6"/>
-      <text x="322" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">PART 3.2 · Slide 40–65</text>
-      <text x="322" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">SVM I：硬间隔与对偶</text>
+      <rect x="229" y="24" width="186" height="176" rx="14" fill="url(#rm-g2)" stroke="#4e608a" stroke-width="1.6"/>
+      <text x="322" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#394769">PART 3.2 · Slide 40–65</text>
+      <text x="322" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#25201f">SVM I：硬间隔与对偶</text>
       <line x1="245" y1="82" x2="399" y2="82" stroke="#c4b5fd" stroke-width="1"/>
-      <text x="322" y="103" text-anchor="middle" font-size="12" fill="#334155">最大几何间隔 2/‖w‖</text>
-      <text x="322" y="123" text-anchor="middle" font-size="12" fill="#334155">仅支持向量决定边界</text>
-      <text x="322" y="143" text-anchor="middle" font-size="12" fill="#334155">拉格朗日对偶 &amp; KKT</text>
-      <text x="322" y="163" text-anchor="middle" font-size="12" fill="#334155">二次规划 QP / SMO</text>
-      <rect x="259" y="176" width="126" height="18" rx="9" fill="#7c3aed"/>
+      <text x="322" y="103" text-anchor="middle" font-size="12" fill="#4a403a">最大几何间隔 2/‖w‖</text>
+      <text x="322" y="123" text-anchor="middle" font-size="12" fill="#4a403a">仅支持向量决定边界</text>
+      <text x="322" y="143" text-anchor="middle" font-size="12" fill="#4a403a">拉格朗日对偶 &amp; KKT</text>
+      <text x="322" y="163" text-anchor="middle" font-size="12" fill="#4a403a">二次规划 QP / SMO</text>
+      <rect x="259" y="176" width="126" height="18" rx="9" fill="#4e608a"/>
       <text x="322" y="189" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">视角：最宽安全走廊</text>
 
       <!-- Arrow 2->3 -->
-      <line x1="417" y1="112" x2="439" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#rm-arrow)"/>
+      <line x1="417" y1="112" x2="439" y2="112" stroke="#7a2f3f" stroke-width="2" marker-end="url(#rm-arrow)"/>
 
       <!-- Pillar 3 -->
-      <rect x="444" y="24" width="186" height="176" rx="14" fill="url(#rm-g3)" stroke="#059669" stroke-width="1.6"/>
-      <text x="537" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">PART 3.3 · Slide 66–94</text>
-      <text x="537" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">SVM II：软间隔与核</text>
-      <line x1="460" y1="82" x2="614" y2="82" stroke="#6ee7b7" stroke-width="1"/>
-      <text x="537" y="103" text-anchor="middle" font-size="12" fill="#334155">松弛变量 ξᵢ &amp; 惩罚 C</text>
-      <text x="537" y="123" text-anchor="middle" font-size="12" fill="#334155">Hinge Loss 等价形式</text>
-      <text x="537" y="143" text-anchor="middle" font-size="12" fill="#334155">特征映射 &amp; Kernel Trick</text>
-      <text x="537" y="163" text-anchor="middle" font-size="12" fill="#334155">Poly / RBF 核与选型</text>
-      <rect x="474" y="176" width="126" height="18" rx="9" fill="#059669"/>
+      <rect x="444" y="24" width="186" height="176" rx="14" fill="url(#rm-g3)" stroke="#347560" stroke-width="1.6"/>
+      <text x="537" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#245445">PART 3.3 · Slide 66–94</text>
+      <text x="537" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#25201f">SVM II：软间隔与核</text>
+      <line x1="460" y1="82" x2="614" y2="82" stroke="#9cc2b4" stroke-width="1"/>
+      <text x="537" y="103" text-anchor="middle" font-size="12" fill="#4a403a">松弛变量 ξᵢ &amp; 惩罚 C</text>
+      <text x="537" y="123" text-anchor="middle" font-size="12" fill="#4a403a">Hinge Loss 等价形式</text>
+      <text x="537" y="143" text-anchor="middle" font-size="12" fill="#4a403a">特征映射 &amp; Kernel Trick</text>
+      <text x="537" y="163" text-anchor="middle" font-size="12" fill="#4a403a">Poly / RBF 核与选型</text>
+      <rect x="474" y="176" width="126" height="18" rx="9" fill="#347560"/>
       <text x="537" y="189" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">视角：容错 + 隐式升维</text>
 
       <!-- Arrow 3->4 -->
-      <line x1="632" y1="112" x2="654" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#rm-arrow)"/>
+      <line x1="632" y1="112" x2="654" y2="112" stroke="#7a2f3f" stroke-width="2" marker-end="url(#rm-arrow)"/>
 
       <!-- Pillar 4 -->
-      <rect x="659" y="24" width="187" height="176" rx="14" fill="url(#rm-g4)" stroke="#ea580c" stroke-width="1.6"/>
-      <text x="752" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">PART 3.4 · Slide 95–124</text>
-      <text x="752" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">集成学习 Ensemble</text>
-      <line x1="675" y1="82" x2="830" y2="82" stroke="#fdba74" stroke-width="1"/>
-      <text x="752" y="103" text-anchor="middle" font-size="12" fill="#334155">Voting / Stacking 范式</text>
-      <text x="752" y="123" text-anchor="middle" font-size="12" fill="#334155">Bagging 63.2% 降方差</text>
-      <text x="752" y="143" text-anchor="middle" font-size="12" fill="#334155">随机森林：样本+特征双扰动</text>
-      <text x="752" y="163" text-anchor="middle" font-size="12" fill="#334155">AdaBoost 串行加权降偏差</text>
-      <rect x="689" y="176" width="126" height="18" rx="9" fill="#ea580c"/>
+      <rect x="659" y="24" width="187" height="176" rx="14" fill="url(#rm-g4)" stroke="#8a5614" stroke-width="1.6"/>
+      <text x="752" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#8a5614">PART 3.4 · Slide 95–124</text>
+      <text x="752" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#25201f">集成学习 Ensemble</text>
+      <line x1="675" y1="82" x2="830" y2="82" stroke="#dfc296" stroke-width="1"/>
+      <text x="752" y="103" text-anchor="middle" font-size="12" fill="#4a403a">Voting / Stacking 范式</text>
+      <text x="752" y="123" text-anchor="middle" font-size="12" fill="#4a403a">Bagging 63.2% 降方差</text>
+      <text x="752" y="143" text-anchor="middle" font-size="12" fill="#4a403a">随机森林：样本+特征双扰动</text>
+      <text x="752" y="163" text-anchor="middle" font-size="12" fill="#4a403a">AdaBoost 串行加权降偏差</text>
+      <rect x="689" y="176" width="126" height="18" rx="9" fill="#8a5614"/>
       <text x="752" y="189" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">视角：弱者抱团变强</text>
 
       <!-- Bottom bridge to Lec 4 -->
-      <rect x="140" y="214" width="580" height="28" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
-      <text x="430" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">
+      <rect x="140" y="214" width="580" height="28" rx="14" fill="#f7f2ea" stroke="#d5c8b6" stroke-width="1.2"/>
+      <text x="430" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5c1f2e">
         通向 Lecture 4 神经网络：手动多项式/核函数 φ(x) → 用多层网络自动端到端学习表示！
       </text>
     </svg>
@@ -1914,69 +1914,69 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 260" width="820" height="260" role="img" aria-label="线性回归遇离群点失效 vs Sigmoid 稳健分类">
       <defs>
         <marker id="lf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill="#475569"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
       <!-- Left panel: Linear Regression fails -->
-      <rect x="10" y="10" width="388" height="240" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-      <text x="204" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">❌ 线性回归：右侧大肿瘤把边界拖偏</text>
+      <rect x="10" y="10" width="388" height="240" rx="12" fill="#ffffff" stroke="#e6ddd0"/>
+      <text x="204" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#b84733">❌ 线性回归：右侧大肿瘤把边界拖偏</text>
       <!-- Axes -->
-      <line x1="50" y1="205" x2="375" y2="205" stroke="#475569" stroke-width="1.5" marker-end="url(#lf-arr)"/>
-      <line x1="50" y1="215" x2="50" y2="50" stroke="#475569" stroke-width="1.5" marker-end="url(#lf-arr)"/>
-      <text x="355" y="224" font-size="11.5" fill="#475569">Tumor Size</text>
-      <text x="20" y="75" font-size="11.5" fill="#475569">y=1</text>
-      <text x="20" y="207" font-size="11.5" fill="#475569">y=0</text>
-      <text x="16" y="142" font-size="11" fill="#64748b">0.5</text>
-      <line x1="50" y1="138" x2="365" y2="138" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2"/>
+      <line x1="50" y1="205" x2="375" y2="205" stroke="#4a403a" stroke-width="1.5" marker-end="url(#lf-arr)"/>
+      <line x1="50" y1="215" x2="50" y2="50" stroke="#4a403a" stroke-width="1.5" marker-end="url(#lf-arr)"/>
+      <text x="355" y="224" font-size="11.5" fill="#4a403a">Tumor Size</text>
+      <text x="20" y="75" font-size="11.5" fill="#4a403a">y=1</text>
+      <text x="20" y="207" font-size="11.5" fill="#4a403a">y=0</text>
+      <text x="16" y="142" font-size="11" fill="#6e6259">0.5</text>
+      <line x1="50" y1="138" x2="365" y2="138" stroke="#9e9084" stroke-dasharray="4 4" stroke-width="1.2"/>
       <!-- Benign points y=0 -->
-      <circle cx="80" cy="205" r="5" fill="#2563eb"/>
-      <circle cx="105" cy="205" r="5" fill="#2563eb"/>
-      <circle cx="128" cy="205" r="5" fill="#2563eb"/>
-      <circle cx="152" cy="205" r="5" fill="#2563eb"/>
+      <circle cx="80" cy="205" r="5" fill="#7a2f3f"/>
+      <circle cx="105" cy="205" r="5" fill="#7a2f3f"/>
+      <circle cx="128" cy="205" r="5" fill="#7a2f3f"/>
+      <circle cx="152" cy="205" r="5" fill="#7a2f3f"/>
       <!-- Malignant points y=1 -->
-      <g stroke="#dc2626" stroke-width="2.4">
+      <g stroke="#b84733" stroke-width="2.4">
         <path d="M180,68 L190,78 M190,68 L180,78"/>
         <path d="M204,68 L214,78 M214,68 L204,78"/>
         <path d="M228,68 L238,78 M238,68 L228,78"/>
         <!-- Outlier far right -->
-        <path d="M342,68 L354,80 M354,68 L342,80" stroke="#b91c1c" stroke-width="3"/>
+        <path d="M342,68 L354,80 M354,68 L342,80" stroke="#963424" stroke-width="3"/>
       </g>
-      <text x="348" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">极大肿瘤</text>
+      <text x="348" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#963424">极大肿瘤</text>
       <!-- Good linear fit without outlier -->
-      <line x1="78" y1="220" x2="245" y2="55" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/>
-      <text x="148" y="96" font-size="11" font-weight="700" fill="#059669">原拟合线(正确)</text>
+      <line x1="78" y1="220" x2="245" y2="55" stroke="#347560" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="148" y="96" font-size="11" font-weight="700" fill="#347560">原拟合线(正确)</text>
       <!-- Pulled linear fit with outlier -->
-      <line x1="65" y1="215" x2="365" y2="92" stroke="#dc2626" stroke-width="2.4"/>
-      <text x="275" y="156" font-size="11" font-weight="700" fill="#dc2626">被拉平的直线!</text>
+      <line x1="65" y1="215" x2="365" y2="92" stroke="#b84733" stroke-width="2.4"/>
+      <text x="275" y="156" font-size="11" font-weight="700" fill="#b84733">被拉平的直线!</text>
       <!-- Shifted threshold -->
-      <line x1="252" y1="138" x2="252" y2="205" stroke="#dc2626" stroke-dasharray="3 3" stroke-width="1.4"/>
-      <text x="252" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">新阈值右移→漏诊恶性!</text>
+      <line x1="252" y1="138" x2="252" y2="205" stroke="#b84733" stroke-dasharray="3 3" stroke-width="1.4"/>
+      <text x="252" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b84733">新阈值右移→漏诊恶性!</text>
 
       <!-- Right panel: Logistic Regression Sigmoid -->
-      <rect x="422" y="10" width="388" height="240" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-      <text x="616" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">✅ 逻辑回归：Sigmoid 饱和压缩到 (0, 1)</text>
-      <line x1="462" y1="205" x2="787" y2="205" stroke="#475569" stroke-width="1.5" marker-end="url(#lf-arr)"/>
-      <line x1="462" y1="215" x2="462" y2="50" stroke="#475569" stroke-width="1.5" marker-end="url(#lf-arr)"/>
-      <text x="767" y="224" font-size="11.5" fill="#475569">Tumor Size</text>
-      <text x="432" y="75" font-size="11.5" fill="#475569">y=1</text>
-      <text x="432" y="207" font-size="11.5" fill="#475569">y=0</text>
-      <text x="428" y="142" font-size="11" fill="#64748b">0.5</text>
-      <line x1="462" y1="138" x2="778" y2="138" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2"/>
+      <rect x="422" y="10" width="388" height="240" rx="12" fill="#ffffff" stroke="#e6ddd0"/>
+      <text x="616" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#347560">✅ 逻辑回归：Sigmoid 饱和压缩到 (0, 1)</text>
+      <line x1="462" y1="205" x2="787" y2="205" stroke="#4a403a" stroke-width="1.5" marker-end="url(#lf-arr)"/>
+      <line x1="462" y1="215" x2="462" y2="50" stroke="#4a403a" stroke-width="1.5" marker-end="url(#lf-arr)"/>
+      <text x="767" y="224" font-size="11.5" fill="#4a403a">Tumor Size</text>
+      <text x="432" y="75" font-size="11.5" fill="#4a403a">y=1</text>
+      <text x="432" y="207" font-size="11.5" fill="#4a403a">y=0</text>
+      <text x="428" y="142" font-size="11" fill="#6e6259">0.5</text>
+      <line x1="462" y1="138" x2="778" y2="138" stroke="#9e9084" stroke-dasharray="4 4" stroke-width="1.2"/>
       <!-- Same points -->
-      <circle cx="492" cy="205" r="5" fill="#2563eb"/>
-      <circle cx="517" cy="205" r="5" fill="#2563eb"/>
-      <circle cx="540" cy="205" r="5" fill="#2563eb"/>
-      <circle cx="564" cy="205" r="5" fill="#2563eb"/>
-      <g stroke="#dc2626" stroke-width="2.4">
+      <circle cx="492" cy="205" r="5" fill="#7a2f3f"/>
+      <circle cx="517" cy="205" r="5" fill="#7a2f3f"/>
+      <circle cx="540" cy="205" r="5" fill="#7a2f3f"/>
+      <circle cx="564" cy="205" r="5" fill="#7a2f3f"/>
+      <g stroke="#b84733" stroke-width="2.4">
         <path d="M592,68 L602,78 M602,68 L592,78"/>
         <path d="M616,68 L626,78 M626,68 L616,78"/>
         <path d="M640,68 L650,78 M650,68 L640,78"/>
-        <path d="M754,68 L766,80 M766,68 L754,80" stroke="#b91c1c" stroke-width="3"/>
+        <path d="M754,68 L766,80 M766,68 L754,80" stroke="#963424" stroke-width="3"/>
       </g>
       <!-- Sigmoid curve -->
-      <path d="M466,204 C535,203 558,195 580,138 C602,81 625,74 776,73" fill="none" stroke="#2563eb" stroke-width="3"/>
-      <line x1="580" y1="138" x2="580" y2="205" stroke="#059669" stroke-dasharray="3 3" stroke-width="1.6"/>
-      <text x="580" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">边界稳如泰山，右侧大肿瘤平滑贴近 1</text>
+      <path d="M466,204 C535,203 558,195 580,138 C602,81 625,74 776,73" fill="none" stroke="#7a2f3f" stroke-width="3"/>
+      <line x1="580" y1="138" x2="580" y2="205" stroke="#347560" stroke-dasharray="3 3" stroke-width="1.6"/>
+      <text x="580" y="238" text-anchor="middle" font-size="10.5" font-weight="700" fill="#347560">边界稳如泰山，右侧大肿瘤平滑贴近 1</text>
     </svg>
     <div class="svg-caption">图 3.1：为什么不能用线性回归做分类？（左）单个极大肿瘤样本拉偏整条直线；（右）Sigmoid 函数两端自动饱和于 0 和 1</div>
   </div>
@@ -2357,62 +2357,62 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="硬间隔 SVM 几何间隔与支持向量示意图">
       <defs>
         <marker id="svm1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 1 L10 5 L0 9 z" fill="#1e3a8a"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#5c1f2e"/>
         </marker>
         <marker id="svm1-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1 L10 5 L0 9 z" fill="#059669"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#347560"/>
         </marker>
       </defs>
-      <rect x="8" y="8" width="744" height="264" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="8" y="8" width="744" height="264" rx="12" fill="#ffffff" stroke="#e6ddd0"/>
       <!-- Shaded margin corridor -->
-      <polygon points="210,255 435,20 555,20 330,255" fill="#eff6ff" opacity="0.85"/>
+      <polygon points="210,255 435,20 555,20 330,255" fill="#f8f0f2" opacity="0.85"/>
       <!-- Margin boundary lines -->
-      <line x1="210" y1="255" x2="435" y2="20" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="6 5"/>
-      <line x1="330" y1="255" x2="555" y2="20" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 5"/>
+      <line x1="210" y1="255" x2="435" y2="20" stroke="#7a2f3f" stroke-width="1.8" stroke-dasharray="6 5"/>
+      <line x1="330" y1="255" x2="555" y2="20" stroke="#b84733" stroke-width="1.8" stroke-dasharray="6 5"/>
       <!-- Optimal Hyperplane -->
-      <line x1="270" y1="255" x2="495" y2="20" stroke="#0f172a" stroke-width="2.8"/>
+      <line x1="270" y1="255" x2="495" y2="20" stroke="#25201f" stroke-width="2.8"/>
 
       <!-- Margin width double arrow perpendicular to hyperplane (slope dy/dx = -235/225 ≈ -1.044, normal ≈ (0.72, 0.69)) -->
-      <line x1="340" y1="120" x2="425" y2="201" stroke="#059669" stroke-width="2.2" marker-start="url(#svm1-dim)" marker-end="url(#svm1-dim)" opacity="0"/>
+      <line x1="340" y1="120" x2="425" y2="201" stroke="#347560" stroke-width="2.2" marker-start="url(#svm1-dim)" marker-end="url(#svm1-dim)" opacity="0"/>
       <!-- Better exact perpendicular segment between x1=210+t*225, y1=255-t*235 and x2=330+t*225 -->
-      <line x1="331" y1="128" x2="394" y2="188" stroke="#059669" stroke-width="2.2" marker-start="url(#svm1-dim)" marker-end="url(#svm1-dim)"/>
-      <rect x="366" y="138" width="114" height="24" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
-      <text x="423" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Margin γ = 2 / ‖w‖</text>
+      <line x1="331" y1="128" x2="394" y2="188" stroke="#347560" stroke-width="2.2" marker-start="url(#svm1-dim)" marker-end="url(#svm1-dim)"/>
+      <rect x="366" y="138" width="114" height="24" rx="6" fill="#f1f6f3" stroke="#347560" stroke-width="1"/>
+      <text x="423" y="154" text-anchor="middle" font-size="12" font-weight="800" fill="#245445">Margin γ = 2 / ‖w‖</text>
 
       <!-- Normal vector w -->
-      <line x1="428" y1="90" x2="472" y2="132" stroke="#1e3a8a" stroke-width="2.4" marker-end="url(#svm1-arr)"/>
-      <text x="480" y="122" font-size="13" font-weight="800" fill="#1e3a8a">法向量 w</text>
+      <line x1="428" y1="90" x2="472" y2="132" stroke="#5c1f2e" stroke-width="2.4" marker-end="url(#svm1-arr)"/>
+      <text x="480" y="122" font-size="13" font-weight="800" fill="#5c1f2e">法向量 w</text>
 
       <!-- Blue negative points (y=-1, left side) -->
-      <circle cx="115" cy="95" r="6" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
-      <circle cx="155" cy="145" r="6" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
-      <circle cx="190" cy="70" r="6" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
-      <circle cx="240" cy="110" r="6" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
-      <circle cx="145" cy="215" r="6" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+      <circle cx="115" cy="95" r="6" fill="#d9b5be" stroke="#7a2f3f" stroke-width="1.5"/>
+      <circle cx="155" cy="145" r="6" fill="#d9b5be" stroke="#7a2f3f" stroke-width="1.5"/>
+      <circle cx="190" cy="70" r="6" fill="#d9b5be" stroke="#7a2f3f" stroke-width="1.5"/>
+      <circle cx="240" cy="110" r="6" fill="#d9b5be" stroke="#7a2f3f" stroke-width="1.5"/>
+      <circle cx="145" cy="215" r="6" fill="#d9b5be" stroke="#7a2f3f" stroke-width="1.5"/>
       <!-- Blue Support Vectors (on left dashed line: x = 210 + (255-y)*225/235) -->
       <!-- At y=160 -> x=301; At y=68 -> x=389 -->
-      <circle cx="301" cy="160" r="11" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
-      <circle cx="301" cy="160" r="6" fill="#2563eb"/>
-      <circle cx="389" cy="68" r="11" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
-      <circle cx="389" cy="68" r="6" fill="#2563eb"/>
+      <circle cx="301" cy="160" r="11" fill="none" stroke="#7a2f3f" stroke-width="2.4"/>
+      <circle cx="301" cy="160" r="6" fill="#7a2f3f"/>
+      <circle cx="389" cy="68" r="11" fill="none" stroke="#7a2f3f" stroke-width="2.4"/>
+      <circle cx="389" cy="68" r="6" fill="#7a2f3f"/>
 
       <!-- Red positive points (y=+1, right side) -->
-      <circle cx="565" cy="125" r="6" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
-      <circle cx="620" cy="90" r="6" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
-      <circle cx="605" cy="190" r="6" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
-      <circle cx="520" cy="220" r="6" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
-      <circle cx="670" cy="150" r="6" fill="#fca5a5" stroke="#dc2626" stroke-width="1.5"/>
+      <circle cx="565" cy="125" r="6" fill="#dca093" stroke="#b84733" stroke-width="1.5"/>
+      <circle cx="620" cy="90" r="6" fill="#dca093" stroke="#b84733" stroke-width="1.5"/>
+      <circle cx="605" cy="190" r="6" fill="#dca093" stroke="#b84733" stroke-width="1.5"/>
+      <circle cx="520" cy="220" r="6" fill="#dca093" stroke="#b84733" stroke-width="1.5"/>
+      <circle cx="670" cy="150" r="6" fill="#dca093" stroke="#b84733" stroke-width="1.5"/>
       <!-- Red Support Vector (on right dashed line: x = 330 + (255-y)*225/235; at y=135 -> x=445) -->
-      <circle cx="445" cy="135" r="11" fill="none" stroke="#b91c1c" stroke-width="2.4"/>
-      <circle cx="445" cy="135" r="6" fill="#dc2626"/>
+      <circle cx="445" cy="135" r="11" fill="none" stroke="#963424" stroke-width="2.4"/>
+      <circle cx="445" cy="135" r="6" fill="#b84733"/>
 
       <!-- Labels -->
-      <text x="530" y="38" font-size="12" font-weight="700" fill="#dc2626">wᵀx + b = +1 (正类边界)</text>
-      <text x="290" y="36" font-size="12" font-weight="700" fill="#2563eb">wᵀx + b = −1 (负类边界)</text>
-      <text x="150" y="252" font-size="12" font-weight="800" fill="#0f172a">决策超平面 wᵀx + b = 0</text>
-      <text x="115" y="190" font-size="11.5" fill="#64748b">非支持向量 (αᵢ = 0)</text>
-      <text x="115" y="205" font-size="11.5" fill="#64748b">删掉也不影响超平面</text>
-      <text x="520" y="250" font-size="12" font-weight="700" fill="#b91c1c">⭕ 圈出者 = 支持向量 (αᵢ &gt; 0)</text>
+      <text x="530" y="38" font-size="12" font-weight="700" fill="#b84733">wᵀx + b = +1 (正类边界)</text>
+      <text x="290" y="36" font-size="12" font-weight="700" fill="#7a2f3f">wᵀx + b = −1 (负类边界)</text>
+      <text x="150" y="252" font-size="12" font-weight="800" fill="#25201f">决策超平面 wᵀx + b = 0</text>
+      <text x="115" y="190" font-size="11.5" fill="#6e6259">非支持向量 (αᵢ = 0)</text>
+      <text x="115" y="205" font-size="11.5" fill="#6e6259">删掉也不影响超平面</text>
+      <text x="520" y="250" font-size="12" font-weight="700" fill="#963424">⭕ 圈出者 = 支持向量 (αᵢ &gt; 0)</text>
     </svg>
     <div class="svg-caption">图 3.2：硬间隔 SVM 几何结构——固定最近点满足 $|w^T x + b| = 1$ 后，最大化间隔 $2/\|w\|$ 等价于最小化 $\frac{1}{2}\|w\|^2$</div>
   </div>
@@ -2678,73 +2678,73 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 780 310" width="780" height="310" role="img" aria-label="Slide 78 软间隔松弛变量 x1 到 x6 几何位置图解">
       <defs>
         <marker id="sm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill="#475569"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
-      <rect x="8" y="8" width="764" height="294" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="8" y="8" width="764" height="294" rx="12" fill="#ffffff" stroke="#e6ddd0"/>
       <!-- Shaded margin zones -->
-      <polygon points="210,275 370,35 460,35 300,275" fill="#fee2e2" opacity="0.45"/>
-      <polygon points="300,275 460,35 550,35 390,275" fill="#dbeafe" opacity="0.45"/>
+      <polygon points="210,275 370,35 460,35 300,275" fill="#f7e8e4" opacity="0.45"/>
+      <polygon points="300,275 460,35 550,35 390,275" fill="#f0dfe3" opacity="0.45"/>
       <!-- Axes -->
-      <line x1="80" y1="275" x2="730" y2="275" stroke="#475569" stroke-width="1.4" marker-end="url(#sm-arr)"/>
-      <line x1="80" y1="275" x2="80" y2="30" stroke="#475569" stroke-width="1.4" marker-end="url(#sm-arr)"/>
+      <line x1="80" y1="275" x2="730" y2="275" stroke="#4a403a" stroke-width="1.4" marker-end="url(#sm-arr)"/>
+      <line x1="80" y1="275" x2="80" y2="30" stroke="#4a403a" stroke-width="1.4" marker-end="url(#sm-arr)"/>
 
       <!-- Three parallel lines (dx=160, dy=-240 => slope=-1.5; x(y) = x_bot + (275-y)*160/240) -->
       <!-- Red margin: x_bot=210, x_top=370 -->
-      <line x1="210" y1="275" x2="370" y2="35" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+      <line x1="210" y1="275" x2="370" y2="35" stroke="#b84733" stroke-width="2" stroke-dasharray="6 5"/>
       <!-- Decision hyperplane: x_bot=300, x_top=460 -->
-      <line x1="300" y1="275" x2="460" y2="35" stroke="#0f172a" stroke-width="2.8"/>
+      <line x1="300" y1="275" x2="460" y2="35" stroke="#25201f" stroke-width="2.8"/>
       <!-- Blue margin: x_bot=390, x_top=550 -->
-      <line x1="390" y1="275" x2="550" y2="35" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5"/>
+      <line x1="390" y1="275" x2="550" y2="35" stroke="#7a2f3f" stroke-width="2" stroke-dasharray="6 5"/>
 
       <!-- Background Red points (left, y=+1) -->
-      <rect x="132" y="135" width="12" height="10" rx="2" fill="#dc2626"/>
-      <rect x="165" y="185" width="12" height="10" rx="2" fill="#dc2626"/>
-      <rect x="148" y="220" width="12" height="10" rx="2" fill="#dc2626"/>
-      <rect x="195" y="155" width="12" height="10" rx="2" fill="#dc2626"/>
-      <rect x="180" y="95" width="12" height="10" rx="2" fill="#dc2626"/>
+      <rect x="132" y="135" width="12" height="10" rx="2" fill="#b84733"/>
+      <rect x="165" y="185" width="12" height="10" rx="2" fill="#b84733"/>
+      <rect x="148" y="220" width="12" height="10" rx="2" fill="#b84733"/>
+      <rect x="195" y="155" width="12" height="10" rx="2" fill="#b84733"/>
+      <rect x="180" y="95" width="12" height="10" rx="2" fill="#b84733"/>
       <!-- Background Blue points (right, y=-1) -->
-      <rect x="545" y="140" width="12" height="10" rx="2" fill="#2563eb"/>
-      <rect x="578" y="180" width="12" height="10" rx="2" fill="#2563eb"/>
-      <rect x="515" y="210" width="12" height="10" rx="2" fill="#2563eb"/>
-      <rect x="615" y="120" width="12" height="10" rx="2" fill="#2563eb"/>
-      <rect x="595" y="235" width="12" height="10" rx="2" fill="#2563eb"/>
+      <rect x="545" y="140" width="12" height="10" rx="2" fill="#7a2f3f"/>
+      <rect x="578" y="180" width="12" height="10" rx="2" fill="#7a2f3f"/>
+      <rect x="515" y="210" width="12" height="10" rx="2" fill="#7a2f3f"/>
+      <rect x="615" y="120" width="12" height="10" rx="2" fill="#7a2f3f"/>
+      <rect x="595" y="235" width="12" height="10" rx="2" fill="#7a2f3f"/>
 
       <!-- Key 6 points matching Slide 78! -->
       <!-- x1: Red ON red margin: at y=115 -> x=210+(160)*2/3=316.7 -->
-      <circle cx="317" cy="115" r="11" fill="none" stroke="#dc2626" stroke-width="2"/>
-      <rect x="311" y="110" width="12" height="10" rx="2" fill="#dc2626"/>
-      <text x="292" y="102" font-size="13" font-weight="800" fill="#b91c1c">x₁ (ξ₁=0)</text>
+      <circle cx="317" cy="115" r="11" fill="none" stroke="#b84733" stroke-width="2"/>
+      <rect x="311" y="110" width="12" height="10" rx="2" fill="#b84733"/>
+      <text x="292" y="102" font-size="13" font-weight="800" fill="#963424">x₁ (ξ₁=0)</text>
 
       <!-- x2: Red ON decision hyperplane: at y=215 -> x=300+60*2/3=340 -->
-      <circle cx="340" cy="215" r="11" fill="none" stroke="#ea580c" stroke-width="2"/>
-      <rect x="334" y="210" width="12" height="10" rx="2" fill="#dc2626"/>
-      <text x="275" y="238" font-size="13" font-weight="800" fill="#c2410c">x₂ (ξ₂=1)</text>
+      <circle cx="340" cy="215" r="11" fill="none" stroke="#8a5614" stroke-width="2"/>
+      <rect x="334" y="210" width="12" height="10" rx="2" fill="#b84733"/>
+      <text x="275" y="238" font-size="13" font-weight="800" fill="#8a5614">x₂ (ξ₂=1)</text>
 
       <!-- x3: Blue strictly inside blue margin: at y=170 -> center=370, blue_margin=460 -> put at x=412 -->
-      <circle cx="412" cy="170" r="11" fill="none" stroke="#2563eb" stroke-width="2"/>
-      <rect x="406" y="165" width="12" height="10" rx="2" fill="#2563eb"/>
-      <text x="424" y="188" font-size="12.5" font-weight="800" fill="#1d4ed8">x₃ (0&lt;ξ₃&lt;1)</text>
+      <circle cx="412" cy="170" r="11" fill="none" stroke="#7a2f3f" stroke-width="2"/>
+      <rect x="406" y="165" width="12" height="10" rx="2" fill="#7a2f3f"/>
+      <text x="424" y="188" font-size="12.5" font-weight="800" fill="#7a2f3f">x₃ (0&lt;ξ₃&lt;1)</text>
 
       <!-- x4: Blue ON blue margin: at y=125 -> x=390+150*2/3=490 -->
-      <circle cx="490" cy="125" r="11" fill="none" stroke="#2563eb" stroke-width="2"/>
-      <rect x="484" y="120" width="12" height="10" rx="2" fill="#2563eb"/>
-      <text x="504" y="120" font-size="13" font-weight="800" fill="#1d4ed8">x₄ (ξ₄=0)</text>
+      <circle cx="490" cy="125" r="11" fill="none" stroke="#7a2f3f" stroke-width="2"/>
+      <rect x="484" y="120" width="12" height="10" rx="2" fill="#7a2f3f"/>
+      <text x="504" y="120" font-size="13" font-weight="800" fill="#7a2f3f">x₄ (ξ₄=0)</text>
 
       <!-- x5: Red crossed hyperplane into blue margin zone: at y=95 -> center=420, blue_margin=510 -> put at x=460 -->
-      <circle cx="460" cy="95" r="11" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3 2"/>
-      <rect x="454" y="90" width="12" height="10" rx="2" fill="#dc2626"/>
-      <text x="452" y="76" font-size="12.5" font-weight="800" fill="#991b1b">x₅ (1&lt;ξ₅&lt;2)</text>
+      <circle cx="460" cy="95" r="11" fill="none" stroke="#963424" stroke-width="2" stroke-dasharray="3 2"/>
+      <rect x="454" y="90" width="12" height="10" rx="2" fill="#b84733"/>
+      <text x="452" y="76" font-size="12.5" font-weight="800" fill="#963424">x₅ (1&lt;ξ₅&lt;2)</text>
 
       <!-- x6: Red deep in blue territory beyond blue margin: at y=85 -> blue_margin=517 -> put at x=645 -->
-      <circle cx="645" cy="85" r="11" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-dasharray="3 2"/>
-      <rect x="639" y="80" width="12" height="10" rx="2" fill="#dc2626"/>
-      <text x="645" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7f1d1d">x₆ (ξ₆&gt;2，严重错分)</text>
+      <circle cx="645" cy="85" r="11" fill="none" stroke="#963424" stroke-width="2" stroke-dasharray="3 2"/>
+      <rect x="639" y="80" width="12" height="10" rx="2" fill="#b84733"/>
+      <text x="645" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#963424">x₆ (ξ₆&gt;2，严重错分)</text>
 
       <!-- Top Labels -->
-      <text x="358" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">红类边界 (+1)</text>
-      <text x="462" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">决策面 (0)</text>
-      <text x="565" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">蓝类边界 (−1)</text>
+      <text x="358" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b84733">红类边界 (+1)</text>
+      <text x="462" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#25201f">决策面 (0)</text>
+      <text x="565" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2f3f">蓝类边界 (−1)</text>
     </svg>
     <div class="svg-caption">图 3.3：完整还原 Slide 78 的 6 个软间隔样本（红方为正类、蓝方为负类）及其松弛变量 $\xi_i$ 几何区间</div>
   </div>
@@ -2817,67 +2817,67 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 800 250" width="800" height="250" role="img" aria-label="核技巧 2D 同心圆映射到 3D 抛物面线性可分示意图">
       <defs>
         <marker id="kt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#7a2f3f"/>
         </marker>
       </defs>
       <!-- Left: 2D non-separable -->
-      <rect x="12" y="14" width="315" height="222" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-      <text x="169" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#dc2626">2D 原始输入空间 ℝ²（线性不可分）</text>
-      <line x1="40" y1="138" x2="298" y2="138" stroke="#94a3b8" stroke-width="1.2"/>
-      <line x1="169" y1="224" x2="169" y2="52" stroke="#94a3b8" stroke-width="1.2"/>
-      <text x="292" y="152" font-size="11" fill="#64748b">x₁</text>
-      <text x="176" y="62" font-size="11" fill="#64748b">x₂</text>
+      <rect x="12" y="14" width="315" height="222" rx="12" fill="#ffffff" stroke="#e6ddd0"/>
+      <text x="169" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b84733">2D 原始输入空间 ℝ²（线性不可分）</text>
+      <line x1="40" y1="138" x2="298" y2="138" stroke="#9e9084" stroke-width="1.2"/>
+      <line x1="169" y1="224" x2="169" y2="52" stroke="#9e9084" stroke-width="1.2"/>
+      <text x="292" y="152" font-size="11" fill="#6e6259">x₁</text>
+      <text x="176" y="62" font-size="11" fill="#6e6259">x₂</text>
       <!-- Nonlinear circle boundary -->
-      <circle cx="169" cy="138" r="48" fill="#fee2e2" fill-opacity="0.35" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+      <circle cx="169" cy="138" r="48" fill="#f7e8e4" fill-opacity="0.35" stroke="#4e608a" stroke-width="2" stroke-dasharray="5 4"/>
       <!-- Inner Red points -->
-      <circle cx="155" cy="128" r="5" fill="#dc2626"/>
-      <circle cx="182" cy="130" r="5" fill="#dc2626"/>
-      <circle cx="166" cy="154" r="5" fill="#dc2626"/>
-      <circle cx="145" cy="146" r="5" fill="#dc2626"/>
-      <circle cx="185" cy="150" r="5" fill="#dc2626"/>
-      <circle cx="169" cy="116" r="5" fill="#dc2626"/>
+      <circle cx="155" cy="128" r="5" fill="#b84733"/>
+      <circle cx="182" cy="130" r="5" fill="#b84733"/>
+      <circle cx="166" cy="154" r="5" fill="#b84733"/>
+      <circle cx="145" cy="146" r="5" fill="#b84733"/>
+      <circle cx="185" cy="150" r="5" fill="#b84733"/>
+      <circle cx="169" cy="116" r="5" fill="#b84733"/>
       <!-- Outer Blue points -->
-      <circle cx="96" cy="108" r="5" fill="#2563eb"/>
-      <circle cx="122" cy="76" r="5" fill="#2563eb"/>
-      <circle cx="218" cy="80" r="5" fill="#2563eb"/>
-      <circle cx="246" cy="124" r="5" fill="#2563eb"/>
-      <circle cx="236" cy="182" r="5" fill="#2563eb"/>
-      <circle cx="176" cy="206" r="5" fill="#2563eb"/>
-      <circle cx="108" cy="188" r="5" fill="#2563eb"/>
-      <circle cx="90" cy="148" r="5" fill="#2563eb"/>
+      <circle cx="96" cy="108" r="5" fill="#7a2f3f"/>
+      <circle cx="122" cy="76" r="5" fill="#7a2f3f"/>
+      <circle cx="218" cy="80" r="5" fill="#7a2f3f"/>
+      <circle cx="246" cy="124" r="5" fill="#7a2f3f"/>
+      <circle cx="236" cy="182" r="5" fill="#7a2f3f"/>
+      <circle cx="176" cy="206" r="5" fill="#7a2f3f"/>
+      <circle cx="108" cy="188" r="5" fill="#7a2f3f"/>
+      <circle cx="90" cy="148" r="5" fill="#7a2f3f"/>
 
       <!-- Middle mapping arrow -->
-      <line x1="336" y1="125" x2="432" y2="125" stroke="#2563eb" stroke-width="2.6" marker-end="url(#kt-arr)"/>
-      <text x="384" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">特征映射 φ(x)</text>
-      <text x="384" y="148" text-anchor="middle" font-size="11.5" fill="#475569">z = x₁² + x₂²</text>
-      <text x="384" y="166" text-anchor="middle" font-size="11" fill="#059669" font-weight="700">或用核 κ(x,y)</text>
+      <line x1="336" y1="125" x2="432" y2="125" stroke="#7a2f3f" stroke-width="2.6" marker-end="url(#kt-arr)"/>
+      <text x="384" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">特征映射 φ(x)</text>
+      <text x="384" y="148" text-anchor="middle" font-size="11.5" fill="#4a403a">z = x₁² + x₂²</text>
+      <text x="384" y="166" text-anchor="middle" font-size="11" fill="#347560" font-weight="700">或用核 κ(x,y)</text>
 
       <!-- Right: 3D lifted paraboloid -->
-      <rect x="444" y="14" width="344" height="222" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-      <text x="616" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">3D 特征空间 ℋ（平面一刀切开！）</text>
+      <rect x="444" y="14" width="344" height="222" rx="12" fill="#ffffff" stroke="#e6ddd0"/>
+      <text x="616" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#347560">3D 特征空间 ℋ（平面一刀切开！）</text>
       <!-- Paraboloid bowl wireframe -->
-      <path d="M510,82 Q616,282 722,82" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>
-      <ellipse cx="616" cy="82" rx="106" ry="20" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <path d="M510,82 Q616,282 722,82" fill="none" stroke="#d5c8b6" stroke-width="1.6"/>
+      <ellipse cx="616" cy="82" rx="106" ry="20" fill="none" stroke="#d5c8b6" stroke-width="1.2" stroke-dasharray="4 3"/>
       <!-- Separating linear hyperplane (tilted rectangle) -->
-      <polygon points="484,132 544,104 750,104 690,132" fill="#7c3aed" fill-opacity="0.18" stroke="#7c3aed" stroke-width="2"/>
-      <text x="712" y="125" font-size="11" font-weight="800" fill="#6d28d9">线性超平面</text>
+      <polygon points="484,132 544,104 750,104 690,132" fill="#4e608a" fill-opacity="0.18" stroke="#4e608a" stroke-width="2"/>
+      <text x="712" y="125" font-size="11" font-weight="800" fill="#394769">线性超平面</text>
       <!-- Upper Blue ring on bowl rim -->
-      <circle cx="520" cy="82" r="5" fill="#2563eb"/>
-      <circle cx="556" cy="70" r="5" fill="#2563eb"/>
-      <circle cx="616" cy="65" r="5" fill="#2563eb"/>
-      <circle cx="676" cy="71" r="5" fill="#2563eb"/>
-      <circle cx="712" cy="84" r="5" fill="#2563eb"/>
-      <circle cx="660" cy="96" r="5" fill="#2563eb"/>
-      <circle cx="570" cy="94" r="5" fill="#2563eb"/>
+      <circle cx="520" cy="82" r="5" fill="#7a2f3f"/>
+      <circle cx="556" cy="70" r="5" fill="#7a2f3f"/>
+      <circle cx="616" cy="65" r="5" fill="#7a2f3f"/>
+      <circle cx="676" cy="71" r="5" fill="#7a2f3f"/>
+      <circle cx="712" cy="84" r="5" fill="#7a2f3f"/>
+      <circle cx="660" cy="96" r="5" fill="#7a2f3f"/>
+      <circle cx="570" cy="94" r="5" fill="#7a2f3f"/>
       <!-- Lower Red cluster at bowl bottom -->
-      <circle cx="585" cy="166" r="5" fill="#dc2626"/>
-      <circle cx="616" cy="178" r="5" fill="#dc2626"/>
-      <circle cx="645" cy="164" r="5" fill="#dc2626"/>
-      <circle cx="600" cy="154" r="5" fill="#dc2626"/>
-      <circle cx="630" cy="152" r="5" fill="#dc2626"/>
+      <circle cx="585" cy="166" r="5" fill="#b84733"/>
+      <circle cx="616" cy="178" r="5" fill="#b84733"/>
+      <circle cx="645" cy="164" r="5" fill="#b84733"/>
+      <circle cx="600" cy="154" r="5" fill="#b84733"/>
+      <circle cx="630" cy="152" r="5" fill="#b84733"/>
       <!-- z axis arrow -->
-      <line x1="472" y1="215" x2="472" y2="55" stroke="#475569" stroke-width="1.4" marker-end="url(#kt-arr)"/>
-      <text x="484" y="64" font-size="11.5" font-weight="700" fill="#475569">z 轴</text>
+      <line x1="472" y1="215" x2="472" y2="55" stroke="#4a403a" stroke-width="1.4" marker-end="url(#kt-arr)"/>
+      <text x="484" y="64" font-size="11.5" font-weight="700" fill="#4a403a">z 轴</text>
     </svg>
     <div class="svg-caption">图 3.4：特征映射的几何魔力——2D 同心圆加上高度坐标 $z = x_1^2 + x_2^2$ 后，蓝点被抬高、红点沉底，一张线性平面即可完美分割</div>
   </div>
@@ -3060,78 +3060,78 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 265" width="820" height="265" role="img" aria-label="集成学习三大范式对比：Bagging 并行、Boosting 串行与 Stacking 堆叠">
       <defs>
         <marker id="ens-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill="#475569"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#4a403a"/>
         </marker>
         <marker id="ens-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill="#dc2626"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#b84733"/>
         </marker>
       </defs>
 
       <!-- Panel 1: Bagging / RF (Parallel) -->
-      <rect x="8" y="10" width="260" height="245" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
-      <text x="138" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">① 并行式：Bagging / 随机森林</text>
-      <rect x="88" y="48" width="100" height="26" rx="6" fill="#ffffff" stroke="#3b82f6"/>
-      <text x="138" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">原始数据集 D</text>
+      <rect x="8" y="10" width="260" height="245" rx="12" fill="#f8f0f2" stroke="#d9b5be" stroke-width="1.4"/>
+      <text x="138" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#7a2f3f">① 并行式：Bagging / 随机森林</text>
+      <rect x="88" y="48" width="100" height="26" rx="6" fill="#ffffff" stroke="#964154"/>
+      <text x="138" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#25201f">原始数据集 D</text>
       <!-- 3 parallel arrows -->
-      <line x1="110" y1="74" x2="54" y2="104" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="138" y1="74" x2="138" y2="104" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="166" y1="74" x2="222" y2="104" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="110" y1="74" x2="54" y2="104" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="138" y1="74" x2="138" y2="104" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="166" y1="74" x2="222" y2="104" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
       <!-- Bootstrap subsets -->
-      <rect x="24" y="106" width="60" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-      <text x="54" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">D₁ → h₁</text>
-      <rect x="108" y="106" width="60" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-      <text x="138" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">D₂ → h₂</text>
-      <rect x="192" y="106" width="60" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/>
-      <text x="222" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Dₜ → hₜ</text>
-      <text x="138" y="148" text-anchor="middle" font-size="10.5" fill="#1d4ed8">彼此独立，可完全并行训练!</text>
+      <rect x="24" y="106" width="60" height="24" rx="5" fill="#f0dfe3" stroke="#7a2f3f"/>
+      <text x="54" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1f2e">D₁ → h₁</text>
+      <rect x="108" y="106" width="60" height="24" rx="5" fill="#f0dfe3" stroke="#7a2f3f"/>
+      <text x="138" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1f2e">D₂ → h₂</text>
+      <rect x="192" y="106" width="60" height="24" rx="5" fill="#f0dfe3" stroke="#7a2f3f"/>
+      <text x="222" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1f2e">Dₜ → hₜ</text>
+      <text x="138" y="148" text-anchor="middle" font-size="10.5" fill="#7a2f3f">彼此独立，可完全并行训练!</text>
       <!-- Merge -->
-      <line x1="54" y1="130" x2="115" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="138" y1="154" x2="138" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="222" y1="130" x2="161" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <rect x="46" y="180" width="184" height="32" rx="8" fill="#1e3a8a"/>
+      <line x1="54" y1="130" x2="115" y2="176" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="138" y1="154" x2="138" y2="176" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="222" y1="130" x2="161" y2="176" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <rect x="46" y="180" width="184" height="32" rx="8" fill="#5c1f2e"/>
       <text x="138" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">等权多数投票 / 平均 H(x)</text>
-      <text x="138" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">核心目标：大幅降低方差 (Variance)</text>
+      <text x="138" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#347560">核心目标：大幅降低方差 (Variance)</text>
 
       <!-- Panel 2: Boosting (Sequential) -->
-      <rect x="280" y="10" width="260" height="245" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
-      <text x="410" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">② 串行式：Boosting / AdaBoost</text>
-      <rect x="304" y="52" width="76" height="28" rx="6" fill="#ffffff" stroke="#ea580c"/>
-      <text x="342" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">D₁ → h₁</text>
-      <line x1="380" y1="66" x2="438" y2="66" stroke="#dc2626" stroke-width="1.8" marker-end="url(#ens-red)"/>
-      <text x="410" y="59" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">加重错题</text>
-      <rect x="440" y="52" width="76" height="28" rx="6" fill="#ffffff" stroke="#ea580c"/>
-      <text x="478" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">D₂ → h₂</text>
-      <path d="M478,80 L478,104 L342,104 L342,116" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#ens-red)"/>
-      <text x="410" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">再调整权重 D₃…</text>
-      <rect x="304" y="118" width="76" height="28" rx="6" fill="#ffffff" stroke="#ea580c"/>
-      <text x="342" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Dₜ → hₜ</text>
-      <text x="454" y="136" text-anchor="middle" font-size="10.5" fill="#9a3412">严格先后依赖</text>
-      <line x1="342" y1="146" x2="405" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <rect x="310" y="180" width="200" height="32" rx="8" fill="#c2410c"/>
+      <rect x="280" y="10" width="260" height="245" rx="12" fill="#f6eee0" stroke="#dfc296" stroke-width="1.4"/>
+      <text x="410" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#8a5614">② 串行式：Boosting / AdaBoost</text>
+      <rect x="304" y="52" width="76" height="28" rx="6" fill="#ffffff" stroke="#8a5614"/>
+      <text x="342" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#25201f">D₁ → h₁</text>
+      <line x1="380" y1="66" x2="438" y2="66" stroke="#b84733" stroke-width="1.8" marker-end="url(#ens-red)"/>
+      <text x="410" y="59" text-anchor="middle" font-size="10" font-weight="700" fill="#b84733">加重错题</text>
+      <rect x="440" y="52" width="76" height="28" rx="6" fill="#ffffff" stroke="#8a5614"/>
+      <text x="478" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#25201f">D₂ → h₂</text>
+      <path d="M478,80 L478,104 L342,104 L342,116" fill="none" stroke="#b84733" stroke-width="1.6" marker-end="url(#ens-red)"/>
+      <text x="410" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#b84733">再调整权重 D₃…</text>
+      <rect x="304" y="118" width="76" height="28" rx="6" fill="#ffffff" stroke="#8a5614"/>
+      <text x="342" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="#25201f">Dₜ → hₜ</text>
+      <text x="454" y="136" text-anchor="middle" font-size="10.5" fill="#6e4410">严格先后依赖</text>
+      <line x1="342" y1="146" x2="405" y2="176" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <rect x="310" y="180" width="200" height="32" rx="8" fill="#8a5614"/>
       <text x="410" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">加权投票 sign(Σ αₜ hₜ(x))</text>
-      <text x="410" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">核心目标：显著降低偏差 (Bias)</text>
+      <text x="410" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b84733">核心目标：显著降低偏差 (Bias)</text>
 
       <!-- Panel 3: Stacking -->
-      <rect x="552" y="10" width="260" height="245" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
-      <text x="682" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6d28d9">③ 分层式：Stacking 堆叠</text>
-      <rect x="632" y="48" width="100" height="24" rx="6" fill="#ffffff" stroke="#7c3aed"/>
-      <text x="682" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">输入特征 x</text>
-      <line x1="654" y1="72" x2="600" y2="100" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="682" y1="72" x2="682" y2="100" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="710" y1="72" x2="764" y2="100" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <rect x="572" y="102" width="56" height="24" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
-      <text x="600" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">SVM</text>
-      <rect x="654" y="102" width="56" height="24" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
-      <text x="682" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">DT</text>
-      <rect x="736" y="102" width="56" height="24" rx="5" fill="#ede9fe" stroke="#7c3aed"/>
-      <text x="764" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">KNN</text>
-      <text x="682" y="146" text-anchor="middle" font-size="10.5" fill="#6d28d9">Level-1 输出作为新特征</text>
-      <line x1="600" y1="126" x2="658" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="682" y1="152" x2="682" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <line x1="764" y1="126" x2="706" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#ens-arr)"/>
-      <rect x="590" y="180" width="184" height="32" rx="8" fill="#6d28d9"/>
+      <rect x="552" y="10" width="260" height="245" rx="12" fill="#f2f4f8" stroke="#c4b5fd" stroke-width="1.4"/>
+      <text x="682" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#394769">③ 分层式：Stacking 堆叠</text>
+      <rect x="632" y="48" width="100" height="24" rx="6" fill="#ffffff" stroke="#4e608a"/>
+      <text x="682" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#25201f">输入特征 x</text>
+      <line x1="654" y1="72" x2="600" y2="100" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="682" y1="72" x2="682" y2="100" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="710" y1="72" x2="764" y2="100" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <rect x="572" y="102" width="56" height="24" rx="5" fill="#e5eaf2" stroke="#4e608a"/>
+      <text x="600" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#394769">SVM</text>
+      <rect x="654" y="102" width="56" height="24" rx="5" fill="#e5eaf2" stroke="#4e608a"/>
+      <text x="682" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#394769">DT</text>
+      <rect x="736" y="102" width="56" height="24" rx="5" fill="#e5eaf2" stroke="#4e608a"/>
+      <text x="764" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#394769">KNN</text>
+      <text x="682" y="146" text-anchor="middle" font-size="10.5" fill="#394769">Level-1 输出作为新特征</text>
+      <line x1="600" y1="126" x2="658" y2="176" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="682" y1="152" x2="682" y2="176" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <line x1="764" y1="126" x2="706" y2="176" stroke="#4a403a" stroke-width="1.4" marker-end="url(#ens-arr)"/>
+      <rect x="590" y="180" width="184" height="32" rx="8" fill="#394769"/>
       <text x="682" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Level-2 元学习器 (如 DT)</text>
-      <text x="682" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5b21b6">异质融合，学习最优组合权</text>
+      <text x="682" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#394769">异质融合，学习最优组合权</text>
     </svg>
     <div class="svg-caption">图 3.5：集成学习的三大核心架构——并行 Bagging/RF、串行 Boosting/AdaBoost 与双层 Stacking</div>
   </div>
@@ -3418,47 +3418,47 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 780 230" width="780" height="230" role="img" aria-label="Bagging vs Boosting 偏差方差改善方向对比图">
       <defs>
         <marker id="bv-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill="#2563eb"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#7a2f3f"/>
         </marker>
         <marker id="bv-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 1 L10 5 L0 9 z" fill="#ea580c"/>
+          <path d="M0 1 L10 5 L0 9 z" fill="#8a5614"/>
         </marker>
       </defs>
-      <rect x="8" y="8" width="764" height="214" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+      <rect x="8" y="8" width="764" height="214" rx="12" fill="#ffffff" stroke="#e6ddd0"/>
       <!-- 2x2 Bias-Variance Grid -->
-      <rect x="70" y="34" width="290" height="80" fill="#ecfdf5" stroke="#a7f3d0"/>
-      <rect x="360" y="34" width="290" height="80" fill="#eff6ff" stroke="#bfdbfe"/>
-      <rect x="70" y="114" width="290" height="80" fill="#fff7ed" stroke="#fed7aa"/>
-      <rect x="360" y="114" width="290" height="80" fill="#fef2f2" stroke="#fecaca"/>
+      <rect x="70" y="34" width="290" height="80" fill="#f1f6f3" stroke="#a7f3d0"/>
+      <rect x="360" y="34" width="290" height="80" fill="#f8f0f2" stroke="#d9b5be"/>
+      <rect x="70" y="114" width="290" height="80" fill="#f6eee0" stroke="#dfc296"/>
+      <rect x="360" y="114" width="290" height="80" fill="#f7e8e4" stroke="#fecaca"/>
 
       <!-- Axis labels -->
-      <text x="215" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">低方差（Low Variance）</text>
-      <text x="505" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">高方差（High Variance / 过拟合）</text>
-      <text x="38" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">低偏差</text>
-      <text x="38" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">高偏差</text>
+      <text x="215" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#25201f">低方差（Low Variance）</text>
+      <text x="505" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#25201f">高方差（High Variance / 过拟合）</text>
+      <text x="38" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#25201f">低偏差</text>
+      <text x="38" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="#25201f">高偏差</text>
 
       <!-- Sweet spot star -->
-      <circle cx="215" cy="74" r="24" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="2"/>
-      <text x="215" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">⭐ 理想区域</text>
-      <text x="215" y="86" text-anchor="middle" font-size="10.5" fill="#047857">低偏差 + 低方差</text>
+      <circle cx="215" cy="74" r="24" fill="#347560" fill-opacity="0.16" stroke="#347560" stroke-width="2"/>
+      <text x="215" y="71" text-anchor="middle" font-size="12" font-weight="800" fill="#245445">⭐ 理想区域</text>
+      <text x="215" y="86" text-anchor="middle" font-size="10.5" fill="#245445">低偏差 + 低方差</text>
 
       <!-- Bagging base learner (High Variance, Low Bias -> moves LEFT) -->
-      <circle cx="545" cy="74" r="14" fill="#2563eb"/>
-      <text x="545" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">单棵深树 (过拟合)</text>
-      <line x1="526" y1="74" x2="248" y2="74" stroke="#2563eb" stroke-width="3" marker-end="url(#bv-blue)"/>
-      <rect x="326" y="47" width="160" height="22" rx="6" fill="#2563eb"/>
+      <circle cx="545" cy="74" r="14" fill="#7a2f3f"/>
+      <text x="545" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2f3f">单棵深树 (过拟合)</text>
+      <line x1="526" y1="74" x2="248" y2="74" stroke="#7a2f3f" stroke-width="3" marker-end="url(#bv-blue)"/>
+      <rect x="326" y="47" width="160" height="22" rx="6" fill="#7a2f3f"/>
       <text x="406" y="62" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">Bagging / RF：狂砍方差!</text>
 
       <!-- Boosting base learner (High Bias, Low Variance -> moves UP) -->
-      <circle cx="215" cy="164" r="14" fill="#ea580c"/>
-      <text x="215" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">弱决策树桩 (欠拟合)</text>
-      <line x1="215" y1="146" x2="215" y2="104" stroke="#ea580c" stroke-width="3" marker-end="url(#bv-org)"/>
-      <rect x="230" y="120" width="166" height="22" rx="6" fill="#ea580c"/>
+      <circle cx="215" cy="164" r="14" fill="#8a5614"/>
+      <text x="215" y="188" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5614">弱决策树桩 (欠拟合)</text>
+      <line x1="215" y1="146" x2="215" y2="104" stroke="#8a5614" stroke-width="3" marker-end="url(#bv-org)"/>
+      <rect x="230" y="120" width="166" height="22" rx="6" fill="#8a5614"/>
       <text x="313" y="135" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">Boosting：逐轮猛降偏差!</text>
 
       <!-- Bottom right note -->
-      <text x="505" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">注意：Boosting 对异常噪声敏感</text>
-      <text x="505" y="168" text-anchor="middle" font-size="11" fill="#7f1d1d">（指数损失会疯狂加重错标离群点）</text>
+      <text x="505" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">注意：Boosting 对异常噪声敏感</text>
+      <text x="505" y="168" text-anchor="middle" font-size="11" fill="#963424">（指数损失会疯狂加重错标离群点）</text>
     </svg>
     <div class="svg-caption">图 3.6：Bagging vs Boosting 在偏差–方差平面上的核心发力方向</div>
   </div>
@@ -3965,10 +3965,10 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
             ctx.fillStyle = '#ffffff';
           } else if (p >= 0.5) {
             const a = 0.08 + (p - 0.5) * 0.55;
-            ctx.fillStyle = `rgba(220, 38, 38, ${a.toFixed(3)})`;
+            ctx.fillStyle = `rgba(184, 71, 51, ${a.toFixed(3)})`;
           } else {
             const a = 0.08 + (0.5 - p) * 0.55;
-            ctx.fillStyle = `rgba(37, 99, 235, ${a.toFixed(3)})`;
+            ctx.fillStyle = `rgba(122, 47, 63, ${a.toFixed(3)})`;
           }
           ctx.fillRect(lx + px, ly + py, cell, cell);
         }
@@ -3979,7 +3979,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.beginPath();
       ctx.rect(lx, ly, lw, lh);
       ctx.clip();
-      ctx.strokeStyle = '#0f172a';
+      ctx.strokeStyle = '#25201f';
       ctx.lineWidth = 2.4;
       if (mode === 'lin') {
         if (Math.abs(t2) > 1e-4) {
@@ -4015,11 +4015,11 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.restore();
 
       // Frame & Axes
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.2;
       ctx.strokeRect(lx, ly, lw, lh);
       if (mode === 'cir') {
-        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeStyle = '#d5c8b6';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.moveTo(toX(0), ly); ctx.lineTo(toX(0), ly + lh);
@@ -4041,27 +4041,27 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const sx = toX(pt.x), sy = toY(pt.y);
         ctx.beginPath();
         ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = pt.c === 1 ? '#dc2626' : '#2563eb';
+        ctx.fillStyle = pt.c === 1 ? '#b84733' : '#7a2f3f';
         ctx.fill();
         ctx.lineWidth = pred === pt.c ? 1.5 : 2.5;
         ctx.strokeStyle = pred === pt.c ? '#ffffff' : '#facc15';
         ctx.stroke();
       });
 
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#25201f';
       ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(mode === 'lin' ? '2D 线性决策边界 θ₀ + θ₁x₁ + θ₂x₂ = 0' : '2D 圆形决策边界 θ₀ + θ₁x₁² + θ₂x₂² = 0', lx + lw / 2, 22);
       ctx.font = '11px sans-serif';
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#4a403a';
       ctx.fillText('x₁', lx + lw / 2, ly + lh + 22);
       ctx.fillText('x₂', lx - 22, ly + lh / 2);
 
       // --- Right Panel: Convex Log-Loss Curve ---
       const rx = 448, ry = 36, rw = 328, rh = 236;
-      ctx.fillStyle = '#fafbfd';
+      ctx.fillStyle = '#f7f2ea';
       ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.2;
       ctx.strokeRect(rx, ry, rw, rh);
 
@@ -4070,19 +4070,19 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const cY = c => ry + rh - (Math.min(maxLoss, c) / maxLoss) * rh;
 
       // Grid
-      ctx.strokeStyle = '#e2e8f0';
+      ctx.strokeStyle = '#e6ddd0';
       ctx.lineWidth = 1;
       for (let g = 1; g <= 4; g++) {
         const gy = cY(g);
         ctx.beginPath(); ctx.moveTo(rx, gy); ctx.lineTo(rx + rw, gy); ctx.stroke();
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#6e6259';
         ctx.font = '10.5px monospace';
         ctx.textAlign = 'right';
         ctx.fillText(g.toFixed(0), rx - 6, gy + 4);
       }
       [0, 0.25, 0.5, 0.75, 1].forEach(hv => {
         const gx = cX(hv);
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#6e6259';
         ctx.font = '10.5px monospace';
         ctx.textAlign = 'center';
         ctx.fillText(hv.toFixed(2), gx, ry + rh + 15);
@@ -4096,7 +4096,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         if (i === 1) ctx.moveTo(cX(hv), py);
         else ctx.lineTo(cX(hv), py);
       }
-      ctx.strokeStyle = '#dc2626';
+      ctx.strokeStyle = '#b84733';
       ctx.lineWidth = 2.6;
       ctx.stroke();
 
@@ -4108,7 +4108,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         if (i === 1) ctx.moveTo(cX(hv), py);
         else ctx.lineTo(cX(hv), py);
       }
-      ctx.strokeStyle = '#2563eb';
+      ctx.strokeStyle = '#7a2f3f';
       ctx.lineWidth = 2.6;
       ctx.stroke();
 
@@ -4116,7 +4116,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const costY1 = -Math.log(probe);
       const costY0 = -Math.log(1 - probe);
       const pxLine = cX(probe);
-      ctx.strokeStyle = '#7c3aed';
+      ctx.strokeStyle = '#4e608a';
       ctx.setLineDash([4, 4]);
       ctx.lineWidth = 1.6;
       ctx.beginPath();
@@ -4125,21 +4125,21 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.setLineDash([]);
 
       ctx.beginPath(); ctx.arc(pxLine, cY(costY1), 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#dc2626'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = '#b84733'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
       ctx.beginPath(); ctx.arc(pxLine, cY(costY0), 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#2563eb'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = '#7a2f3f'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
 
       // Legend
       ctx.textAlign = 'left';
       ctx.font = 'bold 11.5px sans-serif';
-      ctx.fillStyle = '#dc2626'; ctx.fillText('— y=1: −ln(h)', rx + 12, ry + 20);
-      ctx.fillStyle = '#2563eb'; ctx.fillText('— y=0: −ln(1−h)', rx + 12, ry + 38);
+      ctx.fillStyle = '#b84733'; ctx.fillText('— y=1: −ln(h)', rx + 12, ry + 20);
+      ctx.fillStyle = '#7a2f3f'; ctx.fillText('— y=0: −ln(1−h)', rx + 12, ry + 38);
       ctx.textAlign = 'center';
       ctx.font = 'bold 13px sans-serif';
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#25201f';
       ctx.fillText('凸对数损失曲线 Cost(hθ(x), y)', rx + rw / 2, 22);
       ctx.font = '11px sans-serif';
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#4a403a';
       ctx.fillText('预测概率 hθ(x)', rx + rw / 2, ry + rh + 29);
 
       const eqStr = mode === 'lin'
@@ -4258,9 +4258,9 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // --- Left Panel: Curve Fit ---
       const lx = 48, ly = 38, lw = 405, lh = 232;
-      ctx.fillStyle = '#fafbfd';
+      ctx.fillStyle = '#f7f2ea';
       ctx.fillRect(lx, ly, lw, lh);
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.2;
       ctx.strokeRect(lx, ly, lw, lh);
 
@@ -4277,7 +4277,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const sx = toX(xv), sy = toY(trueFn(xv));
         if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#347560';
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 5]);
       ctx.stroke();
@@ -4290,7 +4290,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const sx = toX(xv), sy = toY(evalPoly(xv));
         if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = '#2563eb';
+      ctx.strokeStyle = '#7a2f3f';
       ctx.lineWidth = 3;
       ctx.stroke();
 
@@ -4298,7 +4298,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       for (let i = 0; i < trainX.length; i++) {
         ctx.beginPath();
         ctx.arc(toX(trainX[i]), toY(trainY[i]), 5.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#dc2626';
+        ctx.fillStyle = '#b84733';
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 1.6;
@@ -4307,23 +4307,23 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.restore();
 
       // Status Pill
-      let statusTxt = '恰到好处（Balanced）', pillBg = '#ecfdf5', pillFg = '#047857';
-      if (lam < 0.006) { statusTxt = '严重过拟合（High Variance）'; pillBg = '#fef2f2'; pillFg = '#b91c1c'; }
-      else if (lam > 18) { statusTxt = '欠拟合趋近水平线（High Bias）'; pillBg = '#fff7ed'; pillFg = '#c2410c'; }
+      let statusTxt = '恰到好处（Balanced）', pillBg = '#f1f6f3', pillFg = '#245445';
+      if (lam < 0.006) { statusTxt = '严重过拟合（High Variance）'; pillBg = '#f7e8e4'; pillFg = '#963424'; }
+      else if (lam > 18) { statusTxt = '欠拟合趋近水平线（High Bias）'; pillBg = '#f6eee0'; pillFg = '#8a5614'; }
       drawRoundRect(ctx, lx + 10, ly + 10, 198, 24, 6);
       ctx.fillStyle = pillBg; ctx.fill();
       ctx.strokeStyle = pillFg; ctx.lineWidth = 1; ctx.stroke();
       ctx.fillStyle = pillFg; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(statusTxt, lx + 18, ly + 26);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('7 阶多项式 L2 正则化拟合曲线（绿虚线 = 真实规律）', lx + lw / 2, 22);
 
       // --- Right Panel: Parameter Magnitudes |theta_j| ---
       const rx = 485, ry = 38, rw = 295, rh = 232;
-      ctx.fillStyle = '#fafbfd';
+      ctx.fillStyle = '#f7f2ea';
       ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.2;
       ctx.strokeRect(rx, ry, rw, rh);
 
@@ -4334,20 +4334,20 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const bh = (mag / maxBar) * (rh - 42);
         const bx = rx + j * barW + 6;
         const by = ry + rh - 20 - bh;
-        ctx.fillStyle = j === 0 ? '#64748b' : '#2563eb';
+        ctx.fillStyle = j === 0 ? '#6e6259' : '#7a2f3f';
         drawRoundRect(ctx, bx, by, barW - 12, Math.max(2, bh), 4);
         ctx.fill();
 
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#4a403a';
         ctx.font = 'bold 10.5px monospace';
         ctx.textAlign = 'center';
         ctx.fillText(`θ${j}`, bx + (barW - 12) / 2, ry + rh - 5);
         ctx.font = '9.5px monospace';
-        ctx.fillStyle = j === 0 ? '#475569' : '#1d4ed8';
+        ctx.fillStyle = j === 0 ? '#4a403a' : '#7a2f3f';
         const lbl = Math.abs(theta[j]) >= 10 ? Math.abs(theta[j]).toFixed(0) : Math.abs(theta[j]).toFixed(2);
         ctx.fillText(lbl, bx + (barW - 12) / 2, Math.max(ry + 14, by - 4));
       }
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('参数幅值 |θⱼ|（灰柱 θ₀ 不受惩罚！）', rx + rw / 2, 22);
 
       readout.textContent =
@@ -4448,7 +4448,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const toX = x => lx + ((x - xMin) / (xMax - xMin)) * lw;
       const toY = y => ly + lh - ((y - yMin) / (yMax - yMin)) * lh;
 
-      ctx.fillStyle = '#fafbfd';
+      ctx.fillStyle = '#f7f2ea';
       ctx.fillRect(lx, ly, lw, lh);
 
       ctx.save();
@@ -4462,13 +4462,13 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           const yv = yMax - ((py + step * 0.5) / lh) * (yMax - yMin);
           const f = w0 * xv + w1 * yv + b;
           if (Math.abs(f) <= 1) {
-            ctx.fillStyle = 'rgba(124, 58, 237, 0.09)';
+            ctx.fillStyle = 'rgba(78, 96, 138, 0.09)';
             ctx.fillRect(lx + px, ly + py, step, step);
           } else if (f > 1) {
-            ctx.fillStyle = 'rgba(220, 38, 38, 0.045)';
+            ctx.fillStyle = 'rgba(184, 71, 51, 0.045)';
             ctx.fillRect(lx + px, ly + py, step, step);
           } else {
-            ctx.fillStyle = 'rgba(37, 99, 235, 0.045)';
+            ctx.fillStyle = 'rgba(122, 47, 63, 0.045)';
             ctx.fillRect(lx + px, ly + py, step, step);
           }
         }
@@ -4491,9 +4491,9 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      drawLine(1, '#dc2626', 1.7, [6, 5]);
-      drawLine(-1, '#2563eb', 1.7, [6, 5]);
-      drawLine(0, '#0f172a', 2.8, []);
+      drawLine(1, '#b84733', 1.7, [6, 5]);
+      drawLine(-1, '#7a2f3f', 1.7, [6, 5]);
+      drawLine(0, '#25201f', 2.8, []);
 
       // Draw slack segments for points with xi > 0.03
       pts.forEach((p, i) => {
@@ -4503,7 +4503,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           const delta = (p.c - f) / (wNorm * wNorm);
           const mx = p.x + delta * w0;
           const my = p.y + delta * w1;
-          ctx.strokeStyle = '#ea580c';
+          ctx.strokeStyle = '#8a5614';
           ctx.lineWidth = 2.4;
           ctx.beginPath();
           ctx.moveTo(toX(p.x), toY(p.y));
@@ -4518,19 +4518,19 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         if (alpha[i] > 1e-3) {
           ctx.beginPath();
           ctx.arc(sx, sy, 10.5, 0, Math.PI * 2);
-          ctx.strokeStyle = xis[i] > 0.05 ? '#ea580c' : '#eab308';
+          ctx.strokeStyle = xis[i] > 0.05 ? '#8a5614' : '#eab308';
           ctx.lineWidth = 2.3;
           ctx.stroke();
         }
         ctx.beginPath();
         ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = p.c === 1 ? '#dc2626' : '#2563eb';
+        ctx.fillStyle = p.c === 1 ? '#b84733' : '#7a2f3f';
         ctx.fill();
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 1.5;
         ctx.stroke();
         if (p.tag) {
-          ctx.fillStyle = '#9a3412';
+          ctx.fillStyle = '#6e4410';
           ctx.font = 'bold 10.5px sans-serif';
           ctx.textAlign = 'left';
           ctx.fillText(`${p.tag} (ξ=${xis[i].toFixed(2)})`, sx + 12, sy - 4);
@@ -4538,45 +4538,45 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       });
       ctx.restore();
 
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2;
       ctx.strokeRect(lx, ly, lw, lh);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('软间隔 SVM 超平面、支持向量（黄/橙圈）与松弛棒 ξᵢ', lx + lw / 2, 22);
 
       // --- Right Panel: Metrics & Objective Breakdown ---
       const rx = 524, ry = 36, rw = 260, rh = 260;
-      ctx.fillStyle = '#fafbfd';
+      ctx.fillStyle = '#f7f2ea';
       ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2;
       ctx.strokeRect(rx, ry, rw, rh);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('实时几何与合页损失指标', rx + rw / 2, 22);
 
       // Bar 1: Margin width 2/||w||
       const regTerm = 0.5 * wNorm * wNorm;
       const slackTerm = C * sumXi;
       const metrics = [
-        { label: `几何间隔 γ = 2/‖w‖`, val: margin, max: 2.5, color: '#059669', txt: margin.toFixed(3) },
-        { label: `正则项 ½‖w‖²`, val: regTerm, max: 15, color: '#2563eb', txt: regTerm.toFixed(2) },
-        { label: `总松弛 Σξᵢ (Hinge)`, val: sumXi, max: 6, color: '#ea580c', txt: sumXi.toFixed(2) },
-        { label: `罚款项 C·Σξᵢ`, val: slackTerm, max: 25, color: '#dc2626', txt: slackTerm.toFixed(2) }
+        { label: `几何间隔 γ = 2/‖w‖`, val: margin, max: 2.5, color: '#347560', txt: margin.toFixed(3) },
+        { label: `正则项 ½‖w‖²`, val: regTerm, max: 15, color: '#7a2f3f', txt: regTerm.toFixed(2) },
+        { label: `总松弛 Σξᵢ (Hinge)`, val: sumXi, max: 6, color: '#8a5614', txt: sumXi.toFixed(2) },
+        { label: `罚款项 C·Σξᵢ`, val: slackTerm, max: 25, color: '#b84733', txt: slackTerm.toFixed(2) }
       ];
       metrics.forEach((mObj, idx) => {
         const my = ry + 26 + idx * 54;
-        ctx.fillStyle = '#334155'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText(mObj.label, rx + 14, my);
         ctx.textAlign = 'right'; ctx.fillStyle = mObj.color; ctx.font = 'bold 12px monospace';
         ctx.fillText(mObj.txt, rx + rw - 14, my);
         // Track
         drawRoundRect(ctx, rx + 14, my + 8, rw - 28, 14, 5);
-        ctx.fillStyle = '#e2e8f0'; ctx.fill();
+        ctx.fillStyle = '#e6ddd0'; ctx.fill();
         const frac = Math.min(1, mObj.val / mObj.max);
         drawRoundRect(ctx, rx + 14, my + 8, Math.max(4, (rw - 28) * frac), 14, 5);
         ctx.fillStyle = mObj.color; ctx.fill();
       });
 
-      ctx.fillStyle = '#475569'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#4a403a'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(`支持向量数: ${svCount}/${pts.length}   |   错分点数: ${misCount}`, rx + 14, ry + rh - 14);
 
       readout.textContent =
@@ -4647,27 +4647,27 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // Left: fixed 2D reference
       const lx = 34, ly = 36, lw = 290, lh = 260;
-      ctx.fillStyle = '#fafbfd'; ctx.fillRect(lx, ly, lw, lh);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(lx, ly, lw, lh);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(lx, ly, lw, lh);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(lx, ly, lw, lh);
       const toX2 = x => lx + lw / 2 + x * 92;
       const toY2 = y => ly + lh / 2 - y * 86;
-      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(lx, ly + lh / 2); ctx.lineTo(lx + lw, ly + lh / 2);
       ctx.moveTo(lx + lw / 2, ly); ctx.lineTo(lx + lw / 2, ly + lh);
       ctx.stroke();
       pts.forEach(p => {
         ctx.beginPath(); ctx.arc(toX2(p.x), toY2(p.y), 5, 0, Math.PI * 2);
-        ctx.fillStyle = p.c === 1 ? '#dc2626' : '#2563eb'; ctx.fill();
+        ctx.fillStyle = p.c === 1 ? '#b84733' : '#7a2f3f'; ctx.fill();
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke();
       });
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('2D 原始空间 (x₁, x₂)：线性不可分', lx + lw / 2, 22);
 
       // Right: 3D projection (x1, x2, z = lift*(x1^2+x2^2))
       const rx = 352, ry = 36, rw = 420, rh = 260;
-      ctx.fillStyle = '#fafbfd'; ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(rx, ry, rw, rh);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(rx, ry, rw, rh);
 
       const yaw = (rotDeg * Math.PI) / 180;
       const pitch = 0.34 + 0.25 * (1 - lift);
@@ -4693,15 +4693,15 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         ctx.moveTo(corners[0].sx, corners[0].sy);
         corners.slice(1).forEach(c => ctx.lineTo(c.sx, c.sy));
         ctx.closePath();
-        ctx.fillStyle = 'rgba(5, 150, 105, 0.17)';
+        ctx.fillStyle = 'rgba(52, 117, 96, 0.17)';
         ctx.fill();
-        ctx.strokeStyle = '#059669';
+        ctx.strokeStyle = '#347560';
         ctx.lineWidth = 1.8;
         ctx.stroke();
       }
 
       // Base grid rings on z=0
-      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
       [0.6, 1.2].forEach(rad => {
         ctx.beginPath();
         for (let k = 0; k <= 40; k++) {
@@ -4714,9 +4714,9 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // Z-axis
       const z0 = proj(0, 0, 0), zTop = proj(0, 0, 1.85);
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#6e6259'; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(z0.sx, z0.sy); ctx.lineTo(zTop.sx, zTop.sy); ctx.stroke();
-      ctx.fillStyle = '#475569'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('z = x₁² + x₂²', zTop.sx + 6, zTop.sy + 6);
 
       // Sort points back-to-front by depth
@@ -4729,18 +4729,18 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       projected.forEach(item => {
         if (lift > 0.05) {
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+          ctx.strokeStyle = 'rgba(158, 144, 132, 0.35)';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(item.shadow.sx, item.shadow.sy); ctx.lineTo(item.pr.sx, item.pr.sy); ctx.stroke();
         }
         ctx.beginPath();
         ctx.arc(item.pr.sx, item.pr.sy, 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = item.p.c === 1 ? '#dc2626' : '#2563eb';
+        ctx.fillStyle = item.p.c === 1 ? '#b84733' : '#7a2f3f';
         ctx.fill();
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
       });
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('3D 特征空间 (x₁, x₂, x₁²+x₂²)：绿色平面一刀切开！', rx + rw / 2, 22);
 
       readout.textContent =
@@ -4794,13 +4794,13 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           const yv = dMax - ((py + cell * 0.5) / lh) * (dMax - dMin);
           const f = score(xv, yv);
           if (Math.abs(f) < 0.08) {
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#25201f';
           } else if (f > 0) {
             const a = Math.min(0.42, 0.08 + Math.tanh(f) * 0.34);
-            ctx.fillStyle = `rgba(220, 38, 38, ${a.toFixed(3)})`;
+            ctx.fillStyle = `rgba(184, 71, 51, ${a.toFixed(3)})`;
           } else {
             const a = Math.min(0.42, 0.08 + Math.tanh(-f) * 0.34);
-            ctx.fillStyle = `rgba(37, 99, 235, ${a.toFixed(3)})`;
+            ctx.fillStyle = `rgba(122, 47, 63, ${a.toFixed(3)})`;
           }
           ctx.fillRect(lx + px, ly + py, cell, cell);
         }
@@ -4813,18 +4813,18 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           ctx.strokeStyle = '#eab308'; ctx.lineWidth = 2.2; ctx.stroke();
         }
         ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2);
-        ctx.fillStyle = p.c === 1 ? '#dc2626' : '#2563eb'; ctx.fill();
+        ctx.fillStyle = p.c === 1 ? '#b84733' : '#7a2f3f'; ctx.fill();
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke();
       });
 
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(lx, ly, lw, lh);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(lx, ly, lw, lh);
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(`RBF 核 SVM 决策边界 κ(x,y)=exp(−${vGamma.textContent}‖x−y‖²)`, lx + lw / 2, 22);
 
       // Right Panel: Single Gaussian Basis bell curve exp(-gamma * r^2)
       const rx = 496, ry = 36, rw = 278, rh = 260;
-      ctx.fillStyle = '#fafbfd'; ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(rx, ry, rw, rh);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(rx, ry, rw, rh);
 
       ctx.beginPath();
       for (let i = 0; i <= 140; i++) {
@@ -4834,21 +4834,21 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const sy = ry + rh - 32 - val * (rh - 76);
         if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
-      ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.8; ctx.stroke();
-      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+      ctx.strokeStyle = '#4e608a'; ctx.lineWidth = 2.8; ctx.stroke();
+      ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(rx + 12, ry + rh - 32); ctx.lineTo(rx + rw - 12, ry + rh - 32); ctx.stroke();
 
-      let diag = '黄金区间（平滑同心圆，泛化优秀）', col = '#059669';
-      if (gamma < 0.25) { diag = 'γ 过小：钟形过宽，边界僵硬易欠拟合'; col = '#c2410c'; }
-      else if (gamma > 7.5) { diag = 'γ 过大：钟形极尖，形成孤岛严重过拟合！'; col = '#dc2626'; }
+      let diag = '黄金区间（平滑同心圆，泛化优秀）', col = '#347560';
+      if (gamma < 0.25) { diag = 'γ 过小：钟形过宽，边界僵硬易欠拟合'; col = '#8a5614'; }
+      else if (gamma > 7.5) { diag = 'γ 过大：钟形极尖，形成孤岛严重过拟合！'; col = '#b84733'; }
       drawRoundRect(ctx, rx + 12, ry + 12, rw - 24, 28, 6);
       ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.fillStyle = col; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(diag, rx + rw / 2, ry + 30);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif';
       ctx.fillText('单个样本的高斯核“影响半径”', rx + rw / 2, 22);
-      ctx.fillStyle = '#475569'; ctx.font = '11px sans-serif';
+      ctx.fillStyle = '#4a403a'; ctx.font = '11px sans-serif';
       ctx.fillText('距离 ‖x − xᵢ‖（σ = ' + Math.sqrt(0.5 / gamma).toFixed(2) + '）', rx + rw / 2, ry + rh - 10);
 
       readout.textContent =
@@ -4937,8 +4937,8 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // --- Left Panel: 10x5 Bootstrap Grid ---
       const lx = 24, ly = 40, lw = 336, lh = 225;
-      ctx.fillStyle = '#fafbfd'; ctx.fillRect(lx, ly, lw, lh);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(lx, ly, lw, lh);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(lx, ly, lw, lh);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(lx, ly, lw, lh);
 
       const cols = 10, rows = 5;
       const cw = (lw - 20) / cols, ch = (lh - 34) / rows;
@@ -4949,8 +4949,8 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const by = ly + 10 + r * ch + 2;
         const cnt = counts[i];
         if (cnt > 0) inBag++;
-        const bg = cnt === 0 ? '#e2e8f0' : cnt === 1 ? '#3b82f6' : cnt === 2 ? '#4f46e5' : '#6d28d9';
-        const fg = cnt === 0 ? '#64748b' : '#ffffff';
+        const bg = cnt === 0 ? '#e6ddd0' : cnt === 1 ? '#964154' : cnt === 2 ? '#7a2f3f' : '#394769';
+        const fg = cnt === 0 ? '#6e6259' : '#ffffff';
         drawRoundRect(ctx, bx, by, cw - 4, ch - 4, 5);
         ctx.fillStyle = bg; ctx.fill();
         ctx.fillStyle = fg; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
@@ -4959,17 +4959,17 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // Legend bottom of left box
       ctx.font = '10.5px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillStyle = '#64748b'; ctx.fillText('灰=OOB未抽中', lx + 12, ly + lh - 8);
-      ctx.fillStyle = '#2563eb'; ctx.fillText('蓝=抽中1次', lx + 115, ly + lh - 8);
-      ctx.fillStyle = '#5b21b6'; ctx.fillText('靛/紫=抽中2+次', lx + 210, ly + lh - 8);
+      ctx.fillStyle = '#6e6259'; ctx.fillText('灰=OOB未抽中', lx + 12, ly + lh - 8);
+      ctx.fillStyle = '#7a2f3f'; ctx.fillText('蓝=抽中1次', lx + 115, ly + lh - 8);
+      ctx.fillStyle = '#394769'; ctx.fillText('靛/紫=抽中2+次', lx + 210, ly + lh - 8);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(`Bootstrap 自助采样 (m=${N}，理论抽中率 63.2%)`, lx + lw / 2, 24);
 
       // --- Right Panel: Bagging Variance Reduction ---
       const rx = 392, ry = 40, rw = 386, rh = 225;
-      ctx.fillStyle = '#fafbfd'; ctx.fillRect(rx, ry, rw, rh);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(rx, ry, rw, rh);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(rx, ry, rw, rh);
 
       const toX = x => rx + 16 + x * (rw - 32);
       const toY = y => ry + rh - 22 - ((y + 1.5) / 3.4) * (rh - 38);
@@ -4984,7 +4984,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           const sx = toX(xs[idx]), sy = toY(yv);
           if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
         });
-        ctx.strokeStyle = M === 1 ? 'rgba(220, 38, 38, 0.7)' : 'rgba(148, 163, 184, 0.45)';
+        ctx.strokeStyle = M === 1 ? 'rgba(184, 71, 51, 0.7)' : 'rgba(158, 144, 132, 0.45)';
         ctx.lineWidth = M === 1 ? 2.2 : 1.2;
         ctx.stroke();
       }
@@ -5002,7 +5002,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const sx = toX(xs[idx]), sy = toY(yv);
         if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       });
-      ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]); ctx.stroke();
+      ctx.strokeStyle = '#347560'; ctx.lineWidth = 2.2; ctx.setLineDash([6, 4]); ctx.stroke();
       ctx.setLineDash([]);
 
       // Average curve (bold blue)
@@ -5011,16 +5011,16 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const sx = toX(xs[idx]), sy = toY(yv);
         if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       });
-      ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 3; ctx.stroke();
       ctx.restore();
 
       // Legend
       ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillStyle = '#059669'; ctx.fillText('-- 真实规律', rx + 14, ry + 18);
-      ctx.fillStyle = '#64748b'; ctx.fillText(`— ${M} 个过拟合个体`, rx + 100, ry + 18);
-      ctx.fillStyle = '#1d4ed8'; ctx.fillText('━ Bagging 平均', rx + 230, ry + 18);
+      ctx.fillStyle = '#347560'; ctx.fillText('-- 真实规律', rx + 14, ry + 18);
+      ctx.fillStyle = '#6e6259'; ctx.fillText(`— ${M} 个过拟合个体`, rx + 100, ry + 18);
+      ctx.fillStyle = '#7a2f3f'; ctx.fillText('━ Bagging 平均', rx + 230, ry + 18);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(`集成规模 M = ${M}：个体抖动相互抵消，方差断崖下跌`, rx + rw / 2, 24);
 
       // Compute MSE of single model vs Bagging average
@@ -5045,7 +5045,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const ratio = singleVar > 0 ? (1 - bagErr / singleVar) * 100 : 0;
 
       // Bottom annotation inside canvas
-      ctx.fillStyle = '#334155'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11.5px monospace'; ctx.textAlign = 'center';
       ctx.fillText(`本次抽中 ${inBag}/${N} (${curPct.toFixed(1)}%) · 累计 ${drawHistory.length} 次均值 ${meanPct.toFixed(1)}%`, lx + lw / 2, ly + lh + 26);
       ctx.fillText(`单模型均方误差 ${singleVar.toFixed(3)} → M=${M} 均值误差 ${bagErr.toFixed(3)}（降幅 ${Math.max(0, ratio).toFixed(1)}%）`, rx + rw / 2, ry + rh + 26);
 
@@ -5123,32 +5123,32 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(st.title, W / 2, 22);
 
       // --- Top Band: 1D Number Line & Stump/Ensemble Regions ---
       const bx = 46, by = 36, bw = 708, bh = 130;
       const toX = x => bx + ((x + 0.6) / 10.2) * bw;
 
-      ctx.fillStyle = '#fafbfd'; ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(bx, by, bw, bh);
 
       if (curStep >= 1 && curStep <= 3) {
         const tx = toX(st.thresh);
         // Left & right decision regions
-        ctx.fillStyle = st.leftSign === 1 ? 'rgba(220, 38, 38, 0.11)' : 'rgba(37, 99, 235, 0.11)';
+        ctx.fillStyle = st.leftSign === 1 ? 'rgba(184, 71, 51, 0.11)' : 'rgba(122, 47, 63, 0.11)';
         ctx.fillRect(bx, by, tx - bx, bh);
-        ctx.fillStyle = st.leftSign === 1 ? 'rgba(37, 99, 235, 0.11)' : 'rgba(220, 38, 38, 0.11)';
+        ctx.fillStyle = st.leftSign === 1 ? 'rgba(122, 47, 63, 0.11)' : 'rgba(184, 71, 51, 0.11)';
         ctx.fillRect(tx, by, bx + bw - tx, bh);
         // Vertical threshold line
-        ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.6; ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = '#4e608a'; ctx.lineWidth = 2.6; ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.moveTo(tx, by); ctx.lineTo(tx, by + bh); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#6d28d9'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#394769'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
         ctx.fillText(`x = ${st.thresh}`, tx, by + 16);
         ctx.font = 'bold 11.5px sans-serif';
-        ctx.fillStyle = st.leftSign === 1 ? '#b91c1c' : '#1d4ed8';
+        ctx.fillStyle = st.leftSign === 1 ? '#963424' : '#7a2f3f';
         ctx.fillText(st.leftSign === 1 ? '预测 +1' : '预测 −1', (bx + tx) / 2, by + 18);
-        ctx.fillStyle = st.leftSign === 1 ? '#1d4ed8' : '#b91c1c';
+        ctx.fillStyle = st.leftSign === 1 ? '#7a2f3f' : '#963424';
         ctx.fillText(st.leftSign === 1 ? '预测 −1' : '预测 +1', (tx + bx + bw) / 2, by + 18);
       } else if (curStep === 4) {
         // Shade 4 exact ensemble regions
@@ -5160,15 +5160,15 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         ];
         intervals.forEach(iv => {
           const x1 = toX(iv.a), x2 = toX(iv.b);
-          ctx.fillStyle = iv.s === 1 ? 'rgba(220, 38, 38, 0.12)' : 'rgba(37, 99, 235, 0.12)';
+          ctx.fillStyle = iv.s === 1 ? 'rgba(184, 71, 51, 0.12)' : 'rgba(122, 47, 63, 0.12)';
           ctx.fillRect(x1, by, x2 - x1, bh);
-          ctx.fillStyle = iv.s === 1 ? '#b91c1c' : '#1d4ed8';
+          ctx.fillStyle = iv.s === 1 ? '#963424' : '#7a2f3f';
           ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
           ctx.fillText(`F=${iv.val} (${iv.s > 0 ? '+1' : '−1'})`, (x1 + x2) / 2, by + 18);
         });
         [2.5, 5.5, 8.5].forEach(th => {
           const tx = toX(th);
-          ctx.strokeStyle = '#059669'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#347560'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
           ctx.beginPath(); ctx.moveTo(tx, by); ctx.lineTo(tx, by + bh); ctx.stroke();
           ctx.setLineDash([]);
         });
@@ -5176,7 +5176,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // Horizontal center axis
       const midY = by + bh * 0.56;
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(bx + 10, midY); ctx.lineTo(bx + bw - 10, midY); ctx.stroke();
 
       // Draw 10 data points with radius scaled by sqrt(D_t(i))
@@ -5187,29 +5187,29 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const isWrong = st.wrong.includes(i);
         if (isWrong) {
           ctx.beginPath(); ctx.arc(sx, midY, rad + 6, 0, Math.PI * 2);
-          ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 2.6; ctx.setLineDash([4, 3]); ctx.stroke();
+          ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 2.6; ctx.setLineDash([4, 3]); ctx.stroke();
           ctx.setLineDash([]);
         }
         ctx.beginPath(); ctx.arc(sx, midY, rad, 0, Math.PI * 2);
-        ctx.fillStyle = ys[i] === 1 ? '#dc2626' : '#2563eb';
+        ctx.fillStyle = ys[i] === 1 ? '#b84733' : '#7a2f3f';
         ctx.fill();
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
 
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
         ctx.fillText(ys[i] === 1 ? '+' : '−', sx, midY + 4);
-        ctx.fillStyle = '#334155'; ctx.font = 'bold 11px monospace';
+        ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11px monospace';
         ctx.fillText(`x=${xv}`, sx, by + bh - 8);
       });
 
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(bx, by, bw, bh);
 
       // --- Bottom Band: Weight Bars OR Combined Score F(x) ---
       const wy = 188, wh = 122;
-      ctx.fillStyle = '#fafbfd'; ctx.fillRect(bx, wy, bw, wh);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2; ctx.strokeRect(bx, wy, bw, wh);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(bx, wy, bw, wh);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.2; ctx.strokeRect(bx, wy, bw, wh);
 
       if (curStep < 4) {
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText(`当前轮样本权重分布 D${curStep === 0 ? '₁' : (curStep === 1 ? '₁' : curStep === 2 ? '₂' : '₃')}(i)（橙柱 = 本轮错分，下轮将放大！）`, bx + 12, wy + 18);
         const maxW = 0.20;
         xs.forEach((xv, i) => {
@@ -5218,20 +5218,20 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           const barH = (w / maxW) * (wh - 44);
           const isWrong = st.wrong.includes(i);
           drawRoundRect(ctx, sx - 18, wy + wh - 18 - barH, 36, barH, 4);
-          ctx.fillStyle = isWrong ? '#ea580c' : '#3b82f6';
+          ctx.fillStyle = isWrong ? '#8a5614' : '#964154';
           ctx.fill();
-          ctx.fillStyle = isWrong ? '#c2410c' : '#1e3a8a';
+          ctx.fillStyle = isWrong ? '#8a5614' : '#5c1f2e';
           ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
           ctx.fillText(w.toFixed(3), sx, wy + wh - 22 - barH);
-          ctx.fillStyle = '#64748b'; ctx.font = '10px monospace';
+          ctx.fillStyle = '#6e6259'; ctx.font = '10px monospace';
           ctx.fillText(`ID${i + 1}`, sx, wy + wh - 5);
         });
       } else {
         // Plot combined score F(x) bars around zero line
         const zeroY = wy + wh * 0.56;
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.4;
+        ctx.strokeStyle = '#25201f'; ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.moveTo(bx + 12, zeroY); ctx.lineTo(bx + bw - 12, zeroY); ctx.stroke();
-        ctx.fillStyle = '#047857'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#245445'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText('最终加权总分 F(x) = 0.4236 h₁(x) + 0.649 h₂(x) + 0.758 h₃(x)（正值→+1，负值→−1）', bx + 12, wy + 16);
         xs.forEach((xv, i) => {
           const sx = toX(xv);
@@ -5239,9 +5239,9 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           const barH = Math.abs(fv) * 30;
           const topY = fv >= 0 ? zeroY - barH : zeroY;
           drawRoundRect(ctx, sx - 17, topY, 34, barH, 4);
-          ctx.fillStyle = fv >= 0 ? '#dc2626' : '#2563eb';
+          ctx.fillStyle = fv >= 0 ? '#b84733' : '#7a2f3f';
           ctx.fill();
-          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#25201f'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
           ctx.fillText((fv >= 0 ? '+' : '') + fv.toFixed(2), sx, fv >= 0 ? topY - 4 : topY + barH + 11);
         });
       }

@@ -1412,7 +1412,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
-.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -1767,52 +1767,52 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 840 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lecture 7 五大章节路线图">
       <defs>
         <marker id="arr-road" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
       <!-- Boxes -->
-      <rect x="10" y="22" width="144" height="118" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="82" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">7.1 密度估计基础</text>
-      <text x="82" y="64" text-anchor="middle" font-size="11" fill="#334155">参数 MLE vs 非参数</text>
-      <text x="82" y="81" text-anchor="middle" font-size="11" fill="#334155">直方图 / KDE / KNN</text>
-      <text x="82" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">p(x) ≈ K / (NV)</text>
-      <text x="82" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 4–20</text>
+      <rect x="10" y="22" width="144" height="118" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
+      <text x="82" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#7a2f3f">7.1 密度估计基础</text>
+      <text x="82" y="64" text-anchor="middle" font-size="11" fill="#4a403a">参数 MLE vs 非参数</text>
+      <text x="82" y="81" text-anchor="middle" font-size="11" fill="#4a403a">直方图 / KDE / KNN</text>
+      <text x="82" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1f2e">p(x) ≈ K / (NV)</text>
+      <text x="82" y="126" text-anchor="middle" font-size="10.5" fill="#6e6259">Slide 4–20</text>
 
-      <line x1="154" y1="81" x2="177" y2="81" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-road)"/>
+      <line x1="154" y1="81" x2="177" y2="81" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-road)"/>
 
-      <rect x="180" y="22" width="144" height="118" rx="12" fill="#f0fdf4" stroke="#059669" stroke-width="1.8"/>
-      <text x="252" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">7.2 Mean-Shift</text>
-      <text x="252" y="64" text-anchor="middle" font-size="11" fill="#334155">在 KDE 曲面上爬山</text>
-      <text x="252" y="81" text-anchor="middle" font-size="11" fill="#334155">寻找密度峰值与吸引域</text>
-      <text x="252" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">无需预设簇数 K</text>
-      <text x="252" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 21–40</text>
+      <rect x="180" y="22" width="144" height="118" rx="12" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <text x="252" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#245445">7.2 Mean-Shift</text>
+      <text x="252" y="64" text-anchor="middle" font-size="11" fill="#4a403a">在 KDE 曲面上爬山</text>
+      <text x="252" y="81" text-anchor="middle" font-size="11" fill="#4a403a">寻找密度峰值与吸引域</text>
+      <text x="252" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#245445">无需预设簇数 K</text>
+      <text x="252" y="126" text-anchor="middle" font-size="10.5" fill="#6e6259">Slide 21–40</text>
 
-      <line x1="324" y1="81" x2="347" y2="81" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-road)"/>
+      <line x1="324" y1="81" x2="347" y2="81" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-road)"/>
 
-      <rect x="350" y="22" width="144" height="118" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
-      <text x="422" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">7.3 EM 算法</text>
-      <text x="422" y="64" text-anchor="middle" font-size="11" fill="#334155">含隐变量的极大似然</text>
-      <text x="422" y="81" text-anchor="middle" font-size="11" fill="#334155">成绩案例 → ELBO 理论</text>
-      <text x="422" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">E 步算期望 · M 步更新</text>
-      <text x="422" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 41–54</text>
+      <rect x="350" y="22" width="144" height="118" rx="12" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.8"/>
+      <text x="422" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#394769">7.3 EM 算法</text>
+      <text x="422" y="64" text-anchor="middle" font-size="11" fill="#4a403a">含隐变量的极大似然</text>
+      <text x="422" y="81" text-anchor="middle" font-size="11" fill="#4a403a">成绩案例 → ELBO 理论</text>
+      <text x="422" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#394769">E 步算期望 · M 步更新</text>
+      <text x="422" y="126" text-anchor="middle" font-size="10.5" fill="#6e6259">Slide 41–54</text>
 
-      <line x1="494" y1="81" x2="517" y2="81" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-road)"/>
+      <line x1="494" y1="81" x2="517" y2="81" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-road)"/>
 
-      <rect x="520" y="22" width="144" height="118" rx="12" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
-      <text x="592" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">7.4 高斯混合 GMM</text>
-      <text x="592" y="64" text-anchor="middle" font-size="11" fill="#334155">多峰概率生成模型</text>
-      <text x="592" y="81" text-anchor="middle" font-size="11" fill="#334155">三种协方差 + EM 求解</text>
-      <text x="592" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">软归属概率 γ_nk</text>
-      <text x="592" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 55–92</text>
+      <rect x="520" y="22" width="144" height="118" rx="12" fill="#f8f0f2" stroke="#5c1f2e" stroke-width="1.8"/>
+      <text x="592" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#5c1f2e">7.4 高斯混合 GMM</text>
+      <text x="592" y="64" text-anchor="middle" font-size="11" fill="#4a403a">多峰概率生成模型</text>
+      <text x="592" y="81" text-anchor="middle" font-size="11" fill="#4a403a">三种协方差 + EM 求解</text>
+      <text x="592" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">软归属概率 γ_nk</text>
+      <text x="592" y="126" text-anchor="middle" font-size="10.5" fill="#6e6259">Slide 55–92</text>
 
-      <line x1="664" y1="81" x2="687" y2="81" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-road)"/>
+      <line x1="664" y1="81" x2="687" y2="81" stroke="#4a403a" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-road)"/>
 
-      <rect x="690" y="22" width="140" height="118" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="760" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">7.5 SOM (选修)</text>
-      <text x="760" y="64" text-anchor="middle" font-size="11" fill="#334155">竞争学习与地形图</text>
-      <text x="760" y="81" text-anchor="middle" font-size="11" fill="#334155">Kohonen 2D 网格</text>
-      <text x="760" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">保拓扑降维与聚类</text>
-      <text x="760" y="126" text-anchor="middle" font-size="10.5" fill="#64748b">Slide 93–104</text>
+      <rect x="690" y="22" width="140" height="118" rx="12" fill="#f6eee0" stroke="#8a5614" stroke-width="1.8"/>
+      <text x="760" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#8a5614">7.5 SOM (选修)</text>
+      <text x="760" y="64" text-anchor="middle" font-size="11" fill="#4a403a">竞争学习与地形图</text>
+      <text x="760" y="81" text-anchor="middle" font-size="11" fill="#4a403a">Kohonen 2D 网格</text>
+      <text x="760" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#6e4410">保拓扑降维与聚类</text>
+      <text x="760" y="126" text-anchor="middle" font-size="10.5" fill="#6e6259">Slide 93–104</text>
     </svg>
     <div class="svg-caption">图 7-0：Lecture 7 内部逻辑脉络 —— 左半部是非参数局部密度与寻峰，中右部是带隐变量的半参数概率混合建模，最右端延伸至保拓扑神经网格 SOM。</div>
   </div>
@@ -2017,40 +2017,40 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
   <div class="svg-figure">
     <svg viewBox="0 0 780 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KDE 与 KNN 对偶视角对比">
       <!-- Left: KDE -->
-      <rect x="12" y="12" width="365" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="195" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">KDE / Parzen 窗：固定体积 V，数点数 K</text>
+      <rect x="12" y="12" width="365" height="200" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.5"/>
+      <text x="195" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#7a2f3f">KDE / Parzen 窗：固定体积 V，数点数 K</text>
       <!-- Dense cluster -->
-      <circle cx="115" cy="120" r="36" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3"/>
-      <circle cx="115" cy="120" r="4" fill="#dc2626"/>
-      <circle cx="102" cy="112" r="3.5" fill="#1e3a8a"/><circle cx="126" cy="108" r="3.5" fill="#1e3a8a"/>
-      <circle cx="108" cy="134" r="3.5" fill="#1e3a8a"/><circle cx="131" cy="128" r="3.5" fill="#1e3a8a"/>
-      <circle cx="96" cy="125" r="3.5" fill="#1e3a8a"/><circle cx="119" cy="139" r="3.5" fill="#1e3a8a"/>
-      <text x="115" y="176" text-anchor="middle" font-size="11.5" fill="#334155">高密区: 同样半径 r</text>
-      <text x="115" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">落入 K = 6 个点</text>
+      <circle cx="115" cy="120" r="36" fill="rgba(122, 47, 63,0.12)" stroke="#7a2f3f" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="115" cy="120" r="4" fill="#b84733"/>
+      <circle cx="102" cy="112" r="3.5" fill="#5c1f2e"/><circle cx="126" cy="108" r="3.5" fill="#5c1f2e"/>
+      <circle cx="108" cy="134" r="3.5" fill="#5c1f2e"/><circle cx="131" cy="128" r="3.5" fill="#5c1f2e"/>
+      <circle cx="96" cy="125" r="3.5" fill="#5c1f2e"/><circle cx="119" cy="139" r="3.5" fill="#5c1f2e"/>
+      <text x="115" y="176" text-anchor="middle" font-size="11.5" fill="#4a403a">高密区: 同样半径 r</text>
+      <text x="115" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2f3f">落入 K = 6 个点</text>
       <!-- Sparse cluster -->
-      <circle cx="275" cy="120" r="36" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3"/>
-      <circle cx="275" cy="120" r="4" fill="#dc2626"/>
-      <circle cx="292" cy="107" r="3.5" fill="#1e3a8a"/>
-      <circle cx="220" cy="78" r="3.5" fill="#94a3b8"/><circle cx="332" cy="155" r="3.5" fill="#94a3b8"/>
-      <text x="275" y="176" text-anchor="middle" font-size="11.5" fill="#334155">低密区: 同样半径 r</text>
-      <text x="275" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c">仅 K = 1 (噪声大)</text>
+      <circle cx="275" cy="120" r="36" fill="rgba(122, 47, 63,0.12)" stroke="#7a2f3f" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="275" cy="120" r="4" fill="#b84733"/>
+      <circle cx="292" cy="107" r="3.5" fill="#5c1f2e"/>
+      <circle cx="220" cy="78" r="3.5" fill="#9e9084"/><circle cx="332" cy="155" r="3.5" fill="#9e9084"/>
+      <text x="275" y="176" text-anchor="middle" font-size="11.5" fill="#4a403a">低密区: 同样半径 r</text>
+      <text x="275" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5614">仅 K = 1 (噪声大)</text>
 
       <!-- Right: KNN -->
-      <rect x="403" y="12" width="365" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="585" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#047857">KNN 密度估计：固定点数 K=3，自适应体积 V</text>
+      <rect x="403" y="12" width="365" height="200" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.5"/>
+      <text x="585" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#245445">KNN 密度估计：固定点数 K=3，自适应体积 V</text>
       <!-- Dense cluster -->
-      <circle cx="495" cy="120" r="22" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2"/>
-      <circle cx="495" cy="120" r="4" fill="#dc2626"/>
-      <circle cx="485" cy="112" r="3.5" fill="#065f46"/><circle cx="507" cy="113" r="3.5" fill="#065f46"/><circle cx="496" cy="136" r="3.5" fill="#065f46"/>
-      <circle cx="468" cy="135" r="3.5" fill="#94a3b8"/><circle cx="523" cy="100" r="3.5" fill="#94a3b8"/>
-      <text x="495" y="176" text-anchor="middle" font-size="11.5" fill="#334155">高密区: 球体自动缩紧</text>
-      <text x="495" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">V 小 → 密度高</text>
+      <circle cx="495" cy="120" r="22" fill="rgba(52, 117, 96,0.14)" stroke="#347560" stroke-width="2"/>
+      <circle cx="495" cy="120" r="4" fill="#b84733"/>
+      <circle cx="485" cy="112" r="3.5" fill="#245445"/><circle cx="507" cy="113" r="3.5" fill="#245445"/><circle cx="496" cy="136" r="3.5" fill="#245445"/>
+      <circle cx="468" cy="135" r="3.5" fill="#9e9084"/><circle cx="523" cy="100" r="3.5" fill="#9e9084"/>
+      <text x="495" y="176" text-anchor="middle" font-size="11.5" fill="#4a403a">高密区: 球体自动缩紧</text>
+      <text x="495" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">V 小 → 密度高</text>
       <!-- Sparse cluster -->
-      <circle cx="668" cy="116" r="52" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2"/>
-      <circle cx="668" cy="116" r="4" fill="#dc2626"/>
-      <circle cx="686" cy="96" r="3.5" fill="#065f46"/><circle cx="634" cy="84" r="3.5" fill="#065f46"/><circle cx="705" cy="144" r="3.5" fill="#065f46"/>
-      <text x="668" y="182" text-anchor="middle" font-size="11.5" fill="#334155">低密区: 球体扩张圈够 3 点</text>
-      <text x="668" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">V 大 → 密度低</text>
+      <circle cx="668" cy="116" r="52" fill="rgba(52, 117, 96,0.10)" stroke="#347560" stroke-width="2"/>
+      <circle cx="668" cy="116" r="4" fill="#b84733"/>
+      <circle cx="686" cy="96" r="3.5" fill="#245445"/><circle cx="634" cy="84" r="3.5" fill="#245445"/><circle cx="705" cy="144" r="3.5" fill="#245445"/>
+      <text x="668" y="182" text-anchor="middle" font-size="11.5" fill="#4a403a">低密区: 球体扩张圈够 3 点</text>
+      <text x="668" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">V 大 → 密度低</text>
     </svg>
     <div class="svg-caption">图 7-1：KDE 与 KNN 的对偶视角（红点为查询点 $\mathbf{x}$）。KDE 固定窗口体积看点数，KNN 固定邻居数 $K$ 看窗口膨胀多大。</div>
   </div>
@@ -2176,34 +2176,34 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mean-Shift 吸引域与爬山轨迹剖面图">
       <defs>
         <marker id="arr-ms" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b84733"/>
         </marker>
       </defs>
       <!-- Basin shading -->
-      <rect x="40" y="25" width="320" height="165" fill="#eff6ff"/>
-      <rect x="360" y="25" width="380" height="165" fill="#ecfdf5"/>
+      <rect x="40" y="25" width="320" height="165" fill="#f8f0f2"/>
+      <rect x="360" y="25" width="380" height="165" fill="#f1f6f3"/>
       <!-- Ridge / Valley divider -->
-      <line x1="360" y1="25" x2="360" y2="190" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 4"/>
-      <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">山谷分水岭（吸引域边界）</text>
+      <line x1="360" y1="25" x2="360" y2="190" stroke="#9e9084" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="360" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e6259">山谷分水岭（吸引域边界）</text>
       <!-- Axes -->
-      <line x1="40" y1="190" x2="750" y2="190" stroke="#334155" stroke-width="1.8"/>
-      <line x1="40" y1="190" x2="40" y2="25" stroke="#334155" stroke-width="1.8"/>
-      <text x="24" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 24 108)">密度 f(x)</text>
+      <line x1="40" y1="190" x2="750" y2="190" stroke="#4a403a" stroke-width="1.8"/>
+      <line x1="40" y1="190" x2="40" y2="25" stroke="#4a403a" stroke-width="1.8"/>
+      <text x="24" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#4a403a" transform="rotate(-90 24 108)">密度 f(x)</text>
       <!-- Smooth bimodal KDE curve -->
-      <path d="M 40 185 C 95 182, 130 60, 195 55 C 260 50, 305 150, 360 152 C 425 154, 480 40, 555 38 C 630 36, 680 170, 740 186" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+      <path d="M 40 185 C 95 182, 130 60, 195 55 C 260 50, 305 150, 360 152 C 425 154, 480 40, 555 38 C 630 36, 680 170, 740 186" fill="none" stroke="#5c1f2e" stroke-width="3"/>
       <!-- Modes -->
-      <circle cx="195" cy="55" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>
-      <text x="195" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">Mode 1 (峰值 1)</text>
-      <circle cx="555" cy="38" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>
-      <text x="555" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">Mode 2 (峰值 2)</text>
+      <circle cx="195" cy="55" r="7" fill="#b84733" stroke="#fff" stroke-width="2"/>
+      <text x="195" y="42" text-anchor="middle" font-size="12.5" font-weight="800" fill="#963424">Mode 1 (峰值 1)</text>
+      <circle cx="555" cy="38" r="7" fill="#b84733" stroke="#fff" stroke-width="2"/>
+      <text x="555" y="26" text-anchor="middle" font-size="12.5" font-weight="800" fill="#963424">Mode 2 (峰值 2)</text>
       <!-- Climbing arrows -->
-      <path d="M 105 162 Q 135 110 180 65" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
-      <path d="M 315 140 Q 260 95 212 63" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
-      <path d="M 410 142 Q 470 90 538 47" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
-      <path d="M 670 155 Q 625 90 572 47" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <path d="M 105 162 Q 135 110 180 65" fill="none" stroke="#b84733" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <path d="M 315 140 Q 260 95 212 63" fill="none" stroke="#b84733" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <path d="M 410 142 Q 470 90 538 47" fill="none" stroke="#b84733" stroke-width="2" marker-end="url(#arr-ms)"/>
+      <path d="M 670 155 Q 625 90 572 47" fill="none" stroke="#b84733" stroke-width="2" marker-end="url(#arr-ms)"/>
       <!-- Basin labels -->
-      <text x="200" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">吸引域 1 → Cluster 1</text>
-      <text x="550" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">吸引域 2 → Cluster 2</text>
+      <text x="200" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7a2f3f">吸引域 1 → Cluster 1</text>
+      <text x="550" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#245445">吸引域 2 → Cluster 2</text>
     </svg>
     <div class="svg-caption">图 7-2：一维剖面上的 Mean-Shift 吸引域（Attraction Basin）。无论起点在左侧还是右侧，只要落在同一个分水岭内，所有轨迹都会顺着梯度爬上同一个峰值并自动归为同一簇。</div>
   </div>
@@ -2437,69 +2437,69 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 800 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EM 紧下界 ELBO 与 KL 散度交替抬升原理图">
       <defs>
         <marker id="arr-elbo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4e608a"/>
         </marker>
         <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#347560"/>
         </marker>
       </defs>
       <!-- Panel Left: Curve view (ELBO tangent) -->
-      <rect x="10" y="10" width="380" height="225" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-      <text x="200" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">视角 A：紧下界曲线交替爬升（Jensen / ELBO）</text>
+      <rect x="10" y="10" width="380" height="225" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.4"/>
+      <text x="200" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">视角 A：紧下界曲线交替爬升（Jensen / ELBO）</text>
       <!-- Axes -->
-      <line x1="45" y1="205" x2="365" y2="205" stroke="#475569" stroke-width="1.5"/>
-      <line x1="45" y1="205" x2="45" y2="48" stroke="#475569" stroke-width="1.5"/>
-      <text x="355" y="222" font-size="12" fill="#475569">θ</text>
+      <line x1="45" y1="205" x2="365" y2="205" stroke="#4a403a" stroke-width="1.5"/>
+      <line x1="45" y1="205" x2="45" y2="48" stroke="#4a403a" stroke-width="1.5"/>
+      <text x="355" y="222" font-size="12" fill="#4a403a">θ</text>
       <!-- True log-likelihood (complex non-concave) -->
-      <path d="M 55 185 C 110 135, 145 100, 195 92 C 245 84, 275 62, 315 65 C 340 67, 352 92, 360 115" fill="none" stroke="#1e3a8a" stroke-width="2.8"/>
-      <text x="312" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">真实 log p(x; θ)</text>
+      <path d="M 55 185 C 110 135, 145 100, 195 92 C 245 84, 275 62, 315 65 C 340 67, 352 92, 360 115" fill="none" stroke="#5c1f2e" stroke-width="2.8"/>
+      <text x="312" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5c1f2e">真实 log p(x; θ)</text>
       <!-- ELBO curve tangent at theta_t -->
-      <path d="M 75 198 Q 165 72 285 180" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3"/>
-      <text x="275" y="160" font-size="11" font-weight="700" fill="#6d28d9">ELBO(q_{t+1}, θ)</text>
+      <path d="M 75 198 Q 165 72 285 180" fill="none" stroke="#4e608a" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <text x="275" y="160" font-size="11" font-weight="700" fill="#394769">ELBO(q_{t+1}, θ)</text>
       <!-- theta_t tangent point -->
-      <line x1="126" y1="205" x2="126" y2="128" stroke="#94a3b8" stroke-dasharray="3 3"/>
-      <circle cx="126" cy="128" r="5" fill="#7c3aed"/>
-      <text x="126" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">θ_t</text>
-      <text x="86" y="118" font-size="10.5" font-weight="700" fill="#6d28d9">E步: 贴紧</text>
+      <line x1="126" y1="205" x2="126" y2="128" stroke="#9e9084" stroke-dasharray="3 3"/>
+      <circle cx="126" cy="128" r="5" fill="#4e608a"/>
+      <text x="126" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">θ_t</text>
+      <text x="86" y="118" font-size="10.5" font-weight="700" fill="#394769">E步: 贴紧</text>
       <!-- theta_{t+1} peak of ELBO -->
-      <line x1="186" y1="205" x2="186" y2="94" stroke="#059669" stroke-dasharray="3 3"/>
-      <circle cx="186" cy="116" r="5" fill="#059669"/>
-      <circle cx="186" cy="94" r="5" fill="#dc2626"/>
-      <text x="186" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">θ_{t+1}</text>
-      <path d="M 134 128 Q 160 114 179 116" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-up)"/>
-      <text x="232" y="108" font-size="10.5" font-weight="700" fill="#047857">M步: 顶到下界最高点</text>
+      <line x1="186" y1="205" x2="186" y2="94" stroke="#347560" stroke-dasharray="3 3"/>
+      <circle cx="186" cy="116" r="5" fill="#347560"/>
+      <circle cx="186" cy="94" r="5" fill="#b84733"/>
+      <text x="186" y="221" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">θ_{t+1}</text>
+      <path d="M 134 128 Q 160 114 179 116" fill="none" stroke="#347560" stroke-width="1.8" marker-end="url(#arr-up)"/>
+      <text x="232" y="108" font-size="10.5" font-weight="700" fill="#245445">M步: 顶到下界最高点</text>
 
       <!-- Panel Right: Slide 54 KL bar decomposition -->
-      <rect x="405" y="10" width="385" height="225" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-      <text x="598" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6d28d9">视角 B：Slide 54 三阶段柱状分解（ELBO + KL）</text>
+      <rect x="405" y="10" width="385" height="225" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.4"/>
+      <text x="598" y="33" text-anchor="middle" font-size="13.5" font-weight="800" fill="#394769">视角 B：Slide 54 三阶段柱状分解（ELBO + KL）</text>
       <!-- Baseline -->
-      <line x1="425" y1="198" x2="770" y2="198" stroke="#475569" stroke-width="1.5"/>
+      <line x1="425" y1="198" x2="770" y2="198" stroke="#4a403a" stroke-width="1.5"/>
       <!-- Stage (a) -->
-      <rect x="448" y="138" width="54" height="60" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-      <rect x="448" y="103" width="54" height="35" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="475" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">ELBO</text>
-      <text x="475" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">KL &gt; 0</text>
-      <line x1="442" y1="103" x2="508" y2="103" stroke="#dc2626" stroke-width="2.2"/>
-      <text x="475" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">(a) 初始 θ_t</text>
+      <rect x="448" y="138" width="54" height="60" rx="4" fill="#f0dfe3" stroke="#7a2f3f" stroke-width="1.5"/>
+      <rect x="448" y="103" width="54" height="35" rx="4" fill="#f6eee0" stroke="#8a5614" stroke-width="1.5"/>
+      <text x="475" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">ELBO</text>
+      <text x="475" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5614">KL &gt; 0</text>
+      <line x1="442" y1="103" x2="508" y2="103" stroke="#b84733" stroke-width="2.2"/>
+      <text x="475" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">(a) 初始 θ_t</text>
 
       <!-- Stage (b) E-step -->
-      <rect x="570" y="103" width="54" height="95" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="597" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">ELBO↑</text>
-      <line x1="564" y1="103" x2="630" y2="103" stroke="#dc2626" stroke-width="2.2"/>
-      <text x="597" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">KL = 0!</text>
-      <text x="597" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">(b) E步更新</text>
+      <rect x="570" y="103" width="54" height="95" rx="4" fill="#f0dfe3" stroke="#7a2f3f" stroke-width="1.5"/>
+      <text x="597" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">ELBO↑</text>
+      <line x1="564" y1="103" x2="630" y2="103" stroke="#b84733" stroke-width="2.2"/>
+      <text x="597" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#245445">KL = 0!</text>
+      <text x="597" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2f3f">(b) E步更新</text>
 
       <!-- Stage (c) M-step -->
-      <rect x="692" y="75" width="54" height="123" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-      <rect x="692" y="52" width="54" height="23" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="719" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">ELBO↑↑</text>
-      <text x="719" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">新KL≥0</text>
-      <line x1="686" y1="52" x2="752" y2="52" stroke="#dc2626" stroke-width="2.4"/>
-      <text x="719" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">(c) M步 θ_{t+1}</text>
+      <rect x="692" y="75" width="54" height="123" rx="4" fill="#f0dfe3" stroke="#7a2f3f" stroke-width="1.5"/>
+      <rect x="692" y="52" width="54" height="23" rx="4" fill="#f6eee0" stroke="#8a5614" stroke-width="1.5"/>
+      <text x="719" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#7a2f3f">ELBO↑↑</text>
+      <text x="719" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a5614">新KL≥0</text>
+      <line x1="686" y1="52" x2="752" y2="52" stroke="#b84733" stroke-width="2.4"/>
+      <text x="719" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">(c) M步 θ_{t+1}</text>
 
       <!-- Reference dashed line showing log p rose -->
-      <line x1="508" y1="103" x2="752" y2="103" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text x="645" y="55" font-size="10.5" font-weight="800" fill="#dc2626">log p 必然上升!</text>
+      <line x1="508" y1="103" x2="752" y2="103" stroke="#b84733" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text x="645" y="55" font-size="10.5" font-weight="800" fill="#b84733">log p 必然上升!</text>
     </svg>
     <div class="svg-caption">图 7-3：EM 算法收敛机制双视角 —— 左图展示 ELBO 在 $\theta_t$ 处相切并推高参数；右图复现 Slide 54 的 KL 散度柱状分解，直观证明真实对数似然（红线）只升不降。</div>
   </div>
@@ -2631,57 +2631,57 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 790 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GMM 两步生成过程与 Plate 概率图模型">
       <defs>
         <marker id="arr-gmm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
       <!-- Left: Two-step generative flow -->
-      <rect x="10" y="12" width="465" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-      <text x="242" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">GMM 两步生成配方（Slide 69–74）</text>
+      <rect x="10" y="12" width="465" height="190" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.4"/>
+      <text x="242" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">GMM 两步生成配方（Slide 69–74）</text>
       <!-- Step 1 box -->
-      <rect x="28" y="54" width="175" height="122" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="115" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">Step 1: 选分量 z</text>
-      <text x="115" y="98" text-anchor="middle" font-size="11.5" fill="#334155">按混合权重 π = [π₁,...,π_K]</text>
-      <text x="115" y="116" text-anchor="middle" font-size="11.5" fill="#334155">以概率 P(w_i) = π_i 抽中</text>
-      <rect x="65" y="130" width="100" height="28" rx="6" fill="#2563eb"/>
+      <rect x="28" y="54" width="175" height="122" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.5"/>
+      <text x="115" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7a2f3f">Step 1: 选分量 z</text>
+      <text x="115" y="98" text-anchor="middle" font-size="11.5" fill="#4a403a">按混合权重 π = [π₁,...,π_K]</text>
+      <text x="115" y="116" text-anchor="middle" font-size="11.5" fill="#4a403a">以概率 P(w_i) = π_i 抽中</text>
+      <rect x="65" y="130" width="100" height="28" rx="6" fill="#7a2f3f"/>
       <text x="115" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">例如抽中 z = 2</text>
 
-      <line x1="203" y1="115" x2="245" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#arr-gmm)"/>
+      <line x1="203" y1="115" x2="245" y2="115" stroke="#4a403a" stroke-width="2" marker-end="url(#arr-gmm)"/>
 
       <!-- Step 2 box -->
-      <rect x="250" y="54" width="208" height="122" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-      <text x="354" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">Step 2: 从该高斯采样 x</text>
-      <text x="354" y="98" text-anchor="middle" font-size="11.5" fill="#334155">x ~ N(μ₂, σ²I)  [球面]</text>
-      <text x="354" y="116" text-anchor="middle" font-size="11.5" fill="#334155">或 x ~ N(μ₂, Σ₂)  [一般]</text>
+      <rect x="250" y="54" width="208" height="122" rx="10" fill="#f1f6f3" stroke="#347560" stroke-width="1.5"/>
+      <text x="354" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#245445">Step 2: 从该高斯采样 x</text>
+      <text x="354" y="98" text-anchor="middle" font-size="11.5" fill="#4a403a">x ~ N(μ₂, σ²I)  [球面]</text>
+      <text x="354" y="116" text-anchor="middle" font-size="11.5" fill="#4a403a">或 x ~ N(μ₂, Σ₂)  [一般]</text>
       <!-- Mini ellipse sketch -->
-      <ellipse cx="354" cy="147" rx="54" ry="18" transform="rotate(-14 354 147)" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="1.5"/>
-      <circle cx="354" cy="147" r="3" fill="#047857"/>
-      <circle cx="378" cy="141" r="4.5" fill="#dc2626"/>
-      <text x="392" y="145" font-size="11" font-weight="800" fill="#dc2626">x</text>
+      <ellipse cx="354" cy="147" rx="54" ry="18" transform="rotate(-14 354 147)" fill="rgba(52, 117, 96,0.16)" stroke="#347560" stroke-width="1.5"/>
+      <circle cx="354" cy="147" r="3" fill="#245445"/>
+      <circle cx="378" cy="141" r="4.5" fill="#b84733"/>
+      <text x="392" y="145" font-size="11" font-weight="800" fill="#b84733">x</text>
 
       <!-- Right: Slide 69 Plate Diagram -->
-      <rect x="490" y="12" width="290" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-      <text x="635" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6d28d9">概率图模型（Slide 69 Plate）</text>
+      <rect x="490" y="12" width="290" height="190" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.4"/>
+      <text x="635" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#394769">概率图模型（Slide 69 Plate）</text>
       <!-- Plate N -->
-      <rect x="572" y="48" width="94" height="138" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
-      <text x="655" y="178" text-anchor="end" font-size="12" font-weight="800" fill="#6d28d9">N</text>
+      <rect x="572" y="48" width="94" height="138" rx="8" fill="#faf5ff" stroke="#4e608a" stroke-width="1.5"/>
+      <text x="655" y="178" text-anchor="end" font-size="12" font-weight="800" fill="#394769">N</text>
       <!-- Plate K -->
-      <rect x="698" y="106" width="66" height="80" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
-      <text x="756" y="178" text-anchor="end" font-size="12" font-weight="800" fill="#334155">K</text>
+      <rect x="698" y="106" width="66" height="80" rx="8" fill="#f7f2ea" stroke="#4a403a" stroke-width="1.4"/>
+      <text x="756" y="178" text-anchor="end" font-size="12" font-weight="800" fill="#4a403a">K</text>
       <!-- Nodes -->
-      <text x="526" y="87" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">π</text>
-      <circle cx="619" cy="82" r="21" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
-      <text x="619" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">z^(n)</text>
-      <circle cx="619" cy="146" r="21" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
-      <text x="619" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">x^(n)</text>
-      <text x="726" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">μ_k</text>
-      <text x="726" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">σ_k</text>
+      <text x="526" y="87" text-anchor="middle" font-size="15" font-weight="800" fill="#5c1f2e">π</text>
+      <circle cx="619" cy="82" r="21" fill="#ffffff" stroke="#4a403a" stroke-width="1.8"/>
+      <text x="619" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#4a403a">z^(n)</text>
+      <circle cx="619" cy="146" r="21" fill="#f7e8e4" stroke="#b84733" stroke-width="1.8"/>
+      <text x="619" y="151" text-anchor="middle" font-size="13" font-weight="700" fill="#963424">x^(n)</text>
+      <text x="726" y="132" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4a403a">μ_k</text>
+      <text x="726" y="158" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4a403a">σ_k</text>
       <!-- Arrows -->
-      <line x1="540" y1="82" x2="594" y2="82" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
-      <line x1="619" y1="103" x2="619" y2="122" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
-      <line x1="708" y1="132" x2="643" y2="142" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
-      <line x1="708" y1="156" x2="643" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
-      <text x="530" y="160" text-anchor="middle" font-size="10.5" fill="#dc2626">阴影=可观测</text>
-      <text x="530" y="174" text-anchor="middle" font-size="10.5" fill="#475569">空心=隐变量</text>
+      <line x1="540" y1="82" x2="594" y2="82" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <line x1="619" y1="103" x2="619" y2="122" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <line x1="708" y1="132" x2="643" y2="142" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <line x1="708" y1="156" x2="643" y2="150" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-gmm)"/>
+      <text x="530" y="160" text-anchor="middle" font-size="10.5" fill="#b84733">阴影=可观测</text>
+      <text x="530" y="174" text-anchor="middle" font-size="10.5" fill="#4a403a">空心=隐变量</text>
     </svg>
     <div class="svg-caption">图 7-4：GMM 的两步生成过程与概率图（Plate Notation）。$N$ 个样本各自拥有隐藏的归属变量 $z^{(n)}$ 与可观测值 $x^{(n)}$，共享全局混合权重 $\boldsymbol{\pi}$ 与 $K$ 组高斯参数 $(\mu_k, \sigma_k)$。</div>
   </div>
@@ -2886,58 +2886,58 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 790 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kohonen SOM 网络架构与拓扑邻域示意">
       <defs>
         <marker id="arr-som" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
       <!-- Left: Kohonen Feedforward Architecture (Slide 97) -->
-      <rect x="10" y="10" width="380" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-      <text x="200" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">Kohonen 网络架构（Slide 97）</text>
+      <rect x="10" y="10" width="380" height="200" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.4"/>
+      <text x="200" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">Kohonen 网络架构（Slide 97）</text>
       <!-- Computational 2D lattice (perspective grid) -->
-      <g stroke="#94a3b8" stroke-width="1.2">
+      <g stroke="#9e9084" stroke-width="1.2">
         <line x1="95" y1="62" x2="295" y2="62"/><line x1="78" y1="88" x2="278" y2="88"/><line x1="61" y1="114" x2="261" y2="114"/>
         <line x1="95" y1="62" x2="61" y2="114"/><line x1="162" y1="62" x2="128" y2="114"/><line x1="228" y1="62" x2="194" y2="114"/><line x1="295" y1="62" x2="261" y2="114"/>
       </g>
       <!-- Connections from input layer to highlighted BMU (194, 88) -> wait (145, 88) -->
-      <g stroke="#2563eb" stroke-width="1.2" opacity="0.55">
+      <g stroke="#7a2f3f" stroke-width="1.2" opacity="0.55">
         <line x1="115" y1="175" x2="145" y2="88"/><line x1="160" y1="175" x2="145" y2="88"/>
         <line x1="205" y1="175" x2="145" y2="88"/><line x1="250" y1="175" x2="145" y2="88"/>
       </g>
       <!-- Lattice nodes -->
-      <g fill="#ffffff" stroke="#334155" stroke-width="1.6">
+      <g fill="#ffffff" stroke="#4a403a" stroke-width="1.6">
         <circle cx="95" cy="62" r="6"/><circle cx="162" cy="62" r="6"/><circle cx="228" cy="62" r="6"/><circle cx="295" cy="62" r="6"/>
         <circle cx="78" cy="88" r="6"/><circle cx="211" cy="88" r="6"/><circle cx="278" cy="88" r="6"/>
         <circle cx="61" cy="114" r="6"/><circle cx="128" cy="114" r="6"/><circle cx="194" cy="114" r="6"/><circle cx="261" cy="114" r="6"/>
       </g>
       <!-- BMU node -->
-      <circle cx="145" cy="88" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
-      <text x="328" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">2D 计算层</text>
-      <text x="328" y="103" text-anchor="middle" font-size="10.5" fill="#64748b">(N 个神经元)</text>
+      <circle cx="145" cy="88" r="8" fill="#b84733" stroke="#ffffff" stroke-width="2"/>
+      <text x="328" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">2D 计算层</text>
+      <text x="328" y="103" text-anchor="middle" font-size="10.5" fill="#6e6259">(N 个神经元)</text>
       <!-- Input nodes -->
-      <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.6">
+      <g fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6">
         <circle cx="115" cy="175" r="9"/><circle cx="160" cy="175" r="9"/><circle cx="205" cy="175" r="9"/><circle cx="250" cy="175" r="9"/>
       </g>
-      <text x="115" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">x₁</text>
-      <text x="160" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">x₂</text>
-      <text x="205" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">…</text>
-      <text x="250" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">x_D</text>
-      <text x="328" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">输入层 (D 维)</text>
-      <text x="188" y="148" font-size="10.5" font-weight="700" fill="#2563eb">权重向量 w_j</text>
+      <text x="115" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">x₁</text>
+      <text x="160" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">x₂</text>
+      <text x="205" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">…</text>
+      <text x="250" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#7a2f3f">x_D</text>
+      <text x="328" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">输入层 (D 维)</text>
+      <text x="188" y="148" font-size="10.5" font-weight="700" fill="#7a2f3f">权重向量 w_j</text>
 
       <!-- Right: Topological neighborhood Gaussian decay -->
-      <rect x="405" y="10" width="375" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-      <text x="592" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">拓扑邻域函数 T_{j,I(x)} 随时间收缩（Slide 100）</text>
-      <line x1="435" y1="172" x2="755" y2="172" stroke="#475569" stroke-width="1.5"/>
-      <line x1="595" y1="172" x2="595" y2="50" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <rect x="405" y="10" width="375" height="200" rx="12" fill="#ffffff" stroke="#d5c8b6" stroke-width="1.4"/>
+      <text x="592" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="#8a5614">拓扑邻域函数 T_{j,I(x)} 随时间收缩（Slide 100）</text>
+      <line x1="435" y1="172" x2="755" y2="172" stroke="#4a403a" stroke-width="1.5"/>
+      <line x1="595" y1="172" x2="595" y2="50" stroke="#9e9084" stroke-dasharray="4 3"/>
       <!-- Wide early sigma(t=0) -->
-      <path d="M 445 168 C 485 162, 535 66, 595 66 C 655 66, 705 162, 745 168" fill="rgba(234,88,12,0.12)" stroke="#ea580c" stroke-width="2.2"/>
+      <path d="M 445 168 C 485 162, 535 66, 595 66 C 655 66, 705 162, 745 168" fill="rgba(138, 86, 20,0.12)" stroke="#8a5614" stroke-width="2.2"/>
       <!-- Narrow late sigma(t large) -->
-      <path d="M 520 172 C 562 170, 578 66, 595 66 C 612 66, 628 170, 670 172" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="2.2"/>
-      <circle cx="595" cy="66" r="5" fill="#dc2626"/>
-      <text x="595" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">胜出神经元 I(x) (S = 0)</text>
-      <text x="480" y="92" font-size="11" font-weight="700" fill="#c2410c">早期 σ(t) 大</text>
+      <path d="M 520 172 C 562 170, 578 66, 595 66 C 612 66, 628 170, 670 172" fill="rgba(122, 47, 63,0.14)" stroke="#7a2f3f" stroke-width="2.2"/>
+      <circle cx="595" cy="66" r="5" fill="#b84733"/>
+      <text x="595" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b84733">胜出神经元 I(x) (S = 0)</text>
+      <text x="480" y="92" font-size="11" font-weight="700" fill="#8a5614">早期 σ(t) 大</text>
       <text x="480" y="107" font-size="10.5" fill="#7c2d12">带动大片邻居展开</text>
-      <text x="652" y="108" font-size="11" font-weight="700" fill="#1d4ed8">后期 σ(t) 小</text>
-      <text x="652" y="123" font-size="10.5" fill="#1e3a8a">精细局部微调</text>
+      <text x="652" y="108" font-size="11" font-weight="700" fill="#7a2f3f">后期 σ(t) 小</text>
+      <text x="652" y="123" font-size="10.5" fill="#5c1f2e">精细局部微调</text>
     </svg>
     <div class="svg-caption">图 7-5：Kohonen SOM 架构与高斯拓扑邻域 $T_{j, I(\mathbf{x})}$ 随迭代次数 $t$ 指数收缩的协作机制。</div>
   </div>
@@ -3371,19 +3371,19 @@ function randNormal(rng) {
     const toY = y => padT + plotH - (Math.min(y, yMax) / yMax) * plotH;
 
     // Grid lines
-    ctx.strokeStyle = '#e2e8f0';
+    ctx.strokeStyle = '#e6ddd0';
     ctx.lineWidth = 1;
     for (let yv = 0; yv <= 4; yv++) {
       const py = toY(yv);
       ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#6e6259';
       ctx.font = '11px ui-monospace, monospace';
       ctx.textAlign = 'right';
       ctx.fillText(yv.toFixed(0), padL - 8, py + 4);
     }
     for (let xv = 0; xv <= 1.001; xv += 0.25) {
       const px = toX(xv);
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#6e6259';
       ctx.textAlign = 'center';
       ctx.fillText(xv.toFixed(2), px, H - padB + 18);
     }
@@ -3396,7 +3396,7 @@ function randNormal(rng) {
         const idx = Math.min(nBins - 1, Math.floor(s / bw));
         counts[idx]++;
       }
-      ctx.fillStyle = 'rgba(147, 197, 253, 0.42)';
+      ctx.fillStyle = 'rgba(217, 181, 190, 0.42)';
       ctx.strokeStyle = '#60a5fa';
       ctx.lineWidth = 1.2;
       for (let b = 0; b < nBins; b++) {
@@ -3414,7 +3414,7 @@ function randNormal(rng) {
 
     // Individual kernel bumps
     if (showBumpsChk.checked) {
-      ctx.strokeStyle = 'rgba(124, 58, 237, 0.25)';
+      ctx.strokeStyle = 'rgba(78, 96, 138, 0.25)';
       ctx.lineWidth = 1;
       for (let i = 0; i < samples.length; i++) {
         const xi = samples[i];
@@ -3432,7 +3432,7 @@ function randNormal(rng) {
     }
 
     // True density (Green curve)
-    ctx.strokeStyle = '#059669';
+    ctx.strokeStyle = '#347560';
     ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let k = 0; k <= 240; k++) {
@@ -3444,7 +3444,7 @@ function randNormal(rng) {
     ctx.stroke();
 
     // KDE Curve (Deep blue) + compute ISE
-    ctx.strokeStyle = '#1d4ed8';
+    ctx.strokeStyle = '#7a2f3f';
     ctx.lineWidth = 2.8;
     ctx.beginPath();
     let ise = 0;
@@ -3460,7 +3460,7 @@ function randNormal(rng) {
     ctx.stroke();
 
     // Rug ticks (samples)
-    ctx.strokeStyle = '#dc2626';
+    ctx.strokeStyle = '#b84733';
     ctx.lineWidth = 1.6;
     for (const s of samples) {
       const px = toX(s);
@@ -3468,7 +3468,7 @@ function randNormal(rng) {
     }
 
     // Axes frame
-    ctx.strokeStyle = '#334155';
+    ctx.strokeStyle = '#4a403a';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB);
@@ -3478,14 +3478,14 @@ function randNormal(rng) {
     const lgX = padL + 14, lgY = padT + 8;
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
     ctx.fillRect(lgX - 4, lgY - 4, 245, 58);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(lgX - 4, lgY - 4, 245, 58);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(lgX - 4, lgY - 4, 245, 58);
     ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
-    ctx.fillStyle = '#059669'; ctx.fillRect(lgX + 4, lgY + 6, 18, 3);
-    ctx.fillStyle = '#0f172a'; ctx.fillText('真实双峰密度 p_true(x)', lgX + 28, lgY + 11);
-    ctx.fillStyle = '#1d4ed8'; ctx.fillRect(lgX + 4, lgY + 24, 18, 3);
-    ctx.fillStyle = '#0f172a'; ctx.fillText('高斯核估计 KDE p_hat(x)', lgX + 28, lgY + 29);
-    ctx.fillStyle = '#7c3aed'; ctx.fillRect(lgX + 4, lgY + 42, 18, 2);
-    ctx.fillStyle = '#475569'; ctx.fillText('单个样本的高斯小山包 (1/N)K_h', lgX + 28, lgY + 46);
+    ctx.fillStyle = '#347560'; ctx.fillRect(lgX + 4, lgY + 6, 18, 3);
+    ctx.fillStyle = '#25201f'; ctx.fillText('真实双峰密度 p_true(x)', lgX + 28, lgY + 11);
+    ctx.fillStyle = '#7a2f3f'; ctx.fillRect(lgX + 4, lgY + 24, 18, 3);
+    ctx.fillStyle = '#25201f'; ctx.fillText('高斯核估计 KDE p_hat(x)', lgX + 28, lgY + 29);
+    ctx.fillStyle = '#4e608a'; ctx.fillRect(lgX + 4, lgY + 42, 18, 2);
+    ctx.fillStyle = '#4a403a'; ctx.fillText('单个样本的高斯小山包 (1/N)K_h', lgX + 28, lgY + 46);
 
     let diag = '带宽适中：方差与偏差平衡，清晰还原真实双峰！';
     if (h < 0.028) diag = '带宽 h 过窄（高方差 / 过拟合）：每个样本竖起尖刺毛刺！';
@@ -3522,7 +3522,7 @@ function randNormal(rng) {
   const resetBtn = document.getElementById('ms-reset');
   const readout = document.getElementById('ms-readout');
 
-  const palette = ['#2563eb', '#059669', '#ea580c', '#7c3aed', '#db2777', '#0891b2'];
+  const palette = ['#7a2f3f', '#347560', '#8a5614', '#4e608a', '#b84733', '#3d6e75'];
   let points = [];
   let pointCluster = [];
   let modes = [];
@@ -3579,7 +3579,7 @@ function randNormal(rng) {
     ctx.clearRect(0, 0, W, H);
 
     // Subtle background grid
-    ctx.strokeStyle = '#f1f5f9';
+    ctx.strokeStyle = '#f7f2ea';
     ctx.lineWidth = 1;
     for (let x = 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
@@ -3588,7 +3588,7 @@ function randNormal(rng) {
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
       const cid = pointCluster[i];
-      ctx.fillStyle = cid >= 0 ? palette[cid % palette.length] : '#475569';
+      ctx.fillStyle = cid >= 0 ? palette[cid % palette.length] : '#4a403a';
       ctx.globalAlpha = cid >= 0 ? 0.85 : 0.72;
       ctx.beginPath();
       ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
@@ -3613,20 +3613,20 @@ function randNormal(rng) {
 
     // Active window trail
     if (trail.length > 1) {
-      ctx.strokeStyle = '#dc2626';
+      ctx.strokeStyle = '#b84733';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       trail.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
       ctx.stroke();
       for (const pt of trail) {
-        ctx.fillStyle = '#fca5a5';
+        ctx.fillStyle = '#dca093';
         ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2); ctx.fill();
       }
     }
 
     // Active ROI circle
-    ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
-    ctx.strokeStyle = '#2563eb';
+    ctx.fillStyle = 'rgba(122, 47, 63, 0.08)';
+    ctx.strokeStyle = '#7a2f3f';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 4]);
     ctx.beginPath();
@@ -3637,7 +3637,7 @@ function randNormal(rng) {
     // Next mean-shift arrow preview
     const ms = computeMeanShift(windowPos, h);
     if (ms.dist > 1.2) {
-      ctx.strokeStyle = '#ea580c';
+      ctx.strokeStyle = '#8a5614';
       ctx.lineWidth = 2.6;
       ctx.beginPath();
       ctx.moveTo(windowPos.x, windowPos.y);
@@ -3645,19 +3645,19 @@ function randNormal(rng) {
       ctx.stroke();
       // Arrowhead
       const ang = Math.atan2(ms.my, ms.mx);
-      ctx.fillStyle = '#ea580c';
+      ctx.fillStyle = '#8a5614';
       ctx.beginPath();
       ctx.moveTo(ms.nx, ms.ny);
       ctx.lineTo(ms.nx - 9 * Math.cos(ang - 0.42), ms.ny - 9 * Math.sin(ang - 0.42));
       ctx.lineTo(ms.nx - 9 * Math.cos(ang + 0.42), ms.ny - 9 * Math.sin(ang + 0.42));
       ctx.closePath(); ctx.fill();
       // Center of mass dot
-      ctx.fillStyle = '#f59e0b';
+      ctx.fillStyle = '#a87024';
       ctx.beginPath(); ctx.arc(ms.nx, ms.ny, 4.5, 0, Math.PI * 2); ctx.fill();
     }
 
     // Current window center
-    ctx.fillStyle = '#dc2626';
+    ctx.fillStyle = '#b84733';
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -3818,31 +3818,31 @@ function randNormal(rng) {
     const toX = m => lx0 + ((m - muMin) / (muMax - muMin)) * (lx1 - lx0);
     const toY = v => ly1 - ((Math.max(llMin, Math.min(llMax, v)) - llMin) / (llMax - llMin)) * (ly1 - ly0);
 
-    ctx.fillStyle = '#1e3a8a';
+    ctx.fillStyle = '#5c1f2e';
     ctx.font = 'bold 12.5px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('观测对数似然 log P(h,c,d | μ) 与 EM 爬升轨迹', (lx0 + lx1) / 2, 16);
 
     // Axes
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1;
     for (let lv = -52; lv <= -40; lv += 4) {
       const py = toY(lv);
       ctx.beginPath(); ctx.moveTo(lx0, py); ctx.lineTo(lx1, py); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#6e6259'; ctx.font = '10.5px monospace'; ctx.textAlign = 'right';
       ctx.fillText(lv.toString(), lx0 - 6, py + 3.5);
     }
-    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#4a403a'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(lx0, ly1); ctx.lineTo(lx1, ly1); ctx.stroke();
     for (const mv of [0.02, 0.06, 0.091, 0.12, 0.15]) {
       const px = toX(mv);
-      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#6e6259'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
       ctx.fillText(mv.toFixed(mv === 0.091 ? 3 : 2), px, ly1 + 16);
     }
-    ctx.fillStyle = '#334155'; ctx.font = '11.5px sans-serif';
+    ctx.fillStyle = '#4a403a'; ctx.font = '11.5px sans-serif';
     ctx.fillText('参数 μ ∈ (0, 1/6)', (lx0 + lx1) / 2, ly1 + 33);
 
     // Exact curve
-    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 2.4;
     ctx.beginPath();
     for (let k = 0; k <= 180; k++) {
       const m = muMin + (muMax - muMin) * (k / 180);
@@ -3854,20 +3854,20 @@ function randNormal(rng) {
 
     // True peak vertical dashed
     const muStar = 0.091202;
-    ctx.strokeStyle = '#059669'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.3;
+    ctx.strokeStyle = '#347560'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(toX(muStar), ly1); ctx.lineTo(toX(muStar), toY(obsLL(muStar))); ctx.stroke();
     ctx.setLineDash([]);
 
     // History path
     if (history.length > 1) {
-      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#b84733'; ctx.lineWidth = 2;
       ctx.beginPath();
       history.forEach((h, i) => i === 0 ? ctx.moveTo(toX(h.mu), toY(h.ll)) : ctx.lineTo(toX(h.mu), toY(h.ll)));
       ctx.stroke();
     }
     history.forEach((h, i) => {
       const isLast = i === history.length - 1;
-      ctx.fillStyle = isLast ? '#dc2626' : '#f97316';
+      ctx.fillStyle = isLast ? '#b84733' : '#8a5614';
       ctx.beginPath();
       ctx.arc(toX(h.mu), toY(h.ll), isLast ? 5.5 : 3.8, 0, Math.PI * 2);
       ctx.fill();
@@ -3875,19 +3875,19 @@ function randNormal(rng) {
 
     // Right panel: Expected grade counts bar chart
     const rx0 = 490, rx1 = 720, ry0 = 36, ry1 = 228;
-    ctx.fillStyle = '#6d28d9';
+    ctx.fillStyle = '#394769';
     ctx.font = 'bold 12.5px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('E 步软拆分（h = a(t) + b(t) = 20）', (rx0 + rx1) / 2, 16);
 
     const cur = history[history.length - 1];
     const bars = [
-      { label: 'A (期望)', val: cur.a, color: '#3b82f6' },
+      { label: 'A (期望)', val: cur.a, color: '#964154' },
       { label: 'B (期望)', val: cur.b, color: '#8b5cf6' },
-      { label: 'C (观测)', val: cCnt, color: '#10b981' },
-      { label: 'D (观测)', val: dCnt, color: '#f59e0b' }
+      { label: 'C (观测)', val: cCnt, color: '#347560' },
+      { label: 'D (观测)', val: dCnt, color: '#a87024' }
     ];
-    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+    ctx.strokeStyle = '#4a403a'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(rx0, ry1); ctx.lineTo(rx1, ry1); ctx.stroke();
     const bw = 38, gap = 18;
     bars.forEach((b, idx) => {
@@ -3895,9 +3895,9 @@ function randNormal(rng) {
       const bh = (b.val / 21) * (ry1 - ry0);
       ctx.fillStyle = b.color;
       ctx.fillRect(bx, ry1 - bh, bw, bh);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
       ctx.fillText(b.val.toFixed(2), bx + bw / 2, ry1 - bh - 6);
-      ctx.fillStyle = '#475569'; ctx.font = '10.5px sans-serif';
+      ctx.fillStyle = '#4a403a'; ctx.font = '10.5px sans-serif';
       ctx.fillText(b.label, bx + bw / 2, ry1 + 16);
     });
 
@@ -3975,18 +3975,18 @@ function randNormal(rng) {
     // Left scatter + ellipse panel
     const cx = 235, cy = 148, scale = 28;
     // Grid & axes
-    ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#f7f2ea'; ctx.lineWidth = 1;
     for (let g = -6; g <= 6; g++) {
       ctx.beginPath(); ctx.moveTo(cx + g * scale, 16); ctx.lineTo(cx + g * scale, H - 16); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(28, cy + g * scale); ctx.lineTo(445, cy + g * scale); ctx.stroke();
     }
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.3;
+    ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(28, cy); ctx.lineTo(445, cy); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(cx, 16); ctx.lineTo(cx, H - 16); ctx.stroke();
 
     // Transformed scatter via Cholesky: x = sx*z1, y = sy*(rho*z1 + sqrt(1-rho^2)*z2)
     const sRho = Math.sqrt(Math.max(1e-6, 1 - rho * rho));
-    ctx.fillStyle = 'rgba(37, 99, 235, 0.55)';
+    ctx.fillStyle = 'rgba(122, 47, 63, 0.55)';
     for (const [z1, z2] of baseZ) {
       const px = cx + sx * z1 * scale;
       const py = cy - sy * (rho * z1 + sRho * z2) * scale;
@@ -4005,7 +4005,7 @@ function randNormal(rng) {
 
     // 1-sigma, 2-sigma, 3-sigma contours (y inverted on canvas => -angle)
     const radii = [1, 2, 3];
-    const strokes = ['#1e3a8a', '#2563eb', '#93c5fd'];
+    const strokes = ['#5c1f2e', '#7a2f3f', '#d9b5be'];
     radii.forEach((r, idx) => {
       ctx.save();
       ctx.translate(cx, cy);
@@ -4020,8 +4020,8 @@ function randNormal(rng) {
 
     // Right info card drawn neatly on canvas
     const px0 = 472, py0 = 28;
-    ctx.fillStyle = '#f8fafc';
-    ctx.strokeStyle = '#cbd5e1';
+    ctx.fillStyle = '#f7f2ea';
+    ctx.strokeStyle = '#d5c8b6';
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     if (typeof ctx.roundRect === 'function') {
@@ -4031,7 +4031,7 @@ function randNormal(rng) {
     }
     ctx.fill(); ctx.stroke();
 
-    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#5c1f2e'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'left';
     const titleMap = {
       general: 'General 满协方差 · O(m²)',
       aligned: 'Aligned 对角协方差 · O(m)',
@@ -4039,16 +4039,16 @@ function randNormal(rng) {
     };
     ctx.fillText(titleMap[mode], px0 + 16, py0 + 28);
 
-    ctx.fillStyle = '#334155'; ctx.font = '12.5px monospace';
+    ctx.fillStyle = '#4a403a'; ctx.font = '12.5px monospace';
     ctx.fillText('Σ = [ ' + a.toFixed(2).padStart(5) + '   ' + b.toFixed(2).padStart(5) + ' ]', px0 + 16, py0 + 66);
     ctx.fillText('    [ ' + b.toFixed(2).padStart(5) + '   ' + d.toFixed(2).padStart(5) + ' ]', px0 + 16, py0 + 88);
 
-    ctx.fillStyle = '#475569'; ctx.font = '12px sans-serif';
+    ctx.fillStyle = '#4a403a'; ctx.font = '12px sans-serif';
     ctx.fillText('行列式 |Σ| = ' + det.toFixed(3), px0 + 16, py0 + 124);
     ctx.fillText('主轴特征值 λ₁ = ' + l1.toFixed(2) + ', λ₂ = ' + l2.toFixed(2), px0 + 16, py0 + 148);
     ctx.fillText('主轴倾角 θ = ' + (angle * 180 / Math.PI).toFixed(1) + '°', px0 + 16, py0 + 172);
 
-    ctx.fillStyle = mode === 'general' ? '#6d28d9' : (mode === 'aligned' ? '#047857' : '#c2410c');
+    ctx.fillStyle = mode === 'general' ? '#394769' : (mode === 'aligned' ? '#245445' : '#8a5614');
     ctx.font = 'bold 12px sans-serif';
     const noteMap = {
       general: '允许任意倾斜椭圆，捕捉维度相关',
@@ -4170,17 +4170,17 @@ function randNormal(rng) {
     const toY = y => topY1 - (Math.min(y, yMax) / yMax) * (topY1 - topY0);
 
     // Axis
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(padL, topY1); ctx.lineTo(W - padR, topY1); ctx.stroke();
     for (let xv = -4; xv <= 4; xv += 2) {
       const px = toX(xv);
-      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#6e6259'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
       ctx.fillText(xv.toString(), px, topY1 + 15);
     }
 
     // Component 1 filled curve (Blue)
-    ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
-    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
+    ctx.fillStyle = 'rgba(122, 47, 63, 0.14)';
+    ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
     ctx.beginPath(); ctx.moveTo(toX(xMin), topY1);
     for (let k = 0; k <= 200; k++) {
       const x = xMin + (xMax - xMin) * (k / 200);
@@ -4189,8 +4189,8 @@ function randNormal(rng) {
     ctx.lineTo(toX(xMax), topY1); ctx.closePath(); ctx.fill(); ctx.stroke();
 
     // Component 2 filled curve (Orange)
-    ctx.fillStyle = 'rgba(234, 88, 12, 0.14)';
-    ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 2;
+    ctx.fillStyle = 'rgba(138, 86, 20, 0.14)';
+    ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(toX(xMin), topY1);
     for (let k = 0; k <= 200; k++) {
       const x = xMin + (xMax - xMin) * (k / 200);
@@ -4200,7 +4200,7 @@ function randNormal(rng) {
     ctx.setLineDash([]);
 
     // Sum mixture curve (Navy)
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#25201f'; ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let k = 0; k <= 200; k++) {
       const x = xMin + (xMax - xMin) * (k / 200);
@@ -4224,17 +4224,17 @@ function randNormal(rng) {
 
     // Bottom plot: Log-Likelihood sparkline
     const by0 = 232, by1 = 298;
-    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.fillStyle = '#f7f2ea'; ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
     ctx.fillRect(padL, by0, W - padL - padR, by1 - by0);
     ctx.strokeRect(padL, by0, W - padL - padR, by1 - by0);
-    ctx.fillStyle = '#334155'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('对数边际似然 Σ log p(x^(n)) 单调上升曲线', padL + 8, by0 - 6);
 
     const hist = state.llHist;
     const minL = Math.min(...hist) - 1.5;
     const maxL = Math.max(...hist) + 1.5;
     if (hist.length > 0) {
-      ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#347560'; ctx.lineWidth = 2.2;
       ctx.beginPath();
       hist.forEach((v, i) => {
         const px = padL + 16 + (i / Math.max(12, hist.length - 1)) * (W - padL - padR - 32);
@@ -4245,7 +4245,7 @@ function randNormal(rng) {
       hist.forEach((v, i) => {
         const px = padL + 16 + (i / Math.max(12, hist.length - 1)) * (W - padL - padR - 32);
         const py = by1 - 8 - ((v - minL) / Math.max(1e-4, maxL - minL)) * (by1 - by0 - 16);
-        ctx.fillStyle = '#059669';
+        ctx.fillStyle = '#347560';
         ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
       });
     }
@@ -4382,19 +4382,19 @@ function randNormal(rng) {
     const toY = v => padY + (1 - v) * boxH;
 
     // Stage frame
-    ctx.fillStyle = '#fafbfd';
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.4;
+    ctx.fillStyle = '#f7f2ea';
+    ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1.4;
     ctx.fillRect(padX, padY, boxW, boxH);
     ctx.strokeRect(padX, padY, boxW, boxH);
 
     // Background target distribution cloud
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+    ctx.fillStyle = 'rgba(158, 144, 132, 0.45)';
     for (const p of bgSamples) {
       ctx.beginPath(); ctx.arc(toX(p.x), toY(p.y), 2.5, 0, Math.PI * 2); ctx.fill();
     }
 
     // Draw Kohonen lattice edges
-    ctx.strokeStyle = '#2563eb';
+    ctx.strokeStyle = '#7a2f3f';
     ctx.lineWidth = 2;
     for (let r = 0; r < G; r++) {
       for (let c = 0; c < G; c++) {
@@ -4415,7 +4415,7 @@ function randNormal(rng) {
       for (let c = 0; c < G; c++) {
         const p = weights[r][c];
         const isBMU = lastBMU && lastBMU.r === r && lastBMU.c === c;
-        ctx.fillStyle = isBMU ? '#dc2626' : '#1e3a8a';
+        ctx.fillStyle = isBMU ? '#b84733' : '#5c1f2e';
         ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.arc(toX(p.x), toY(p.y), isBMU ? 7 : 4.8, 0, Math.PI * 2);
@@ -4425,7 +4425,7 @@ function randNormal(rng) {
 
     // Active input sample x
     if (lastSample) {
-      ctx.fillStyle = '#059669';
+      ctx.fillStyle = '#347560';
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(toX(lastSample.x), toY(lastSample.y), 6, 0, Math.PI * 2);
@@ -4433,16 +4433,16 @@ function randNormal(rng) {
     }
 
     // Legend on left margin
-    ctx.fillStyle = '#334155'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#4a403a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('图例说明', 18, 42);
-    ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(24, 66, 3.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#475569'; ctx.font = '11.5px sans-serif'; ctx.fillText('目标输入分布', 36, 70);
-    ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.arc(24, 92, 4.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#475569'; ctx.fillText('5×5 SOM 神经元', 36, 96);
-    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(24, 118, 5.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#475569'; ctx.fillText('胜出者 BMU I(x)', 36, 122);
-    ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.arc(24, 144, 5.2, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#475569'; ctx.fillText('当前采样输入 x', 36, 148);
+    ctx.fillStyle = '#9e9084'; ctx.beginPath(); ctx.arc(24, 66, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#4a403a'; ctx.font = '11.5px sans-serif'; ctx.fillText('目标输入分布', 36, 70);
+    ctx.fillStyle = '#5c1f2e'; ctx.beginPath(); ctx.arc(24, 92, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#4a403a'; ctx.fillText('5×5 SOM 神经元', 36, 96);
+    ctx.fillStyle = '#b84733'; ctx.beginPath(); ctx.arc(24, 118, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#4a403a'; ctx.fillText('胜出者 BMU I(x)', 36, 122);
+    ctx.fillStyle = '#347560'; ctx.beginPath(); ctx.arc(24, 144, 5.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#4a403a'; ctx.fillText('当前采样输入 x', 36, 148);
 
     const eta = Math.max(0.02, eta0 * Math.exp(-t / tauEta));
     const sig = Math.max(0.32, sig0 * Math.exp(-t / tauSig));

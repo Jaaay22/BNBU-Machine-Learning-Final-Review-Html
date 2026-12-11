@@ -584,7 +584,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
-.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -2352,32 +2352,32 @@ document.addEventListener('DOMContentLoaded', () => {
       const gLin = pts.map(p => (2 / 3) * p.x * (th * p.x - p.y));
 
       // Left: Bar comparison of gradient contributions at theta=0.6
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('各样本对全梯度 ∂L/∂θ 的“投票权”对比（当前尝试 θ = 0.60）', 24, 24);
 
       const zeroX = 330, scale = 92;
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#6e6259'; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(zeroX, 42); ctx.lineTo(zeroX, 226); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#6e6259'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
       ctx.fillText('梯度贡献 = 0', zeroX, 240);
 
       pts.forEach((p, idx) => {
         const y0 = 56 + idx * 58;
-        ctx.fillStyle = '#1e293b'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText(p.name + ' (y=' + p.y.toFixed(1) + ')', 24, y0 + 18);
 
         // Bar 1: Constant model ŷ=θ
         const w1 = Math.max(-200, Math.min(200, gConst[idx] * scale));
-        ctx.fillStyle = '#059669';
+        ctx.fillStyle = '#347560';
         ctx.fillRect(w1 >= 0 ? zeroX : zeroX + w1, y0, Math.abs(w1), 16);
-        ctx.fillStyle = '#047857'; ctx.font = '10.5px monospace'; ctx.textAlign = w1 >= 0 ? 'left' : 'right';
+        ctx.fillStyle = '#245445'; ctx.font = '10.5px monospace'; ctx.textAlign = w1 >= 0 ? 'left' : 'right';
         ctx.fillText('ŷ=θ: ' + gConst[idx].toFixed(3), w1 >= 0 ? zeroX + w1 + 5 : zeroX + w1 - 5, y0 + 12);
 
         // Bar 2: Linear model ŷ=θx
         const w2 = Math.max(-200, Math.min(360, gLin[idx] * scale));
-        ctx.fillStyle = '#2563eb';
+        ctx.fillStyle = '#7a2f3f';
         ctx.fillRect(w2 >= 0 ? zeroX : zeroX + w2, y0 + 20, Math.abs(w2), 16);
-        ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = w2 >= 0 ? 'left' : 'right';
+        ctx.fillStyle = '#7a2f3f'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = w2 >= 0 ? 'left' : 'right';
         ctx.fillText('ŷ=θx: ' + gLin[idx].toFixed(3), w2 >= 0 ? zeroX + w2 + 5 : zeroX + w2 - 5, y0 + 32);
       });
 
@@ -2399,14 +2399,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const tx = (x) => padL + ((x + 0.6) / 3.6) * pw;
       const ty = (y) => padT + ph - ((y + 0.6) / 2.8) * ph;
 
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(padL, padT, pw, ph);
-      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
-      ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(padL, ty(0)); ctx.lineTo(padL + pw, ty(0)); ctx.stroke();
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#9e9084'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#d5c8b6'; ctx.beginPath(); ctx.moveTo(padL, ty(0)); ctx.lineTo(padL + pw, ty(0)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(tx(0), padT); ctx.lineTo(tx(0), padT + ph); ctx.stroke();
 
       // Prior circles N(0, I)
       [0.6, 1.2, 1.8].forEach((r) => {
-        ctx.strokeStyle = 'rgba(5, 150, 105, 0.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(52, 117, 96, 0.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 4]);
         ctx.beginPath();
         for (let i = 0; i <= 72; i++) {
           const ang = (i / 72) * Math.PI * 2;
@@ -2419,7 +2419,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Likelihood ellipses around w_OLS
       [0.6, 1.5, 3.0].forEach((lv) => {
-        ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(122, 47, 63, 0.55)'; ctx.lineWidth = 1.5;
         ctx.beginPath();
         for (let i = 0; i <= 90; i++) {
           const ang = (i / 90) * Math.PI * 2;
@@ -2433,7 +2433,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       // Shrinkage curve across lambda=0..15
-      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 2;
       ctx.beginPath();
       for (let l = 0; l <= 20; l += 0.5) {
         const aa = 4 + l, dd = 3 + l, dt = aa * dd - 1;
@@ -2443,20 +2443,20 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.stroke();
 
       // Points
-      ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.arc(tx(0), ty(0), 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(tx(ols[0]), ty(ols[1]), 5.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(tx(wMap[0]), ty(wMap[1]), 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#347560'; ctx.beginPath(); ctx.arc(tx(0), ty(0), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7a2f3f'; ctx.beginPath(); ctx.arc(tx(ols[0]), ty(ols[1]), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#b84733'; ctx.beginPath(); ctx.arc(tx(wMap[0]), ty(wMap[1]), 6.5, 0, Math.PI * 2); ctx.fill();
 
       // Side Legend
       drawRoundRect(ctx, 496, 20, 246, 205, 10);
-      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.stroke();
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('Ridge = MAP 双重力拔河', 512, 46);
       ctx.font = '11.5px sans-serif';
-      ctx.fillStyle = '#2563eb'; ctx.fillText('● 蓝色椭圆：似然中心 w_OLS=(2.20, 1.50)', 512, 76);
-      ctx.fillStyle = '#059669'; ctx.fillText('● 绿色同心圆：高斯先验 N(0, I) 原点', 512, 102);
-      ctx.fillStyle = '#e11d48'; ctx.fillText('● 红点：w_MAP = (' + wMap[0].toFixed(3) + ', ' + wMap[1].toFixed(3) + ')', 512, 128);
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#7a2f3f'; ctx.fillText('● 蓝色椭圆：似然中心 w_OLS=(2.20, 1.50)', 512, 76);
+      ctx.fillStyle = '#347560'; ctx.fillText('● 绿色同心圆：高斯先验 N(0, I) 原点', 512, 102);
+      ctx.fillStyle = '#b84733'; ctx.fillText('● 红点：w_MAP = (' + wMap[0].toFixed(3) + ', ' + wMap[1].toFixed(3) + ')', 512, 128);
+      ctx.fillStyle = '#4a403a';
       ctx.fillText('噪声方差 λ=' + lam.toFixed(1) + ' 越大，数据越不可信，', 512, 162);
       ctx.fillText('估计点越强力滑向先验原点 (0,0)！', 512, 182);
 
@@ -2518,14 +2518,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const tx = (x) => padL + ((x - xMin) / (xMax - xMin)) * pw;
       const ty = (y) => padT + ph - ((y - yMin) / (yMax - yMin)) * ph;
 
-      ctx.strokeStyle = '#e2e8f0';
+      ctx.strokeStyle = '#e6ddd0';
       for (let gx = -6; gx <= 6; gx += 2) { ctx.beginPath(); ctx.moveTo(tx(gx), padT); ctx.lineTo(tx(gx), padT + ph); ctx.stroke(); }
-      ctx.strokeStyle = '#64748b'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#6e6259'; ctx.strokeRect(padL, padT, pw, ph);
 
       // Overlap shading
       if (ovLen > 0) {
         const ox1 = Math.max(a0, a1), ox2 = Math.min(b0, b1);
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.fillStyle = 'rgba(158, 144, 132, 0.35)';
         ctx.fillRect(tx(ox1), ty(hDens), tx(ox2) - tx(ox1), ty(0) - ty(hDens));
       }
 
@@ -2537,8 +2537,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.lineTo(tx(bx), ty(hDens)); ctx.lineTo(tx(bx), ty(0));
         ctx.stroke();
       }
-      drawBox(a0, b0, '#1d4ed8');
-      drawBox(a1, b1, '#dc2626');
+      drawBox(a0, b0, '#7a2f3f');
+      drawBox(a1, b1, '#b84733');
 
       // Draw fitted infinite-data GNB Gaussians: mu=(a+b)/2, var=width^2/12
       const varG = (width * width) / 12;
@@ -2554,13 +2554,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.stroke(); ctx.setLineDash([]);
       }
       const mu0 = 0.5 * (a0 + b0), mu1 = 0.5 * (a1 + b1);
-      drawGauss(mu0, '#059669');
-      drawGauss(mu1, '#7c3aed');
+      drawGauss(mu0, '#347560');
+      drawGauss(mu1, '#4e608a');
 
-      ctx.fillStyle = '#334155'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#4a403a'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
       for (let gx = -6; gx <= 6; gx += 2) ctx.fillText(String(gx), tx(gx), padT + ph + 16);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('━━ 真实 Uniform[a,b]     ┄┄ 无穷样本 GNB 拟合高斯 N((a+b)/2, L²/12)', padL + 8, padT + 16);
 
       readout.textContent =
@@ -2581,15 +2581,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const tx = (x) => padL + ((x - xMin) / (xMax - xMin)) * pw;
       const ty = (y) => padT + ph - ((y - yMin) / (yMax - yMin)) * ph;
 
-      ctx.strokeStyle = '#e2e8f0';
+      ctx.strokeStyle = '#e6ddd0';
       for (let gx = -4; gx <= 4; gx += 2) { ctx.beginPath(); ctx.moveTo(tx(gx), padT); ctx.lineTo(tx(gx), padT + ph); ctx.stroke(); }
-      ctx.strokeStyle = '#64748b'; ctx.strokeRect(padL, padT, pw, ph);
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#6e6259'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#9e9084'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(padL, ty(0)); ctx.lineTo(padL + pw, ty(0)); ctx.stroke();
       ctx.setLineDash([]);
 
       // Plot G(x)
-      ctx.strokeStyle = Math.abs(aCoef) < 0.01 ? '#059669' : '#7c3aed';
+      ctx.strokeStyle = Math.abs(aCoef) < 0.01 ? '#347560' : '#4e608a';
       ctx.lineWidth = 2.8;
       ctx.beginPath();
       let started = false;
@@ -2602,11 +2602,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       ctx.stroke();
 
-      ctx.fillStyle = '#334155'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#4a403a'; ctx.font = '11px monospace'; ctx.textAlign = 'center';
       for (let gx = -4; gx <= 4; gx += 2) ctx.fillText(String(gx), tx(gx), padT + ph + 16);
       ctx.fillText('决定界 G(x) = 0', padL + 60, ty(0) - 6);
 
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('对数几率函数 G(x) = a·x² + b·x + c （G(x)<0 判类 1，G(x)>0 判类 0）', padL + 10, padT + 16);
 
       readout.textContent =
@@ -2664,56 +2664,56 @@ document.addEventListener('DOMContentLoaded', () => {
       // Region tint
       ctx.save();
       ctx.beginPath(); ctx.rect(padL, padT, pw, ph); ctx.clip();
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.08)';
+      ctx.fillStyle = 'rgba(122, 47, 63, 0.08)';
       ctx.beginPath(); ctx.moveTo(tx(0), ty(1)); ctx.lineTo(tx(4), ty(5)); ctx.lineTo(tx(0), ty(5)); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(225, 29, 72, 0.08)';
+      ctx.fillStyle = 'rgba(184, 71, 51, 0.08)';
       ctx.beginPath(); ctx.moveTo(tx(0), ty(1)); ctx.lineTo(tx(4), ty(5)); ctx.lineTo(tx(4.5), ty(5)); ctx.lineTo(tx(4.5), ty(0)); ctx.lineTo(tx(0), ty(0)); ctx.closePath(); ctx.fill();
 
       // Margin & separating lines: -x1 + x2 - 1 = 0, +1 (x2=x1+2), -1 (x2=x1)
-      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(tx(0), ty(2)); ctx.lineTo(tx(3.5), ty(5.5)); ctx.stroke();
-      ctx.strokeStyle = '#e11d48';
+      ctx.strokeStyle = '#b84733';
       ctx.beginPath(); ctx.moveTo(tx(0), ty(0)); ctx.lineTo(tx(4.5), ty(4.5)); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#25201f'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(tx(0), ty(1)); ctx.lineTo(tx(4), ty(5)); ctx.stroke();
       ctx.restore();
 
-      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#9e9084'; ctx.strokeRect(padL, padT, pw, ph);
 
       const pts = [
         { x: 1, y: 3, c: 1, lbl: 'x₁(1,3)' }, { x: 2, y: 4, c: 1, lbl: 'x₂(2,4)' },
         { x: 2, y: 2, c: -1, lbl: 'x₃(2,2)' }, { x: 3, y: 3, c: -1, lbl: 'x₄(3,3)' }
       ];
       pts.forEach((p) => {
-        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#a87024'; ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.arc(tx(p.x), ty(p.y), 9, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = p.c === 1 ? '#2563eb' : '#e11d48';
+        ctx.fillStyle = p.c === 1 ? '#7a2f3f' : '#b84733';
         ctx.beginPath(); ctx.arc(tx(p.x), ty(p.y), 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'left';
         ctx.fillText(p.lbl, tx(p.x) + 10, ty(p.y) + 4);
       });
 
       // Test point
       const gVal = -testX + testY - 1;
       const geoDist = Math.abs(gVal) / Math.SQRT2;
-      ctx.fillStyle = gVal >= 0 ? '#059669' : '#d97706';
+      ctx.fillStyle = gVal >= 0 ? '#347560' : '#8a5614';
       ctx.beginPath(); ctx.arc(tx(testX), ty(testY), 6.5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.strokeStyle = '#25201f'; ctx.lineWidth = 1.6; ctx.stroke();
 
       // Right info panel
       drawRoundRect(ctx, 472, 20, 270, 205, 10);
-      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.stroke();
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('P1 四点硬间隔 SVM 验证', 488, 44);
       ctx.font = '11.5px monospace';
       ctx.fillText('w = [-1, 1]^T,  b = -1', 488, 72);
       ctx.fillText('边界方程: -x₁ + x₂ - 1 = 0', 488, 94);
       ctx.fillText('全间隔宽 2/‖w‖ = √2 ≈ 1.4142', 488, 116);
-      ctx.fillStyle = gVal >= 0 ? '#059669' : '#d97706';
+      ctx.fillStyle = gVal >= 0 ? '#347560' : '#8a5614';
       ctx.fillText('测试点 (' + testX.toFixed(2) + ', ' + testY.toFixed(2) + '):', 488, 150);
       ctx.fillText('g(x) = ' + gVal.toFixed(3) + ' -> 类 ' + (gVal >= 0 ? '+1' : '-1'), 488, 172);
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = '#4a403a';
       ctx.fillText('距超平面几何距离 = ' + geoDist.toFixed(3), 488, 194);
 
       readout.textContent =
@@ -2728,28 +2728,28 @@ document.addEventListener('DOMContentLoaded', () => {
       const padL = 56, pw = 660, yAxis = 135;
       const tx = (x) => padL + ((x - 0.5) / 5.0) * pw;
 
-      ctx.strokeStyle = '#e2e8f0'; ctx.fillStyle = '#f8fafc'; ctx.fillRect(padL, 30, pw, 185);
-      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, 30, pw, 185);
-      ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(padL, yAxis); ctx.lineTo(padL + pw, yAxis); ctx.stroke();
+      ctx.strokeStyle = '#e6ddd0'; ctx.fillStyle = '#f7f2ea'; ctx.fillRect(padL, 30, pw, 185);
+      ctx.strokeStyle = '#9e9084'; ctx.strokeRect(padL, 30, pw, 185);
+      ctx.strokeStyle = '#6e6259'; ctx.beginPath(); ctx.moveTo(padL, yAxis); ctx.lineTo(padL + pw, yAxis); ctx.stroke();
 
       if (adaStep === 1) {
         // h1 threshold 2.5
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.10)'; ctx.fillRect(padL, 30, tx(2.5) - padL, 185);
-        ctx.fillStyle = 'rgba(225, 29, 72, 0.10)'; ctx.fillRect(tx(2.5), 30, padL + pw - tx(2.5), 185);
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.fillStyle = 'rgba(122, 47, 63, 0.10)'; ctx.fillRect(padL, 30, tx(2.5) - padL, 185);
+        ctx.fillStyle = 'rgba(184, 71, 51, 0.10)'; ctx.fillRect(tx(2.5), 30, padL + pw - tx(2.5), 185);
+        ctx.strokeStyle = '#25201f'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.moveTo(tx(2.5), 30); ctx.lineTo(tx(2.5), 215); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Round 1 最优 h₁: θ=2.5, 左侧+1 | 右侧-1 (ε₁=0.2, α₁=0.6931)', tx(3), 50);
       } else if (adaStep === 2) {
         // h2 threshold 4.5
-        ctx.fillStyle = 'rgba(225, 29, 72, 0.10)'; ctx.fillRect(padL, 30, tx(4.5) - padL, 185);
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.10)'; ctx.fillRect(tx(4.5), 30, padL + pw - tx(4.5), 185);
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
+        ctx.fillStyle = 'rgba(184, 71, 51, 0.10)'; ctx.fillRect(padL, 30, tx(4.5) - padL, 185);
+        ctx.fillStyle = 'rgba(122, 47, 63, 0.10)'; ctx.fillRect(tx(4.5), 30, padL + pw - tx(4.5), 185);
+        ctx.strokeStyle = '#25201f'; ctx.lineWidth = 2.4; ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.moveTo(tx(4.5), 30); ctx.lineTo(tx(4.5), 215); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Round 2 最优 h₂: θ=4.5, 左侧-1 | 右侧+1 (拯救样本5, ε₂=0.25, α₂=0.5493)', tx(3), 50);
       } else {
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('两轮叠加 F₂(x) = α₁h₁ + α₂h₂:  [1,2]=+0.144  |  [3,4]=-1.242  |  x₅=-0.144 (尚需第3轮)', tx(3), 50);
       }
 
@@ -2759,15 +2759,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const pred = adaStep === 1 ? (p.x <= 2.5 ? 1 : -1) : (adaStep === 2 ? (p.x <= 4.5 ? -1 : 1) : ((0.6931 * (p.x <= 2.5 ? 1 : -1) + 0.5493 * (p.x <= 4.5 ? -1 : 1)) >= 0 ? 1 : -1));
         const err = pred !== p.y;
 
-        ctx.fillStyle = p.y === 1 ? '#2563eb' : '#e11d48';
+        ctx.fillStyle = p.y === 1 ? '#7a2f3f' : '#b84733';
         ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
         if (err) {
-          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+          ctx.strokeStyle = '#a87024'; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.arc(px, py, r + 5, 0, Math.PI * 2); ctx.stroke();
         }
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
         ctx.fillText('x' + (idx + 1) + ' (' + (p.y > 0 ? '+1' : '-1') + ')', px, yAxis + 4);
-        ctx.fillStyle = '#475569'; ctx.font = '10.5px monospace';
+        ctx.fillStyle = '#4a403a'; ctx.font = '10.5px monospace';
         ctx.fillText('D=' + D[idx].toFixed(3) + (err ? ' ✗错分' : ' ✓'), px, py + (p.y > 0 ? -r - 8 : r + 15));
       });
 
@@ -2839,51 +2839,51 @@ document.addEventListener('DOMContentLoaded', () => {
       const xs = [95, 315, 535], xInput = [1, -0.5, 0.5, 1];
       const inY = [48, 100, 152, 204], hidY = [65, 130, 195], outY = [92, 168];
 
-      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.3;
+      ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1.3;
       inY.forEach((y1) => hidY.forEach((y2) => { ctx.beginPath(); ctx.moveTo(xs[0], y1); ctx.lineTo(xs[1], y2); ctx.stroke(); }));
       hidY.forEach((y1, hi) => outY.forEach((y2, oi) => {
-        ctx.strokeStyle = d1[hi] === 0 ? '#fca5a5' : '#818cf8';
+        ctx.strokeStyle = d1[hi] === 0 ? '#dca093' : '#818cf8';
         ctx.lineWidth = d1[hi] === 0 ? 1 : 1.8;
         ctx.beginPath(); ctx.moveTo(xs[1], y1); ctx.lineTo(xs[2], y2); ctx.stroke();
       }));
 
       // Nodes
       inY.forEach((y, i) => {
-        ctx.fillStyle = '#eff6ff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.8;
+        ctx.fillStyle = '#f8f0f2'; ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.arc(xs[0], y, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#5c1f2e'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
         ctx.fillText('x' + (i + 1) + '=' + xInput[i], xs[0], y + 4);
       });
       hidY.forEach((y, i) => {
         const dead = fPrime[i] === 0;
-        ctx.fillStyle = dead ? '#fee2e2' : '#ecfdf5';
-        ctx.strokeStyle = dead ? '#ef4444' : '#059669';
+        ctx.fillStyle = dead ? '#f7e8e4' : '#f1f6f3';
+        ctx.strokeStyle = dead ? '#b84733' : '#347560';
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(xs[1], y, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
         ctx.fillText('h' + (i + 1) + '=' + hAct[i].toFixed(3), xs[1], y - 2);
-        ctx.fillStyle = dead ? '#b91c1c' : '#7c3aed';
+        ctx.fillStyle = dead ? '#963424' : '#4e608a';
         ctx.fillText('δ=' + d1[i].toFixed(4), xs[1], y + 11);
       });
       outY.forEach((y, i) => {
-        ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+        ctx.fillStyle = '#f6eee0'; ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(xs[2], y, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
         ctx.fillText('ŷ' + (i + 1) + '=' + yhat[i].toFixed(3), xs[2], y - 2);
-        ctx.fillStyle = '#b45309';
+        ctx.fillStyle = '#8a5614';
         ctx.fillText('δ₂=' + d2[i].toFixed(3), xs[2], y + 11);
       });
 
       // Right formula card
       drawRoundRect(ctx, 590, 32, 152, 192, 10);
-      ctx.fillStyle = '#f8fafc'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#f7f2ea'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.stroke();
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('前向与反传实时数值', 602, 56);
       ctx.font = '10.5px monospace';
       ctx.fillText('z₁=[+0.85,-0.50,-0.05]', 600, 82);
       ctx.fillText('Loss L = ' + loss.toFixed(4), 600, 106);
       ctx.fillText('δ₂ = [' + d2[0].toFixed(3) + ', ' + d2[1].toFixed(3) + ']', 600, 130);
-      ctx.fillStyle = alp === 0 ? '#dc2626' : '#059669';
+      ctx.fillStyle = alp === 0 ? '#b84733' : '#347560';
       ctx.fillText('h₂/h₃ 导数 = ' + alp.toFixed(2), 600, 158);
       ctx.fillText(alp === 0 ? '⚠ ReLU负区死锁!' : '✓ 负区保留反传梯度', 600, 180);
 
@@ -2893,23 +2893,23 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       // CNN Receptive Field Back-Projection on 32x32 grid
       const cell = 6.2, gW = 32 * cell, gx0 = 36, gy0 = 30;
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('原图输入网格 (32 × 32 × 3)', gx0, 20);
 
       for (let r = 0; r < 32; r++) {
         for (let c = 0; c < 32; c++) {
-          ctx.fillStyle = '#f8fafc';
+          ctx.fillStyle = '#f7f2ea';
           ctx.fillRect(gx0 + c * cell, gy0 + r * cell, cell, cell);
-          ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 0.5;
+          ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 0.5;
           ctx.strokeRect(gx0 + c * cell, gy0 + r * cell, cell, cell);
         }
       }
 
       const rfSize = rfLvl === 1 ? 3 : (rfLvl === 2 ? 4 : 8);
       const startR = 12, startC = 12;
-      ctx.fillStyle = rfLvl === 1 ? 'rgba(37, 99, 235, 0.28)' : (rfLvl === 2 ? 'rgba(5, 150, 105, 0.28)' : 'rgba(217, 119, 6, 0.28)');
+      ctx.fillStyle = rfLvl === 1 ? 'rgba(122, 47, 63, 0.28)' : (rfLvl === 2 ? 'rgba(52, 117, 96, 0.28)' : 'rgba(138, 86, 20, 0.28)');
       ctx.fillRect(gx0 + startC * cell, gy0 + startR * cell, rfSize * cell, rfSize * cell);
-      ctx.strokeStyle = rfLvl === 1 ? '#1d4ed8' : (rfLvl === 2 ? '#047857' : '#b45309');
+      ctx.strokeStyle = rfLvl === 1 ? '#7a2f3f' : (rfLvl === 2 ? '#245445' : '#8a5614');
       ctx.lineWidth = 2.4;
       ctx.strokeRect(gx0 + startC * cell, gy0 + startR * cell, rfSize * cell, rfSize * cell);
 
@@ -2922,11 +2922,11 @@ document.addEventListener('DOMContentLoaded', () => {
       steps.forEach((st, i) => {
         const y0 = 32 + i * 66;
         drawRoundRect(ctx, 290, y0, 444, 54, 10);
-        ctx.fillStyle = st.active ? '#eff6ff' : '#f8fafc'; ctx.fill();
-        ctx.strokeStyle = st.active ? '#2563eb' : '#cbd5e1'; ctx.lineWidth = st.active ? 2 : 1; ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = st.active ? '#f8f0f2' : '#f7f2ea'; ctx.fill();
+        ctx.strokeStyle = st.active ? '#7a2f3f' : '#d5c8b6'; ctx.lineWidth = st.active ? 2 : 1; ctx.stroke();
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText(st.lbl, 306, y0 + 21);
-        ctx.fillStyle = '#334155'; ctx.font = '11px monospace';
+        ctx.fillStyle = '#4a403a'; ctx.font = '11px monospace';
         ctx.fillText(st.dim + '   |   ' + st.rf, 306, y0 + 41);
       });
 
@@ -3056,10 +3056,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const padL = 42, pw = 410, ph = 215, padT = 20;
       const tx = (x) => padL + (x / 14) * pw;
       const ty = (y) => padT + ph - (y / 14) * ph;
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(padL, padT, pw, ph);
-      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.fillStyle = '#f7f2ea'; ctx.fillRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#9e9084'; ctx.strokeRect(padL, padT, pw, ph);
 
-      const cols = ['#2563eb', '#e11d48'];
+      const cols = ['#7a2f3f', '#b84733'];
       KM_PTS.forEach((p, i) => {
         const k = kmAssign[i], c = kmCents[k];
         ctx.strokeStyle = cols[k]; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.2;
@@ -3067,11 +3067,11 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.globalAlpha = 1;
         ctx.fillStyle = cols[k];
         ctx.beginPath(); ctx.arc(tx(p[0]), ty(p[1]), 5.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'left';
         ctx.fillText('x' + (i + 1), tx(p[0]) + 7, ty(p[1]) + 3);
       });
       kmCents.forEach((c, k) => {
-        ctx.fillStyle = cols[k]; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+        ctx.fillStyle = cols[k]; ctx.strokeStyle = '#25201f'; ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(tx(c[0]), ty(c[1]) - 8); ctx.lineTo(tx(c[0]) + 7, ty(c[1]));
         ctx.lineTo(tx(c[0]), ty(c[1]) + 8); ctx.lineTo(tx(c[0]) - 7, ty(c[1]));
@@ -3082,12 +3082,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const elbow = [[1, 201.5], [2, 104.0], [3, 36.5], [4, 22.33], [5, 11.5]];
       const rx0 = 480, ry0 = 36, rw = 260, rh = 180;
       drawRoundRect(ctx, rx0 - 10, 20, rw + 20, 215, 10);
-      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.stroke();
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('Q1(c) K-means 肘部曲线 (k=1..5)', rx0 + 4, 38);
       const gx0 = rx0 + 28, gy0 = 54, gw = rw - 42, gh = 148;
-      ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(gx0, gy0, gw, gh);
-      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.4;
+      ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(gx0, gy0, gw, gh);
+      ctx.strokeStyle = '#964154'; ctx.lineWidth = 2.4;
       ctx.beginPath();
       elbow.forEach(([k, s], idx) => {
         const px = gx0 + ((k - 1) / 4) * gw, py = gy0 + gh - (s / 220) * gh;
@@ -3096,9 +3096,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.stroke();
       elbow.forEach(([k, s]) => {
         const px = gx0 + ((k - 1) / 4) * gw, py = gy0 + gh - (s / 220) * gh;
-        ctx.fillStyle = k === 3 ? '#059669' : '#0284c7';
+        ctx.fillStyle = k === 3 ? '#347560' : '#964154';
         ctx.beginPath(); ctx.arc(px, py, k === 3 ? 6 : 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#334155'; ctx.font = '9.5px monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#4a403a'; ctx.font = '9.5px monospace'; ctx.textAlign = 'center';
         ctx.fillText(s.toFixed(1), px, py - 8);
         ctx.fillText('k=' + k, px, gy0 + gh + 14);
       });
@@ -3114,7 +3114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const last = hist[hist.length - 1];
 
       // Draw parameter bar chart comparing start vs converged
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('三硬币 EM 收敛对比（对数似然 log P(Y|θ) 与平顶流形 πp + (1-π)q = 0.5）', 24, 26);
 
       const names = ['π (选币B概率)', 'p (B正面率)', 'q (C正面率)', '混合正面率 πp+(1-π)q'];
@@ -3123,27 +3123,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
       names.forEach((nm, i) => {
         const y0 = 56 + i * 48;
-        ctx.fillStyle = '#1e293b'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText(nm, 24, y0 + 18);
         // start bar
-        ctx.fillStyle = '#94a3b8'; ctx.fillRect(210, y0, vals0[i] * 280, 14);
-        ctx.fillStyle = '#475569'; ctx.font = '10.5px monospace';
+        ctx.fillStyle = '#9e9084'; ctx.fillRect(210, y0, vals0[i] * 280, 14);
+        ctx.fillStyle = '#4a403a'; ctx.font = '10.5px monospace';
         ctx.fillText('初值: ' + vals0[i].toFixed(4), 218 + vals0[i] * 280, y0 + 11);
         // end bar
-        ctx.fillStyle = i === 3 ? '#059669' : '#2563eb'; ctx.fillRect(210, y0 + 18, valsEnd[i] * 280, 14);
-        ctx.fillStyle = i === 3 ? '#047857' : '#1d4ed8'; ctx.font = 'bold 10.5px monospace';
+        ctx.fillStyle = i === 3 ? '#347560' : '#7a2f3f'; ctx.fillRect(210, y0 + 18, valsEnd[i] * 280, 14);
+        ctx.fillStyle = i === 3 ? '#245445' : '#7a2f3f'; ctx.font = 'bold 10.5px monospace';
         ctx.fillText('收敛: ' + valsEnd[i].toFixed(4), 218 + valsEnd[i] * 280, y0 + 29);
       });
 
       drawRoundRect(ctx, 575, 52, 166, 175, 10);
-      ctx.fillStyle = '#f8fafc'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillStyle = '#f7f2ea'; ctx.fill(); ctx.strokeStyle = '#d5c8b6'; ctx.stroke();
+      ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif';
       ctx.fillText('对数似然检验', 590, 76);
       ctx.font = '11px monospace';
       ctx.fillText('初值 ll = ' + hist[0].l.toFixed(4), 590, 106);
-      ctx.fillStyle = '#059669';
+      ctx.fillStyle = '#347560';
       ctx.fillText('终值 ll = ' + last.l.toFixed(4), 590, 130);
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = '#4a403a';
       ctx.fillText('= 10·ln(0.5) 理论极大!', 590, 154);
       ctx.fillText('Iter 1 即达平顶稳态', 590, 186);
 
@@ -3170,14 +3170,14 @@ document.addEventListener('DOMContentLoaded', () => {
       yMax *= 1.18;
       const ty = (y) => padT + ph - (y / yMax) * ph;
 
-      ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(padL, padT, pw, ph);
+      ctx.strokeStyle = '#9e9084'; ctx.strokeRect(padL, padT, pw, ph);
       // Area + KDE curve
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.12)';
+      ctx.fillStyle = 'rgba(122, 47, 63, 0.12)';
       ctx.beginPath(); ctx.moveTo(tx(xMin), ty(0));
       vals.forEach(([xv, fv]) => ctx.lineTo(tx(xv), ty(fv)));
       ctx.lineTo(tx(xMax), ty(0)); ctx.closePath(); ctx.fill();
 
-      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.4;
+      ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 2.4;
       ctx.beginPath();
       vals.forEach(([xv, fv], i) => { if (i === 0) ctx.moveTo(tx(xv), ty(fv)); else ctx.lineTo(tx(xv), ty(fv)); });
       ctx.stroke();
@@ -3190,7 +3190,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!found) { found = { mode: item.mode, pts: [] }; clusters.push(found); }
         found.pts.push(item.x0);
       });
-      const pal = ['#059669', '#dc2626', '#7c3aed', '#d97706', '#0284c7', '#db2777'];
+      const pal = ['#347560', '#b84733', '#4e608a', '#8a5614', '#964154', '#b84733'];
       clusters.forEach((cl, ci) => {
         const col = pal[ci % pal.length];
         ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
@@ -3204,7 +3204,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
 
-      ctx.fillStyle = '#334155'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#4a403a'; ctx.font = '10.5px monospace'; ctx.textAlign = 'center';
       [-60, -30, 0, 30, 60, 90].forEach((gx) => ctx.fillText(String(gx), tx(gx), padT + ph + 16));
 
       readout.textContent =

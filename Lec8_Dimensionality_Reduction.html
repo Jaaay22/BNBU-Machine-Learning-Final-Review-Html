@@ -1412,7 +1412,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
-.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -1770,68 +1770,68 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 860 305" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lecture 8 Dimensionality Reduction Roadmap">
       <defs>
         <marker id="arr-map" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
       <!-- Background branch bands -->
-      <rect x="12" y="14" width="405" height="278" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
-      <text x="30" y="38" font-size="13.5" font-weight="800" fill="#1e3a8a">分支 A：线性 / 矩阵分解（显式基向量）</text>
+      <rect x="12" y="14" width="405" height="278" rx="14" fill="#f8f0f2" stroke="#d9b5be" stroke-width="1.5"/>
+      <text x="30" y="38" font-size="13.5" font-weight="800" fill="#5c1f2e">分支 A：线性 / 矩阵分解（显式基向量）</text>
 
-      <rect x="440" y="14" width="408" height="278" rx="14" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
-      <text x="458" y="38" font-size="13.5" font-weight="800" fill="#5b21b6">分支 B：非参数距离保持 &amp; 非线性流形嵌入</text>
+      <rect x="440" y="14" width="408" height="278" rx="14" fill="#f2f4f8" stroke="#e5eaf2" stroke-width="1.5"/>
+      <text x="458" y="38" font-size="13.5" font-weight="800" fill="#394769">分支 B：非参数距离保持 &amp; 非线性流形嵌入</text>
 
       <!-- Branch A nodes -->
-      <rect x="30" y="56" width="175" height="66" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="117" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">8.1 PCA &amp; Eigenfaces</text>
-      <text x="117" y="97" text-anchor="middle" font-size="11.5" fill="#475569">无监督 · 最大方差 / 最小重构</text>
-      <text x="117" y="113" text-anchor="middle" font-size="10.5" fill="#2563eb">Slide 1–45</text>
+      <rect x="30" y="56" width="175" height="66" rx="10" fill="#ffffff" stroke="#7a2f3f" stroke-width="1.8"/>
+      <text x="117" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">8.1 PCA &amp; Eigenfaces</text>
+      <text x="117" y="97" text-anchor="middle" font-size="11.5" fill="#4a403a">无监督 · 最大方差 / 最小重构</text>
+      <text x="117" y="113" text-anchor="middle" font-size="10.5" fill="#7a2f3f">Slide 1–45</text>
 
-      <rect x="226" y="56" width="175" height="66" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
-      <text x="313" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">8.2 LDA (Fisherfaces)</text>
-      <text x="313" y="97" text-anchor="middle" font-size="11.5" fill="#475569">有监督 · 最大化类间/类内比</text>
-      <text x="313" y="113" text-anchor="middle" font-size="10.5" fill="#059669">Slide 46–71</text>
+      <rect x="226" y="56" width="175" height="66" rx="10" fill="#ffffff" stroke="#347560" stroke-width="1.8"/>
+      <text x="313" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#245445">8.2 LDA (Fisherfaces)</text>
+      <text x="313" y="97" text-anchor="middle" font-size="11.5" fill="#4a403a">有监督 · 最大化类间/类内比</text>
+      <text x="313" y="113" text-anchor="middle" font-size="10.5" fill="#347560">Slide 46–71</text>
 
-      <line x1="205" y1="89" x2="224" y2="89" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-map)"/>
+      <line x1="205" y1="89" x2="224" y2="89" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-map)"/>
 
-      <rect x="112" y="156" width="215" height="68" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
-      <text x="219" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">8.3 NMF 非负矩阵分解</text>
-      <text x="219" y="198" text-anchor="middle" font-size="11.5" fill="#475569">V ≈ WH (W,H ≥ 0) · 部件相加</text>
-      <text x="219" y="214" text-anchor="middle" font-size="10.5" fill="#d97706">Slide 72–83</text>
+      <rect x="112" y="156" width="215" height="68" rx="10" fill="#ffffff" stroke="#8a5614" stroke-width="1.8"/>
+      <text x="219" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#6e4410">8.3 NMF 非负矩阵分解</text>
+      <text x="219" y="198" text-anchor="middle" font-size="11.5" fill="#4a403a">V ≈ WH (W,H ≥ 0) · 部件相加</text>
+      <text x="219" y="214" text-anchor="middle" font-size="10.5" fill="#8a5614">Slide 72–83</text>
 
-      <path d="M 117 122 L 117 140 L 185 140 L 185 154" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-map)"/>
-      <text x="215" y="255" text-anchor="middle" font-size="11.5" fill="#334155">共同特点：学到显式投影矩阵 / 基向量，新样本易投影</text>
-      <text x="215" y="274" text-anchor="middle" font-size="11.5" fill="#64748b">局限：假设全局线性子空间，无法展开弯曲流形</text>
+      <path d="M 117 122 L 117 140 L 185 140 L 185 154" fill="none" stroke="#4a403a" stroke-width="1.5" marker-end="url(#arr-map)"/>
+      <text x="215" y="255" text-anchor="middle" font-size="11.5" fill="#4a403a">共同特点：学到显式投影矩阵 / 基向量，新样本易投影</text>
+      <text x="215" y="274" text-anchor="middle" font-size="11.5" fill="#6e6259">局限：假设全局线性子空间，无法展开弯曲流形</text>
 
       <!-- Branch B nodes -->
-      <rect x="458" y="56" width="176" height="66" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
-      <text x="546" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">8.4 MDS / Sammon</text>
-      <text x="546" y="97" text-anchor="middle" font-size="11.5" fill="#475569">保持全局距离 · 双中心化</text>
-      <text x="546" y="113" text-anchor="middle" font-size="10.5" fill="#7c3aed">Slide 84–105</text>
+      <rect x="458" y="56" width="176" height="66" rx="10" fill="#ffffff" stroke="#4e608a" stroke-width="1.8"/>
+      <text x="546" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">8.4 MDS / Sammon</text>
+      <text x="546" y="97" text-anchor="middle" font-size="11.5" fill="#4a403a">保持全局距离 · 双中心化</text>
+      <text x="546" y="113" text-anchor="middle" font-size="10.5" fill="#4e608a">Slide 84–105</text>
 
-      <rect x="654" y="56" width="176" height="66" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.8"/>
+      <rect x="654" y="56" width="176" height="66" rx="10" fill="#ffffff" stroke="#3d6e75" stroke-width="1.8"/>
       <text x="742" y="79" text-anchor="middle" font-size="13" font-weight="800" fill="#155e75">8.5 Isomap 流形嵌入</text>
-      <text x="742" y="97" text-anchor="middle" font-size="11.5" fill="#475569">图最短路测地距离 + cMDS</text>
-      <text x="742" y="113" text-anchor="middle" font-size="10.5" fill="#0891b2">Slide 106–119</text>
+      <text x="742" y="97" text-anchor="middle" font-size="11.5" fill="#4a403a">图最短路测地距离 + cMDS</text>
+      <text x="742" y="113" text-anchor="middle" font-size="10.5" fill="#3d6e75">Slide 106–119</text>
 
-      <line x1="634" y1="89" x2="652" y2="89" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-map)"/>
+      <line x1="634" y1="89" x2="652" y2="89" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-map)"/>
 
-      <rect x="458" y="156" width="176" height="68" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+      <rect x="458" y="156" width="176" height="68" rx="10" fill="#ffffff" stroke="#7a2f3f" stroke-width="1.8"/>
       <text x="546" y="179" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">8.6a LLE &amp; Laplacian</text>
-      <text x="546" y="197" text-anchor="middle" font-size="11.5" fill="#475569">保持局部线性权重 / 图平滑</text>
-      <text x="546" y="213" text-anchor="middle" font-size="10.5" fill="#4f46e5">Slide 120–130, 149–155</text>
+      <text x="546" y="197" text-anchor="middle" font-size="11.5" fill="#4a403a">保持局部线性权重 / 图平滑</text>
+      <text x="546" y="213" text-anchor="middle" font-size="10.5" fill="#7a2f3f">Slide 120–130, 149–155</text>
 
-      <rect x="654" y="156" width="176" height="68" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="1.8"/>
+      <rect x="654" y="156" width="176" height="68" rx="10" fill="#ffffff" stroke="#b84733" stroke-width="1.8"/>
       <text x="742" y="179" text-anchor="middle" font-size="13" font-weight="800" fill="#9d174d">8.6b SNE &amp; t-SNE</text>
-      <text x="742" y="197" text-anchor="middle" font-size="11.5" fill="#475569">概率近邻 KL · 重尾破拥挤</text>
-      <text x="742" y="213" text-anchor="middle" font-size="10.5" fill="#db2777">Slide 131–148, 156–166</text>
+      <text x="742" y="197" text-anchor="middle" font-size="11.5" fill="#4a403a">概率近邻 KL · 重尾破拥挤</text>
+      <text x="742" y="213" text-anchor="middle" font-size="10.5" fill="#b84733">Slide 131–148, 156–166</text>
 
-      <path d="M 742 122 L 742 139 L 546 139 L 546 154" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-map)"/>
-      <line x1="634" y1="190" x2="652" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-map)"/>
+      <path d="M 742 122 L 742 139 L 546 139 L 546 154" fill="none" stroke="#4a403a" stroke-width="1.5" marker-end="url(#arr-map)"/>
+      <line x1="634" y1="190" x2="652" y2="190" stroke="#4a403a" stroke-width="1.6" marker-end="url(#arr-map)"/>
 
       <!-- Cross bridge PCA == cMDS -->
-      <path d="M 117 56 C 117 42, 546 42, 546 54" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5,4"/>
-      <text x="428" y="255" text-anchor="middle" font-size="11.5" fill="#334155">核心桥梁：欧氏距离下 cMDS ≡ PCA；Laplacian Eigenmaps 直接通向第 6 讲谱聚类</text>
-      <text x="644" y="274" text-anchor="middle" font-size="11.5" fill="#64748b">演进主线：全局欧氏 → 测地距离 → 局部几何 → 概率近邻 + 重尾分布</text>
+      <path d="M 117 56 C 117 42, 546 42, 546 54" fill="none" stroke="#7a2f3f" stroke-width="1.4" stroke-dasharray="5,4"/>
+      <text x="428" y="255" text-anchor="middle" font-size="11.5" fill="#4a403a">核心桥梁：欧氏距离下 cMDS ≡ PCA；Laplacian Eigenmaps 直接通向第 6 讲谱聚类</text>
+      <text x="644" y="274" text-anchor="middle" font-size="11.5" fill="#6e6259">演进主线：全局欧氏 → 测地距离 → 局部几何 → 概率近邻 + 重尾分布</text>
     </svg>
     <div class="svg-caption">图 8-0：DS4023 第 8 讲《降维》六大章节的知识演进路线图与内在桥梁</div>
   </div>
@@ -2047,65 +2047,65 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PCA Pythagorean Equivalence of Max Variance and Min Reconstruction Error">
       <defs>
         <marker id="arr-pca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#5c1f2e"/>
         </marker>
       </defs>
       <!-- Left: Geometric right triangle -->
-      <rect x="14" y="14" width="380" height="222" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
-      <text x="204" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">勾股定理：最大投影方差 ⇔ 最小重构误差</text>
+      <rect x="14" y="14" width="380" height="222" rx="12" fill="#ffffff" stroke="#e6ddd0" stroke-width="1.4"/>
+      <text x="204" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">勾股定理：最大投影方差 ⇔ 最小重构误差</text>
 
       <!-- Axes / Projection line -->
-      <line x1="55" y1="192" x2="355" y2="90" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-pca)"/>
-      <text x="348" y="82" font-size="12.5" font-weight="800" fill="#1d4ed8">u₁</text>
+      <line x1="55" y1="192" x2="355" y2="90" stroke="#7a2f3f" stroke-width="2.4" marker-end="url(#arr-pca)"/>
+      <text x="348" y="82" font-size="12.5" font-weight="800" fill="#7a2f3f">u₁</text>
 
       <!-- Origin mu -->
-      <circle cx="130" cy="166.5" r="5" fill="#0f172a"/>
-      <text x="112" y="188" font-size="12" font-weight="700" fill="#0f172a">中心 x̄</text>
+      <circle cx="130" cy="166.5" r="5" fill="#25201f"/>
+      <text x="112" y="188" font-size="12" font-weight="700" fill="#25201f">中心 x̄</text>
 
       <!-- Point x -->
-      <circle cx="242" cy="70" r="6" fill="#059669"/>
-      <text x="252" y="68" font-size="12.5" font-weight="800" fill="#047857">样本 x</text>
+      <circle cx="242" cy="70" r="6" fill="#347560"/>
+      <text x="252" y="68" font-size="12.5" font-weight="800" fill="#245445">样本 x</text>
 
       <!-- Projected point x_hat on line -->
       <!-- Line direction d = (300, -102), unit u = (0.9467, -0.3219). v = x - mu = (112, -96.5). dot = 106.03 + 31.06 = 137.09 -> proj = (130+129.8, 166.5-44.1) = (259.8, 122.4) -->
-      <circle cx="260" cy="122" r="5" fill="#2563eb"/>
-      <text x="272" y="138" font-size="12" font-weight="700" fill="#1d4ed8">投影 x̂</text>
+      <circle cx="260" cy="122" r="5" fill="#7a2f3f"/>
+      <text x="272" y="138" font-size="12" font-weight="700" fill="#7a2f3f">投影 x̂</text>
 
       <!-- Hypotenuse x - mu -->
-      <line x1="130" y1="166.5" x2="242" y2="70" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
-      <text x="148" y="108" font-size="11.5" font-weight="700" fill="#475569">‖x − x̄‖（固定不变！）</text>
+      <line x1="130" y1="166.5" x2="242" y2="70" stroke="#6e6259" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="148" y="108" font-size="11.5" font-weight="700" fill="#4a403a">‖x − x̄‖（固定不变！）</text>
 
       <!-- Perpendicular reconstruction error -->
-      <line x1="242" y1="70" x2="260" y2="122" stroke="#ea580c" stroke-width="2.4"/>
-      <text x="266" y="96" font-size="11.5" font-weight="800" fill="#c2410c">重构误差 ‖x − x̂‖</text>
+      <line x1="242" y1="70" x2="260" y2="122" stroke="#8a5614" stroke-width="2.4"/>
+      <text x="266" y="96" font-size="11.5" font-weight="800" fill="#8a5614">重构误差 ‖x − x̂‖</text>
 
       <!-- Projected leg -->
-      <line x1="130" y1="166.5" x2="260" y2="122" stroke="#1d4ed8" stroke-width="3.2"/>
-      <text x="164" y="176" font-size="11.5" font-weight="800" fill="#1d4ed8">投影长度 |b₁|</text>
+      <line x1="130" y1="166.5" x2="260" y2="122" stroke="#7a2f3f" stroke-width="3.2"/>
+      <text x="164" y="176" font-size="11.5" font-weight="800" fill="#7a2f3f">投影长度 |b₁|</text>
 
       <!-- Right angle symbol -->
-      <polyline points="248,126 244,115 255,111" fill="none" stroke="#ea580c" stroke-width="1.4"/>
+      <polyline points="248,126 244,115 255,111" fill="none" stroke="#8a5614" stroke-width="1.4"/>
 
       <!-- Right: Energy conservation equation box -->
-      <rect x="414" y="14" width="332" height="222" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
-      <text x="580" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">总能量守恒（对所有样本求和）</text>
+      <rect x="414" y="14" width="332" height="222" rx="12" fill="#f7f2ea" stroke="#d5c8b6" stroke-width="1.4"/>
+      <text x="580" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#25201f">总能量守恒（对所有样本求和）</text>
 
-      <rect x="434" y="60" width="292" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-      <text x="580" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">总方差 tr(C) = λ₁ + λ₂ + … + λₙ（定值）</text>
+      <rect x="434" y="60" width="292" height="44" rx="8" fill="#f8f0f2" stroke="#d9b5be"/>
+      <text x="580" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">总方差 tr(C) = λ₁ + λ₂ + … + λₙ（定值）</text>
 
-      <text x="580" y="124" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">=</text>
+      <text x="580" y="124" text-anchor="middle" font-size="16" font-weight="800" fill="#4a403a">=</text>
 
-      <rect x="434" y="136" width="136" height="58" rx="8" fill="#dbeafe" stroke="#2563eb"/>
-      <text x="502" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">保留的投影方差</text>
-      <text x="502" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">λ₁ + … + λₖ（最大化↑）</text>
+      <rect x="434" y="136" width="136" height="58" rx="8" fill="#f0dfe3" stroke="#7a2f3f"/>
+      <text x="502" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7a2f3f">保留的投影方差</text>
+      <text x="502" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">λ₁ + … + λₖ（最大化↑）</text>
 
-      <text x="580" y="170" text-anchor="middle" font-size="16" font-weight="800" fill="#475569">+</text>
+      <text x="580" y="170" text-anchor="middle" font-size="16" font-weight="800" fill="#4a403a">+</text>
 
-      <rect x="590" y="136" width="136" height="58" rx="8" fill="#ffedd5" stroke="#ea580c"/>
-      <text x="658" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">丢弃的重构误差</text>
-      <text x="658" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">λₖ₊₁ + … + λₙ（最小化↓）</text>
+      <rect x="590" y="136" width="136" height="58" rx="8" fill="#f6eee0" stroke="#8a5614"/>
+      <text x="658" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8a5614">丢弃的重构误差</text>
+      <text x="658" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#6e4410">λₖ₊₁ + … + λₙ（最小化↓）</text>
 
-      <text x="580" y="218" text-anchor="middle" font-size="11.5" fill="#475569">斜边固定 ⇒ 一条直角边越大，另一条直角边必然越小！</text>
+      <text x="580" y="218" text-anchor="middle" font-size="11.5" fill="#4a403a">斜边固定 ⇒ 一条直角边越大，另一条直角边必然越小！</text>
     </svg>
     <div class="svg-caption">图 8-1：用初中勾股定理一秒看懂 PCA 的两条等价准则——最大方差与最小重构误差是同一枚硬币的两面</div>
   </div>
@@ -2356,38 +2356,38 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 800 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PCA + LDA Two-Stage Projection Pipeline">
       <defs>
         <marker id="arr-lda" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#5c1f2e"/>
         </marker>
       </defs>
       <!-- Input Box -->
-      <rect x="16" y="34" width="165" height="96" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
-      <text x="98" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">原始高维样本 x</text>
-      <text x="98" y="86" text-anchor="middle" font-size="12" fill="#475569">维度 N (如 10,000)</text>
-      <text x="98" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">M ≪ N ⇒ S_w 奇异!</text>
+      <rect x="16" y="34" width="165" height="96" rx="12" fill="#f7f2ea" stroke="#6e6259" stroke-width="1.6"/>
+      <text x="98" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#25201f">原始高维样本 x</text>
+      <text x="98" y="86" text-anchor="middle" font-size="12" fill="#4a403a">维度 N (如 10,000)</text>
+      <text x="98" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b84733">M ≪ N ⇒ S_w 奇异!</text>
 
       <!-- Arrow 1: PCA -->
-      <line x1="183" y1="82" x2="275" y2="82" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-lda)"/>
-      <rect x="195" y="46" width="68" height="24" rx="6" fill="#dbeafe"/>
-      <text x="229" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">PCA</text>
-      <text x="229" y="104" text-anchor="middle" font-size="11" fill="#475569">无监督去冗余</text>
+      <line x1="183" y1="82" x2="275" y2="82" stroke="#7a2f3f" stroke-width="2.4" marker-end="url(#arr-lda)"/>
+      <rect x="195" y="46" width="68" height="24" rx="6" fill="#f0dfe3"/>
+      <text x="229" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#7a2f3f">PCA</text>
+      <text x="229" y="104" text-anchor="middle" font-size="11" fill="#4a403a">无监督去冗余</text>
 
       <!-- Middle Box -->
-      <rect x="278" y="34" width="215" height="96" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="385" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">中间主成分特征 y</text>
-      <text x="385" y="86" text-anchor="middle" font-size="12" fill="#334155">维度 K ≤ M − C</text>
-      <text x="385" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">此时 S_w 非奇异可逆 ✓</text>
+      <rect x="278" y="34" width="215" height="96" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
+      <text x="385" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">中间主成分特征 y</text>
+      <text x="385" y="86" text-anchor="middle" font-size="12" fill="#4a403a">维度 K ≤ M − C</text>
+      <text x="385" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#347560">此时 S_w 非奇异可逆 ✓</text>
 
       <!-- Arrow 2: LDA -->
-      <line x1="495" y1="82" x2="587" y2="82" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-lda)"/>
-      <rect x="507" y="46" width="68" height="24" rx="6" fill="#d1fae5"/>
-      <text x="541" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">LDA</text>
-      <text x="541" y="104" text-anchor="middle" font-size="11" fill="#475569">有监督最大化分离</text>
+      <line x1="495" y1="82" x2="587" y2="82" stroke="#347560" stroke-width="2.4" marker-end="url(#arr-lda)"/>
+      <rect x="507" y="46" width="68" height="24" rx="6" fill="#e5efe9"/>
+      <text x="541" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#245445">LDA</text>
+      <text x="541" y="104" text-anchor="middle" font-size="11" fill="#4a403a">有监督最大化分离</text>
 
       <!-- Output Box -->
-      <rect x="590" y="34" width="194" height="96" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <text x="687" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#065f46">判别特征 z (Fisherfaces)</text>
-      <text x="687" y="86" text-anchor="middle" font-size="12" fill="#334155">维度最多 C − 1</text>
-      <text x="687" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">rank(S_w⁻¹S_B) ≤ C − 1</text>
+      <rect x="590" y="34" width="194" height="96" rx="12" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <text x="687" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#245445">判别特征 z (Fisherfaces)</text>
+      <text x="687" y="86" text-anchor="middle" font-size="12" fill="#4a403a">维度最多 C − 1</text>
+      <text x="687" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">rank(S_w⁻¹S_B) ≤ C − 1</text>
     </svg>
     <div class="svg-caption">图 8-2：解决 $M \ll N$ 类内散度矩阵奇异问题的经典两阶段流水线（Slide 57 &amp; Slide 60）</div>
   </div>
@@ -2491,40 +2491,40 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
   <div class="svg-figure">
     <svg viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison of VQ, PCA, and NMF Matrix Factorization">
       <!-- Column 1: VQ -->
-      <rect x="12" y="14" width="252" height="206" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="138" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">1. VQ（向量量化 / K-Means）</text>
-      <rect x="34" y="56" width="208" height="44" rx="8" fill="#ffffff" stroke="#94a3b8"/>
-      <text x="138" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">编码 H：One-Hot（仅 1 个为 1）</text>
-      <text x="138" y="92" text-anchor="middle" font-size="11.5" fill="#64748b">h = [0, 0, 1, 0, 0]ᵀ</text>
-      <text x="138" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">基向量 W = 整张原型脸</text>
-      <text x="138" y="148" text-anchor="middle" font-size="11.5" fill="#64748b">每个样本只能选 1 个整脸模板</text>
-      <text x="138" y="170" text-anchor="middle" font-size="11.5" fill="#64748b">（文档：每篇只属 1 个主题）</text>
-      <rect x="52" y="184" width="172" height="24" rx="6" fill="#e2e8f0"/>
-      <text x="138" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">整体互斥 · 表达力最弱</text>
+      <rect x="12" y="14" width="252" height="206" rx="12" fill="#f7f2ea" stroke="#d5c8b6" stroke-width="1.5"/>
+      <text x="138" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#4a403a">1. VQ（向量量化 / K-Means）</text>
+      <rect x="34" y="56" width="208" height="44" rx="8" fill="#ffffff" stroke="#9e9084"/>
+      <text x="138" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#25201f">编码 H：One-Hot（仅 1 个为 1）</text>
+      <text x="138" y="92" text-anchor="middle" font-size="11.5" fill="#6e6259">h = [0, 0, 1, 0, 0]ᵀ</text>
+      <text x="138" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a403a">基向量 W = 整张原型脸</text>
+      <text x="138" y="148" text-anchor="middle" font-size="11.5" fill="#6e6259">每个样本只能选 1 个整脸模板</text>
+      <text x="138" y="170" text-anchor="middle" font-size="11.5" fill="#6e6259">（文档：每篇只属 1 个主题）</text>
+      <rect x="52" y="184" width="172" height="24" rx="6" fill="#e6ddd0"/>
+      <text x="138" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a403a">整体互斥 · 表达力最弱</text>
 
       <!-- Column 2: PCA -->
-      <rect x="284" y="14" width="252" height="206" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-      <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">2. PCA（主成分分析）</text>
+      <rect x="284" y="14" width="252" height="206" rx="12" fill="#f8f0f2" stroke="#d9b5be" stroke-width="1.5"/>
+      <text x="410" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#5c1f2e">2. PCA（主成分分析）</text>
       <rect x="306" y="56" width="208" height="44" rx="8" fill="#ffffff" stroke="#60a5fa"/>
-      <text x="410" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">W, H 无符号限制（可正可负）</text>
-      <text x="410" y="92" text-anchor="middle" font-size="11.5" fill="#3b82f6">h = [+0.96, −0.19, +0.05, −0.31]ᵀ</text>
-      <text x="410" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">基向量 W = 全局“幽灵特征脸”</text>
-      <text x="410" y="148" text-anchor="middle" font-size="11.5" fill="#475569">靠复杂的正负相消拼出五官</text>
-      <text x="410" y="170" text-anchor="middle" font-size="11.5" fill="#475569">（文档：正负混合主题难解释）</text>
-      <rect x="324" y="184" width="172" height="24" rx="6" fill="#dbeafe"/>
-      <text x="410" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">全局正交 · 正负抵消难解释</text>
+      <text x="410" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2f3f">W, H 无符号限制（可正可负）</text>
+      <text x="410" y="92" text-anchor="middle" font-size="11.5" fill="#964154">h = [+0.96, −0.19, +0.05, −0.31]ᵀ</text>
+      <text x="410" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5c1f2e">基向量 W = 全局“幽灵特征脸”</text>
+      <text x="410" y="148" text-anchor="middle" font-size="11.5" fill="#4a403a">靠复杂的正负相消拼出五官</text>
+      <text x="410" y="170" text-anchor="middle" font-size="11.5" fill="#4a403a">（文档：正负混合主题难解释）</text>
+      <rect x="324" y="184" width="172" height="24" rx="6" fill="#f0dfe3"/>
+      <text x="410" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">全局正交 · 正负抵消难解释</text>
 
       <!-- Column 3: NMF -->
-      <rect x="556" y="14" width="252" height="206" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
-      <text x="682" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">3. NMF（非负矩阵分解）</text>
+      <rect x="556" y="14" width="252" height="206" rx="12" fill="#f1f6f3" stroke="#9cc2b4" stroke-width="1.8"/>
+      <text x="682" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#245445">3. NMF（非负矩阵分解）</text>
       <rect x="578" y="56" width="208" height="44" rx="8" fill="#ffffff" stroke="#34d399"/>
-      <text x="682" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">严格非负约束 W ≥ 0, H ≥ 0</text>
-      <text x="682" y="92" text-anchor="middle" font-size="11.5" fill="#059669">h = [0.8, 0, 0.5, 0, 0.9]ᵀ（稀疏！）</text>
-      <text x="682" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">基向量 W = 局部部件（眼/鼻/口）</text>
-      <text x="682" y="148" text-anchor="middle" font-size="11.5" fill="#065f46">只许相加、不许减法抵消</text>
-      <text x="682" y="170" text-anchor="middle" font-size="11.5" fill="#065f46">（文档：少量清晰语义主题叠加）</text>
-      <rect x="596" y="184" width="172" height="24" rx="6" fill="#d1fae5"/>
-      <text x="682" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">局部稀疏 · 部件相加可解释 ✓</text>
+      <text x="682" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">严格非负约束 W ≥ 0, H ≥ 0</text>
+      <text x="682" y="92" text-anchor="middle" font-size="11.5" fill="#347560">h = [0.8, 0, 0.5, 0, 0.9]ᵀ（稀疏！）</text>
+      <text x="682" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="#245445">基向量 W = 局部部件（眼/鼻/口）</text>
+      <text x="682" y="148" text-anchor="middle" font-size="11.5" fill="#245445">只许相加、不许减法抵消</text>
+      <text x="682" y="170" text-anchor="middle" font-size="11.5" fill="#245445">（文档：少量清晰语义主题叠加）</text>
+      <rect x="596" y="184" width="172" height="24" rx="6" fill="#e5efe9"/>
+      <text x="682" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">局部稀疏 · 部件相加可解释 ✓</text>
     </svg>
     <div class="svg-caption">图 8-3：同为矩阵分解 $V \approx WH$，不同约束条件造就了 VQ、PCA 与 NMF 截然不同的表征哲学（Slide 74–75 &amp; 82）</div>
   </div>
@@ -2698,34 +2698,34 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Classical MDS Pipeline">
       <defs>
         <marker id="arr-mds" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#5b21b6"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#394769"/>
         </marker>
       </defs>
-      <rect x="12" y="26" width="150" height="94" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
-      <text x="87" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">1. 距离矩阵 D</text>
-      <text x="87" y="78" text-anchor="middle" font-size="11.5" fill="#475569">输入 n×n 距离 dᵢⱼ</text>
-      <text x="87" y="98" text-anchor="middle" font-size="11.5" fill="#64748b">逐元素平方得 D⁽²⁾</text>
+      <rect x="12" y="26" width="150" height="94" rx="10" fill="#f7f2ea" stroke="#6e6259" stroke-width="1.5"/>
+      <text x="87" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#25201f">1. 距离矩阵 D</text>
+      <text x="87" y="78" text-anchor="middle" font-size="11.5" fill="#4a403a">输入 n×n 距离 dᵢⱼ</text>
+      <text x="87" y="98" text-anchor="middle" font-size="11.5" fill="#6e6259">逐元素平方得 D⁽²⁾</text>
 
-      <line x1="164" y1="73" x2="210" y2="73" stroke="#5b21b6" stroke-width="2" marker-end="url(#arr-mds)"/>
+      <line x1="164" y1="73" x2="210" y2="73" stroke="#394769" stroke-width="2" marker-end="url(#arr-mds)"/>
 
-      <rect x="214" y="26" width="186" height="94" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
-      <text x="307" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">2. 双中心化求 B</text>
-      <text x="307" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">B = −½ H D⁽²⁾ H</text>
-      <text x="307" y="98" text-anchor="middle" font-size="11" fill="#475569">减去行均值、列均值，加总均值</text>
+      <rect x="214" y="26" width="186" height="94" rx="10" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.8"/>
+      <text x="307" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">2. 双中心化求 B</text>
+      <text x="307" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#394769">B = −½ H D⁽²⁾ H</text>
+      <text x="307" y="98" text-anchor="middle" font-size="11" fill="#4a403a">减去行均值、列均值，加总均值</text>
 
-      <line x1="402" y1="73" x2="448" y2="73" stroke="#5b21b6" stroke-width="2" marker-end="url(#arr-mds)"/>
+      <line x1="402" y1="73" x2="448" y2="73" stroke="#394769" stroke-width="2" marker-end="url(#arr-mds)"/>
 
-      <rect x="452" y="26" width="168" height="94" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="536" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">3. 特征分解 B</text>
-      <text x="536" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">B = V Λ Vᵀ</text>
-      <text x="536" y="98" text-anchor="middle" font-size="11" fill="#475569">取前 p 大特征值 Λₚ, Vₚ</text>
+      <rect x="452" y="26" width="168" height="94" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
+      <text x="536" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">3. 特征分解 B</text>
+      <text x="536" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#7a2f3f">B = V Λ Vᵀ</text>
+      <text x="536" y="98" text-anchor="middle" font-size="11" fill="#4a403a">取前 p 大特征值 Λₚ, Vₚ</text>
 
-      <line x1="622" y1="73" x2="664" y2="73" stroke="#5b21b6" stroke-width="2" marker-end="url(#arr-mds)"/>
+      <line x1="622" y1="73" x2="664" y2="73" stroke="#394769" stroke-width="2" marker-end="url(#arr-mds)"/>
 
-      <rect x="668" y="26" width="140" height="94" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <text x="738" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">4. 输出低维坐标</text>
-      <text x="738" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">Xₚ = Λₚ¹ᐟ² Vₚᵀ</text>
-      <text x="738" y="100" text-anchor="middle" font-size="11" fill="#047857">维度 p × n</text>
+      <rect x="668" y="26" width="140" height="94" rx="10" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <text x="738" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#245445">4. 输出低维坐标</text>
+      <text x="738" y="80" text-anchor="middle" font-size="12.5" font-weight="800" fill="#245445">Xₚ = Λₚ¹ᐟ² Vₚᵀ</text>
+      <text x="738" y="100" text-anchor="middle" font-size="11" fill="#245445">维度 p × n</text>
     </svg>
     <div class="svg-caption">图 8-4：Classical MDS（经典多维缩放）四步闭式求解流水线（Slide 98）</div>
   </div>
@@ -2902,52 +2902,52 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
   <div class="svg-figure">
     <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isomap Open Circuit vs Ideal Geodesic vs Short Circuit">
       <!-- Panel 1: Open Circuit -->
-      <rect x="10" y="14" width="256" height="194" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
-      <text x="138" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c2410c">① k 太小：断路 (Open Circuit)</text>
-      <path d="M 45 155 C 45 80, 125 65, 165 82 C 215 102, 220 165, 165 170 C 120 173, 105 135, 138 118" fill="none" stroke="#fed7aa" stroke-width="10" stroke-linecap="round"/>
+      <rect x="10" y="14" width="256" height="194" rx="12" fill="#f6eee0" stroke="#dfc296" stroke-width="1.5"/>
+      <text x="138" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#8a5614">① k 太小：断路 (Open Circuit)</text>
+      <path d="M 45 155 C 45 80, 125 65, 165 82 C 215 102, 220 165, 165 170 C 120 173, 105 135, 138 118" fill="none" stroke="#dfc296" stroke-width="10" stroke-linecap="round"/>
       <!-- Fragment 1 -->
-      <polyline points="48,148 56,115 78,88" fill="none" stroke="#ea580c" stroke-width="2.4"/>
+      <polyline points="48,148 56,115 78,88" fill="none" stroke="#8a5614" stroke-width="2.4"/>
       <!-- Gap! -->
-      <text x="108" y="74" font-size="12" font-weight="800" fill="#dc2626">✕ 断裂 (d=∞)</text>
+      <text x="108" y="74" font-size="12" font-weight="800" fill="#b84733">✕ 断裂 (d=∞)</text>
       <!-- Fragment 2 -->
-      <polyline points="145,78 180,92 204,122 198,154 166,170 132,160 120,136 138,118" fill="none" stroke="#ea580c" stroke-width="2.4"/>
-      <g fill="#9a3412">
+      <polyline points="145,78 180,92 204,122 198,154 166,170 132,160 120,136 138,118" fill="none" stroke="#8a5614" stroke-width="2.4"/>
+      <g fill="#6e4410">
         <circle cx="48" cy="148" r="4"/><circle cx="56" cy="115" r="4"/><circle cx="78" cy="88" r="4"/>
         <circle cx="145" cy="78" r="4"/><circle cx="180" cy="92" r="4"/><circle cx="204" cy="122" r="4"/>
         <circle cx="198" cy="154" r="4"/><circle cx="166" cy="170" r="4"/><circle cx="132" cy="160" r="4"/>
         <circle cx="120" cy="136" r="4"/><circle cx="138" cy="118" r="4"/>
       </g>
-      <text x="138" y="196" text-anchor="middle" font-size="11.5" fill="#9a3412">图裂成多个孤岛，无法算全源最短路</text>
+      <text x="138" y="196" text-anchor="middle" font-size="11.5" fill="#6e4410">图裂成多个孤岛，无法算全源最短路</text>
 
       <!-- Panel 2: Ideal k -->
-      <rect x="282" y="14" width="256" height="194" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
-      <text x="410" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">② 黄金 k：忠实测地线 ✓</text>
-      <path d="M 317 155 C 317 80, 397 65, 437 82 C 487 102, 492 165, 437 170 C 392 173, 377 135, 410 118" fill="none" stroke="#d1fae5" stroke-width="10" stroke-linecap="round"/>
-      <polyline points="320,148 328,115 350,88 384,74 417,78 452,92 476,122 470,154 438,170 404,160 392,136 410,118" fill="none" stroke="#059669" stroke-width="2.8"/>
-      <g fill="#065f46">
+      <rect x="282" y="14" width="256" height="194" rx="12" fill="#f1f6f3" stroke="#9cc2b4" stroke-width="1.8"/>
+      <text x="410" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#245445">② 黄金 k：忠实测地线 ✓</text>
+      <path d="M 317 155 C 317 80, 397 65, 437 82 C 487 102, 492 165, 437 170 C 392 173, 377 135, 410 118" fill="none" stroke="#e5efe9" stroke-width="10" stroke-linecap="round"/>
+      <polyline points="320,148 328,115 350,88 384,74 417,78 452,92 476,122 470,154 438,170 404,160 392,136 410,118" fill="none" stroke="#347560" stroke-width="2.8"/>
+      <g fill="#245445">
         <circle cx="320" cy="148" r="4.5"/><circle cx="328" cy="115" r="4"/><circle cx="350" cy="88" r="4"/>
         <circle cx="384" cy="74" r="4"/><circle cx="417" cy="78" r="4"/><circle cx="452" cy="92" r="4"/>
         <circle cx="476" cy="122" r="4"/><circle cx="470" cy="154" r="4"/><circle cx="438" cy="170" r="4"/>
         <circle cx="404" cy="160" r="4"/><circle cx="392" cy="136" r="4"/><circle cx="410" cy="118" r="4.5"/>
       </g>
-      <text x="410" y="196" text-anchor="middle" font-size="11.5" fill="#065f46">短跳沿曲面完美连通，展开无畸变</text>
+      <text x="410" y="196" text-anchor="middle" font-size="11.5" fill="#245445">短跳沿曲面完美连通，展开无畸变</text>
 
       <!-- Panel 3: Short Circuit -->
-      <rect x="554" y="14" width="256" height="194" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
-      <text x="682" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b91c1c">③ k 太大：短路 (Short Circuit)</text>
-      <path d="M 589 155 C 589 80, 669 65, 709 82 C 759 102, 764 165, 709 170 C 664 173, 649 135, 682 118" fill="none" stroke="#fee2e2" stroke-width="10" stroke-linecap="round"/>
-      <polyline points="592,148 600,115 622,88 656,74 689,78 724,92 748,122 742,154 710,170 676,160 664,136 682,118" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+      <rect x="554" y="14" width="256" height="194" rx="12" fill="#f7e8e4" stroke="#dca093" stroke-width="1.5"/>
+      <text x="682" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#963424">③ k 太大：短路 (Short Circuit)</text>
+      <path d="M 589 155 C 589 80, 669 65, 709 82 C 759 102, 764 165, 709 170 C 664 173, 649 135, 682 118" fill="none" stroke="#f7e8e4" stroke-width="10" stroke-linecap="round"/>
+      <polyline points="592,148 600,115 622,88 656,74 689,78 724,92 748,122 742,154 710,170 676,160 664,136 682,118" fill="none" stroke="#9e9084" stroke-width="1.8"/>
       <!-- Short circuit jump edges! -->
-      <line x1="600" y1="115" x2="664" y2="136" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="5,3"/>
-      <line x1="656" y1="74" x2="682" y2="118" stroke="#dc2626" stroke-width="2.8" stroke-dasharray="5,3"/>
-      <text x="685" y="102" font-size="11.5" font-weight="800" fill="#dc2626">⚡ 跨层短路!</text>
-      <g fill="#7f1d1d">
+      <line x1="600" y1="115" x2="664" y2="136" stroke="#b84733" stroke-width="2.8" stroke-dasharray="5,3"/>
+      <line x1="656" y1="74" x2="682" y2="118" stroke="#b84733" stroke-width="2.8" stroke-dasharray="5,3"/>
+      <text x="685" y="102" font-size="11.5" font-weight="800" fill="#b84733">⚡ 跨层短路!</text>
+      <g fill="#963424">
         <circle cx="592" cy="148" r="4"/><circle cx="600" cy="115" r="4"/><circle cx="622" cy="88" r="4"/>
         <circle cx="656" cy="74" r="4"/><circle cx="689" cy="78" r="4"/><circle cx="724" cy="92" r="4"/>
         <circle cx="748" cy="122" r="4"/><circle cx="742" cy="154" r="4"/><circle cx="710" cy="170" r="4"/>
         <circle cx="676" cy="160" r="4"/><circle cx="664" cy="136" r="4"/><circle cx="682" cy="118" r="4"/>
       </g>
-      <text x="682" y="196" text-anchor="middle" font-size="11.5" fill="#991b1b">误连不同层，测地距离坍塌成直线</text>
+      <text x="682" y="196" text-anchor="middle" font-size="11.5" fill="#963424">误连不同层，测地距离坍塌成直线</text>
     </svg>
     <div class="svg-caption">图 8-5：Isomap 近邻参数 $k$（或 $\epsilon$）选择的“金发姑娘区间”——断路、黄金测地线与短路（Slide 117）</div>
   </div>
@@ -3623,23 +3623,23 @@ function initLabPCA() {
     const lx = 44, ly = 24, lw = 358, lh = 274;
     const toPx = (x, y) => [lx + (x / 6.2) * lw, ly + lh - (y / 4.4) * lh];
 
-    ctx.fillStyle = '#fafbfd';
+    ctx.fillStyle = '#f7f2ea';
     ctx.fillRect(lx, ly, lw, lh);
-    ctx.strokeStyle = '#e2e8f0';
+    ctx.strokeStyle = '#e6ddd0';
     ctx.lineWidth = 1;
     for (let gx = 0; gx <= 6; gx++) {
       const [px] = toPx(gx, 0);
       ctx.beginPath(); ctx.moveTo(px, ly); ctx.lineTo(px, ly + lh); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#6e6259'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(String(gx), px, ly + lh + 15);
     }
     for (let gy = 0; gy <= 4; gy++) {
       const [, py] = toPx(0, gy);
       ctx.beginPath(); ctx.moveTo(lx, py); ctx.lineTo(lx + lw, py); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#6e6259'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
       ctx.fillText(String(gy), lx - 7, py + 4);
     }
-    ctx.strokeStyle = '#94a3b8';
+    ctx.strokeStyle = '#9e9084';
     ctx.strokeRect(lx, ly, lw, lh);
 
     // Draw optimal u1 faint guide
@@ -3649,7 +3649,7 @@ function initLabPCA() {
     ctx.save();
     ctx.beginPath(); ctx.rect(lx, ly, lw, lh); ctx.clip();
 
-    ctx.strokeStyle = '#cbd5e1';
+    ctx.strokeStyle = '#d5c8b6';
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(o1x, o1y); ctx.lineTo(o2x, o2y); ctx.stroke();
@@ -3658,7 +3658,7 @@ function initLabPCA() {
     // Active projection line through mean
     const [p1x, p1y] = toPx(mx - 3.6 * ux, my - 3.6 * uy);
     const [p2x, p2y] = toPx(mx + 3.6 * ux, my + 3.6 * uy);
-    ctx.strokeStyle = '#2563eb';
+    ctx.strokeStyle = '#7a2f3f';
     ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.moveTo(p1x, p1y); ctx.lineTo(p2x, p2y); ctx.stroke();
 
@@ -3675,64 +3675,64 @@ function initLabPCA() {
       const [sx, sy] = toPx(x, y);
       const [px, py] = toPx(hx, hy);
 
-      ctx.strokeStyle = 'rgba(234, 88, 12, 0.72)';
+      ctx.strokeStyle = 'rgba(138, 86, 20, 0.72)';
       ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(px, py); ctx.stroke();
 
-      ctx.fillStyle = '#1d4ed8';
+      ctx.fillStyle = '#7a2f3f';
       ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
 
-      ctx.fillStyle = idx < 5 ? '#0f172a' : '#059669';
+      ctx.fillStyle = idx < 5 ? '#25201f' : '#347560';
       ctx.beginPath(); ctx.arc(sx, sy, 5.2, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.stroke();
     });
     projVar /= n; reconErr /= n;
 
     // Mean star
-    ctx.fillStyle = '#dc2626';
+    ctx.fillStyle = '#b84733';
     ctx.beginPath(); ctx.arc(mpx, mpy, 5.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#dc2626'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#b84733'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('μ (3.61, 2.37)', mpx + 8, mpy - 6);
 
     ctx.restore();
 
-    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#5c1f2e'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('Slide 25 十点投影图（虚线为真实 u₁）', lx + 6, ly - 7);
 
     // Right panel: Top = Var/Err bars, Bottom = Var(theta) curve
     const rx = 424, rw = 222;
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('勾股能量守恒（总方差 = 2.3897）', rx, 30);
 
     const barY = 46, barH = 26;
     const blueW = (projVar / totalVar) * rw;
     const orangeW = rw - blueW;
-    ctx.fillStyle = '#2563eb';
+    ctx.fillStyle = '#7a2f3f';
     ctx.fillRect(rx, barY, blueW, barH);
-    ctx.fillStyle = '#f97316';
+    ctx.fillStyle = '#8a5614';
     ctx.fillRect(rx + blueW, barY, orangeW, barH);
-    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#4a403a'; ctx.lineWidth = 1;
     ctx.strokeRect(rx, barY, rw, barH);
 
     ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
     if (blueW > 46) ctx.fillText(((projVar / totalVar) * 100).toFixed(1) + '%', rx + blueW / 2, barY + 17);
     if (orangeW > 46) ctx.fillText(((reconErr / totalVar) * 100).toFixed(1) + '%', rx + blueW + orangeW / 2, barY + 17);
 
-    ctx.fillStyle = '#1d4ed8'; ctx.font = '11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#7a2f3f'; ctx.font = '11.5px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('■ 投影方差: ' + projVar.toFixed(4), rx, 92);
-    ctx.fillStyle = '#c2410c';
+    ctx.fillStyle = '#8a5614';
     ctx.fillText('■ 重构 MSE: ' + reconErr.toFixed(4), rx, 110);
 
     // Curve of Var(theta) for theta in [-90, 90]
     const cy = 142, ch = 154;
-    ctx.fillStyle = '#fafbfd';
+    ctx.fillStyle = '#f7f2ea';
     ctx.fillRect(rx, cy, rw, ch);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(rx, cy, rw, ch);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(rx, cy, rw, ch);
 
-    ctx.fillStyle = '#334155'; ctx.font = 'bold 11.5px sans-serif';
+    ctx.fillStyle = '#4a403a'; ctx.font = 'bold 11.5px sans-serif';
     ctx.fillText('方差随角度 θ 变化曲线', rx + 6, cy - 6);
 
-    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.2;
+    ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 2.2;
     ctx.beginPath();
     for (let i = 0; i <= 180; i++) {
       const aDeg = -90 + i;
@@ -3744,7 +3744,7 @@ function initLabPCA() {
     ctx.stroke();
 
     // Reconstruction error curve
-    ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = '#8a5614'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
     ctx.beginPath();
     for (let i = 0; i <= 180; i++) {
       const aDeg = -90 + i;
@@ -3760,12 +3760,12 @@ function initLabPCA() {
     const curX = rx + ((deg + 90) / 180) * rw;
     const curYV = cy + ch - 12 - (projVar / 2.45) * (ch - 26);
     const curYE = cy + ch - 12 - (reconErr / 2.45) * (ch - 26);
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#6e6259'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(curX, cy); ctx.lineTo(curX, cy + ch); ctx.stroke();
-    ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(curX, curYV, 4.8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(curX, curYE, 4.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#7a2f3f'; ctx.beginPath(); ctx.arc(curX, curYV, 4.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#8a5614'; ctx.beginPath(); ctx.arc(curX, curYE, 4.8, 0, Math.PI * 2); ctx.fill();
 
-    ctx.fillStyle = '#64748b'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#6e6259'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('-90°', rx + 12, cy + ch + 14);
     ctx.fillText('0°', rx + rw / 2, cy + ch + 14);
     ctx.fillText('+90°', rx + rw - 14, cy + ch + 14);
@@ -3776,7 +3776,7 @@ function initLabPCA() {
       `投影方差 Var(wᵀx) = <b>${projVar.toFixed(4)}</b> (${((projVar / totalVar) * 100).toFixed(2)}%) &nbsp;|&nbsp; ` +
       `平均重构误差 MSE = <b>${reconErr.toFixed(4)}</b><br>` +
       `勾股检验：${projVar.toFixed(4)} + ${reconErr.toFixed(4)} = <b>${(projVar + reconErr).toFixed(4)}</b> = λ₁ + λ₂ (2.1083 + 0.2814)` +
-      (isOpt ? ' &nbsp; <b style="color:#059669">★ 已精准锁定第一主成分 u₁！</b>' : '');
+      (isOpt ? ' &nbsp; <b style="color:#347560">★ 已精准锁定第一主成分 u₁！</b>' : '');
   }
 
   slider.addEventListener('input', render);
@@ -3867,9 +3867,9 @@ function initLabLDA() {
   }
 
   function draw1DStrip(x0, y0, w, h, title, color, axis, c1, c2) {
-    ctx.fillStyle = '#fafbfd';
+    ctx.fillStyle = '#f7f2ea';
     ctx.fillRect(x0, y0, w, h);
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1;
     ctx.strokeRect(x0, y0, w, h);
     ctx.fillStyle = color; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText(title, x0 + 8, y0 + 18);
@@ -3905,17 +3905,17 @@ function initLabLDA() {
       ctx.strokeStyle = strokeC; ctx.lineWidth = 2; ctx.stroke();
     }
 
-    drawCurve(p1, 'rgba(37, 99, 235, 0.25)', '#2563eb');
-    drawCurve(p2, 'rgba(225, 29, 72, 0.25)', '#e11d48');
+    drawCurve(p1, 'rgba(122, 47, 63, 0.25)', '#7a2f3f');
+    drawCurve(p2, 'rgba(184, 71, 51, 0.25)', '#b84733');
 
     // Individual ticks along bottom
     p1.forEach(v => {
       const px = x0 + 10 + ((v - lo) / span) * (w - 20);
-      ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(px, baseLine + 8, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7a2f3f'; ctx.beginPath(); ctx.arc(px, baseLine + 8, 2.5, 0, Math.PI * 2); ctx.fill();
     });
     p2.forEach(v => {
       const px = x0 + 10 + ((v - lo) / span) * (w - 20);
-      ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(px, baseLine + 14, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#b84733'; ctx.beginPath(); ctx.arc(px, baseLine + 14, 2.5, 0, Math.PI * 2); ctx.fill();
     });
   }
 
@@ -3950,40 +3950,40 @@ function initLabLDA() {
 
     // Left scatter plot
     const lx = 18, ly = 24, lw = 342, lh = 296;
-    ctx.fillStyle = '#fafbfd'; ctx.fillRect(lx, ly, lw, lh);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(lx, ly, lw, lh);
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(lx, ly, lw, lh);
 
     const toPx = (x, y) => [lx + lw / 2 + x * 36, ly + lh / 2 - y * 36];
 
     ctx.save();
     ctx.beginPath(); ctx.rect(lx, ly, lw, lh); ctx.clip();
     // Grid cross
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(lx, ly + lh / 2); ctx.lineTo(lx + lw, ly + lh / 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(lx + lw / 2, ly); ctx.lineTo(lx + lw / 2, ly + lh); ctx.stroke();
 
     // PCA axis (indigo dashed)
     const [p1x, p1y] = toPx(mAll[0] - 5 * wPCA[0], mAll[1] - 5 * wPCA[1]);
     const [p2x, p2y] = toPx(mAll[0] + 5 * wPCA[0], mAll[1] + 5 * wPCA[1]);
-    ctx.strokeStyle = '#4f46e5'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 2.4; ctx.setLineDash([7, 5]);
     ctx.beginPath(); ctx.moveTo(p1x, p1y); ctx.lineTo(p2x, p2y); ctx.stroke();
     ctx.setLineDash([]);
 
     // LDA axis (emerald solid)
     const [l1x, l1y] = toPx(mAll[0] - 5 * wLDA[0], mAll[1] - 5 * wLDA[1]);
     const [l2x, l2y] = toPx(mAll[0] + 5 * wLDA[0], mAll[1] + 5 * wLDA[1]);
-    ctx.strokeStyle = '#059669'; ctx.lineWidth = 3;
+    ctx.strokeStyle = '#347560'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(l1x, l1y); ctx.lineTo(l2x, l2y); ctx.stroke();
 
     // Points
     c1.forEach(([x, y]) => {
       const [px, py] = toPx(x, y);
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.85)';
+      ctx.fillStyle = 'rgba(122, 47, 63, 0.85)';
       ctx.beginPath(); ctx.arc(px, py, 4.3, 0, Math.PI * 2); ctx.fill();
     });
     c2.forEach(([x, y]) => {
       const [px, py] = toPx(x, y);
-      ctx.fillStyle = 'rgba(225, 29, 72, 0.85)';
+      ctx.fillStyle = 'rgba(184, 71, 51, 0.85)';
       ctx.beginPath();
       ctx.moveTo(px, py - 5); ctx.lineTo(px + 4.8, py + 4); ctx.lineTo(px - 4.8, py + 4);
       ctx.closePath(); ctx.fill();
@@ -3992,23 +3992,23 @@ function initLabLDA() {
     // Class centers
     const [m1x, m1y] = toPx(m1[0], m1[1]);
     const [m2x, m2y] = toPx(m2[0], m2[1]);
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
-    ctx.fillStyle = '#93c5fd'; ctx.beginPath(); ctx.arc(m1x, m1y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#25201f'; ctx.lineWidth = 2;
+    ctx.fillStyle = '#d9b5be'; ctx.beginPath(); ctx.arc(m1x, m1y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fda4af'; ctx.beginPath(); ctx.arc(m2x, m2y, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
     ctx.restore();
 
-    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#5c1f2e'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('2D 点云：虚线 = PCA 主轴 | 绿实线 = LDA 判别轴', lx, 16);
 
     // Right 1D histograms
-    draw1DStrip(376, 24, 288, 138, 'PCA 投影 1D 分布（J = ' + jPCA.toFixed(2) + '）', '#4f46e5', wPCA, c1, c2);
-    draw1DStrip(376, 182, 288, 138, 'LDA 投影 1D 分布（J = ' + jLDA.toFixed(2) + '）', '#059669', wLDA, c1, c2);
+    draw1DStrip(376, 24, 288, 138, 'PCA 投影 1D 分布（J = ' + jPCA.toFixed(2) + '）', '#7a2f3f', wPCA, c1, c2);
+    draw1DStrip(376, 182, 288, 138, 'LDA 投影 1D 分布（J = ' + jLDA.toFixed(2) + '）', '#347560', wLDA, c1, c2);
 
     const ratio = jLDA / Math.max(1e-4, jPCA);
     readout.innerHTML =
       `PCA 轴 w_PCA = [${wPCA[0].toFixed(3)}, ${wPCA[1].toFixed(3)}]ᵀ → Fisher 判别比 J(w_PCA) = <b>${jPCA.toFixed(2)}</b><br>` +
-      `LDA 轴 w_LDA = [${wLDA[0].toFixed(3)}, ${wLDA[1].toFixed(3)}]ᵀ → Fisher 判别比 J(w_LDA) = <b style="color:#059669">${jLDA.toFixed(2)}</b>` +
+      `LDA 轴 w_LDA = [${wLDA[0].toFixed(3)}, ${wLDA[1].toFixed(3)}]ᵀ → Fisher 判别比 J(w_LDA) = <b style="color:#347560">${jLDA.toFixed(2)}</b>` +
       (ratio > 2 ? ` &nbsp;（LDA 类别可分性是 PCA 的 <b>${ratio.toFixed(1)} 倍</b>！）` : ' &nbsp;（此时两轴方向接近）');
   }
 
@@ -4119,7 +4119,7 @@ function initLabNMF() {
 
   function drawMatrix(M, x0, y0, cell, title, hue, maxVal) {
     const rows = M.length, cols = M[0].length;
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(title, x0 + (cols * cell) / 2, y0 - 10);
     for (let i = 0; i < rows; i++) {
       for (let j = 0; j < cols; j++) {
@@ -4127,9 +4127,9 @@ function initLabNMF() {
         const alpha = Math.min(1, Math.max(0.05, val / maxVal));
         ctx.fillStyle = `hsla(${hue}, 80%, ${94 - alpha * 44}%, 1)`;
         ctx.fillRect(x0 + j * cell, y0 + i * cell, cell - 2, cell - 2);
-        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+        ctx.strokeStyle = '#d5c8b6'; ctx.lineWidth = 1;
         ctx.strokeRect(x0 + j * cell, y0 + i * cell, cell - 2, cell - 2);
-        ctx.fillStyle = alpha > 0.65 ? '#ffffff' : '#0f172a';
+        ctx.fillStyle = alpha > 0.65 ? '#ffffff' : '#25201f';
         ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'center';
         ctx.fillText(val.toFixed(1), x0 + j * cell + (cell - 2) / 2, y0 + i * cell + (cell - 2) / 2 + 4);
       }
@@ -4142,15 +4142,15 @@ function initLabNMF() {
     const cell = 38;
     const baseY = 58;
     drawMatrix(V, 16, baseY, cell, '目标矩阵 V (4×4)', 220, 3.2);
-    ctx.fillStyle = '#475569'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#4a403a'; ctx.font = 'bold 22px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('≈', 184, baseY + 80);
     drawMatrix(W, 204, baseY, cell, '基部件 W (4×2)', 155, 3.2);
-    ctx.fillStyle = '#475569'; ctx.fillText('×', 298, baseY + 80);
+    ctx.fillStyle = '#4a403a'; ctx.fillText('×', 298, baseY + 80);
     drawMatrix(H, 316, baseY + 38, cell, '非负编码 H (2×4)', 35, 1.3);
-    ctx.fillStyle = '#475569'; ctx.fillText('=', 486, baseY + 80);
+    ctx.fillStyle = '#4a403a'; ctx.fillText('=', 486, baseY + 80);
     drawMatrix(WH, 504, baseY, cell, '重构 W·H (4×4)', 258, 3.2);
 
-    ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#6e6259'; ctx.font = '11.5px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('观察 W 的两列如何自动分离出“上半部部件”与“下半部部件”，且 H 呈现稀疏非负相加！', 340, 246);
 
     let eucLoss = 0, klLoss = 0, minW = Infinity, minH = Infinity;
@@ -4195,7 +4195,7 @@ function initLabMDS() {
   const readout = document.getElementById('mds-readout');
 
   const labels = ['A', 'B', 'C', 'D'];
-  const colors = ['#2563eb', '#059669', '#d97706', '#dc2626'];
+  const colors = ['#7a2f3f', '#347560', '#8a5614', '#b84733'];
   let baseD = [
     [0, 3.0, 2.6, 4.2],
     [3.0, 0, 3.8, 2.8],
@@ -4253,16 +4253,16 @@ function initLabMDS() {
 
     // Left panel: Reconstructed 2D map
     const lx = 16, ly = 24, lw = 330, lh = 268;
-    ctx.fillStyle = '#fafbfd'; ctx.fillRect(lx, ly, lw, lh);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(lx, ly, lw, lh);
-    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(lx, ly, lw, lh);
+    ctx.fillStyle = '#5c1f2e'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('cMDS 重构的 2D 坐标图（' + presetName + '）', lx, 16);
 
     const maxR = Math.max(1.8, ...coords.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y)))) * 1.25;
     const toPx = (x, y) => [lx + lw / 2 + (x / maxR) * (lw * 0.43), ly + lh / 2 - (y / maxR) * (lh * 0.43)];
 
     // Axes
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(lx, ly + lh / 2); ctx.lineTo(lx + lw, ly + lh / 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(lx + lw / 2, ly); ctx.lineTo(lx + lw / 2, ly + lh); ctx.stroke();
 
@@ -4273,14 +4273,14 @@ function initLabMDS() {
         const [x2, y2] = toPx(coords[j][0], coords[j][1]);
         const dhat = Math.hypot(coords[i][0] - coords[j][0], coords[i][1] - coords[j][1]);
         const err = Math.abs(dhat - D[i][j]);
-        ctx.strokeStyle = err < 0.12 ? 'rgba(5, 150, 105, 0.55)' : 'rgba(234, 88, 12, 0.78)';
+        ctx.strokeStyle = err < 0.12 ? 'rgba(52, 117, 96, 0.55)' : 'rgba(138, 86, 20, 0.78)';
         ctx.lineWidth = err < 0.12 ? 1.8 : 2.2;
         if (err >= 0.12) ctx.setLineDash([5, 3]);
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
         ctx.setLineDash([]);
 
         const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        ctx.fillStyle = err < 0.12 ? '#047857' : '#c2410c';
+        ctx.fillStyle = err < 0.12 ? '#245445' : '#8a5614';
         ctx.font = 'bold 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
         ctx.fillText(dhat.toFixed(2) + '/' + D[i][j].toFixed(1), mx, my - 3);
       }
@@ -4298,7 +4298,7 @@ function initLabMDS() {
 
     // Right top: Gram matrix B
     const rx = 368, ry = 24;
-    ctx.fillStyle = '#5b21b6'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#394769'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('双中心化 Gram 矩阵 B = −½ H D⁽²⁾ H', rx, 16);
     const cell = 34;
     for (let i = 0; i < n; i++) {
@@ -4306,37 +4306,37 @@ function initLabMDS() {
         const val = B[i][j];
         const intensity = Math.min(1, Math.abs(val) / 6.0);
         ctx.fillStyle = val >= 0
-          ? `rgba(37, 99, 235, ${0.12 + intensity * 0.55})`
-          : `rgba(234, 88, 12, ${0.12 + intensity * 0.55})`;
+          ? `rgba(122, 47, 63, ${0.12 + intensity * 0.55})`
+          : `rgba(138, 86, 20, ${0.12 + intensity * 0.55})`;
         ctx.fillRect(rx + j * 74, ry + i * cell, 72, cell - 2);
-        ctx.strokeStyle = '#e2e8f0';
+        ctx.strokeStyle = '#e6ddd0';
         ctx.strokeRect(rx + j * 74, ry + i * cell, 72, cell - 2);
-        ctx.fillStyle = '#0f172a'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#25201f'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center';
         ctx.fillText(val.toFixed(2), rx + j * 74 + 36, ry + i * cell + 20);
       }
     }
 
     // Right bottom: Eigenvalues bar chart
     const ey = 188, eh = 104, ew = 296;
-    ctx.fillStyle = '#fafbfd'; ctx.fillRect(rx, ey, ew, eh);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(rx, ey, ew, eh);
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(rx, ey, ew, eh);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(rx, ey, ew, eh);
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('B 的 4 个特征值（出现负值 ⇒ 非欧氏距离！）', rx + 6, ey - 6);
 
     const maxEig = Math.max(2, ...eig.values.map(v => Math.abs(v)));
     const zeroY = ey + eh * 0.72;
-    ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(rx + 8, zeroY); ctx.lineTo(rx + ew - 8, zeroY); ctx.stroke();
+    ctx.strokeStyle = '#9e9084'; ctx.beginPath(); ctx.moveTo(rx + 8, zeroY); ctx.lineTo(rx + ew - 8, zeroY); ctx.stroke();
 
     eig.values.forEach((ev, idx) => {
       const bx = rx + 26 + idx * 68;
       const bh = (ev / maxEig) * (eh * 0.56);
-      ctx.fillStyle = ev < -0.02 ? '#dc2626' : (idx < 2 ? '#2563eb' : '#94a3b8');
+      ctx.fillStyle = ev < -0.02 ? '#b84733' : (idx < 2 ? '#7a2f3f' : '#9e9084');
       if (bh >= 0) ctx.fillRect(bx, zeroY - bh, 34, bh);
       else ctx.fillRect(bx, zeroY, 34, -bh);
-      ctx.fillStyle = ev < -0.02 ? '#b91c1c' : '#334155';
+      ctx.fillStyle = ev < -0.02 ? '#963424' : '#4a403a';
       ctx.font = 'bold 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
       ctx.fillText(ev.toFixed(2), bx + 17, bh >= 0 ? zeroY - bh - 4 : zeroY - bh + 12);
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#6e6259';
       ctx.fillText('λ' + (idx + 1), bx + 17, ey + eh - 6);
     });
 
@@ -4344,8 +4344,8 @@ function initLabMDS() {
     readout.innerHTML =
       `特征值 λ = [${eig.values.map(v => v.toFixed(3)).join(', ')}] &nbsp;|&nbsp; 2D 重构应力 Stress = <b>${(stress * 100).toFixed(2)}%</b><br>` +
       (hasNeg
-        ? '<b style="color:#dc2626">⚠ 检测到负特征值！说明当前距离矩阵属于“非欧氏距离”（无法在任何欧氏空间精确无损嵌入）。</b>'
-        : '<b style="color:#059669">✓ 所有特征值非负，距离矩阵可良好嵌入欧氏空间（边标签格式：重构值/目标值）。</b>');
+        ? '<b style="color:#b84733">⚠ 检测到负特征值！说明当前距离矩阵属于“非欧氏距离”（无法在任何欧氏空间精确无损嵌入）。</b>'
+        : '<b style="color:#347560">✓ 所有特征值非负，距离矩阵可良好嵌入欧氏空间（边标签格式：重构值/目标值）。</b>');
   }
 
   document.getElementById('mds-preset-cities').addEventListener('click', () => {
@@ -4472,9 +4472,9 @@ function initLabIsomap() {
 
     // Left spiral panel
     const lx = 16, ly = 24, lw = 380, lh = 286;
-    ctx.fillStyle = '#fafbfd'; ctx.fillRect(lx, ly, lw, lh);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(lx, ly, lw, lh);
-    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(lx, ly, lw, lh);
+    ctx.fillStyle = '#5c1f2e'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('2D 螺旋流形 k-NN 近邻图（A → B 最短路径）', lx, 16);
 
     const toPx = (x, y) => [lx + lw / 2 + x * 46, ly + lh / 2 - y * 46];
@@ -4486,7 +4486,7 @@ function initLabIsomap() {
         const isShort = Math.abs(i - j) > 5;
         const [x1, y1] = toPx(pts[i][0], pts[i][1]);
         const [x2, y2] = toPx(pts[j][0], pts[j][1]);
-        ctx.strokeStyle = isShort ? 'rgba(220, 38, 38, 0.52)' : 'rgba(148, 163, 184, 0.65)';
+        ctx.strokeStyle = isShort ? 'rgba(184, 71, 51, 0.52)' : 'rgba(158, 144, 132, 0.65)';
         ctx.lineWidth = isShort ? 1.8 : 1.2;
         if (isShort) ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
@@ -4497,7 +4497,7 @@ function initLabIsomap() {
     // Draw shortest path A -> B
     if (path.length > 1) {
       const hasShortOnPath = path.some((u, idx) => idx > 0 && Math.abs(u - path[idx - 1]) > 5);
-      ctx.strokeStyle = hasShortOnPath ? '#dc2626' : '#059669';
+      ctx.strokeStyle = hasShortOnPath ? '#b84733' : '#347560';
       ctx.lineWidth = 3.6;
       ctx.beginPath();
       path.forEach((idx, k) => {
@@ -4523,13 +4523,13 @@ function initLabIsomap() {
 
     // Right panel: 1D geodesic unfolding from A
     const rx = 414, ry = 24, rw = 250, rh = 286;
-    ctx.fillStyle = '#fafbfd'; ctx.fillRect(rx, ry, rw, rh);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(rx, ry, rw, rh);
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('1D 测地距离展开检验（以 A 为原点）', rx, 16);
 
     // Reference true arc line
-    ctx.fillStyle = '#475569'; ctx.font = '11px sans-serif';
+    ctx.fillStyle = '#4a403a'; ctx.font = '11px sans-serif';
     ctx.fillText('真实流形顺序（应平滑递增）：', rx + 12, ry + 26);
     const barX = rx + 16, barW = rw - 32;
     const maxArc = trueArc[N - 1];
@@ -4540,7 +4540,7 @@ function initLabIsomap() {
       ctx.beginPath(); ctx.arc(px, ry + 48, 4.2, 0, Math.PI * 2); ctx.fill();
     }
 
-    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif';
+    ctx.fillStyle = '#25201f'; ctx.font = 'bold 11.5px sans-serif';
     ctx.fillText('当前 k-NN 测地距离分布：', rx + 12, ry + 92);
     const finiteD = dist.filter(v => v < Infinity);
     const maxD = Math.max(maxArc, ...finiteD, 1);
@@ -4549,7 +4549,7 @@ function initLabIsomap() {
       if (dist[i] === Infinity) {
         // Draw disconnected points at bottom danger zone
         const px = barX + (i / (N - 1)) * barW;
-        ctx.fillStyle = '#cbd5e1';
+        ctx.fillStyle = '#d5c8b6';
         ctx.beginPath(); ctx.arc(px, ry + 165, 4.2, 0, Math.PI * 2); ctx.fill();
       } else {
         const px = barX + (dist[i] / maxD) * barW;
@@ -4560,7 +4560,7 @@ function initLabIsomap() {
       }
     }
     if (compCount > 1) {
-      ctx.fillStyle = '#dc2626'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillStyle = '#b84733'; ctx.font = 'bold 11px sans-serif';
       ctx.fillText('↑ 灰色点与 A 断路 (d = ∞)！', rx + 14, ry + 190);
     }
 
@@ -4568,15 +4568,15 @@ function initLabIsomap() {
     let statusTitle, statusColor, statusBg, statusDesc;
     if (compCount > 1) {
       statusTitle = '⚠ 断路 (Open Circuit)';
-      statusColor = '#c2410c'; statusBg = '#fff7ed';
+      statusColor = '#8a5614'; statusBg = '#f6eee0';
       statusDesc = `图分裂成 ${compCount} 个孤立连通块！\n部分点距离为 ∞，MDS 崩溃。`;
     } else if (shortEdges > 0) {
       statusTitle = '⚡ 短路 (Short Circuit)';
-      statusColor = '#b91c1c'; statusBg = '#fef2f2';
+      statusColor = '#963424'; statusBg = '#f7e8e4';
       statusDesc = `出现 ${shortEdges} 条跨层短路边！\n红绿点混叠折叠，流形结构被破坏。`;
     } else {
       statusTitle = '✓ 黄金测地区间';
-      statusColor = '#047857'; statusBg = '#ecfdf5';
+      statusColor = '#245445'; statusBg = '#f1f6f3';
       statusDesc = '全图单连通且零跨层边！\n彩虹色完美保序展开，逼近真实弧长。';
     }
     ctx.fillStyle = statusBg; ctx.fillRect(rx + 12, ry + 206, rw - 24, 68);
@@ -4654,9 +4654,9 @@ function initLabTSNE() {
 
     // ===== LEFT PANEL: Adaptive Sigma via Perplexity =====
     const lx = 16, ly = 26, lw = 316, lh = 266;
-    ctx.fillStyle = '#fafbfd'; ctx.fillRect(lx, ly, lw, lh);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(lx, ly, lw, lh);
-    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(lx, ly, lw, lh);
+    ctx.fillStyle = '#5c1f2e'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('A. Perplexity = ' + perp.toFixed(1) + ' 自适应确定 σᵢ', lx, 17);
 
     const baseY = ly + lh - 46;
@@ -4680,30 +4680,30 @@ function initLabTSNE() {
       ctx.fillText(label, xToPx(cx), baseY - 154);
     }
 
-    drawBell(xPts[idxA], sigA, 'rgba(37, 99, 235, 0.22)', '#2563eb', 'σ_A = ' + sigA.toFixed(2) + ' (窄)');
-    drawBell(xPts[idxB], sigB, 'rgba(217, 119, 6, 0.22)', '#d97706', 'σ_B = ' + sigB.toFixed(2) + ' (宽)');
+    drawBell(xPts[idxA], sigA, 'rgba(122, 47, 63, 0.22)', '#7a2f3f', 'σ_A = ' + sigA.toFixed(2) + ' (窄)');
+    drawBell(xPts[idxB], sigB, 'rgba(138, 86, 20, 0.22)', '#8a5614', 'σ_B = ' + sigB.toFixed(2) + ' (宽)');
 
     // 1D axis & points
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+    ctx.strokeStyle = '#6e6259'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(lx + 10, baseY); ctx.lineTo(lx + lw - 10, baseY); ctx.stroke();
     xPts.forEach((x, idx) => {
       const px = xToPx(x);
-      ctx.fillStyle = idx === idxA ? '#1d4ed8' : (idx === idxB ? '#b45309' : '#334155');
+      ctx.fillStyle = idx === idxA ? '#7a2f3f' : (idx === idxB ? '#8a5614' : '#4a403a');
       ctx.beginPath(); ctx.arc(px, baseY, (idx === idxA || idx === idxB) ? 6 : 4, 0, Math.PI * 2); ctx.fill();
       if (idx === idxA || idx === idxB) {
-        ctx.fillStyle = idx === idxA ? '#1d4ed8' : '#b45309';
+        ctx.fillStyle = idx === idxA ? '#7a2f3f' : '#8a5614';
         ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(idx === idxA ? 'A (稠密区)' : 'B (稀疏区)', px, baseY + 18);
       }
     });
-    ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#6e6259'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('同样 Perplexity 下，稀疏区自动放大高斯半径 σ', lx + lw / 2, ly + lh - 8);
 
     // ===== RIGHT PANEL: Gaussian vs Student-t Heavy Tail =====
     const rx = 350, ry = 26, rw = 314, rh = 266;
-    ctx.fillStyle = '#fafbfd'; ctx.fillRect(rx, ry, rw, rh);
-    ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(rx, ry, rw, rh);
-    ctx.fillStyle = '#5b21b6'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#f7f2ea'; ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = '#d5c8b6'; ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = '#394769'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('B. 低维高斯 (SNE) vs Student-t 重尾 (t-SNE)', rx, 17);
 
     const maxDPlot = 6.0;
@@ -4712,23 +4712,23 @@ function initLabTSNE() {
     const sToY = s => gy0 + gh - s * gh;
 
     // Grid
-    ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+    ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1;
     for (let d = 0; d <= 6; d++) {
       const px = dToX(d);
       ctx.beginPath(); ctx.moveTo(px, gy0); ctx.lineTo(px, gy0 + gh); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#6e6259'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(String(d), px, gy0 + gh + 14);
     }
     [0, 0.25, 0.5, 0.75, 1.0].forEach(s => {
       const py = sToY(s);
       ctx.beginPath(); ctx.moveTo(gx0, py); ctx.lineTo(gx0 + gw, py); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#6e6259'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
       ctx.fillText(s.toFixed(2), gx0 - 5, py + 3);
     });
-    ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(gx0, gy0, gw, gh);
+    ctx.strokeStyle = '#9e9084'; ctx.strokeRect(gx0, gy0, gw, gh);
 
     // Red curve: SNE Gaussian exp(-d^2)
-    ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = '#b84733'; ctx.lineWidth = 2.4;
     ctx.beginPath();
     for (let i = 0; i <= 120; i++) {
       const d = (i / 120) * maxDPlot;
@@ -4738,7 +4738,7 @@ function initLabTSNE() {
     ctx.stroke();
 
     // Blue curve: t-SNE Student-t 1 / (1 + d^2)
-    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#7a2f3f'; ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let i = 0; i <= 120; i++) {
       const d = (i / 120) * maxDPlot;
@@ -4756,25 +4756,25 @@ function initLabTSNE() {
     const xTSNE = dToX(Math.min(maxDPlot, dLowTSNE));
 
     // Horizontal matching line
-    ctx.strokeStyle = '#059669'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
+    ctx.strokeStyle = '#347560'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 3]);
     ctx.beginPath(); ctx.moveTo(gx0, ty); ctx.lineTo(xTSNE, ty); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(xSNE, ty); ctx.lineTo(xSNE, gy0 + gh); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(xTSNE, ty); ctx.lineTo(xTSNE, gy0 + gh); ctx.stroke();
     ctx.setLineDash([]);
 
     // Highlight repulsion gap
-    ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+    ctx.fillStyle = 'rgba(122, 47, 63, 0.14)';
     ctx.fillRect(xSNE, ty, Math.max(0, xTSNE - xSNE), gy0 + gh - ty);
 
-    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(xSNE, ty, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(xTSNE, ty, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#b84733'; ctx.beginPath(); ctx.arc(xSNE, ty, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#7a2f3f'; ctx.beginPath(); ctx.arc(xTSNE, ty, 5, 0, Math.PI * 2); ctx.fill();
 
     // Legend
-    ctx.fillStyle = '#dc2626'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#b84733'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
     ctx.fillText('— SNE: exp(−d²)', gx0 + gw - 6, gy0 + 18);
-    ctx.fillStyle = '#2563eb';
+    ctx.fillStyle = '#7a2f3f';
     ctx.fillText('— t-SNE: 1/(1+d²)', gx0 + gw - 6, gy0 + 34);
-    ctx.fillStyle = '#475569'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#4a403a'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('低维距离 d_low' + (dLowTSNE > maxDPlot ? ' (t-SNE 已推至 ' + dLowTSNE.toFixed(1) + ' > 6!)' : ''), gx0 + gw / 2, ly + lh - 8);
 
     const pushRatio = dLowTSNE / Math.max(1e-4, dLowSNE);

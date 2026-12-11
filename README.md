@@ -21,7 +21,7 @@ Interactive single-file review guides for **DS4023 Machine Learning (2026–2027
 - 参考 Apple Human Interface Guidelines 重做样式：低饱和酒红主色、暖纸色背景、古铜金辅色，浅色 / 深色模式跟随系统。
 - 正文使用衬线体（Songti SC / New York）提升长时间阅读的舒适度，界面控件保持无衬线体。
 - 玻璃质感仅用于导航栏、侧边栏和浮动控件，正文卡片保持不透明；系统开启“降低透明度”或“减少动态效果”时自动降级。
-- 已统一应用至全部 10 个页面（`index.html`、`Lec2`–`Lec8`、`Assignments_Review_Guide.html`、`Final_Crash_Review_Ecco2k.html`）。
+- 已统一应用至全部 10 个页面（`index.html`、`Lec2`–`Lec8`、`Assignments_Review_Guide.html`、`Final_Crash_Review_Ecco2k.html`）；其中 `Final_Crash_Review_Ecco2k.html` 默认保持统一酒红主题，并在目录栏保留了 **℮ Ecco2k 彩蛋** 切换按钮（支持 *E* / *PXE* / *Crest* 皮肤）。
 
 ## AI 划词在线问答 · AI Study Tutor (BYOK)
 

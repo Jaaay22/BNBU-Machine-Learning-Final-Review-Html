@@ -1412,7 +1412,7 @@ code { background:var(--surface); color:var(--ink); border-radius:6px; }
 
 /* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
 .svg-figure, .demo-stage { }
-.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-figure svg, .demo-stage canvas { background:#fdfaf5; border:1px solid rgba(60,50,30,0.10); border-radius:10px; }
 .svg-caption, .demo-desc { color:var(--muted); }
 .demo-header { background:transparent; border-bottom:1px solid var(--border); }
 .demo-header h4 { color:var(--ink); }
@@ -1769,51 +1769,51 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 840 165" width="840" height="165" role="img" aria-label="第四讲七大章节路线图">
       <defs>
         <marker id="arr-road-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2f3f"/>
         </marker>
       </defs>
       <!-- Row 1: 4.1 -> 4.2 -> 4.3 -> 4.4 -->
-      <rect x="14" y="14" width="180" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="104" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">4.1 神经元与激活函数</text>
-      <text x="104" y="55" text-anchor="middle" font-size="11.5" fill="#475569">Slide 1–21 · 非线性之源</text>
+      <rect x="14" y="14" width="180" height="58" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
+      <text x="104" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">4.1 神经元与激活函数</text>
+      <text x="104" y="55" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 1–21 · 非线性之源</text>
 
-      <line x1="194" y1="43" x2="222" y2="43" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-road-blue)"/>
+      <line x1="194" y1="43" x2="222" y2="43" stroke="#7a2f3f" stroke-width="2" marker-end="url(#arr-road-blue)"/>
 
-      <rect x="226" y="14" width="180" height="58" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
-      <text x="316" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">4.2 拓扑结构与连接主义</text>
-      <text x="316" y="55" text-anchor="middle" font-size="11.5" fill="#475569">Slide 22–26 · 前馈/记忆/图</text>
+      <rect x="226" y="14" width="180" height="58" rx="10" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.8"/>
+      <text x="316" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">4.2 拓扑结构与连接主义</text>
+      <text x="316" y="55" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 22–26 · 前馈/记忆/图</text>
 
-      <line x1="406" y1="43" x2="434" y2="43" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-road-blue)"/>
+      <line x1="406" y1="43" x2="434" y2="43" stroke="#7a2f3f" stroke-width="2" marker-end="url(#arr-road-blue)"/>
 
-      <rect x="438" y="14" width="180" height="58" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <text x="528" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">4.3 前馈网络 FNN/MLP</text>
-      <text x="528" y="55" text-anchor="middle" font-size="11.5" fill="#475569">Slide 27–36 · UAT/Softmax</text>
+      <rect x="438" y="14" width="180" height="58" rx="10" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <text x="528" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#245445">4.3 前馈网络 FNN/MLP</text>
+      <text x="528" y="55" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 27–36 · UAT/Softmax</text>
 
-      <line x1="618" y1="43" x2="646" y2="43" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-road-blue)"/>
+      <line x1="618" y1="43" x2="646" y2="43" stroke="#7a2f3f" stroke-width="2" marker-end="url(#arr-road-blue)"/>
 
-      <rect x="650" y="14" width="176" height="58" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="738" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">4.4 BP 矩阵推导</text>
-      <text x="738" y="55" text-anchor="middle" font-size="11.5" fill="#475569">Slide 37–44 · 误差项 δ^(l)</text>
+      <rect x="650" y="14" width="176" height="58" rx="10" fill="#f6eee0" stroke="#8a5614" stroke-width="1.8"/>
+      <text x="738" y="36" text-anchor="middle" font-size="13" font-weight="800" fill="#6e4410">4.4 BP 矩阵推导</text>
+      <text x="738" y="55" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 37–44 · 误差项 δ^(l)</text>
 
       <!-- Connector down from 4.4 to 4.5 -->
-      <path d="M 738 72 L 738 86 L 142 86 L 142 96" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-road-blue)"/>
+      <path d="M 738 72 L 738 86 L 142 86 L 142 96" fill="none" stroke="#7a2f3f" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-road-blue)"/>
 
       <!-- Row 2: 4.5 -> 4.6 -> 4.7 -->
-      <rect x="34" y="100" width="236" height="56" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
-      <text x="152" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">4.5 CS231n 反向传播全阶实战</text>
-      <text x="152" y="141" text-anchor="middle" font-size="11.5" fill="#475569">Slide 45–102 · 标量→门→向量→矩阵</text>
+      <rect x="34" y="100" width="236" height="56" rx="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.8"/>
+      <text x="152" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#963424">4.5 CS231n 反向传播全阶实战</text>
+      <text x="152" y="141" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 45–102 · 标量→门→向量→矩阵</text>
 
-      <line x1="270" y1="128" x2="306" y2="128" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-road-blue)"/>
+      <line x1="270" y1="128" x2="306" y2="128" stroke="#7a2f3f" stroke-width="2" marker-end="url(#arr-road-blue)"/>
 
-      <rect x="310" y="100" width="236" height="56" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.8"/>
+      <rect x="310" y="100" width="236" height="56" rx="10" fill="#f8f0f2" stroke="#964154" stroke-width="1.8"/>
       <text x="428" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#075985">4.6 计算图与自动微分 (AD)</text>
-      <text x="428" y="141" text-anchor="middle" font-size="11.5" fill="#475569">Slide 103–114 · 前/反向AD · PyTorch</text>
+      <text x="428" y="141" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 103–114 · 前/反向AD · PyTorch</text>
 
-      <line x1="546" y1="128" x2="582" y2="128" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-road-blue)"/>
+      <line x1="546" y1="128" x2="582" y2="128" stroke="#7a2f3f" stroke-width="2" marker-end="url(#arr-road-blue)"/>
 
       <rect x="586" y="100" width="220" height="56" rx="10" fill="#fdf4ff" stroke="#a21caf" stroke-width="1.8"/>
       <text x="696" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#86198f">4.7 神经网络优化难题</text>
-      <text x="696" y="141" text-anchor="middle" font-size="11.5" fill="#475569">Slide 115–119 · 非凸 · 梯度消失</text>
+      <text x="696" y="141" text-anchor="middle" font-size="11.5" fill="#4a403a">Slide 115–119 · 非凸 · 梯度消失</text>
     </svg>
     <div class="svg-caption">图 4-0：Chapter 4 完整知识地图。一句话串起全章：<strong>前向传播负责算答案，反向传播负责算责任，梯度下降负责改参数</strong>。</div>
   </div>
@@ -1850,78 +1850,78 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="生物神经元到人工神经元的数学抽象">
       <defs>
         <marker id="arr-neu-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
         <marker id="arr-neu-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2f3f"/>
         </marker>
       </defs>
       <!-- Left panel: Biological abstraction -->
-      <rect x="12" y="14" width="286" height="192" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="155" y="37" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">生物神经元 (Slide 5)</text>
+      <rect x="12" y="14" width="286" height="192" rx="12" fill="#f7f2ea" stroke="#d5c8b6" stroke-width="1.5"/>
+      <text x="155" y="37" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">生物神经元 (Slide 5)</text>
       <!-- Dendrites -->
-      <path d="M 40 72 Q 72 86 96 105 M 35 110 Q 68 112 94 114 M 42 152 Q 72 138 96 123" fill="none" stroke="#64748b" stroke-width="2.2"/>
-      <text x="58" y="64" text-anchor="middle" font-size="11.5" fill="#475569">树突接收信号</text>
+      <path d="M 40 72 Q 72 86 96 105 M 35 110 Q 68 112 94 114 M 42 152 Q 72 138 96 123" fill="none" stroke="#6e6259" stroke-width="2.2"/>
+      <text x="58" y="64" text-anchor="middle" font-size="11.5" fill="#4a403a">树突接收信号</text>
       <!-- Cell body -->
-      <circle cx="118" cy="114" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-      <circle cx="118" cy="114" r="7" fill="#2563eb"/>
-      <text x="118" y="154" text-anchor="middle" font-size="11.5" fill="#1e3a8a" font-weight="700">细胞体(含阈值)</text>
+      <circle cx="118" cy="114" r="24" fill="#f0dfe3" stroke="#7a2f3f" stroke-width="2"/>
+      <circle cx="118" cy="114" r="7" fill="#7a2f3f"/>
+      <text x="118" y="154" text-anchor="middle" font-size="11.5" fill="#5c1f2e" font-weight="700">细胞体(含阈值)</text>
       <!-- Axon -->
-      <path d="M 142 114 L 236 114" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-neu-blue)"/>
-      <text x="188" y="103" text-anchor="middle" font-size="11.5" fill="#475569">轴突传递</text>
+      <path d="M 142 114 L 236 114" stroke="#7a2f3f" stroke-width="3" marker-end="url(#arr-neu-blue)"/>
+      <text x="188" y="103" text-anchor="middle" font-size="11.5" fill="#4a403a">轴突传递</text>
       <!-- Synaptic terminals -->
-      <path d="M 244 114 L 274 92 M 244 114 L 278 114 M 244 114 L 274 136" stroke="#059669" stroke-width="2.2"/>
-      <circle cx="277" cy="90" r="4" fill="#059669"/>
-      <circle cx="281" cy="114" r="4" fill="#059669"/>
-      <circle cx="277" cy="138" r="4" fill="#059669"/>
-      <text x="248" y="168" text-anchor="middle" font-size="11" fill="#047857">兴奋 / 抑制 → 下游</text>
+      <path d="M 244 114 L 274 92 M 244 114 L 278 114 M 244 114 L 274 136" stroke="#347560" stroke-width="2.2"/>
+      <circle cx="277" cy="90" r="4" fill="#347560"/>
+      <circle cx="281" cy="114" r="4" fill="#347560"/>
+      <circle cx="277" cy="138" r="4" fill="#347560"/>
+      <text x="248" y="168" text-anchor="middle" font-size="11" fill="#245445">兴奋 / 抑制 → 下游</text>
 
       <!-- Mapping arrow -->
-      <line x1="306" y1="112" x2="352" y2="112" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-neu-blue)"/>
-      <text x="329" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">抽象</text>
+      <line x1="306" y1="112" x2="352" y2="112" stroke="#7a2f3f" stroke-width="2.6" marker-end="url(#arr-neu-blue)"/>
+      <text x="329" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7a2f3f">抽象</text>
 
       <!-- Right panel: Artificial Neuron -->
-      <rect x="362" y="14" width="446" height="192" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
-      <text x="585" y="37" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">人工神经元数学模型 (Slide 6)</text>
+      <rect x="362" y="14" width="446" height="192" rx="12" fill="#ffffff" stroke="#d9b5be" stroke-width="1.8"/>
+      <text x="585" y="37" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">人工神经元数学模型 (Slide 6)</text>
 
       <!-- Inputs -->
-      <circle cx="408" cy="68" r="15" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
-      <text x="408" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">1</text>
-      <circle cx="408" cy="106" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <text x="408" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x₁</text>
-      <circle cx="408" cy="144" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <text x="408" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x₂</text>
-      <circle cx="408" cy="182" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <text x="408" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x_d</text>
+      <circle cx="408" cy="68" r="15" fill="#f6eee0" stroke="#8a5614" stroke-width="1.6"/>
+      <text x="408" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#6e4410">1</text>
+      <circle cx="408" cy="106" r="15" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
+      <text x="408" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">x₁</text>
+      <circle cx="408" cy="144" r="15" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
+      <text x="408" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">x₂</text>
+      <circle cx="408" cy="182" r="15" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
+      <text x="408" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">x_d</text>
 
       <!-- Edges to Sigma -->
-      <line x1="423" y1="68" x2="532" y2="112" stroke="#d97706" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
-      <text x="478" y="80" font-size="12" font-weight="700" fill="#b45309">b</text>
-      <line x1="423" y1="106" x2="530" y2="118" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
-      <text x="475" y="106" font-size="12" font-weight="700" fill="#334155">w₁</text>
-      <line x1="423" y1="144" x2="530" y2="128" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
-      <text x="475" y="135" font-size="12" font-weight="700" fill="#334155">w₂</text>
-      <line x1="423" y1="182" x2="532" y2="136" stroke="#475569" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
-      <text x="478" y="174" font-size="12" font-weight="700" fill="#334155">w_d</text>
+      <line x1="423" y1="68" x2="532" y2="112" stroke="#8a5614" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
+      <text x="478" y="80" font-size="12" font-weight="700" fill="#8a5614">b</text>
+      <line x1="423" y1="106" x2="530" y2="118" stroke="#4a403a" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
+      <text x="475" y="106" font-size="12" font-weight="700" fill="#4a403a">w₁</text>
+      <line x1="423" y1="144" x2="530" y2="128" stroke="#4a403a" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
+      <text x="475" y="135" font-size="12" font-weight="700" fill="#4a403a">w₂</text>
+      <line x1="423" y1="182" x2="532" y2="136" stroke="#4a403a" stroke-width="1.7" marker-end="url(#arr-neu-main)"/>
+      <text x="478" y="174" font-size="12" font-weight="700" fill="#4a403a">w_d</text>
 
       <!-- Sum node -->
-      <circle cx="556" cy="124" r="22" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
-      <text x="556" y="130" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">Σ</text>
-      <text x="556" y="164" text-anchor="middle" font-size="11.5" fill="#6d28d9">净输入 z</text>
+      <circle cx="556" cy="124" r="22" fill="#f2f4f8" stroke="#4e608a" stroke-width="2"/>
+      <text x="556" y="130" text-anchor="middle" font-size="18" font-weight="800" fill="#394769">Σ</text>
+      <text x="556" y="164" text-anchor="middle" font-size="11.5" fill="#394769">净输入 z</text>
 
       <!-- Arrow Sigma -> f -->
-      <line x1="578" y1="124" x2="646" y2="124" stroke="#334155" stroke-width="2" marker-end="url(#arr-neu-main)"/>
-      <text x="612" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">z</text>
+      <line x1="578" y1="124" x2="646" y2="124" stroke="#4a403a" stroke-width="2" marker-end="url(#arr-neu-main)"/>
+      <text x="612" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#4a403a">z</text>
 
       <!-- Activation node -->
-      <circle cx="672" cy="124" r="22" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-      <text x="672" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#047857">f(·)</text>
-      <text x="672" y="164" text-anchor="middle" font-size="11.5" fill="#047857">激活函数</text>
+      <circle cx="672" cy="124" r="22" fill="#f1f6f3" stroke="#347560" stroke-width="2"/>
+      <text x="672" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#245445">f(·)</text>
+      <text x="672" y="164" text-anchor="middle" font-size="11.5" fill="#245445">激活函数</text>
 
       <!-- Output arrow -->
-      <line x1="694" y1="124" x2="758" y2="124" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-neu-main)"/>
-      <text x="778" y="129" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">a</text>
-      <text x="772" y="150" text-anchor="middle" font-size="11" fill="#475569">活性值</text>
+      <line x1="694" y1="124" x2="758" y2="124" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-neu-main)"/>
+      <text x="778" y="129" text-anchor="middle" font-size="15" font-weight="800" fill="#245445">a</text>
+      <text x="772" y="150" text-anchor="middle" font-size="11" fill="#4a403a">活性值</text>
     </svg>
     <div class="svg-caption">图 4-1：生物神经元（<code>Slide 5</code>）与人工神经元（<code>Slide 6</code>）一一对应：树突→输入 $x_i$，突触强度→权重 $w_i$，细胞体阈值→偏置 $b$，点火规律→激活函数 $f(\cdot)$。</div>
   </div>
@@ -2240,69 +2240,69 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 210" width="820" height="210" role="img" aria-label="三种常见神经网络拓扑结构：前馈网络、记忆网络、图网络">
       <defs>
         <marker id="arr-topo-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
         <marker id="arr-topo-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2f3f"/>
         </marker>
       </defs>
       <!-- (a) Feedforward -->
-      <rect x="10" y="10" width="254" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="137" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">(a) 前馈网络 (Feedforward)</text>
+      <rect x="10" y="10" width="254" height="190" rx="12" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="137" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">(a) 前馈网络 (Feedforward)</text>
       <!-- edges -->
-      <g stroke="#94a3b8" stroke-width="1.3">
+      <g stroke="#9e9084" stroke-width="1.3">
         <line x1="56" y1="70" x2="120" y2="62"/><line x1="56" y1="70" x2="120" y2="105"/><line x1="56" y1="70" x2="120" y2="148"/>
         <line x1="56" y1="110" x2="120" y2="62"/><line x1="56" y1="110" x2="120" y2="105"/><line x1="56" y1="110" x2="120" y2="148"/>
         <line x1="56" y1="150" x2="120" y2="62"/><line x1="56" y1="150" x2="120" y2="105"/><line x1="56" y1="150" x2="120" y2="148"/>
         <line x1="142" y1="62" x2="210" y2="105"/><line x1="142" y1="105" x2="210" y2="105"/><line x1="142" y1="148" x2="210" y2="105"/>
       </g>
       <!-- nodes -->
-      <circle cx="46" cy="70" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
-      <circle cx="46" cy="110" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
-      <circle cx="46" cy="150" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
-      <circle cx="131" cy="62" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <circle cx="131" cy="105" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <circle cx="131" cy="148" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <circle cx="220" cy="105" r="11" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.8"/>
-      <text x="137" y="185" text-anchor="middle" font-size="11" fill="#475569">无环单向传播（如 MLP、CNN）</text>
+      <circle cx="46" cy="70" r="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.6"/>
+      <circle cx="46" cy="110" r="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.6"/>
+      <circle cx="46" cy="150" r="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.6"/>
+      <circle cx="131" cy="62" r="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
+      <circle cx="131" cy="105" r="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
+      <circle cx="131" cy="148" r="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
+      <circle cx="220" cy="105" r="11" fill="#f0dfe3" stroke="#5c1f2e" stroke-width="1.8"/>
+      <text x="137" y="185" text-anchor="middle" font-size="11" fill="#4a403a">无环单向传播（如 MLP、CNN）</text>
 
       <!-- (b) Memory / Recurrent -->
-      <rect x="282" y="10" width="256" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="410" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">(b) 记忆网络 (Recurrent)</text>
-      <g stroke="#94a3b8" stroke-width="1.3">
+      <rect x="282" y="10" width="256" height="190" rx="12" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="410" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">(b) 记忆网络 (Recurrent)</text>
+      <g stroke="#9e9084" stroke-width="1.3">
         <line x1="330" y1="75" x2="394" y2="85"/><line x1="330" y1="75" x2="394" y2="135"/>
         <line x1="330" y1="135" x2="394" y2="85"/><line x1="330" y1="135" x2="394" y2="135"/>
         <line x1="416" y1="85" x2="482" y2="110"/><line x1="416" y1="135" x2="482" y2="110"/>
       </g>
       <!-- recurrent dashed loops -->
-      <path d="M 398 74 C 386 46, 424 46, 412 74" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-topo-b)"/>
-      <path d="M 412 146 C 424 172, 386 172, 398 146" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-topo-b)"/>
-      <path d="M 405 96 C 388 110, 388 112, 405 124" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3 2"/>
-      <circle cx="320" cy="75" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
-      <circle cx="320" cy="135" r="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
-      <circle cx="405" cy="85" r="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
-      <circle cx="405" cy="135" r="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
-      <circle cx="492" cy="110" r="11" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.8"/>
-      <text x="410" y="185" text-anchor="middle" font-size="11" fill="#475569">含反馈环，依赖历史状态（如 RNN）</text>
+      <path d="M 398 74 C 386 46, 424 46, 412 74" fill="none" stroke="#7a2f3f" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-topo-b)"/>
+      <path d="M 412 146 C 424 172, 386 172, 398 146" fill="none" stroke="#7a2f3f" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-topo-b)"/>
+      <path d="M 405 96 C 388 110, 388 112, 405 124" fill="none" stroke="#4e608a" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <circle cx="320" cy="75" r="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.6"/>
+      <circle cx="320" cy="135" r="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.6"/>
+      <circle cx="405" cy="85" r="10" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.8"/>
+      <circle cx="405" cy="135" r="10" fill="#f2f4f8" stroke="#4e608a" stroke-width="1.8"/>
+      <circle cx="492" cy="110" r="11" fill="#f0dfe3" stroke="#5c1f2e" stroke-width="1.8"/>
+      <text x="410" y="185" text-anchor="middle" font-size="11" fill="#4a403a">含反馈环，依赖历史状态（如 RNN）</text>
 
       <!-- (c) Graph Network -->
-      <rect x="556" y="10" width="254" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="683" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">(c) 图网络 (Graph Network)</text>
-      <g stroke="#64748b" stroke-width="1.6">
+      <rect x="556" y="10" width="254" height="190" rx="12" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="683" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#245445">(c) 图网络 (Graph Network)</text>
+      <g stroke="#6e6259" stroke-width="1.6">
         <line x1="615" y1="74" x2="685" y2="62"/><line x1="685" y1="62" x2="754" y2="82"/>
         <line x1="615" y1="74" x2="606" y2="136"/><line x1="615" y1="74" x2="682" y2="116"/>
         <line x1="685" y1="62" x2="682" y2="116"/><line x1="754" y1="82" x2="742" y2="146"/>
         <line x1="606" y1="136" x2="682" y2="116"/><line x1="682" y1="116" x2="742" y2="146"/>
         <line x1="606" y1="136" x2="672" y2="156"/><line x1="672" y1="156" x2="742" y2="146"/>
       </g>
-      <rect x="605" y="64" width="20" height="20" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <rect x="675" y="52" width="20" height="20" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <rect x="744" y="72" width="20" height="20" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <rect x="596" y="126" width="20" height="20" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <rect x="672" y="106" width="20" height="20" rx="3" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
-      <rect x="662" y="146" width="20" height="20" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <rect x="732" y="136" width="20" height="20" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
-      <text x="683" y="185" text-anchor="middle" font-size="11" fill="#475569">方形节点=一组神经元，连接由图定义</text>
+      <rect x="605" y="64" width="20" height="20" rx="3" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <rect x="675" y="52" width="20" height="20" rx="3" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <rect x="744" y="72" width="20" height="20" rx="3" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <rect x="596" y="126" width="20" height="20" rx="3" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <rect x="672" y="106" width="20" height="20" rx="3" fill="#e5efe9" stroke="#245445" stroke-width="2"/>
+      <rect x="662" y="146" width="20" height="20" rx="3" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <rect x="732" y="136" width="20" height="20" rx="3" fill="#f1f6f3" stroke="#347560" stroke-width="1.8"/>
+      <text x="683" y="185" text-anchor="middle" font-size="11" fill="#4a403a">方形节点=一组神经元，连接由图定义</text>
     </svg>
     <div class="svg-caption">图 4-2：<code>Slide 24</code> 三大网络拓扑对比。圆形节点代表单个神经元，方形节点代表一组神经元（向量表示）。</div>
   </div>
@@ -2532,63 +2532,63 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 235" width="820" height="235" role="img" aria-label="FNN前向传播激活值与反向传播误差项双向流动图">
       <defs>
         <marker id="arr-bp-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#347560"/>
         </marker>
         <marker id="arr-bp-bwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b84733"/>
         </marker>
       </defs>
       <!-- Top legend -->
-      <rect x="20" y="10" width="780" height="32" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-      <line x1="46" y1="26" x2="86" y2="26" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-bp-fwd)"/>
-      <text x="96" y="30" font-size="12.5" font-weight="700" fill="#047857">前向传播（绿）：逐层计算净输入 z^(l) 与活性值 a^(l)</text>
-      <line x1="440" y1="26" x2="480" y2="26" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <text x="490" y="30" font-size="12.5" font-weight="700" fill="#b91c1c">反向传播（红）：逐层回传误差项 δ^(l)</text>
+      <rect x="20" y="10" width="780" height="32" rx="8" fill="#f7f2ea" stroke="#e6ddd0"/>
+      <line x1="46" y1="26" x2="86" y2="26" stroke="#347560" stroke-width="2.5" marker-end="url(#arr-bp-fwd)"/>
+      <text x="96" y="30" font-size="12.5" font-weight="700" fill="#245445">前向传播（绿）：逐层计算净输入 z^(l) 与活性值 a^(l)</text>
+      <line x1="440" y1="26" x2="480" y2="26" stroke="#b84733" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
+      <text x="490" y="30" font-size="12.5" font-weight="700" fill="#963424">反向传播（红）：逐层回传误差项 δ^(l)</text>
 
       <!-- Layer l-1 -->
-      <rect x="30" y="64" width="128" height="106" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="94" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">第 l-1 层</text>
-      <text x="94" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">输出 a^(l-1)</text>
-      <text x="94" y="134" text-anchor="middle" font-size="11.5" fill="#475569">维度 M_{l-1}</text>
-      <text x="94" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">误差 δ^(l-1)</text>
+      <rect x="30" y="64" width="128" height="106" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
+      <text x="94" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">第 l-1 层</text>
+      <text x="94" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#245445">输出 a^(l-1)</text>
+      <text x="94" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">维度 M_{l-1}</text>
+      <text x="94" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">误差 δ^(l-1)</text>
 
       <!-- Layer l -->
-      <rect x="258" y="64" width="194" height="106" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
-      <text x="355" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">第 l 层（当前层）</text>
-      <text x="355" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">z^(l)=W^(l)a^(l-1)+b^(l)</text>
-      <text x="355" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">a^(l) = f_l(z^(l))</text>
-      <text x="355" y="156" text-anchor="middle" font-size="11.8" font-weight="800" fill="#b91c1c">δ^(l) = f'_l(z^(l)) ⊙ (W^(l+1))ᵀ δ^(l+1)</text>
+      <rect x="258" y="64" width="194" height="106" rx="12" fill="#f2f4f8" stroke="#4e608a" stroke-width="2"/>
+      <text x="355" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">第 l 层（当前层）</text>
+      <text x="355" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">z^(l)=W^(l)a^(l-1)+b^(l)</text>
+      <text x="355" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">a^(l) = f_l(z^(l))</text>
+      <text x="355" y="156" text-anchor="middle" font-size="11.8" font-weight="800" fill="#963424">δ^(l) = f'_l(z^(l)) ⊙ (W^(l+1))ᵀ δ^(l+1)</text>
 
       <!-- Layer l+1 -->
-      <rect x="552" y="64" width="132" height="106" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
-      <text x="618" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">第 l+1 层</text>
-      <text x="618" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">z^(l+1), a^(l+1)</text>
-      <text x="618" y="134" text-anchor="middle" font-size="11.5" fill="#475569">维度 M_{l+1}</text>
-      <text x="618" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">误差 δ^(l+1)</text>
+      <rect x="552" y="64" width="132" height="106" rx="12" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.8"/>
+      <text x="618" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">第 l+1 层</text>
+      <text x="618" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">z^(l+1), a^(l+1)</text>
+      <text x="618" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">维度 M_{l+1}</text>
+      <text x="618" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">误差 δ^(l+1)</text>
 
       <!-- Loss box -->
-      <rect x="726" y="88" width="76" height="58" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
-      <text x="764" y="113" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991b1b">损失 L</text>
-      <text x="764" y="133" text-anchor="middle" font-size="11" fill="#991b1b">标量输出</text>
+      <rect x="726" y="88" width="76" height="58" rx="10" fill="#f7e8e4" stroke="#b84733" stroke-width="1.8"/>
+      <text x="764" y="113" text-anchor="middle" font-size="13.5" font-weight="800" fill="#963424">损失 L</text>
+      <text x="764" y="133" text-anchor="middle" font-size="11" fill="#963424">标量输出</text>
 
       <!-- Forward arrows -->
-      <line x1="158" y1="98" x2="252" y2="98" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
-      <text x="205" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">W^(l), b^(l)</text>
-      <line x1="452" y1="98" x2="546" y2="98" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
-      <text x="499" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">W^(l+1)</text>
-      <line x1="684" y1="106" x2="721" y2="106" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
+      <line x1="158" y1="98" x2="252" y2="98" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
+      <text x="205" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">W^(l), b^(l)</text>
+      <line x1="452" y1="98" x2="546" y2="98" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
+      <text x="499" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#245445">W^(l+1)</text>
+      <line x1="684" y1="106" x2="721" y2="106" stroke="#347560" stroke-width="2.2" marker-end="url(#arr-bp-fwd)"/>
 
       <!-- Backward arrows -->
-      <line x1="726" y1="132" x2="689" y2="132" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <line x1="552" y1="146" x2="458" y2="146" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <text x="505" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">(W^(l+1))ᵀ</text>
-      <line x1="258" y1="146" x2="164" y2="146" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
-      <text x="211" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">(W^(l))ᵀ</text>
+      <line x1="726" y1="132" x2="689" y2="132" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
+      <line x1="552" y1="146" x2="458" y2="146" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
+      <text x="505" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">(W^(l+1))ᵀ</text>
+      <line x1="258" y1="146" x2="164" y2="146" stroke="#b84733" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arr-bp-bwd)"/>
+      <text x="211" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">(W^(l))ᵀ</text>
 
       <!-- Bottom parameter gradient callout -->
-      <rect x="176" y="186" width="358" height="38" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
-      <text x="355" y="209" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a3412">参数梯度汇总：∂L/∂W^(l) = δ^(l) (a^(l-1))ᵀ ， ∂L/∂b^(l) = δ^(l)</text>
-      <line x1="355" y1="170" x2="355" y2="186" stroke="#ea580c" stroke-width="1.8"/>
+      <rect x="176" y="186" width="358" height="38" rx="9" fill="#f6eee0" stroke="#8a5614" stroke-width="1.6"/>
+      <text x="355" y="209" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6e4410">参数梯度汇总：∂L/∂W^(l) = δ^(l) (a^(l-1))ᵀ ， ∂L/∂b^(l) = δ^(l)</text>
+      <line x1="355" y1="170" x2="355" y2="186" stroke="#8a5614" stroke-width="1.8"/>
     </svg>
     <div class="svg-caption">图 4-3：BP 算法核心信息流（对应 <code>Slide 41–43</code>）。前向算 $\mathbf{a}^{(l)}$ 并缓存，反向算 $\delta^{(l)}$ 并立即结合缓存的 $\mathbf{a}^{(l-1)}$ 算出权重梯度。</div>
   </div>
@@ -2782,72 +2782,72 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 250" width="820" height="250" role="img" aria-label="四大经典门梯度流动模式：Add、Mul、Max、Copy">
       <defs>
         <marker id="arr-gate-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
       <!-- 1. Add Gate -->
-      <rect x="10" y="10" width="392" height="110" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="206" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">① Add Gate 加法门 = 梯度分发器 (Distributor)</text>
-      <line x1="65" y1="58" x2="178" y2="75" stroke="#475569" stroke-width="1.8"/>
-      <line x1="65" y1="96" x2="178" y2="79" stroke="#475569" stroke-width="1.8"/>
-      <line x1="212" y1="77" x2="328" y2="77" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
-      <circle cx="195" cy="77" r="17" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-      <text x="195" y="83" text-anchor="middle" font-size="18" font-weight="800" fill="#1d4ed8">+</text>
-      <text x="86" y="54" font-size="12.5" font-weight="700" fill="#047857">3</text>
-      <text x="86" y="72" font-size="12.5" font-weight="800" fill="#dc2626">2</text>
-      <text x="86" y="92" font-size="12.5" font-weight="700" fill="#047857">4</text>
-      <text x="86" y="110" font-size="12.5" font-weight="800" fill="#dc2626">2</text>
-      <text x="266" y="69" font-size="12.5" font-weight="700" fill="#047857">7</text>
-      <text x="266" y="94" font-size="12.5" font-weight="800" fill="#dc2626">2</text>
-      <text x="348" y="81" font-size="11" fill="#475569">原样均分</text>
+      <rect x="10" y="10" width="392" height="110" rx="11" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="206" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#5c1f2e">① Add Gate 加法门 = 梯度分发器 (Distributor)</text>
+      <line x1="65" y1="58" x2="178" y2="75" stroke="#4a403a" stroke-width="1.8"/>
+      <line x1="65" y1="96" x2="178" y2="79" stroke="#4a403a" stroke-width="1.8"/>
+      <line x1="212" y1="77" x2="328" y2="77" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
+      <circle cx="195" cy="77" r="17" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="2"/>
+      <text x="195" y="83" text-anchor="middle" font-size="18" font-weight="800" fill="#7a2f3f">+</text>
+      <text x="86" y="54" font-size="12.5" font-weight="700" fill="#245445">3</text>
+      <text x="86" y="72" font-size="12.5" font-weight="800" fill="#b84733">2</text>
+      <text x="86" y="92" font-size="12.5" font-weight="700" fill="#245445">4</text>
+      <text x="86" y="110" font-size="12.5" font-weight="800" fill="#b84733">2</text>
+      <text x="266" y="69" font-size="12.5" font-weight="700" fill="#245445">7</text>
+      <text x="266" y="94" font-size="12.5" font-weight="800" fill="#b84733">2</text>
+      <text x="348" y="81" font-size="11" fill="#4a403a">原样均分</text>
 
       <!-- 2. Mul Gate -->
-      <rect x="418" y="10" width="392" height="110" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="614" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">② Mul Gate 乘法门 = 互换缩放器 (Swap Multiplier)</text>
-      <line x1="472" y1="58" x2="586" y2="75" stroke="#475569" stroke-width="1.8"/>
-      <line x1="472" y1="96" x2="586" y2="79" stroke="#475569" stroke-width="1.8"/>
-      <line x1="620" y1="77" x2="736" y2="77" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
-      <circle cx="603" cy="77" r="17" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
-      <text x="603" y="83" text-anchor="middle" font-size="18" font-weight="800" fill="#6d28d9">×</text>
-      <text x="480" y="54" font-size="12.5" font-weight="700" fill="#047857">2</text>
-      <text x="454" y="72" font-size="12" font-weight="800" fill="#dc2626">5×3=15</text>
-      <text x="480" y="92" font-size="12.5" font-weight="700" fill="#047857">3</text>
-      <text x="454" y="110" font-size="12" font-weight="800" fill="#dc2626">2×5=10</text>
-      <text x="676" y="69" font-size="12.5" font-weight="700" fill="#047857">6</text>
-      <text x="676" y="94" font-size="12.5" font-weight="800" fill="#dc2626">5</text>
-      <text x="752" y="81" font-size="11" fill="#475569">乘对方值</text>
+      <rect x="418" y="10" width="392" height="110" rx="11" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="614" y="31" text-anchor="middle" font-size="13" font-weight="800" fill="#394769">② Mul Gate 乘法门 = 互换缩放器 (Swap Multiplier)</text>
+      <line x1="472" y1="58" x2="586" y2="75" stroke="#4a403a" stroke-width="1.8"/>
+      <line x1="472" y1="96" x2="586" y2="79" stroke="#4a403a" stroke-width="1.8"/>
+      <line x1="620" y1="77" x2="736" y2="77" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
+      <circle cx="603" cy="77" r="17" fill="#f2f4f8" stroke="#4e608a" stroke-width="2"/>
+      <text x="603" y="83" text-anchor="middle" font-size="18" font-weight="800" fill="#394769">×</text>
+      <text x="480" y="54" font-size="12.5" font-weight="700" fill="#245445">2</text>
+      <text x="454" y="72" font-size="12" font-weight="800" fill="#b84733">5×3=15</text>
+      <text x="480" y="92" font-size="12.5" font-weight="700" fill="#245445">3</text>
+      <text x="454" y="110" font-size="12" font-weight="800" fill="#b84733">2×5=10</text>
+      <text x="676" y="69" font-size="12.5" font-weight="700" fill="#245445">6</text>
+      <text x="676" y="94" font-size="12.5" font-weight="800" fill="#b84733">5</text>
+      <text x="752" y="81" font-size="11" fill="#4a403a">乘对方值</text>
 
       <!-- 3. Max Gate -->
-      <rect x="10" y="130" width="392" height="110" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="206" y="151" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">③ Max Gate 最大门 = 梯度路由器 (Router)</text>
-      <line x1="65" y1="178" x2="176" y2="195" stroke="#475569" stroke-width="1.8"/>
-      <line x1="65" y1="216" x2="176" y2="199" stroke="#059669" stroke-width="2.4"/>
-      <line x1="216" y1="197" x2="328" y2="197" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-gate-k)"/>
-      <circle cx="195" cy="197" r="19" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-      <text x="195" y="201" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">max</text>
-      <text x="86" y="174" font-size="12.5" font-weight="700" fill="#047857">4</text>
-      <text x="86" y="192" font-size="12.5" font-weight="800" fill="#94a3b8">0</text>
-      <text x="86" y="212" font-size="12.5" font-weight="700" fill="#047857">9</text>
-      <text x="86" y="230" font-size="12.5" font-weight="800" fill="#dc2626">5</text>
-      <text x="266" y="189" font-size="12.5" font-weight="700" fill="#047857">9</text>
-      <text x="266" y="214" font-size="12.5" font-weight="800" fill="#dc2626">5</text>
-      <text x="348" y="201" font-size="11" fill="#475569">胜者全拿</text>
+      <rect x="10" y="130" width="392" height="110" rx="11" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="206" y="151" text-anchor="middle" font-size="13" font-weight="800" fill="#245445">③ Max Gate 最大门 = 梯度路由器 (Router)</text>
+      <line x1="65" y1="178" x2="176" y2="195" stroke="#4a403a" stroke-width="1.8"/>
+      <line x1="65" y1="216" x2="176" y2="199" stroke="#347560" stroke-width="2.4"/>
+      <line x1="216" y1="197" x2="328" y2="197" stroke="#347560" stroke-width="2.4" marker-end="url(#arr-gate-k)"/>
+      <circle cx="195" cy="197" r="19" fill="#f1f6f3" stroke="#347560" stroke-width="2"/>
+      <text x="195" y="201" text-anchor="middle" font-size="12" font-weight="800" fill="#245445">max</text>
+      <text x="86" y="174" font-size="12.5" font-weight="700" fill="#245445">4</text>
+      <text x="86" y="192" font-size="12.5" font-weight="800" fill="#9e9084">0</text>
+      <text x="86" y="212" font-size="12.5" font-weight="700" fill="#245445">9</text>
+      <text x="86" y="230" font-size="12.5" font-weight="800" fill="#b84733">5</text>
+      <text x="266" y="189" font-size="12.5" font-weight="700" fill="#245445">9</text>
+      <text x="266" y="214" font-size="12.5" font-weight="800" fill="#b84733">5</text>
+      <text x="348" y="201" font-size="11" fill="#4a403a">胜者全拿</text>
 
       <!-- 4. Copy Gate -->
-      <rect x="418" y="130" width="392" height="110" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="614" y="151" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">④ Copy Gate 分叉门 = 梯度累加器 (Adder)</text>
-      <line x1="472" y1="197" x2="584" y2="197" stroke="#475569" stroke-width="2"/>
-      <line x1="618" y1="193" x2="736" y2="176" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
-      <line x1="618" y1="201" x2="736" y2="218" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
-      <circle cx="601" cy="197" r="17" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-      <text x="601" y="201" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">copy</text>
-      <text x="514" y="189" font-size="12.5" font-weight="700" fill="#047857">7</text>
-      <text x="494" y="216" font-size="12.5" font-weight="800" fill="#dc2626">4+2=6</text>
-      <text x="686" y="172" font-size="12.5" font-weight="700" fill="#047857">7</text>
-      <text x="686" y="191" font-size="12.5" font-weight="800" fill="#dc2626">4</text>
-      <text x="686" y="211" font-size="12.5" font-weight="700" fill="#047857">7</text>
-      <text x="686" y="230" font-size="12.5" font-weight="800" fill="#dc2626">2</text>
-      <text x="756" y="201" font-size="11" fill="#475569">多路相加</text>
+      <rect x="418" y="130" width="392" height="110" rx="11" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="614" y="151" text-anchor="middle" font-size="13" font-weight="800" fill="#6e4410">④ Copy Gate 分叉门 = 梯度累加器 (Adder)</text>
+      <line x1="472" y1="197" x2="584" y2="197" stroke="#4a403a" stroke-width="2"/>
+      <line x1="618" y1="193" x2="736" y2="176" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
+      <line x1="618" y1="201" x2="736" y2="218" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-gate-k)"/>
+      <circle cx="601" cy="197" r="17" fill="#f6eee0" stroke="#8a5614" stroke-width="2"/>
+      <text x="601" y="201" text-anchor="middle" font-size="11" font-weight="800" fill="#8a5614">copy</text>
+      <text x="514" y="189" font-size="12.5" font-weight="700" fill="#245445">7</text>
+      <text x="494" y="216" font-size="12.5" font-weight="800" fill="#b84733">4+2=6</text>
+      <text x="686" y="172" font-size="12.5" font-weight="700" fill="#245445">7</text>
+      <text x="686" y="191" font-size="12.5" font-weight="800" fill="#b84733">4</text>
+      <text x="686" y="211" font-size="12.5" font-weight="700" fill="#245445">7</text>
+      <text x="686" y="230" font-size="12.5" font-weight="800" fill="#b84733">2</text>
+      <text x="756" y="201" font-size="11" fill="#4a403a">多路相加</text>
     </svg>
     <div class="svg-caption">图 4-4：<code>Slide 71</code> 四大梯度流动模式原题数字复现（绿=前向值，红=反向梯度）。注意 <strong>Add 与 Copy 互为对偶</strong>：前向相加→反向复制；前向复制→反向相加！</div>
   </div>
@@ -3046,43 +3046,43 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
     <svg viewBox="0 0 820 195" width="820" height="195" role="img" aria-label="自动微分前向模式与反向模式复杂度对比">
       <defs>
         <marker id="arr-ad-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a2f3f"/>
         </marker>
         <marker id="arr-ad-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b84733"/>
         </marker>
       </defs>
       <!-- Left: Forward Mode -->
-      <rect x="12" y="10" width="388" height="175" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-      <text x="206" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">前向模式 Forward Mode：需 N 遍遍历</text>
-      <rect x="34" y="54" width="66" height="24" rx="5" fill="#dbeafe" stroke="#2563eb"/><text x="67" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">θ₁ (1遍)</text>
-      <rect x="34" y="86" width="66" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8"/><text x="67" y="102" text-anchor="middle" font-size="11.5" fill="#475569">θ₂ (2遍)</text>
-      <rect x="34" y="118" width="66" height="24" rx="5" fill="#e2e8f0" stroke="#94a3b8"/><text x="67" y="134" text-anchor="middle" font-size="11.5" fill="#475569">… θ_N</text>
-      <rect x="160" y="66" width="110" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
-      <text x="215" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">计算图 f</text>
-      <text x="215" y="112" text-anchor="middle" font-size="11" fill="#475569">ℝᴺ → ℝᴹ</text>
-      <circle cx="344" cy="97" r="22" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
-      <text x="344" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">L (M=1)</text>
-      <line x1="100" y1="66" x2="155" y2="85" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-ad-b)"/>
-      <line x1="270" y1="97" x2="318" y2="97" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-ad-b)"/>
-      <text x="206" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">N = 10⁷ 参数时要跑 10⁷ 遍 ❌（适合 N ≪ M）</text>
+      <rect x="12" y="10" width="388" height="175" rx="12" fill="#f7f2ea" stroke="#d5c8b6"/>
+      <text x="206" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">前向模式 Forward Mode：需 N 遍遍历</text>
+      <rect x="34" y="54" width="66" height="24" rx="5" fill="#f0dfe3" stroke="#7a2f3f"/><text x="67" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">θ₁ (1遍)</text>
+      <rect x="34" y="86" width="66" height="24" rx="5" fill="#e6ddd0" stroke="#9e9084"/><text x="67" y="102" text-anchor="middle" font-size="11.5" fill="#4a403a">θ₂ (2遍)</text>
+      <rect x="34" y="118" width="66" height="24" rx="5" fill="#e6ddd0" stroke="#9e9084"/><text x="67" y="134" text-anchor="middle" font-size="11.5" fill="#4a403a">… θ_N</text>
+      <rect x="160" y="66" width="110" height="62" rx="10" fill="#f8f0f2" stroke="#7a2f3f" stroke-width="1.6"/>
+      <text x="215" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#5c1f2e">计算图 f</text>
+      <text x="215" y="112" text-anchor="middle" font-size="11" fill="#4a403a">ℝᴺ → ℝᴹ</text>
+      <circle cx="344" cy="97" r="22" fill="#f7e8e4" stroke="#b84733" stroke-width="1.6"/>
+      <text x="344" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#963424">L (M=1)</text>
+      <line x1="100" y1="66" x2="155" y2="85" stroke="#7a2f3f" stroke-width="2" marker-end="url(#arr-ad-b)"/>
+      <line x1="270" y1="97" x2="318" y2="97" stroke="#7a2f3f" stroke-width="2" marker-end="url(#arr-ad-b)"/>
+      <text x="206" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">N = 10⁷ 参数时要跑 10⁷ 遍 ❌（适合 N ≪ M）</text>
 
       <!-- Right: Reverse Mode -->
-      <rect x="420" y="10" width="388" height="175" rx="12" fill="#f0fdf4" stroke="#86efac"/>
-      <text x="614" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#065f46">反向模式 Reverse Mode (=BP)：仅需 M=1 遍！</text>
-      <rect x="442" y="54" width="66" height="24" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="475" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">∂L/∂θ₁</text>
-      <rect x="442" y="86" width="66" height="24" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="475" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">∂L/∂θ₂</text>
-      <rect x="442" y="118" width="66" height="24" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="475" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">∂L/∂θ_N</text>
-      <rect x="568" y="66" width="110" height="62" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
-      <text x="623" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">计算图 f</text>
-      <text x="623" y="112" text-anchor="middle" font-size="11" fill="#047857">缓存中间值 h_k</text>
-      <circle cx="752" cy="97" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-      <text x="752" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">L (M=1)</text>
-      <line x1="730" y1="97" x2="682" y2="97" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-ad-r)"/>
-      <line x1="568" y1="82" x2="512" y2="66" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-ad-r)"/>
-      <line x1="568" y1="97" x2="512" y2="97" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-ad-r)"/>
-      <line x1="568" y1="112" x2="512" y2="128" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-ad-r)"/>
-      <text x="614" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">一次反向遍历收齐全部 N 个梯度 ✅（适合 N ≫ M）</text>
+      <rect x="420" y="10" width="388" height="175" rx="12" fill="#f1f6f3" stroke="#9cc2b4"/>
+      <text x="614" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#245445">反向模式 Reverse Mode (=BP)：仅需 M=1 遍！</text>
+      <rect x="442" y="54" width="66" height="24" rx="5" fill="#f7e8e4" stroke="#b84733"/><text x="475" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">∂L/∂θ₁</text>
+      <rect x="442" y="86" width="66" height="24" rx="5" fill="#f7e8e4" stroke="#b84733"/><text x="475" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">∂L/∂θ₂</text>
+      <rect x="442" y="118" width="66" height="24" rx="5" fill="#f7e8e4" stroke="#b84733"/><text x="475" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#963424">∂L/∂θ_N</text>
+      <rect x="568" y="66" width="110" height="62" rx="10" fill="#f1f6f3" stroke="#347560" stroke-width="1.6"/>
+      <text x="623" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#245445">计算图 f</text>
+      <text x="623" y="112" text-anchor="middle" font-size="11" fill="#245445">缓存中间值 h_k</text>
+      <circle cx="752" cy="97" r="22" fill="#f7e8e4" stroke="#b84733" stroke-width="2"/>
+      <text x="752" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#963424">L (M=1)</text>
+      <line x1="730" y1="97" x2="682" y2="97" stroke="#b84733" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#arr-ad-r)"/>
+      <line x1="568" y1="82" x2="512" y2="66" stroke="#b84733" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-ad-r)"/>
+      <line x1="568" y1="97" x2="512" y2="97" stroke="#b84733" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-ad-r)"/>
+      <line x1="568" y1="112" x2="512" y2="128" stroke="#b84733" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-ad-r)"/>
+      <text x="614" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#245445">一次反向遍历收齐全部 N 个梯度 ✅（适合 N ≫ M）</text>
     </svg>
     <div class="svg-caption">图 4-5：自动微分前向模式（$O(N)$ 次遍历）与反向模式（$O(M)$ 次遍历）对比（对应 <code>Slide 106–108</code>）。</div>
   </div>
@@ -3124,38 +3124,38 @@ print("Gradient at a=2.0:", a.grad)   # 输出: tensor(64.)
     <svg viewBox="0 0 820 170" width="820" height="170" role="img" aria-label="静态计算图与动态计算图工作流对比">
       <defs>
         <marker id="arr-graph-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a403a"/>
         </marker>
       </defs>
       <!-- Static -->
-      <rect x="12" y="10" width="388" height="150" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
-      <text x="206" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">静态计算图 Static CG (Theano / TF 1.x)</text>
-      <rect x="28" y="52" width="104" height="44" rx="8" fill="#ffffff" stroke="#2563eb"/>
-      <text x="80" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">1. 编译期建图</text>
-      <text x="80" y="87" text-anchor="middle" font-size="10.5" fill="#475569">结构固定不变</text>
-      <line x1="132" y1="74" x2="154" y2="74" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-graph-m)"/>
-      <rect x="158" y="52" width="104" height="44" rx="8" fill="#ffffff" stroke="#2563eb"/>
-      <text x="210" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">2. 图编译优化</text>
-      <text x="210" y="87" text-anchor="middle" font-size="10.5" fill="#475569">算子融合/强并行</text>
-      <line x1="262" y1="74" x2="284" y2="74" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-graph-m)"/>
-      <rect x="288" y="52" width="98" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
-      <text x="337" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">3. 反复灌数据</text>
-      <text x="337" y="87" text-anchor="middle" font-size="10.5" fill="#1e3a8a">极速执行</text>
-      <text x="206" y="122" text-anchor="middle" font-size="11.5" fill="#047857">✓ 易全局优化、并行能力强</text>
-      <text x="206" y="142" text-anchor="middle" font-size="11.5" fill="#b91c1c">✗ 灵活性差（变长序列/条件分支难写、调试难）</text>
+      <rect x="12" y="10" width="388" height="150" rx="12" fill="#f8f0f2" stroke="#d9b5be"/>
+      <text x="206" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5c1f2e">静态计算图 Static CG (Theano / TF 1.x)</text>
+      <rect x="28" y="52" width="104" height="44" rx="8" fill="#ffffff" stroke="#7a2f3f"/>
+      <text x="80" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">1. 编译期建图</text>
+      <text x="80" y="87" text-anchor="middle" font-size="10.5" fill="#4a403a">结构固定不变</text>
+      <line x1="132" y1="74" x2="154" y2="74" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-graph-m)"/>
+      <rect x="158" y="52" width="104" height="44" rx="8" fill="#ffffff" stroke="#7a2f3f"/>
+      <text x="210" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">2. 图编译优化</text>
+      <text x="210" y="87" text-anchor="middle" font-size="10.5" fill="#4a403a">算子融合/强并行</text>
+      <line x1="262" y1="74" x2="284" y2="74" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-graph-m)"/>
+      <rect x="288" y="52" width="98" height="44" rx="8" fill="#f0dfe3" stroke="#7a2f3f"/>
+      <text x="337" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5c1f2e">3. 反复灌数据</text>
+      <text x="337" y="87" text-anchor="middle" font-size="10.5" fill="#5c1f2e">极速执行</text>
+      <text x="206" y="122" text-anchor="middle" font-size="11.5" fill="#245445">✓ 易全局优化、并行能力强</text>
+      <text x="206" y="142" text-anchor="middle" font-size="11.5" fill="#963424">✗ 灵活性差（变长序列/条件分支难写、调试难）</text>
 
       <!-- Dynamic -->
-      <rect x="420" y="10" width="388" height="150" rx="12" fill="#fff7ed" stroke="#fdba74"/>
-      <text x="614" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#9a3412">动态计算图 Dynamic CG (PyTorch / DyNet / Chainer)</text>
-      <rect x="444" y="52" width="144" height="44" rx="8" fill="#ffffff" stroke="#ea580c"/>
-      <text x="516" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">运行即建图 (Define-by-Run)</text>
-      <text x="516" y="87" text-anchor="middle" font-size="10.5" fill="#475569">每次前向可不同拓扑</text>
-      <line x1="588" y1="74" x2="622" y2="74" stroke="#475569" stroke-width="1.8" marker-end="url(#arr-graph-m)"/>
-      <rect x="626" y="52" width="160" height="44" rx="8" fill="#ffedd5" stroke="#ea580c"/>
-      <text x="706" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Python 原生 if/for 调试</text>
-      <text x="706" y="87" text-anchor="middle" font-size="10.5" fill="#9a3412">反向完即释放旧图</text>
-      <text x="614" y="122" text-anchor="middle" font-size="11.5" fill="#047857">✓ 极度灵活直观（科研首选、支持树/变长图）</text>
-      <text x="614" y="142" text-anchor="middle" font-size="11.5" fill="#b91c1c">✗ 全局优化较难、不同输入结构不一时不易并行</text>
+      <rect x="420" y="10" width="388" height="150" rx="12" fill="#f6eee0" stroke="#dfc296"/>
+      <text x="614" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6e4410">动态计算图 Dynamic CG (PyTorch / DyNet / Chainer)</text>
+      <rect x="444" y="52" width="144" height="44" rx="8" fill="#ffffff" stroke="#8a5614"/>
+      <text x="516" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e4410">运行即建图 (Define-by-Run)</text>
+      <text x="516" y="87" text-anchor="middle" font-size="10.5" fill="#4a403a">每次前向可不同拓扑</text>
+      <line x1="588" y1="74" x2="622" y2="74" stroke="#4a403a" stroke-width="1.8" marker-end="url(#arr-graph-m)"/>
+      <rect x="626" y="52" width="160" height="44" rx="8" fill="#f6eee0" stroke="#8a5614"/>
+      <text x="706" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6e4410">Python 原生 if/for 调试</text>
+      <text x="706" y="87" text-anchor="middle" font-size="10.5" fill="#6e4410">反向完即释放旧图</text>
+      <text x="614" y="122" text-anchor="middle" font-size="11.5" fill="#245445">✓ 极度灵活直观（科研首选、支持树/变长图）</text>
+      <text x="614" y="142" text-anchor="middle" font-size="11.5" fill="#963424">✗ 全局优化较难、不同输入结构不一时不易并行</text>
     </svg>
     <div class="svg-caption">图 4-6：静态计算图与动态计算图权衡对比（对应 <code>Slide 111</code>）。</div>
   </div>
@@ -3614,43 +3614,43 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
     const ACT_DEFS = {
       sigmoid: {
         name: 'Sigmoid',
-        color: '#2563eb',
+        color: '#7a2f3f',
         f: x => sigmoid(x),
         df: x => { const s = sigmoid(x); return s * (1 - s); }
       },
       tanh: {
         name: 'Tanh',
-        color: '#7c3aed',
+        color: '#4e608a',
         f: x => Math.tanh(x),
         df: x => { const t = Math.tanh(x); return 1 - t * t; }
       },
       relu: {
         name: 'ReLU',
-        color: '#dc2626',
+        color: '#b84733',
         f: x => Math.max(0, x),
         df: x => (x > 0 ? 1 : 0)
       },
       lrelu: {
         name: 'Leaky ReLU',
-        color: '#ea580c',
+        color: '#8a5614',
         f: x => (x > 0 ? x : 0.01 * x),
         df: x => (x > 0 ? 1 : 0.01)
       },
       elu: {
         name: 'ELU',
-        color: '#059669',
+        color: '#347560',
         f: x => (x > 0 ? x : Math.exp(x) - 1),
         df: x => (x > 0 ? 1 : Math.exp(x))
       },
       swish: {
         name: 'Swish',
-        color: '#0891b2',
+        color: '#3d6e75',
         f: x => x * sigmoid(x),
         df: x => { const s = sigmoid(x); return s + x * s * (1 - s); }
       },
       gelu: {
         name: 'GeLU',
-        color: '#db2777',
+        color: '#b84733',
         f: x => 0.5 * x * (1 + erfApprox(x / Math.SQRT2)),
         df: x => {
           const cdf = 0.5 * (1 + erfApprox(x / Math.SQRT2));
@@ -3695,21 +3695,21 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const toY = y => oy + ph - ((y - yMin) / (yMax - yMin)) * ph;
 
       // Box bg
-      ctx.fillStyle = '#fafbfd';
-      ctx.strokeStyle = '#e2e8f0';
+      ctx.fillStyle = '#f7f2ea';
+      ctx.strokeStyle = '#e6ddd0';
       ctx.lineWidth = 1;
       drawRoundRect(ctx, ox, oy, pw, ph, 8);
       ctx.fill();
       ctx.stroke();
 
       // Title
-      ctx.fillStyle = '#1e3a8a';
+      ctx.fillStyle = '#5c1f2e';
       ctx.font = '700 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(title, ox + pw / 2, oy - 8);
 
       // Grid
-      ctx.strokeStyle = '#eef2f6';
+      ctx.strokeStyle = '#f7f2ea';
       ctx.lineWidth = 1;
       for (let gx = -10; gx <= 10; gx += 2) {
         const px = toX(gx);
@@ -3722,7 +3722,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       }
 
       // Axes
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.4;
       const zeroX = toX(0);
       const zeroY = toY(0);
@@ -3732,7 +3732,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       }
 
       // Tick labels
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#6e6259';
       ctx.font = '11px monospace';
       ctx.textAlign = 'center';
       [-10, -5, 0, 5, 10].forEach(tx => {
@@ -3754,7 +3754,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // Probe vertical line
       const pxProbe = toX(probeX);
-      ctx.strokeStyle = '#475569';
+      ctx.strokeStyle = '#4a403a';
       ctx.setLineDash([4, 4]);
       ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.moveTo(pxProbe, oy); ctx.lineTo(pxProbe, oy + ph); ctx.stroke();
@@ -3811,7 +3811,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const def = ACT_DEFS[key];
         ctx.fillStyle = def.color;
         ctx.fillRect(lx, 294, 14, 4);
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#4a403a';
         ctx.fillText(def.name, lx + 18, 300);
         lx += ctx.measureText(def.name).width + 34;
       });
@@ -3899,14 +3899,14 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const toX = x => ox + ((x - xMin) / (xMax - xMin)) * pw;
       const toY = y => oy + ph - ((y - yMin) / (yMax - yMin)) * ph;
 
-      ctx.fillStyle = '#fafbfd';
-      ctx.strokeStyle = '#e2e8f0';
+      ctx.fillStyle = '#f7f2ea';
+      ctx.strokeStyle = '#e6ddd0';
       ctx.lineWidth = 1;
       drawRoundRect(ctx, ox, oy, pw, ph, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#1e3a8a';
+      ctx.fillStyle = '#5c1f2e';
       ctx.font = '700 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('权重空间 (w₁, w₂) 梯度下降轨迹', ox + pw / 2, 19);
@@ -3918,23 +3918,23 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       // Shade allowed Quadrant I and III relative to origin when in positive mode
       const zx = toX(0), zy = toY(0);
       if (mode === 'pos') {
-        ctx.fillStyle = 'rgba(239, 68, 68, 0.08)';
+        ctx.fillStyle = 'rgba(184, 71, 51, 0.08)';
         ctx.fillRect(zx, oy, ox + pw - zx, zy - oy); // Q1
         ctx.fillRect(ox, zy, zx - ox, oy + ph - zy); // Q3
-        ctx.fillStyle = '#dc2626';
+        ctx.fillStyle = '#b84733';
         ctx.font = '700 11px sans-serif';
         ctx.textAlign = 'left';
         ctx.fillText('允许方向 (Q1: 全增)', zx + 8, oy + 18);
         ctx.fillText('允许方向 (Q3: 全减)', ox + 6, oy + ph - 10);
       } else {
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.06)';
+        ctx.fillStyle = 'rgba(52, 117, 96, 0.06)';
         ctx.fillRect(ox, oy, pw, ph);
       }
 
       // Loss contour circles around wStar
       const sx = toX(wStar[0]), sy = toY(wStar[1]);
       [0.45, 0.9, 1.45, 2.1, 2.8].forEach(r => {
-        ctx.strokeStyle = 'rgba(37, 99, 235, 0.16)';
+        ctx.strokeStyle = 'rgba(122, 47, 63, 0.16)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.ellipse(sx, sy, (r / (xMax - xMin)) * pw, (r / (yMax - yMin)) * ph, 0, 0, Math.PI * 2);
@@ -3942,20 +3942,20 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       });
 
       // Axes
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(zx, oy); ctx.lineTo(zx, oy + ph); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(ox, zy); ctx.lineTo(ox + pw, zy); ctx.stroke();
 
       // Hypothetical optimal straight arrow from (0,0) to wStar
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#347560';
       ctx.setLineDash([5, 4]);
       ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(zx, zy); ctx.lineTo(sx, sy); ctx.stroke();
       ctx.setLineDash([]);
 
       // Draw GD trajectory
-      ctx.strokeStyle = mode === 'pos' ? '#dc2626' : '#2563eb';
+      ctx.strokeStyle = mode === 'pos' ? '#b84733' : '#7a2f3f';
       ctx.lineWidth = 2.4;
       ctx.beginPath();
       path.forEach((p, idx) => {
@@ -3966,25 +3966,25 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       path.forEach((p, idx) => {
         const px = toX(p[0]), py = toY(p[1]);
-        ctx.fillStyle = idx === 0 ? '#0f172a' : (idx === path.length - 1 ? '#f59e0b' : (mode === 'pos' ? '#dc2626' : '#2563eb'));
+        ctx.fillStyle = idx === 0 ? '#25201f' : (idx === path.length - 1 ? '#a87024' : (mode === 'pos' ? '#b84733' : '#7a2f3f'));
         ctx.beginPath();
         ctx.arc(px, py, idx === path.length - 1 ? 5.2 : 2.8, 0, Math.PI * 2);
         ctx.fill();
       });
 
       // Mark w*
-      ctx.fillStyle = '#059669';
+      ctx.fillStyle = '#347560';
       ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#065f46';
+      ctx.fillStyle = '#245445';
       ctx.font = '800 12px sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('w* = (2.2, -2.0)', sx - 30, sy + 20);
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#25201f';
       ctx.fillText('w₀=(0,0)', zx + 6, zy - 6);
       ctx.restore();
 
       // Axis labels
-      ctx.fillStyle = '#475569';
+      ctx.fillStyle = '#4a403a';
       ctx.font = '700 11.5px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('w₁', ox + pw - 12, zy - 6);
@@ -3992,13 +3992,13 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       // Right panel: Input distribution & allowed gradient cone
       const rx = 498, ry = 30, rw = 248, rh = 266;
-      ctx.fillStyle = '#fafbfd';
-      ctx.strokeStyle = '#e2e8f0';
+      ctx.fillStyle = '#f7f2ea';
+      ctx.strokeStyle = '#e6ddd0';
       drawRoundRect(ctx, rx, ry, rw, rh, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#1e3a8a';
+      ctx.fillStyle = '#5c1f2e';
       ctx.font = '700 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('输入 (x₁, x₂) 象限与梯度方向', rx + rw / 2, 19);
@@ -4006,14 +4006,14 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const rcx = rx + rw / 2, rcy = ry + rh / 2 + 6;
       const scaleR = 82;
       if (mode === 'pos') {
-        ctx.fillStyle = 'rgba(239, 68, 68, 0.12)';
+        ctx.fillStyle = 'rgba(184, 71, 51, 0.12)';
         ctx.fillRect(rcx, ry + 16, rw / 2 - 12, rcy - (ry + 16));
         ctx.fillRect(rx + 12, rcy, rw / 2 - 12, ry + rh - 16 - rcy);
       } else {
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+        ctx.fillStyle = 'rgba(52, 117, 96, 0.08)';
         ctx.fillRect(rx + 12, ry + 16, rw - 24, rh - 32);
       }
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(rx + 12, rcy); ctx.lineTo(rx + rw - 12, rcy); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(rcx, ry + 16); ctx.lineTo(rcx, ry + rh - 16); ctx.stroke();
@@ -4021,11 +4021,11 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       pts.forEach(p => {
         const px = rcx + p[0] * scaleR;
         const py = rcy - p[1] * scaleR;
-        ctx.fillStyle = mode === 'pos' ? '#dc2626' : '#059669';
+        ctx.fillStyle = mode === 'pos' ? '#b84733' : '#347560';
         ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
       });
 
-      ctx.fillStyle = '#334155';
+      ctx.fillStyle = '#4a403a';
       ctx.font = '700 11.5px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(mode === 'pos' ? '全在第一象限 ⇒ 梯度锁死 Q1/Q3' : '分布于四个象限 ⇒ 360° 自由直奔 w*', rx + rw / 2, ry + rh - 6);
@@ -4194,14 +4194,14 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const toX = x => ox + ((x - xMin) / (xMax - xMin)) * pw;
       const toY = y => oy + ph - ((y - yMin) / (yMax - yMin)) * ph;
 
-      ctx.fillStyle = '#fafbfd';
-      ctx.strokeStyle = '#e2e8f0';
+      ctx.fillStyle = '#f7f2ea';
+      ctx.strokeStyle = '#e6ddd0';
       drawRoundRect(ctx, ox, oy, pw, ph, 10);
       ctx.fill();
       ctx.stroke();
 
       // Grid & axes
-      ctx.strokeStyle = '#eef2f6';
+      ctx.strokeStyle = '#f7f2ea';
       ctx.lineWidth = 1;
       for (let gx = -1; gx <= 1.01; gx += 0.25) {
         const px = toX(gx);
@@ -4211,7 +4211,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const py = toY(gy);
         ctx.beginPath(); ctx.moveTo(ox, py); ctx.lineTo(ox + pw, py); ctx.stroke();
       }
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = '#9e9084';
       ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.moveTo(ox, toY(0)); ctx.lineTo(ox + pw, toY(0)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(toX(0), oy); ctx.lineTo(toX(0), oy + ph); ctx.stroke();
@@ -4220,7 +4220,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.beginPath(); ctx.rect(ox, oy, pw, ph); ctx.clip();
 
       // Shaded error band between truth and pred
-      ctx.fillStyle = useRelu ? 'rgba(37, 99, 235, 0.11)' : 'rgba(220, 38, 38, 0.12)';
+      ctx.fillStyle = useRelu ? 'rgba(122, 47, 63, 0.11)' : 'rgba(184, 71, 51, 0.12)';
       ctx.beginPath();
       for (let i = 0; i <= 160; i++) {
         const x = -1 + (2 * i) / 160;
@@ -4235,7 +4235,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.fill();
 
       // Ground-truth curve (dashed green)
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#347560';
       ctx.lineWidth = 2.6;
       ctx.setLineDash([7, 4]);
       ctx.beginPath();
@@ -4248,7 +4248,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.setLineDash([]);
 
       // Network prediction curve
-      ctx.strokeStyle = useRelu ? '#2563eb' : '#dc2626';
+      ctx.strokeStyle = useRelu ? '#7a2f3f' : '#b84733';
       ctx.lineWidth = 3.0;
       ctx.beginPath();
       for (let i = 0; i <= 160; i++) {
@@ -4263,18 +4263,18 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         res.knots.forEach((tk, idx) => {
           if (tk < -1 || tk > 1) return;
           const kx = toX(tk), ky = toY(res.predFn(tk));
-          ctx.strokeStyle = 'rgba(124, 58, 237, 0.35)';
+          ctx.strokeStyle = 'rgba(78, 96, 138, 0.35)';
           ctx.setLineDash([3, 3]);
           ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(kx, oy); ctx.lineTo(kx, oy + ph); ctx.stroke();
           ctx.setLineDash([]);
 
-          ctx.fillStyle = '#7c3aed';
+          ctx.fillStyle = '#4e608a';
           ctx.beginPath(); ctx.arc(kx, ky, 5, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 1.5;
           ctx.stroke();
-          ctx.fillStyle = '#5b21b6';
+          ctx.fillStyle = '#394769';
           ctx.font = '700 10.5px monospace';
           ctx.textAlign = 'center';
           ctx.fillText('k' + idx, kx, ky - 9);
@@ -4283,7 +4283,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.restore();
 
       // Ticks & legend
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#6e6259';
       ctx.font = '11px monospace';
       ctx.textAlign = 'center';
       [-1, -0.5, 0, 0.5, 1].forEach(v => ctx.fillText(v.toFixed(1), toX(v), oy + ph + 16));
@@ -4292,9 +4292,9 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
 
       ctx.textAlign = 'left';
       ctx.font = '700 12px sans-serif';
-      ctx.fillStyle = '#059669';
+      ctx.fillStyle = '#347560';
       ctx.fillText('--- 目标非线性函数 f(x)', ox + 10, 18);
-      ctx.fillStyle = useRelu ? '#2563eb' : '#dc2626';
+      ctx.fillStyle = useRelu ? '#7a2f3f' : '#b84733';
       ctx.fillText(useRelu ? `━━ 两层 ReLU 网络输出（${H} 个神经元 / ${Math.max(0, H - 1)} 个折点）` : `━━ 纯线性网络（无论 H=${H} 多大，永远是一条直线！）`, ox + 190, 18);
 
       if (readout) {
@@ -4414,11 +4414,11 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
     }
 
     function drawNode(ctx, x, y, r, text, fill, stroke) {
-      ctx.fillStyle = fill || '#eff6ff';
-      ctx.strokeStyle = stroke || '#2563eb';
+      ctx.fillStyle = fill || '#f8f0f2';
+      ctx.strokeStyle = stroke || '#7a2f3f';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#25201f';
       ctx.font = '800 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -4429,16 +4429,16 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
     function drawWireLabel(ctx, x, y, fwdStr, bwdStr, showBwd) {
       ctx.textAlign = 'center';
       ctx.font = '700 12px monospace';
-      ctx.fillStyle = '#047857';
+      ctx.fillStyle = '#245445';
       ctx.fillText(fwdStr, x, y - 7);
       if (showBwd) {
-        ctx.fillStyle = '#dc2626';
+        ctx.fillStyle = '#b84733';
         ctx.fillText(bwdStr, x, y + 16);
       }
     }
 
     function drawLine(ctx, x1, y1, x2, y2, col) {
-      ctx.strokeStyle = col || '#475569';
+      ctx.strokeStyle = col || '#4a403a';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     }
@@ -4446,15 +4446,15 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
     function render() {
       const ctx = setupHiDPICanvas(canvas, 780, 330);
       ctx.clearRect(0, 0, 780, 330);
-      ctx.fillStyle = '#fafbfd';
+      ctx.fillStyle = '#f7f2ea';
       ctx.fillRect(0, 0, 780, 330);
 
       // Top legend strip
-      ctx.fillStyle = '#047857';
+      ctx.fillStyle = '#245445';
       ctx.font = '700 12px sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('● 线上方绿色 = 前向传播数值 (Forward)', 18, 22);
-      ctx.fillStyle = '#dc2626';
+      ctx.fillStyle = '#b84733';
       ctx.fillText('● 线下方红色 = 反向传播梯度 (Backward: Upstream × Local)', 286, 22);
 
       if (mode === 'ex1') {
@@ -4474,10 +4474,10 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         drawLine(ctx, 90, 275, 455, 275); drawLine(ctx, 455, 275, 535, 210);
         drawLine(ctx, 535, 210, 705, 210);
 
-        drawNode(ctx, 295, 145, 24, '+', '#eff6ff', '#2563eb');
-        drawNode(ctx, 535, 210, 24, '×', '#f5f3ff', '#7c3aed');
+        drawNode(ctx, 295, 145, 24, '+', '#f8f0f2', '#7a2f3f');
+        drawNode(ctx, 535, 210, 24, '×', '#f2f4f8', '#4e608a');
 
-        ctx.fillStyle = '#1e293b'; ctx.font = '800 15px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#25201f'; ctx.font = '800 15px sans-serif'; ctx.textAlign = 'right';
         ctx.fillText('x', 78, 100); ctx.fillText('y', 78, 200); ctx.fillText('z', 78, 280);
         ctx.textAlign = 'left'; ctx.fillText('f', 714, 215);
         ctx.font = '700 13px sans-serif'; ctx.fillText('q = x + y', 348, 118);
@@ -4523,14 +4523,14 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const p_neg = [438, 206], p_exp = [516, 206], p_p1 = [594, 206], p_inv = [674, 206];
 
         // Highlight Sigmoid super-gate box
-        ctx.fillStyle = 'rgba(124, 58, 237, 0.07)';
-        ctx.strokeStyle = '#7c3aed';
+        ctx.fillStyle = 'rgba(78, 96, 138, 0.07)';
+        ctx.strokeStyle = '#4e608a';
         ctx.setLineDash([5, 3]);
         ctx.lineWidth = 1.6;
         drawRoundRect(ctx, 405, 152, 304, 108, 12);
         ctx.fill(); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#6d28d9';
+        ctx.fillStyle = '#394769';
         ctx.font = '700 11.5px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('Sigmoid 超级门 (Slide 68–70): 局部导数 = (1-σ)σ', 557, 144);
@@ -4553,17 +4553,17 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         drawLine(ctx, p_inv[0], p_inv[1], 760, 206);
 
         // Nodes
-        drawNode(ctx, p_m0[0], p_m0[1], 17, '×', '#f5f3ff', '#7c3aed');
-        drawNode(ctx, p_m1[0], p_m1[1], 17, '×', '#f5f3ff', '#7c3aed');
-        drawNode(ctx, p_a1[0], p_a1[1], 17, '+', '#eff6ff', '#2563eb');
-        drawNode(ctx, p_a2[0], p_a2[1], 17, '+', '#eff6ff', '#2563eb');
-        drawNode(ctx, p_neg[0], p_neg[1], 17, '*-1', '#fff7ed', '#ea580c');
-        drawNode(ctx, p_exp[0], p_exp[1], 17, 'exp', '#fff7ed', '#ea580c');
-        drawNode(ctx, p_p1[0], p_p1[1], 17, '+1', '#fff7ed', '#ea580c');
-        drawNode(ctx, p_inv[0], p_inv[1], 17, '1/x', '#fff7ed', '#ea580c');
+        drawNode(ctx, p_m0[0], p_m0[1], 17, '×', '#f2f4f8', '#4e608a');
+        drawNode(ctx, p_m1[0], p_m1[1], 17, '×', '#f2f4f8', '#4e608a');
+        drawNode(ctx, p_a1[0], p_a1[1], 17, '+', '#f8f0f2', '#7a2f3f');
+        drawNode(ctx, p_a2[0], p_a2[1], 17, '+', '#f8f0f2', '#7a2f3f');
+        drawNode(ctx, p_neg[0], p_neg[1], 17, '*-1', '#f6eee0', '#8a5614');
+        drawNode(ctx, p_exp[0], p_exp[1], 17, 'exp', '#f6eee0', '#8a5614');
+        drawNode(ctx, p_p1[0], p_p1[1], 17, '+1', '#f6eee0', '#8a5614');
+        drawNode(ctx, p_inv[0], p_inv[1], 17, '1/x', '#f6eee0', '#8a5614');
 
         // Input names
-        ctx.fillStyle = '#0f172a'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#25201f'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'right';
         ctx.fillText('w₀', 38, 66); ctx.fillText('x₀', 38, 114);
         ctx.fillText('w₁', 38, 178); ctx.fillText('x₁', 38, 226);
         ctx.fillText('w₂', 38, 294);
@@ -4596,14 +4596,14 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         const { a, b, up, up2 } = state.gates;
         const showBwd = stage >= 1;
         const boxes = [
-          { x: 18, y: 40, title: '① Add 门：分发器', op: '+', fwd: a + b, ga: up, gb: up, col: '#2563eb', bg: '#eff6ff' },
-          { x: 400, y: 40, title: '② Mul 门：互换缩放器', op: '×', fwd: a * b, ga: up * b, gb: up * a, col: '#7c3aed', bg: '#f5f3ff' },
-          { x: 18, y: 184, title: '③ Max 门：梯度路由器', op: 'max', fwd: Math.max(a, b), ga: a >= b ? up : 0, gb: b > a ? up : 0, col: '#059669', bg: '#ecfdf5' },
-          { x: 400, y: 184, title: '④ Copy 门：梯度累加器', op: 'copy', fwd: a, ga: up + up2, gb: up2, col: '#ea580c', bg: '#fff7ed' }
+          { x: 18, y: 40, title: '① Add 门：分发器', op: '+', fwd: a + b, ga: up, gb: up, col: '#7a2f3f', bg: '#f8f0f2' },
+          { x: 400, y: 40, title: '② Mul 门：互换缩放器', op: '×', fwd: a * b, ga: up * b, gb: up * a, col: '#4e608a', bg: '#f2f4f8' },
+          { x: 18, y: 184, title: '③ Max 门：梯度路由器', op: 'max', fwd: Math.max(a, b), ga: a >= b ? up : 0, gb: b > a ? up : 0, col: '#347560', bg: '#f1f6f3' },
+          { x: 400, y: 184, title: '④ Copy 门：梯度累加器', op: 'copy', fwd: a, ga: up + up2, gb: up2, col: '#8a5614', bg: '#f6eee0' }
         ];
         boxes.forEach((bx, idx) => {
           ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeStyle = '#d5c8b6';
           ctx.lineWidth = 1.4;
           drawRoundRect(ctx, bx.x, bx.y, 362, 130, 10);
           ctx.fill(); ctx.stroke();
@@ -4719,11 +4719,11 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const rows = mat.length, cols = mat[0].length;
       const totW = cols * cellW, totH = rows * cellH;
 
-      ctx.fillStyle = '#1e3a8a';
+      ctx.fillStyle = '#5c1f2e';
       ctx.font = '800 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(title, ox + totW / 2, oy - 22);
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#6e6259';
       ctx.font = '600 11px monospace';
       ctx.fillText(subtitle, ox + totW / 2, oy - 7);
 
@@ -4738,7 +4738,7 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
           drawRoundRect(ctx, cx + 2, cy + 2, cellW - 4, cellH - 4, 6);
           ctx.fill(); ctx.stroke();
 
-          ctx.fillStyle = hl.text || '#0f172a';
+          ctx.fillStyle = hl.text || '#25201f';
           ctx.font = hl.bold ? '800 13px monospace' : '600 13px monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -4756,65 +4756,65 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       const ctx = setupHiDPICanvas(canvas, 790, 390);
       hitBoxes.length = 0;
       ctx.clearRect(0, 0, 790, 390);
-      ctx.fillStyle = '#fafbfd';
+      ctx.fillStyle = '#f7f2ea';
       ctx.fillRect(0, 0, 790, 390);
 
       // Section labels
-      ctx.fillStyle = '#047857';
+      ctx.fillStyle = '#245445';
       ctx.font = '700 12px sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('前向传播 Forward：Y = X · W（点击下方 X 或 W 的任意格子！）', 18, 22);
-      ctx.fillStyle = '#dc2626';
+      ctx.fillStyle = '#b84733';
       ctx.fillText('反向传播 Backward：∂L/∂X = (∂L/∂Y) · Wᵀ   |   ∂L/∂W = Xᵀ · (∂L/∂Y)', 18, 208);
 
       const cw = 46, ch = 36;
       // Top row: X (2x3) * W (3x4) = Y (2x4)
       drawMatrix(ctx, 'X (可点击)', '[2 × 3]', X, 26, 72, cw, ch, (r, c) => {
-        if (sel.mat === 'X' && r === sel.r && c === sel.c) return { fill: '#ffedd5', stroke: '#ea580c', lw: 2.5, text: '#9a3412', bold: true };
-        if (sel.mat === 'W' && c === sel.r) return { fill: '#f3e8ff', stroke: '#7c3aed', lw: 2, text: '#5b21b6', bold: true };
-        return { fill: '#ffffff', stroke: '#cbd5e1' };
+        if (sel.mat === 'X' && r === sel.r && c === sel.c) return { fill: '#f6eee0', stroke: '#8a5614', lw: 2.5, text: '#6e4410', bold: true };
+        if (sel.mat === 'W' && c === sel.r) return { fill: '#f2f4f8', stroke: '#4e608a', lw: 2, text: '#394769', bold: true };
+        return { fill: '#ffffff', stroke: '#d5c8b6' };
       }, 'X');
 
-      ctx.fillStyle = '#334155'; ctx.font = '800 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#4a403a'; ctx.font = '800 20px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('×', 184, 114);
 
       drawMatrix(ctx, 'W (可点击)', '[3 × 4]', W, 206, 56, cw, ch, (r, c) => {
-        if (sel.mat === 'W' && r === sel.r && c === sel.c) return { fill: '#ffedd5', stroke: '#ea580c', lw: 2.5, text: '#9a3412', bold: true };
-        if (sel.mat === 'X' && r === sel.c) return { fill: '#f3e8ff', stroke: '#7c3aed', lw: 2, text: '#5b21b6', bold: true };
-        return { fill: '#ffffff', stroke: '#cbd5e1' };
+        if (sel.mat === 'W' && r === sel.r && c === sel.c) return { fill: '#f6eee0', stroke: '#8a5614', lw: 2.5, text: '#6e4410', bold: true };
+        if (sel.mat === 'X' && r === sel.c) return { fill: '#f2f4f8', stroke: '#4e608a', lw: 2, text: '#394769', bold: true };
+        return { fill: '#ffffff', stroke: '#d5c8b6' };
       }, 'W');
 
-      ctx.fillStyle = '#334155'; ctx.font = '800 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#4a403a'; ctx.font = '800 20px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('=', 414, 114);
 
       drawMatrix(ctx, 'Y = X·W', '[2 × 4]', Y, 440, 72, cw, ch, (r, c) => {
-        if (sel.mat === 'X' && r === sel.r) return { fill: '#dbeafe', stroke: '#2563eb', lw: 2, text: '#1e3a8a', bold: true };
-        if (sel.mat === 'W' && c === sel.c) return { fill: '#dbeafe', stroke: '#2563eb', lw: 2, text: '#1e3a8a', bold: true };
-        return { fill: '#ffffff', stroke: '#cbd5e1' };
+        if (sel.mat === 'X' && r === sel.r) return { fill: '#f0dfe3', stroke: '#7a2f3f', lw: 2, text: '#5c1f2e', bold: true };
+        if (sel.mat === 'W' && c === sel.c) return { fill: '#f0dfe3', stroke: '#7a2f3f', lw: 2, text: '#5c1f2e', bold: true };
+        return { fill: '#ffffff', stroke: '#d5c8b6' };
       }, null);
 
       // Divider
-      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#e6ddd0'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(18, 186); ctx.lineTo(772, 186); ctx.stroke();
 
       // Bottom row: dL/dY (2x4) -> dL/dX (2x3) and dL/dW (3x4)
       drawMatrix(ctx, '上游 ∂L/∂Y', '[2 × 4]', dY, 26, 260, cw, ch, (r, c) => {
-        if (sel.mat === 'X' && r === sel.r) return { fill: '#dbeafe', stroke: '#2563eb', lw: 2, text: '#1e3a8a', bold: true };
-        if (sel.mat === 'W' && c === sel.c) return { fill: '#dbeafe', stroke: '#2563eb', lw: 2, text: '#1e3a8a', bold: true };
-        return { fill: '#ffffff', stroke: '#cbd5e1' };
+        if (sel.mat === 'X' && r === sel.r) return { fill: '#f0dfe3', stroke: '#7a2f3f', lw: 2, text: '#5c1f2e', bold: true };
+        if (sel.mat === 'W' && c === sel.c) return { fill: '#f0dfe3', stroke: '#7a2f3f', lw: 2, text: '#5c1f2e', bold: true };
+        return { fill: '#ffffff', stroke: '#d5c8b6' };
       }, null);
 
-      ctx.fillStyle = '#dc2626'; ctx.font = '800 18px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#b84733'; ctx.font = '800 18px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('⇒', 236, 298);
 
       drawMatrix(ctx, '∂L/∂X = (∂L/∂Y)Wᵀ', '[2 × 3]', dX, 264, 260, cw, ch, (r, c) => {
-        if (sel.mat === 'X' && r === sel.r && c === sel.c) return { fill: '#fee2e2', stroke: '#dc2626', lw: 2.6, text: '#991b1b', bold: true };
-        return { fill: '#ffffff', stroke: '#cbd5e1' };
+        if (sel.mat === 'X' && r === sel.r && c === sel.c) return { fill: '#f7e8e4', stroke: '#b84733', lw: 2.6, text: '#963424', bold: true };
+        return { fill: '#ffffff', stroke: '#d5c8b6' };
       }, null);
 
       drawMatrix(ctx, '∂L/∂W = Xᵀ(∂L/∂Y)', '[3 × 4]', dW, 476, 244, cw, ch, (r, c) => {
-        if (sel.mat === 'W' && r === sel.r && c === sel.c) return { fill: '#fee2e2', stroke: '#dc2626', lw: 2.6, text: '#991b1b', bold: true };
-        return { fill: '#ffffff', stroke: '#cbd5e1' };
+        if (sel.mat === 'W' && r === sel.r && c === sel.c) return { fill: '#f7e8e4', stroke: '#b84733', lw: 2.6, text: '#963424', bold: true };
+        return { fill: '#ffffff', stroke: '#d5c8b6' };
       }, null);
 
       // Update readout with exact dot product
@@ -4933,20 +4933,20 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       ctx.clearRect(0, 0, 760, 310);
 
       const seriesList = [
-        { key: 'sig', name: 'Sigmoid', color: '#dc2626', arr: data.sigArr },
-        { key: 'tanh', name: 'Tanh', color: '#7c3aed', arr: data.tanhArr },
-        { key: 'relu', name: 'ReLU (正区)', color: '#059669', arr: data.reluArr }
+        { key: 'sig', name: 'Sigmoid', color: '#b84733', arr: data.sigArr },
+        { key: 'tanh', name: 'Tanh', color: '#4e608a', arr: data.tanhArr },
+        { key: 'relu', name: 'ReLU (正区)', color: '#347560', arr: data.reluArr }
       ].filter(s => filter === 'all' || filter === s.key);
 
       // Left panel: Linear scale survival ratio (0..1.05)
       function drawChart(ox, oy, pw, ph, title, isLog) {
-        ctx.fillStyle = '#fafbfd';
-        ctx.strokeStyle = '#e2e8f0';
+        ctx.fillStyle = '#f7f2ea';
+        ctx.strokeStyle = '#e6ddd0';
         ctx.lineWidth = 1;
         drawRoundRect(ctx, ox, oy, pw, ph, 8);
         ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = '#1e3a8a';
+        ctx.fillStyle = '#5c1f2e';
         ctx.font = '700 12.5px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(title, ox + pw / 2, oy - 8);
@@ -4961,10 +4961,10 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
         };
 
         // Horizontal grid
-        ctx.strokeStyle = '#eef2f6';
+        ctx.strokeStyle = '#f7f2ea';
         ctx.lineWidth = 1;
         const ticks = isLog ? [0, -4, -8, -12, -16] : [0, 0.25, 0.5, 0.75, 1.0];
-        ctx.fillStyle = '#64748b';
+        ctx.fillStyle = '#6e6259';
         ctx.font = '10.5px monospace';
         ctx.textAlign = 'right';
         ticks.forEach(tk => {
@@ -5009,11 +5009,11 @@ function setupHiDPICanvas(canvas, cssW, cssH) {
       seriesList.forEach(s => {
         ctx.fillStyle = s.color;
         ctx.fillRect(lx, 287, 16, 4);
-        ctx.fillStyle = '#334155';
+        ctx.fillStyle = '#4a403a';
         ctx.fillText(s.name, lx + 21, 293);
         lx += 130;
       });
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#6e6259';
       ctx.font = '11.5px sans-serif';
       ctx.fillText('← 反向传播方向：从右端输出层 L 往左端底层 1 回传', 422, 293);
 
