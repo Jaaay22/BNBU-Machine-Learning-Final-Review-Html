@@ -23,6 +23,13 @@ Interactive single-file review guides for **DS4023 Machine Learning (2026–2027
 - 玻璃质感仅用于导航栏、侧边栏和浮动控件，正文卡片保持不透明；系统开启“降低透明度”或“减少动态效果”时自动降级。
 - 已应用：`index.html`、`Lec2`–`Lec8`、`Assignments_Review_Guide.html`。`Final_Crash_Review_Ecco2k.html` 保留原有 Ecco2k 三专辑主题，未改动。
 
+## AI 划词在线问答 · AI Study Tutor (BYOK)
+
+- **划词 Quote 即问**：在任意页面（`index.html`、`Lec2`–`Lec8`、作业复盘版、突击复习版）用鼠标划选不懂的概念或公式，上方自动弹出 **Quote · 问 AI** 气泡；点击后打开可拖拽、可缩放的悬浮问答窗，也可通过右下角 **AI 助教** 按钮随时唤起。
+- **全课知识库混合检索（BM25）**：自动提取当前选中原文、所在知识点卡片，以及跨 `Lec 2–8` / 作业 / 突击版（共 204 张知识点卡片，`assets/ml-kb.js`）最相关的章节上下文，并在回答下方附上可点击跳转的课件出处徽章。
+- **直觉先行 + 必带实例**：默认系统提示词按「一句话说人话 → 举个具体例子 → 紧扣课件与易错点 → 延伸一小步」结构作答，支持流式输出与 KaTeX 数学公式渲染，可在设置中查看或微调人设。
+- **主流第三方 AI 接入与隐私保护**：内置 OpenAI、Anthropic Claude（浏览器直连）、Google Gemini、DeepSeek、OpenRouter、硅基流动、通义千问、Kimi、智谱 GLM 及自定义 OpenAI 兼容接口预设，支持一键测试连通性；采用纯前端直连架构（BYOK），你的 API Key 与对话历史仅保存在本地浏览器 `localStorage`，不会上传至任何中转服务器。
+
 ## 突击复习 & 平时作业专版 · Standalone Editions
 
 | Edition | Guide | Coverage | Highlights |
