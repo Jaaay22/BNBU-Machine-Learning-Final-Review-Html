@@ -1656,6 +1656,43 @@ html { font-size: 17.5px; }
 .container { max-width: 1240px; width: 100%; }
 body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
 @media (max-width: 1024px) { #main { padding: 68px 16px 72px; } }
+/* ===== 深色模式完整兼容补丁 ===== */
+.sidebar-footer {
+  background: transparent !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--muted) !important;
+}
+.demo-stage {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+}
+.data-table {
+  background: transparent !important;
+}
+.ppt-sidebar-btn:hover {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+}
+details.derivation summary:hover {
+  background: var(--surface) !important;
+}
+.derivation-body {
+  color: var(--ink-soft);
+}
+.demo-controls select,
+.demo-controls input[type="number"],
+.demo-controls input[type="text"] {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+}
+@media (prefers-color-scheme: dark) {
+  .svg-figure svg,
+  .demo-stage canvas {
+    filter: brightness(0.93);
+  }
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
   <link rel="stylesheet" href="assets/ai-tutor.css">
@@ -2189,7 +2226,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
         </label>
       </div>
       <div class="demo-controls">
-        <span style="font-size:13px;font-weight:700;color:#334155;">预设核 / 场景：</span>
+        <span style="font-size:13px;font-weight:700;color:var(--ink-soft);">预设核 / 场景：</span>
         <button type="button" class="demo-btn active" data-conv-preset="edge">边缘检测 (Laplacian)</button>
         <button type="button" class="demo-btn" data-conv-preset="blur">平滑去噪 (Avg)</button>
         <button type="button" class="demo-btn" data-conv-preset="horiz">水平梯度 (Sobel-Y)</button>
@@ -3208,7 +3245,7 @@ body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
         上半区体验真实数字在 $t=1 \dots 4$ 中如何沿着共享权重 $W_{hh}, W_{xh}$ 滚雪球传递记忆（试试点击“单步推进”或修改循环权重 $w_{hh}$）；下半区一键切换 RNN 四大任务计算图，看清每个范式的输入/输出/损失连接方式！
       </p>
       <div class="demo-controls">
-        <span style="font-size:13px;font-weight:700;color:#334155;">任务范式：</span>
+        <span style="font-size:13px;font-weight:700;color:var(--ink-soft);">任务范式：</span>
         <button type="button" class="demo-btn active" data-rnn-mode="m2o">Many-to-One (情感分析)</button>
         <button type="button" class="demo-btn" data-rnn-mode="sync">Sync M2M (中文分词 B/E/S)</button>
         <button type="button" class="demo-btn" data-rnn-mode="o2m">One-to-Many (自回归看图说话)</button>
@@ -3506,7 +3543,7 @@ if grad_norm &gt; threshold:
         </label>
       </div>
       <div class="demo-controls">
-        <span style="font-size:13px;font-weight:700;color:#334155;">典型情境一键预设：</span>
+        <span style="font-size:13px;font-weight:700;color:var(--ink-soft);">典型情境一键预设：</span>
         <button type="button" class="demo-btn active" data-lstm-preset="balanced">正常融合 (f=0.9, i=0.5)</button>
         <button type="button" class="demo-btn" data-lstm-preset="preserve">长期冻结记忆 (f=1, i=0 · Slide 161)</button>
         <button type="button" class="demo-btn" data-lstm-preset="overwrite">换主题覆写 (f=0.05, i=0.95)</button>
@@ -3576,7 +3613,7 @@ if grad_norm &gt; threshold:
                 <li><strong>循环计算很慢（无法沿时间维并行！）</strong>：必须算完 $h_{t-1}$ 才能算 $h_t$，GPU 难以彻底吃满。</li>
                 <li><strong>实践中仍难捕获超长距离依赖</strong>（瓶颈压缩 + 梯度衰减）。</li>
               </ol>
-              <p style="margin-top:8px;font-size:13px;color:#9a3412;"><em>💡 历史回响：正是这两大短板，最终催生了抛弃循环、全并行自注意力的 <strong>Transformer</strong> 时代！</em></p>
+              <p style="margin-top:8px;font-size:13px;color:var(--pitfall-title);"><em>💡 历史回响：正是这两大短板，最终催生了抛弃循环、全并行自注意力的 <strong>Transformer</strong> 时代！</em></p>
             </td>
           </tr>
         </tbody>

@@ -843,6 +843,64 @@ html { font-size: 17.5px; }
 .container { max-width: 1240px; width: 100%; }
 body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
 @media (max-width: 1024px) { #main { padding: 68px 16px 72px; } }
+/* ===== 深色模式完整兼容补丁 ===== */
+.sidebar-footer {
+  background: transparent !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--muted) !important;
+}
+.demo-stage {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+}
+.data-table {
+  background: transparent !important;
+}
+.ppt-sidebar-btn:hover {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+}
+details.derivation summary:hover {
+  background: var(--surface) !important;
+}
+.derivation-body {
+  color: var(--ink-soft);
+}
+.demo-controls select,
+.demo-controls input[type="number"],
+.demo-controls input[type="text"] {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+}
+@media (prefers-color-scheme: dark) {
+  .svg-figure svg,
+  .demo-stage canvas {
+    filter: brightness(0.93);
+  }
+}
+.assign-filter-bar {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  border: 1px solid var(--border) !important;
+}
+.filter-btn {
+  background: var(--surface) !important;
+  color: var(--ink-soft) !important;
+  border: 1px solid var(--border) !important;
+}
+.filter-btn:hover {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: var(--accent) !important;
+}
+.filter-btn.active {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
 </style>
   <link rel="stylesheet" href="assets/ai-tutor.css">
