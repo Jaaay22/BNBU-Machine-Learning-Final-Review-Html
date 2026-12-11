@@ -147,18 +147,12 @@
       border-radius: var(--radius-lg); padding: 26px 28px; box-shadow: var(--shadow);
       display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 22px; align-items: center;
     }
-    .crash-card::before {
-      content: ""; position: absolute; inset: 0;
-      background: url("assets/ecco2k_portrait.jpg") right center / cover no-repeat;
-      opacity: 0.07; filter: grayscale(100%); pointer-events: none;
-    }
     .crash-card > * { position: relative; z-index: 1; }
     .crash-kicker, .assign-portal-kicker {
       display: inline-flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 600;
       letter-spacing: 0.03em; color: var(--accent-text); background: var(--accent-tint);
       padding: 3px 11px; border-radius: 999px; margin-bottom: 10px;
     }
-    .crash-kicker img { width: 15px; height: 15px; }
     .crash-card h3, .assign-portal-card h3 { margin: 0 0 8px; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.015em; }
     .crash-card p, .assign-portal-card p { margin: 0 0 12px; font-size: 0.9375rem; color: var(--label-2); }
     .crash-card p strong, .assign-portal-card p strong { color: var(--label); font-weight: 600; }
@@ -288,7 +282,6 @@
       background: linear-gradient(135deg, #3a1822 0%, #5a2434 100%); border-left-color: #d9b072; color: #fff;
       box-shadow: 0 18px 40px -24px rgba(58,24,34,0.6), inset 0 1px 0 rgba(255,255,255,0.14);
     }
-    .crash-card::before { opacity: 0.16; mix-blend-mode: luminosity; }
     .crash-card h3, .crash-card p strong { color: #fff; }
     .crash-card p { color: rgba(255,255,255,0.86); }
     .crash-card .crash-kicker { background: rgba(255,255,255,0.14); color: #f3d9a8; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
@@ -299,7 +292,6 @@
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.32), inset 0 1px 0 rgba(255,255,255,0.3);
     }
     .assign-portal-card { border-left-color: #b08a4a; }
-    .crash-card .crash-kicker img { filter: brightness(0) invert(1); opacity: 0.9; }
 
     .roadmap-box { border-left: 4px solid #b08a4a; }
     .roadmap-box h3 { font-family: var(--font-serif); font-size: 1.125rem; }
@@ -350,18 +342,15 @@
 
     <section class="crash-card" aria-label="突击复习版入口">
       <div>
-        <div class="crash-kicker">
-          <img src="assets/ecco2k_e_mark.svg" alt="Ecco2k e emblem">
-          STANDALONE · ECCO2K VISUAL EDITION (E / PXE / CREST)
-        </div>
+        <div class="crash-kicker">STANDALONE · FINAL EXAM CRASH EDITION</div>
         <h3>DS4023 考纲突击精讲 &amp; 全真期末模拟试卷</h3>
         <p>
-          严格贴合老师期末考纲（<strong>Choice 30' · Short 15' (each 5') · Calculation 3-1 监督 / 3-2 深度 / 3-3 无监督</strong>）并补充同等重要的高价值拓展考点（ROC/AUC、Bias-Variance、Bagging/AdaBoost、层次与谱聚类、流形学习）。内置 <strong>Ecco2k 半透明肖像背景</strong>与三专切换视觉皮肤（<em>E</em> 银灰工业风 / <em>PXE</em> 赛博荧光暗色 / <em>Crest</em> 森林珐琅白）、6 个专属 Canvas 交互实验室、全套 <strong>Lec 1–8 共 988 页 PPT 侧边对照抽屉</strong>，以及可计时、可闭卷交卷批改的完整模拟卷！
+          严格贴合老师期末考纲（<strong>Choice 30' · Short 15' (each 5') · Calculation 3-1 监督 / 3-2 深度 / 3-3 无监督</strong>）并补充同等重要的高价值拓展考点（ROC/AUC、Bias-Variance、Bagging/AdaBoost、层次与谱聚类、流形学习）。内置高频公式速查表（Cheat Sheet）、6 个专属 Canvas 交互实验室、全套 <strong>Lec 1–8 共 988 页 PPT 侧边对照抽屉</strong>，以及可计时、可闭卷交卷批改的完整模拟卷！
         </p>
         <div class="tag-row" style="margin-bottom:0;">
           <span class="chip">考纲 3-1/3-2/3-3 全覆</span>
           <span class="chip">100' 模拟卷 + Bonus 拓展</span>
-          <span class="chip">Ecco2k E / PXE / Crest 皮肤</span>
+          <span class="chip">6 交互实验室 + 公式速查</span>
           <span class="chip">含 Lec 1–8 全 988 页 PPT</span>
         </div>
       </div>

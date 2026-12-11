@@ -21,7 +21,7 @@ Interactive single-file review guides for **DS4023 Machine Learning (2026–2027
 - 参考 Apple Human Interface Guidelines 重做样式：低饱和酒红主色、暖纸色背景、古铜金辅色，浅色 / 深色模式跟随系统。
 - 正文使用衬线体（Songti SC / New York）提升长时间阅读的舒适度，界面控件保持无衬线体。
 - 玻璃质感仅用于导航栏、侧边栏和浮动控件，正文卡片保持不透明；系统开启“降低透明度”或“减少动态效果”时自动降级。
-- 已应用：`index.html`、`Lec2`–`Lec8`、`Assignments_Review_Guide.html`。`Final_Crash_Review_Ecco2k.html` 保留原有 Ecco2k 三专辑主题，未改动。
+- 已统一应用至全部 10 个页面（`index.html`、`Lec2`–`Lec8`、`Assignments_Review_Guide.html`、`Final_Crash_Review_Ecco2k.html`）。
 
 ## AI 划词在线问答 · AI Study Tutor (BYOK)
 
@@ -34,7 +34,7 @@ Interactive single-file review guides for **DS4023 Machine Learning (2026–2027
 
 | Edition | Guide | Coverage | Highlights |
 | :--- | :--- | :--- | :--- |
-| **突击复习版 (Ecco2k Visual Edition)** | [`Final_Crash_Review_Ecco2k.html`](./Final_Crash_Review_Ecco2k.html) | Lec 1–8 (988 slides) | Standalone syllabus-aligned crash guide (`Choice 30' · Short 15' · Calculation 3-1/3-2/3-3` + bonus topics), interactive Mock Final Exam with instant/closed-book grading & timer, 6 Canvas labs, split-screen slide viewer (`Lec 1–8`), and Ecco2k (*E* / *PXE* / *Crest*) themes. |
+| **突击复习版 (Final Exam Crash Edition)** | [`Final_Crash_Review_Ecco2k.html`](./Final_Crash_Review_Ecco2k.html) | Lec 1–8 (988 slides) | Standalone syllabus-aligned crash guide (`Choice 30' · Short 15' · Calculation 3-1/3-2/3-3` + bonus topics), interactive Mock Final Exam with instant/closed-book grading & timer, 6 Canvas labs, split-screen slide viewer (`Lec 1–8`), and unified Apple HIG burgundy/parchment styling. |
 | **平时作业复盘版 (Assignments 1–5)** | [`Assignments_Review_Guide.html`](./Assignments_Review_Guide.html) | A1–A5 Theory + Core ML Code + Lec 1–8 | Problem-by-problem lecture reproduction & derivations for Assignments 1–5, filtered core ML algorithmic walkthroughs (excluding boilerplate utility tasks), 5 dedicated Canvas labs, and a 3-way split-screen drawer switching instantaneously between original Problem PDFs, redacted Answer PDFs/appendices, and Lecture PPTs. |
 
 ## Lectures (Original Series)

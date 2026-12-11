@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DS4023 Machine Learning · 考纲突击精讲 & 模拟卷 [Ecco2k Edition]</title>
+  <title>DS4023 Machine Learning · 考纲突击精讲 &amp; 全真模拟卷</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderAllMath()"></script>
@@ -1261,50 +1261,441 @@ body.ppt-docked #back-top {
 }
 
   </style>
+<style id="apple-skin">
+/* ===== Apple HIG 皮肤层（apple-design skill）：只覆盖视觉，不改结构与 JS ===== */
+:root {
+  color-scheme: light dark;
+  --bg:#f3eee6; --card:#fcf9f4; --surface:rgba(90,75,40,0.08);
+  --ink:#25201f; --ink-soft:rgba(40,35,25,0.86); --muted:rgba(52,46,36,0.76);
+  --primary:#6e2838; --primary-mid:#7a2f3f; --primary-light:rgba(122,47,63,0.09); --accent:#8a3b4a;
+  --border:rgba(60,50,30,0.12); --border-strong:rgba(60,50,30,0.26);
+  --intuition-bg:rgba(122,47,63,0.07);  --intuition-border:#8a3b4a; --intuition-title:#6e2838;
+  --math-bg:rgba(80,95,130,0.08);      --math-border:#6b7a9c;      --math-title:#46557a;
+  --example-bg:rgba(63,120,90,0.10);    --example-border:#5b9a7a;   --example-title:#2f6b4f;
+  --pitfall-bg:rgba(180,110,40,0.11);    --pitfall-border:#c08a45;   --pitfall-title:#8a4f12;
+  --radius:14px; --shadow-sm:0 1px 2px rgba(0,0,0,0.04); --shadow-md:0 1px 2px rgba(0,0,0,0.04);
+  --glass:rgba(252,249,244,0.72);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#131012; --card:#1c191b; --surface:rgba(255,255,255,0.08);
+    --ink:#e9e2dd; --ink-soft:rgba(233,226,221,0.84); --muted:rgba(233,226,221,0.62);
+    --primary:#e6b0bb; --primary-mid:#8c3d50; --primary-light:rgba(208,138,154,0.16); --accent:#d08a9a;
+    --border:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.2);
+    --intuition-bg:rgba(208,138,154,0.12); --intuition-border:#d08a9a; --intuition-title:#efc4cd;
+    --math-bg:rgba(147,163,199,0.13);      --math-border:#93a3c7;      --math-title:#b9c5e0;
+    --example-bg:rgba(110,190,150,0.13);    --example-border:#6fbf97;   --example-title:#9bd9b8;
+    --pitfall-bg:rgba(225,170,100,0.14);   --pitfall-border:#d6a05a;   --pitfall-title:#e8bd82;
+    --shadow-sm:none; --shadow-md:none; --glass:rgba(28,25,27,0.72);
+  }
+}
+body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.7; background:var(--bg); color:var(--ink); }
+h1,h2,h3,h4 { letter-spacing:-0.015em; }
+.hero h1, .section-divider h2, .topic-header h3 { font-family:ui-serif,"New York","Songti SC","Noto Serif SC",Georgia,serif; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+/* 进度条与导航：导航层可用材质 */
+#progress-track { background:transparent; height:3px; }
+#progress-bar { background:var(--accent); }
+#mobile-topbar { background:var(--glass); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid var(--border); }
+#menu-toggle { background:var(--surface); border:0; color:var(--primary); border-radius:999px; min-height:44px; padding:6px 16px; }
+#mobile-title { color:var(--ink); }
+
+/* 侧边栏 = 卡片分组列表 */
+#sidebar { background:var(--glass); -webkit-backdrop-filter:saturate(180%) blur(24px); backdrop-filter:saturate(180%) blur(24px); border-right:1px solid var(--border); }
+.sidebar-header { background:transparent; border-bottom:1px solid var(--border); }
+.course-tag { color:var(--primary); background:var(--primary-light); border-radius:999px; letter-spacing:0.03em; }
+.sidebar-title { color:var(--ink); }
+.sidebar-sub, .sidebar-footer { color:var(--muted); }
+#toc-search { background:var(--surface); border:0; border-radius:10px; color:var(--ink); min-height:36px; }
+#toc-search:focus { background:var(--surface); box-shadow:0 0 0 3px var(--primary-light); outline:none; }
+.toc-group-title { color:var(--muted); letter-spacing:0.02em; }
+.toc-link { color:var(--ink-soft); border-radius:10px; }
+.toc-link:hover { background:var(--surface); color:var(--ink); }
+.toc-link.active { background:var(--primary-light); color:var(--primary); font-weight:600; }
+.toc-slide-pill { background:var(--surface); color:var(--muted); border-radius:999px; }
+.toc-link.active .toc-slide-pill { background:var(--primary-light); color:var(--primary); }
+
+/* 首屏：大标题，无渐变 */
+.hero { background:radial-gradient(120% 140% at 100% 0%,#9a4a60 0%,transparent 55%),linear-gradient(135deg,#3a1822 0%,#6d2c3e 100%); color:#fff; border:0; border-radius:22px; box-shadow:none; }
+.hero::after { display:none; }
+.hero-kicker { color:#fff; background:rgba(255,255,255,0.16); border:0; border-radius:999px; }
+.hero h1 { color:#fff; font-weight:700; letter-spacing:-0.02em; }
+.hero-en, .hero p { color:rgba(255,255,255,0.86); opacity:1; }
+.hero-chip { background:rgba(255,255,255,0.16); color:#fff; border:0; border-radius:999px; }
+.ppt-hero-btn { background:#fff !important; color:#6e2838 !important; }
+.ppt-hero-btn { background:var(--primary-mid); color:#fff; border:0; border-radius:999px; min-height:44px; box-shadow:none; }
+.ppt-hero-btn:hover { filter:brightness(1.08); transform:none; background:var(--primary-mid); }
+
+/* 卡片 */
+.position-card, .topic-card, .quiz-card, .demo-box, .svg-figure, .table-wrap { background:var(--card); border:0; border-radius:var(--radius); box-shadow:var(--shadow-sm); }
+.position-card h2, .topic-header h3, .section-divider h2 { color:var(--ink); }
+.pipe-node { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; }
+.pipe-node.active { background:var(--primary-mid); color:#fff; }
+.pipe-arrow { color:var(--muted); }
+.section-divider { background:transparent; border:0; color:var(--ink); }
+.section-divider .sec-code { color:var(--primary); background:var(--primary-light); border-radius:999px; }
+.section-divider p { color:var(--muted); }
+.topic-card { transition:none; }
+.topic-card:hover { box-shadow:var(--shadow-sm); transform:none; }
+.topic-header { border-bottom:1px solid var(--border); }
+.topic-card { border-top:3px solid var(--accent); }
+.topic-header h3 { color:var(--primary); }
+.section-divider h2 { color:var(--primary); }
+.topic-card p, .topic-card li { color:var(--ink-soft); }
+.topic-card strong { color:var(--ink); }
+.term { color:var(--primary); background:var(--primary-light); border-radius:6px; }
+.slide-badge, .opt-badge { background:var(--surface); color:var(--muted); border:0; border-radius:999px; }
+.slide-badge:hover, .slide-badge.ppt-active-badge { background:var(--primary-mid); color:#fff; }
+
+/* 提示块：左侧色条 + 浅色填充 */
+.callout { border-radius:12px; border:0; border-left:4px solid var(--border-strong); }
+.callout-intuition { background:var(--intuition-bg); border-left-color:var(--intuition-border); }
+.callout-math { background:var(--math-bg); border-left-color:var(--math-border); }
+.callout-example { background:var(--example-bg); border-left-color:var(--example-border); }
+.callout-pitfall { background:var(--pitfall-bg); border-left-color:var(--pitfall-border); }
+.callout-intuition .callout-title { color:var(--intuition-title); }
+.callout-math .callout-title { color:var(--math-title); }
+.callout-example .callout-title { color:var(--example-title); }
+.callout-pitfall .callout-title { color:var(--pitfall-title); }
+.callout, .callout p, .callout li { color:var(--ink-soft); }
+
+details.derivation { background:var(--card); border:0; border-radius:12px; box-shadow:var(--shadow-sm); }
+details.derivation summary { color:var(--primary); background:transparent; }
+.derivation-body { border-top:1px solid var(--border); }
+
+/* 表格 */
+.data-table { border-collapse:collapse; }
+.data-table th { background:var(--surface); color:var(--ink); border:0; border-bottom:1px solid var(--border-strong); }
+.data-table td { color:var(--ink-soft); border:0; border-bottom:1px solid var(--border); }
+.data-table tr:nth-child(even) td { background:transparent; }
+code { background:var(--surface); color:var(--ink); border-radius:6px; }
+
+/* 图与交互实验室：画布与 SVG 保留浅色底，保证原绘图配色可读 */
+.svg-figure, .demo-stage { }
+.svg-figure svg, .demo-stage canvas { background:#ffffff; border-radius:10px; }
+.svg-caption, .demo-desc { color:var(--muted); }
+.demo-header { background:transparent; border-bottom:1px solid var(--border); }
+.demo-header h4 { color:var(--ink); }
+.demo-tag { background:var(--primary-light); color:var(--primary); border:0; border-radius:999px; }
+.demo-controls, .demo-readout { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; }
+.control-item { color:var(--ink-soft); }
+.control-item input[type="range"] { accent-color:var(--accent); }
+.demo-btn { background:var(--surface); color:var(--primary); border:0; border-radius:999px; min-height:36px; }
+.demo-btn:hover, .demo-btn.active { background:var(--primary-light); color:var(--primary); }
+.demo-btn.primary { background:var(--primary-mid); color:#fff; }
+.demo-btn.primary:hover { filter:brightness(1.08); background:var(--primary-mid); }
+
+/* 自测题 */
+.quiz-q { color:var(--ink); }
+.quiz-num { background:var(--primary-light); color:var(--primary); border-radius:999px; }
+.quiz-opt-btn { background:var(--surface); color:var(--ink-soft); border:0; border-radius:10px; min-height:44px; }
+.quiz-opt-btn:hover { background:var(--primary-light); color:var(--ink); }
+.quiz-opt-btn.correct { background:var(--example-bg); color:var(--example-title); box-shadow:inset 0 0 0 2px var(--example-border); }
+.quiz-opt-btn.wrong { background:rgba(255,59,48,0.12); color:#c4281c; box-shadow:inset 0 0 0 2px #ff3b30; }
+@media (prefers-color-scheme: dark) { .quiz-opt-btn.wrong { color:#ff8a82; } }
+.quiz-toggle { background:transparent; color:var(--primary); border:0; min-height:44px; }
+.quiz-answer { background:var(--surface); color:var(--ink-soft); border-radius:10px; }
+
+#back-top { background:var(--glass); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--primary); border:1px solid var(--border); box-shadow:none; }
+#back-top:hover { background:var(--glass); transform:none; }
+.quiz-toggle:hover { background:var(--primary-light); }
+#ppt-float-toc-btn { background:var(--glass); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); color:var(--primary); border:1px solid var(--border); border-radius:999px; min-height:44px; }
+#ppt-float-toc-btn:hover { background:var(--primary-light); }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding-bottom:4px; }
+/* ===== 玻璃质感（导航层/控件层） ===== */
+body { background-image:radial-gradient(60rem 38rem at 92% -8%,rgba(154,74,96,0.14),transparent 62%),radial-gradient(52rem 36rem at -8% 34%,rgba(70,130,110,0.10),transparent 62%); background-attachment:fixed; }
+.hero { position:relative; overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 18px 40px -24px rgba(58,24,34,0.55); }
+.hero::after { display:block; content:""; position:absolute; right:-90px; top:-110px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle at 35% 35%,rgba(255,255,255,0.22),rgba(255,255,255,0.02) 70%); pointer-events:none; }
+.hero-chip { -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.22),inset 0 1px 0 rgba(255,255,255,0.3); }
+#sidebar { box-shadow:inset -1px 0 0 rgba(255,255,255,0.35); }
+.topic-card, .position-card, .quiz-card, .demo-box { box-shadow:0 1px 0 rgba(255,255,255,0.7) inset,0 6px 22px -14px rgba(60,30,20,0.28); }
+.demo-btn:not(.primary), .quiz-toggle { -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+@media (prefers-color-scheme: dark) { .topic-card,.position-card,.quiz-card,.demo-box { box-shadow:0 1px 0 rgba(255,255,255,0.06) inset; } #sidebar { box-shadow:none; } }
+@media (prefers-reduced-transparency: reduce) { #sidebar,#mobile-topbar,#back-top,#ppt-float-toc-btn,.hero-chip { -webkit-backdrop-filter:none; backdrop-filter:none; } #sidebar,#mobile-topbar,#back-top,#ppt-float-toc-btn { background:var(--card); } }
+/* ===== 字体：正文衬线，界面控件无衬线 ===== */
+:root { --font-serif:ui-serif,"New York","Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif; --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+html { font-size:17px; }
+body { font-family:var(--font-serif); line-height:1.85; letter-spacing:0.01em; }
+.topic-card p, .topic-card li, .callout p, .callout li, .quiz-answer, .position-card p, .hero p, .hero-en, .section-divider p { line-height:1.85; }
+.hero h1, .section-divider h2, .topic-header h3, .position-card h2 { font-family:var(--font-serif); font-weight:600; }
+#sidebar, #mobile-topbar, #back-top, #ppt-float-toc-btn, #ppt-modal, .toc-link, .toc-group-title, .toc-slide-pill, .sidebar-title, .sidebar-sub,
+.course-tag, .hero-kicker, .hero-chip, .ppt-hero-btn, .slide-badge, .opt-badge, .demo-btn, .demo-tag, .demo-controls, .control-item,
+.demo-readout, .demo-header h4, .quiz-num, .quiz-opt-btn, .quiz-toggle, .term, .pipe-node, .sec-code, .svg-caption, .data-table th,
+.data-table td, #toc-search, #menu-toggle, #mobile-title { font-family:var(--font-ui); letter-spacing:0; }
+.callout-title { font-family:var(--font-ui); letter-spacing:0; }
+/* ===== 质感升级：提示块圆点 / 去重 PPT 入口 / 流程条 / 标签 ===== */
+.callout-title { display:flex; align-items:baseline; gap:8px; }
+.callout-title::before { content:""; flex:none; width:9px; height:9px; border-radius:50%; background:currentColor; opacity:0.9; transform:translateY(-1px); box-shadow:0 0 0 4px color-mix(in srgb, currentColor 16%, transparent); }
+.ppt-hero-btn { display:none !important; }
+.pipeline-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+.pipe-arrow { display:none; }
+.pipeline-strip { align-items:stretch; }
+.pipe-node { white-space:normal; border-radius:12px; padding:8px 12px; line-height:1.4; text-align:left; }
+.pipe-node.active { background:var(--primary-mid); color:#fff; box-shadow:none; }
+.section-divider { display:flex; flex-direction:column; align-items:flex-start; border-left:3px solid var(--accent); padding:6px 0 6px 18px; margin-top:52px; }
+.section-divider .sec-code { display:inline-block; width:fit-content; font-family:var(--font-ui); letter-spacing:0.06em; }
+.topic-card { transition:box-shadow .25s ease, transform .25s ease; }
+.topic-card:hover { transform:translateY(-1px); box-shadow:0 1px 0 rgba(255,255,255,0.7) inset,0 14px 30px -18px rgba(90,30,45,0.32); }
+.hero::before { content:""; position:absolute; left:-80px; bottom:-120px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle,rgba(255,190,200,0.28),transparent 68%); filter:blur(24px); pointer-events:none; }
+.hero > * { position:relative; z-index:1; }
+#ppt-sidebar-btn-wrap, .ppt-sidebar-btn { background:var(--primary-light); color:var(--primary); border:0; border-radius:999px; }
+@media (prefers-color-scheme: dark) { .topic-card:hover { box-shadow:none; } }
+/* 分屏抽屉标题栏不再被挤压 */
+#ppt-topbar { flex-wrap:wrap; row-gap:8px; }
+.ppt-title-wrap { min-width:140px; flex:1 1 140px; }
+.ppt-actions { flex-wrap:wrap; justify-content:flex-end; }
+/* ===== 代码块修复 + 全站酒红分屏抽屉 + 作业页控件统一 ===== */
+pre, pre.code-block {
+  background: #22161b !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 16px 18px !important;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem !important;
+  line-height: 1.68 !important;
+  overflow-x: auto !important;
+}
+pre code, pre.code-block code {
+  background: transparent !important;
+  color: #f3ece7 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  font-family: inherit !important;
+}
+
+/* 右侧分屏抽屉（PPT / 原题 / 答案）：深酒红质感 */
+#ppt-modal, #ppt-dialog {
+  background: #1e1317 !important;
+  color: #f3ece7 !important;
+  border-left-color: rgba(217, 176, 114, 0.22) !important;
+}
+#ppt-modal.center-mode {
+  background: rgba(18, 10, 13, 0.86) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#ppt-modal.center-mode #ppt-dialog {
+  border-color: rgba(217, 176, 114, 0.28) !important;
+}
+#ppt-resizer::after {
+  background: rgba(233, 226, 221, 0.35) !important;
+}
+#ppt-resizer:hover::after, #ppt-resizer.dragging::after {
+  background: #d9b072 !important;
+}
+#ppt-topbar {
+  background: #2d1a21 !important;
+  border-bottom: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+#ppt-topic-title {
+  color: #f3ece7 !important;
+}
+#ppt-counter {
+  background: #7a2f3f !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn, #ppt-doc-picker, #ppt-close {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+.ppt-ctrl-btn:hover, #ppt-doc-picker:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(217, 176, 114, 0.5) !important;
+}
+.ppt-ctrl-btn.active {
+  background: #8a3b4a !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn {
+  background: #7a5316 !important;
+  border-color: #d9b072 !important;
+  color: #ffffff !important;
+}
+.ppt-ctrl-btn.pair-btn:hover {
+  background: #8f621c !important;
+}
+#ppt-close:hover {
+  background: #9e2a2b !important;
+  border-color: #e07a7a !important;
+}
+#ppt-stage {
+  background: #140c0f !important;
+}
+#ppt-status {
+  background: rgba(45, 26, 33, 0.9) !important;
+  color: #f3ece7 !important;
+}
+.ppt-nav-btn {
+  background: rgba(45, 26, 33, 0.8) !important;
+  border-color: rgba(217, 176, 114, 0.3) !important;
+  color: #f3ece7 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ppt-nav-btn:hover:not(:disabled) {
+  background: #7a2f3f !important;
+  border-color: #d9b072 !important;
+}
+#ppt-thumbs {
+  background: #26161c !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.2) !important;
+}
+.ppt-thumb {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: #140c0f !important;
+}
+.ppt-thumb:hover {
+  border-color: #d9b072 !important;
+}
+.ppt-thumb.active {
+  border-color: #d9b072 !important;
+  box-shadow: 0 0 0 2px rgba(217, 176, 114, 0.38) !important;
+}
+.ppt-thumb-num {
+  background: rgba(30, 19, 23, 0.84) !important;
+  color: #f3ece7 !important;
+}
+#ppt-footer-hint {
+  background: #1e1317 !important;
+  color: rgba(243, 236, 231, 0.68) !important;
+  border-top: 1px solid rgba(217, 176, 114, 0.12);
+}
+
+/* Assignments 专属控件统一（酒红 + 古铜金） */
+.hero-btn {
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+}
+.hero-btn:hover {
+  background: #ffffff !important;
+}
+.assign-banner {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.doc-btn.prob {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border-color: rgba(122, 47, 63, 0.22) !important;
+}
+.doc-btn.prob:hover, .doc-btn.prob.active-doc {
+  background: var(--primary-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-mid) !important;
+}
+.doc-btn.ans {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border-color: rgba(176, 128, 52, 0.3) !important;
+}
+.doc-btn.ans:hover, .doc-btn.ans.active-doc {
+  background: #7a5316 !important;
+  color: #ffffff !important;
+  border-color: #7a5316 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .doc-btn.ans {
+    background: rgba(214, 170, 100, 0.16) !important;
+    color: #e0be86 !important;
+    border-color: rgba(214, 170, 100, 0.32) !important;
+  }
+}
+/* ===== 宽屏内容区放大，减少左右冗余留白 ===== */
+html { font-size: 17.5px; }
+#main { padding: 28px 24px 88px; }
+.container { max-width: 1240px; width: 100%; }
+body.ppt-docked #main { padding-left: 20px; padding-right: 20px; }
+@media (max-width: 1024px) { #main { padding: 68px 16px 72px; } }
+/* ===== Crash Edition 专属组件统一（酒红 + 暖纸色 + 古铜金） ===== */
+.position-card, .topic-card, .quiz-card, .exam-card, .mode-bar {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--card) !important;
+  border: 0 !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.exam-card { border-top: 3px solid var(--accent) !important; padding: 24px 28px; margin-bottom: 22px; }
+.mode-bar { padding: 12px 18px !important; margin-bottom: 24px !important; }
+.mode-tabs { background: var(--surface); border-radius: 999px; padding: 4px; gap: 4px; }
+.mode-tab { background: transparent; color: var(--ink-soft); border: 0; border-radius: 999px; font-family: var(--font-ui); font-weight: 600; }
+.mode-tab:hover { background: var(--primary-light); color: var(--primary); }
+.mode-tab.active { background: var(--primary-mid); color: #ffffff !important; border: 0; }
+.ext-badge {
+  background: rgba(176, 128, 52, 0.14) !important;
+  color: #7a5316 !important;
+  border: 1px solid rgba(176, 128, 52, 0.3) !important;
+  border-radius: 999px !important;
+  font-family: var(--font-ui) !important;
+}
+.exam-toolbar {
+  background: var(--card) !important;
+  border: 0 !important;
+  border-left: 4px solid #b08a4a !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-sm) !important;
+  color: var(--ink) !important;
+}
+.exam-score-pill {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-family: var(--font-ui) !important;
+}
+.quiz-opt-btn.selected {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+  box-shadow: inset 0 0 0 2px var(--accent) !important;
+}
+.ppt-hero-btn {
+  display: inline-flex !important;
+  background: #f6ecd9 !important;
+  color: #5a2434 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  min-height: 44px;
+}
+.ppt-hero-btn:hover { background: #ffffff !important; }
+#ppt-lec-picker {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f3ece7 !important;
+  border: 1px solid rgba(217, 176, 114, 0.26) !important;
+  border-radius: 8px !important;
+}
+@media (prefers-color-scheme: dark) {
+  .ext-badge { background: rgba(214, 170, 100, 0.16) !important; color: #e0be86 !important; border-color: rgba(214, 170, 100, 0.32) !important; }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+</style>
   <link rel="stylesheet" href="assets/ai-tutor.css">
 </head>
-<body data-album="e">
-  <!-- Translucent Ecco2k Backdrop -->
-  <div id="ecco-backdrop" aria-hidden="true">
-    <div id="ecco-photo-layer"></div>
-    <div id="ecco-scan-grid"></div>
-    <div id="ecco-vignette"></div>
-    <div id="ecco-e-watermark"></div>
-  </div>
+<body>
 
   <div id="progress-track"><div id="progress-bar"></div></div>
 
   <header id="mobile-topbar">
     <button id="menu-toggle" type="button">☰ 突击目录</button>
-    <div id="mobile-title">DS4023 考纲突击 &amp; 模拟试卷 · ℮</div>
+    <div id="mobile-title">DS4023 考纲突击 &amp; 模拟试卷</div>
   </header>
   <div id="sidebar-overlay"></div>
 
   <aside id="sidebar" aria-label="考纲突击目录">
     <div class="sidebar-header">
-      <div class="ecco-brand-row">
-        <span class="course-tag">DS4023 · FINAL CRASH</span>
-        <span class="e-sign-badge">℮ // PXE</span>
-      </div>
+      <div class="course-tag">DS4023 · FINAL CRASH</div>
       <h1 class="sidebar-title">考纲突击复习 &amp; 模拟考卷</h1>
       <div class="sidebar-sub">Lec 1–8 核心 + 拓展考点 · 100' 真题模拟</div>
       <input id="toc-search" type="search" placeholder="筛选考点或 Slide (如 LSTM, 3-2)..." aria-label="筛选目录">
-
-      <div class="ecco-studio">
-        <div class="studio-row">
-          <span>Ecco2k 专辑视觉主题</span>
-          <span>背景 <span id="ecco-op-val">20%</span></span>
-        </div>
-        <div class="album-pills">
-          <button type="button" class="album-btn active" data-album="e">℮ 银白</button>
-          <button type="button" class="album-btn" data-album="pxe">PXE 紫蓝</button>
-          <button type="button" class="album-btn" data-album="crest">Crest 幻境</button>
-        </div>
-        <div class="opacity-row">
-          <span>显影</span>
-          <input id="ecco-op-slider" type="range" min="0" max="45" value="20" step="1" aria-label="调整 Ecco2k 背景透明度">
-        </div>
-      </div>
     </div>
 
     <nav class="toc-scroll">
@@ -1354,7 +1745,7 @@ body.ppt-docked #back-top {
 
     <div class="sidebar-footer">
       <span><a href="index.html" style="color:inherit;text-decoration:none;font-weight:700;">← 返回总目录</a></span>
-      <span>Photo: CC BY 4.0</span>
+      <span>Lec 1–8 · 988 Slides</span>
     </div>
   </aside>
 
@@ -1362,10 +1753,10 @@ body.ppt-docked #back-top {
     <div class="container">
 
 <header class="hero">
-  <div class="hero-kicker">℮ // DS4023 FINAL EXAM CRASH EDITION · 2026–2027 FALL</div>
+  <div class="hero-kicker">DS4023 · FINAL EXAM CRASH EDITION · 2026–2027 FALL</div>
   <h1>DS4023 机器学习 · 考纲突击精讲 &amp; 全真模拟卷</h1>
   <p class="hero-en">
-    Ecco2k (<em>E</em> / <em>PXE</em> / <em>Crest</em>) Visual Edition · 严格贴合老师考纲（Choice 30' + Short 15' + Calculation 3-1 / 3-2 / 3-3），内置高价值拓展考点、6 个 Canvas 交互实验室与全套 988 页原版 PPT 侧边对照抽屉。
+    严格贴合期末考纲（Choice 30' + Short 15' + Calculation 3-1 / 3-2 / 3-3），内置高价值拓展考点、6 个 Canvas 交互实验室与全套 988 页原版 PPT 侧边对照抽屉。
   </p>
   <div class="hero-meta">
     <a class="hero-chip" href="#sec-31-lec1">3-1 Supervised (Lec1–3)</a>
@@ -1410,7 +1801,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Cheat Sheet 考场急救公式卡（必抄/必记 Top 10）</div>
+    <div class="callout-title">Cheat Sheet 考场急救公式卡（必抄/必记 Top 10）</div>
     <ol>
       <li><strong>正规方程 &amp; 岭回归：</strong> $\mathbf{w}^* = (\mathbf{X}\mathbf{X}^\top)^{-1}\mathbf{X}\mathbf{y}$（样本列排）或 $(\mathbf{X}^\top\mathbf{X}+\lambda \mathbf{I})^{-1}\mathbf{X}^\top\mathbf{y}$（样本行排）；$\text{ERM}\leftrightarrow\text{MLE}$，$\text{SRM}(L_2)\leftrightarrow\text{MAP}$（高斯先验）。</li>
       <li><strong>逻辑回归梯度：</strong> $h_\theta(\mathbf{x})=\sigma(\theta^\top\mathbf{x})$，$\sigma'(z)=\sigma(z)(1-\sigma(z))$，$\frac{\partial J}{\partial \theta_j}=\frac{1}{m}\sum (h_\theta(\mathbf{x}^{(i)})-y^{(i)})x_j^{(i)}+\frac{\lambda}{m}\theta_j$（$j\ge 1$，<strong>$\theta_0$ 不正则化</strong>）。</li>
@@ -1468,11 +1859,11 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 吴恩达直觉：为什么机器学习不等于纯粹的优化？</div>
+    <div class="callout-title">吴恩达直觉：为什么机器学习不等于纯粹的优化？</div>
     <p>机器学习的真正目标是降低未见测试集上的<strong>期望风险 (<span class="term">Expected Risk</span>)</strong>，但真实联合分布 $p(x,y)$ 未知，我们只能退而求其次最小化训练集上的<strong>经验风险 (<span class="term">Empirical Risk</span>)</strong>。如果盲目把训练误差压到 0，就会产生<strong>过拟合 (<span class="term">Overfitting</span>)</strong>——模型把训练噪声也死记硬背了！因此需要用正则化降低模型复杂度，控制<strong>泛化误差 (<span class="term">Generalization Error</span> = 期望风险 - 经验风险)</strong>。</p>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 梯度下降三家族公式与学习率 $\alpha$ 规律</div>
+    <div class="callout-title">梯度下降三家族公式与学习率 $\alpha$ 规律</div>
     <ul>
       <li><strong>Batch GD（全量梯度下降）</strong>：每次用全部 $N$ 个样本算精确梯度更新 $\theta_{t+1} = \theta_t - \alpha \frac{1}{N}\sum_{n=1}^N \nabla_\theta \mathcal{L}(y^{(n)}, f(\mathbf{x}^{(n)}; \theta))$。凸函数保证收敛，但大数据集单步太慢。</li>
       <li><strong>SGD（随机梯度下降，S13–14）</strong>：每步随机抽 <strong>1 个样本</strong>更新。优点：单步极快、支持在线学习；缺点：无法用单样本损失判断全局收敛（Slide 14 "Why?" 考点——须看验证集 $\mathcal{V}$ 误差并做 Early Stop），且梯度噪声大、无法充分利用 GPU 矩阵并行。</li>
@@ -1509,7 +1900,7 @@ body.ppt-docked #back-top {
   </div>
   <p>朴素贝叶斯通过贝叶斯公式把难以直接估计的后验 $P(C=c_j|\mathbf{x})$ 转换为先验与似然乘积，并作出最核心的<strong>“类条件独立假设” (<span class="term">Class Conditional Independence</span>)</strong>：给定类别 $c_j$，各特征相互独立！</p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 分类判决式、文本 BoW 与必考 Laplace 平滑</div>
+    <div class="callout-title">分类判决式、文本 BoW 与必考 Laplace 平滑</div>
     $$c_{\text{MAP}} = \arg\max_{c_j \in \mathcal{C}} P(C=c_j)\prod_{i=1}^{r} P(A_i = a_i \mid C=c_j)$$
     <p>（分母 $P(\mathbf{x})$ 对所有类别相同，比大小时可丢弃！连续长乘积可用 $\log$ 累加防止浮点下溢。）</p>
     <ul>
@@ -1519,7 +1910,7 @@ body.ppt-docked #back-top {
     </ul>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 避坑提示：NB 的优缺点与考试高频追问</div>
+    <div class="callout-title">避坑提示：NB 的优缺点与考试高频追问</div>
     <p><strong>优点</strong>：实现简单、训练和预测极快、小样本高维文本效果好；<strong>缺点</strong>：强假设“特征给定类相互独立”，当特征高度相关时（比如“暴雨”和“积水”强绑定）概率估计会失真（往往极端接近 0 或 1），但排序分类仍常有效。</p>
   </div>
 </article>
@@ -1532,7 +1923,7 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 正规方程、岭回归与概率大一统表（Lecture 2 灵魂！）</div>
+    <div class="callout-title">正规方程、岭回归与概率大一统表（Lecture 2 灵魂！）</div>
     <p>设设计矩阵行排为 $\mathbf{X}\in\mathbb{R}^{N\times D}$（若按课件 Lec 2 Slide 21–25 列排 $\mathbf{X}\in\mathbb{R}^{(D+1)\times N}$，只需把下面转置互换）：</p>
     <ul>
       <li><strong>OLS / ERM 正规方程</strong>：$\min_{\mathbf{w}} \frac{1}{2}\|\mathbf{X}\mathbf{w}-\mathbf{y}\|_2^2 \implies \mathbf{w}_{\text{ERM}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$（需 $\mathbf{X}^\top\mathbf{X}$ 满秩可逆）。</li>
@@ -1559,17 +1950,17 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 为什么分类不用线性回归 + MSE，而要用 Sigmoid + Cross-Entropy？</div>
+    <div class="callout-title">为什么分类不用线性回归 + MSE，而要用 Sigmoid + Cross-Entropy？</div>
     <p>① 线性回归输出无界且极易被远处离群点把决策边界强行拉偏（Slide 7–8 肿瘤案例）；Sigmoid $g(z)=\frac{1}{1+e^{-z}}$ 把输出压到 $(0,1)$ 并赋予以 $P(y=1|\mathbf{x};\theta)$ 为核心的概率含义（$z=\theta^\top\mathbf{x}=0$ 即 $h_\theta(\mathbf{x})=0.5$ 的决策边界）。② 若直接把 Sigmoid 塞进平方误差 MSE，代价函数会变成布满局部极小的<strong>非凸函数 (Non-Convex, S16)</strong>；改用<strong>交叉熵 / 对数损失 (Log-Loss)</strong> 后整个目标变成严格<strong>凸函数</strong>，梯度下降必然找到全局唯一最优解！</p>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 逻辑回归代价函数与正则化梯度（手算高频！）</div>
+    <div class="callout-title">逻辑回归代价函数与正则化梯度（手算高频！）</div>
     $$J(\theta) = -\frac{1}{m}\sum_{i=1}^{m}\left[y^{(i)}\ln h_\theta(\mathbf{x}^{(i)}) + (1-y^{(i)})\ln(1-h_\theta(\mathbf{x}^{(i)}))\right] + \frac{\lambda}{2m}\sum_{j=1}^{n}\theta_j^2$$
     $$\text{梯度更新：}\quad \theta_0 := \theta_0 - \alpha \frac{1}{m}\sum_{i=1}^{m}(h_\theta(\mathbf{x}^{(i)})-y^{(i)})x_0^{(i)}, \qquad \theta_j := \theta_j - \alpha\left[\frac{1}{m}\sum_{i=1}^{m}(h_\theta(\mathbf{x}^{(i)})-y^{(i)})x_j^{(i)} + \frac{\lambda}{m}\theta_j\right] \;(j \ge 1)$$
     <p>多分类采用 <strong>One-vs-All (One-vs-Rest)</strong>：为 $K$ 个类别分别训练 $K$ 个二分类器 $h_\theta^{(k)}(\mathbf{x})$，预测时取概率最大的类 $\arg\max_k h_\theta^{(k)}(\mathbf{x})$。</p>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 易错坑：偏置项 $\theta_0$ 绝不正则化 + $\lambda$ 过大欠拟合</div>
+    <div class="callout-title">易错坑：偏置项 $\theta_0$ 绝不正则化 + $\lambda$ 过大欠拟合</div>
     <p>记住习惯上 $j$ 从 $1$ 开始惩罚，<strong>$\theta_0$ 不加惩罚项</strong>！若 $\lambda$ 设得过大（如 $10^{10}$），所有 $\theta_1,\dots,\theta_n \approx 0$，模型退化成水平线 $h_\theta(x)=g(\theta_0)$，导致严重<strong>欠拟合 (<span class="term">Underfitting</span>)</strong>。</p>
   </div>
 </article>
@@ -1582,7 +1973,7 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 硬间隔 QP、对偶支持向量与软间隔 $C$/$\xi_i$ 核心方程</div>
+    <div class="callout-title">硬间隔 QP、对偶支持向量与软间隔 $C$/$\xi_i$ 核心方程</div>
     <ul>
       <li><strong>几何间隔 (<span class="term">Geometric Margin</span>)</strong>：点 $\mathbf{x}_i$ 到超平面 $\mathbf{w}^\top\mathbf{x}+b=0$ 的有符号距离乘以 $y_i\in\{+1,-1\}$ 为 $\gamma_i = \frac{y_i(\mathbf{w}^\top\mathbf{x}_i+b)}{\|\mathbf{w}\|_2}$。通过放缩令最近点函数间隔 $=1$，最大化间隔 $2/\|\mathbf{w}\|_2$ 等价于<strong>原始凸二次规划 (Primal QP)</strong>：
         $$\min_{\mathbf{w}, b} \frac{1}{2}\|\mathbf{w}\|_2^2 \quad \text{s.t.} \quad y_i(\mathbf{w}^\top\mathbf{x}_i + b) \ge 1$$</li>
@@ -1685,7 +2076,7 @@ body.ppt-docked #back-top {
     <li><strong>多分类输出</strong>：末层用 <strong>Softmax</strong> $\hat{y}_c = \frac{e^{z_c}}{\sum_k e^{z_k}}$ 配 <strong>交叉熵损失</strong> $\mathcal{L}=-\sum_c y_c \ln \hat{y}_c$，其对末层净输入 $\mathbf{z}^{(L)}$ 的梯度极其优雅：$\frac{\partial \mathcal{L}}{\partial \mathbf{z}^{(L)}} = \hat{\mathbf{y}} - \mathbf{y}$！</li>
   </ul>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 误差反向传播核心递推公式（分母布局 · 列向量，Lec 4 S38–44）</div>
+    <div class="callout-title">误差反向传播核心递推公式（分母布局 · 列向量，Lec 4 S38–44）</div>
     <p>定义第 $l$ 层的<strong>误差项 (<span class="term">Error Term</span>)</strong> $\delta^{(l)} \triangleq \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{(l)}}$（表示第 $l$ 层神经元净输入对最终损失的敏感度/责任）：</p>
     $$\delta^{(l)} = f_l'(\mathbf{z}^{(l)}) \odot \left((W^{(l+1)})^\top \delta^{(l+1)}\right)$$
     $$\frac{\partial \mathcal{L}}{\partial W^{(l)}} = \delta^{(l)} (\mathbf{a}^{(l-1)})^\top, \qquad \frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(l)}} = \delta^{(l)}$$
@@ -1701,7 +2092,7 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 计算图反向传播黄金法则：Downstream = Local × Upstream</div>
+    <div class="callout-title">计算图反向传播黄金法则：Downstream = Local × Upstream</div>
     <p>考场遇到任何计算图手算反传（如 $f(x,y,z)=(x+y)z$ 或 Sigmoid 神经元），不用重写全公式，直接背住 <strong>四大经典门模式 (Lec 4 S71)</strong>：</p>
     <ul>
       <li><strong>Add 门 ($+$) — 梯度分发器</strong>：上游梯度原封不动<strong>复制分发</strong>给所有加法支路（局部导数均为 $1$）。</li>
@@ -1711,13 +2102,13 @@ body.ppt-docked #back-top {
     </ul>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 向量与矩阵乘法反向传播（3-2 计算大题必考！）</div>
+    <div class="callout-title">向量与矩阵乘法反向传播（3-2 计算大题必考！）</div>
     <p>面对矩阵乘法 $\mathbf{Y} = \mathbf{X}\mathbf{W}$（其中 $\mathbf{X}\in\mathbb{R}^{N\times D},\;\mathbf{W}\in\mathbb{R}^{D\times M},\;\mathbf{Y}\in\mathbb{R}^{N\times M}$），千万别构建会吃掉 ~256 GB 显存的显式雅可比矩阵，直接用<strong>“梯度形状必与原变量相同”</strong>的形状匹配铁律：</p>
     $$\left(\frac{\partial L}{\partial \mathbf{X}}\right)_{[N\times D]} = \left(\frac{\partial L}{\partial \mathbf{Y}}\right)_{[N\times M]} \cdot \mathbf{W}^\top_{[M\times D]}, \qquad \left(\frac{\partial L}{\partial \mathbf{W}}\right)_{[D\times M]} = \mathbf{X}^\top_{[D\times N]} \cdot \left(\frac{\partial L}{\partial \mathbf{Y}}\right)_{[N\times M]}$$
     <p><strong>自动微分模式 (S106–108)</strong>：Forward Mode 按输入维度追踪（适合输入少输出多）；<strong>Reverse Mode (BP) 按输出标量 Loss 一次反传即可算出全部千万参数梯度</strong>，正是深度学习（输出 $1$ 个标量 Loss、参数极多）的唯一选择！</p>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 深层优化难题：梯度消失 (Vanishing Gradient, Lec 4 S115–119)</div>
+    <div class="callout-title">深层优化难题：梯度消失 (Vanishing Gradient, Lec 4 S115–119)</div>
     <p>因为 $\delta^{(1)}$ 包含从第 $L$ 层连乘到第 $2$ 层的 $f'(\mathbf{z}^{(l)})$ 与权重矩阵转置：若用 Sigmoid（$f'(z)\le 0.25$），$10$ 层连乘后梯度至少缩水 $0.25^{10}\approx 10^{-6}$，<strong>底层参数几乎完全无法更新</strong>！用 <strong>ReLU ($f'=1$) + 残差连接</strong> 是治本关键。</p>
   </div>
 </article>
@@ -1731,7 +2122,7 @@ body.ppt-docked #back-top {
   </div>
   <p>CNN 用三大归纳偏置解决全连接参数爆炸与空间平移敏感问题：<strong>局部连接 (<span class="term">Local Connection</span>)</strong>、<strong>权重共享 (<span class="term">Parameter Sharing</span>)</strong>、<strong>空间次采样 (<span class="term">Sub-sampling / Pooling</span>)</strong>（实际实现均为不翻转核的<strong>互相关 Cross-Correlation</strong>）。</p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 CNN 计算大题万能公式包（逐条对照检验！）</div>
+    <div class="callout-title">CNN 计算大题万能公式包（逐条对照检验！）</div>
     <ol>
       <li><strong>2D 卷积输出空间尺寸</strong>（输入 $N\times N \times C_{\text{in}}$，滤波核 $F\times F$，步长 $S$，零填充 $P$，共 $C_{\text{out}}$ 个核）：
         $$W_{\text{out}} = \frac{N + 2P - F}{S} + 1 \quad (\text{需整除；若非整数则 "doesn't fit!"})$$
@@ -1787,7 +2178,7 @@ body.ppt-docked #back-top {
   </div>
   <p>普通 FNN 是有向无环图 (DAG)，假设输入彼此独立、长度固定；<strong>循环神经网络 (RNN)</strong> 通过自反馈隐状态 $\mathbf{h}_t$ 在时间维上共享同一套权重，具备<strong>图灵完备性</strong>（可模拟任意变长序列程序）。</p>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Vanilla RNN、LSTM 与 GRU 结构参数量一网打尽（3-2 必考大题！）</div>
+    <div class="callout-title">Vanilla RNN、LSTM 与 GRU 结构参数量一网打尽（3-2 必考大题！）</div>
     <p>设输入向量维数为 $d$（$x_t\in\mathbb{R}^d$），隐藏状态维数为 $h$（$h_t\in\mathbb{R}^h$），若接全连接输出层维度为 $C$（$y_t\in\mathbb{R}^C$）：</p>
     <div class="table-wrap">
       <table class="data-table">
@@ -1879,7 +2270,7 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 算法两步交替、SSE 目标函数与时间复杂度</div>
+    <div class="callout-title">算法两步交替、SSE 目标函数与时间复杂度</div>
     <p>目标函数为最小化<strong>误差平方和 (<span class="term">Sum of Squared Error, SSE</span>)</strong>（衡量类内紧凑度 Cohesion）：</p>
     $$\text{SSE} = \sum_{j=1}^{K}\sum_{\mathbf{x} \in C_j} \|\mathbf{x} - \mathbf{m}_j\|_2^2, \qquad \mathbf{m}_j = \frac{1}{|C_j|}\sum_{\mathbf{x} \in C_j}\mathbf{x}$$
     <ol>
@@ -1891,7 +2282,7 @@ body.ppt-docked #back-top {
     <p><strong>核心优势与复杂度 (S25)</strong>：简单、可磁盘增量扫描（每轮只需扫一遍数据更新各簇的点数与累加和），时间复杂度仅为 <strong>$O(tkn)$</strong>（$t$ 迭代数、$k$ 簇数、$n$ 样本数，近似线性！），但对 SSE 只能保证收敛到<strong>局部最优 (<span class="term">Local Optimum</span>)</strong>。</p>
   </div>
   <div class="callout callout-pitfall">
-    <div class="callout-title">🟠 必背 K-means 五大弱点与对策 (S26–32)</div>
+    <div class="callout-title">必背 K-means 五大弱点与对策 (S26–32)</div>
     <ol>
       <li><strong>依赖均值定义</strong>：标称/离散属性算不出均值 $\to$ 改用 <strong>K-mode</strong>（用众数/高频值做中心）。</li>
       <li><strong>必须人工指定 $K$</strong>：通常结合肘部法则 (Elbow) 或多值试探。</li>
@@ -1930,7 +2321,7 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 EM 的“先有鸡还是先有蛋”循环哲学（成绩隐藏信息案例，S42–46）</div>
+    <div class="callout-title">EM 的“先有鸡还是先有蛋”循环哲学（成绩隐藏信息案例，S42–46）</div>
     <p>全班成绩概率：$P(A)=\frac{1}{2},\; P(B)=\mu,\; P(C)=2\mu,\; P(D)=\frac{1}{2}-3\mu$。如果全知道人数 $(a,b,c,d)$，直接 MLE 求导就有闭式解 $\mu^{\text{ML}}=\frac{b+c}{6(b+c+d)}$。但若有人只告诉你高分总数 $h=a+b$、$c$、$d$（$a,b$ 成了<strong>隐变量</strong>），我们只需：</p>
     <ul>
       <li><strong>E-step（算期望填补隐信息）</strong>：用当前 $\mu^{(t)}$ 按比例期望拆出 $b^{(t)} = h \cdot \frac{\mu^{(t)}}{\frac{1}{2}+\mu^{(t)}}$；</li>
@@ -1938,7 +2329,7 @@ body.ppt-docked #back-top {
     </ul>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 通用 EM 与单调收敛保障 (Optional S47–54)</div>
+    <div class="callout-title">通用 EM 与单调收敛保障 (Optional S47–54)</div>
     <p>面对含隐变量 $\mathbf{Z}$ 的对数似然 $\ln P(\mathbf{X}|\theta)=\ln\sum_{\mathbf{Z}} P(\mathbf{X},\mathbf{Z}|\theta)$（$\log$ 里套求和很难求导），由 <strong>Jensen 不等式</strong>构造紧下界（<strong>ELBO</strong>），可得 KL 分解：$\ln P(\mathbf{X}|\theta) = \mathcal{L}(q, \theta) + \text{KL}(q(\mathbf{Z})\|P(\mathbf{Z}|\mathbf{X},\theta))$。E 步令 $q(\mathbf{Z})=P(\mathbf{Z}|\mathbf{X},\theta^{(t)})$ 让 $\text{KL}=0$ 把下界顶贴曲线；M 步最大化下界 $\mathcal{L}$ 更新 $\theta^{(t+1)}$。<strong>Good news：每轮似然单调不减，保证收敛；Bad news：只保证到局部最优</strong>！</p>
   </div>
 </article>
@@ -1962,7 +2353,7 @@ body.ppt-docked #back-top {
     </table>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 GMM 的 EM 求解两步标准公式（3-3 计算必考！）</div>
+    <div class="callout-title">GMM 的 EM 求解两步标准公式（3-3 计算必考！）</div>
     <ul>
       <li><strong>E-step（算每个点对第 $k$ 簇的软归属 / 响应度 <span class="term">Responsibility</span> $\gamma_{nk}$）</strong>：
         $$\gamma_{nk} = P(\omega_k \mid \mathbf{x}_n, \theta^{(t)}) = \frac{\pi_k \mathcal{N}(\mathbf{x}_n \mid \boldsymbol{\mu}_k, \boldsymbol{\Sigma}_k)}{\sum_{j=1}^K \pi_j \mathcal{N}(\mathbf{x}_n \mid \boldsymbol{\mu}_j, \boldsymbol{\Sigma}_j)}, \qquad N_k = \sum_{n=1}^{N}\gamma_{nk}$$</li>
@@ -1981,7 +2372,7 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 PCA 两大等价定理与标准六步算法（3-3 计算核心！）</div>
+    <div class="callout-title">PCA 两大等价定理与标准六步算法（3-3 计算核心！）</div>
     <p>PCA 是<strong>无监督</strong>线性正交投影降维，在数学上以下两件事完全等价（因勾股定理：投影方差 + 重构均方误差 = 样本总方差常量！）：</p>
     <ul>
       <li><strong>最大方差视角 (S8–12)</strong>：连续寻找相互正交、投影后样本方差最大的单位方向 $\mathbf{u}_1,\dots,\mathbf{u}_d$；</li>
@@ -2006,11 +2397,11 @@ body.ppt-docked #back-top {
     </div>
   </div>
   <div class="callout callout-intuition">
-    <div class="callout-title">🔵 PCA 有时在分类上会彻底翻车 (Lec 8 Slide 27) — 有监督 LDA 出场！</div>
+    <div class="callout-title">PCA 有时在分类上会彻底翻车 (Lec 8 Slide 27) — 有监督 LDA 出场！</div>
     <p>PCA 完全不看标签，如果两类样本各自沿着同一方向拉得很长（比如同一光照变化方向），PCA 会把这条“最宽却完全混在一起的方向”当成第一主成分，投影后两类完全重叠！<strong>LDA（Fisherfaces）是有监督降维</strong>：要求投影后<strong>不同类中心拉得越远越好（类间散度大），同一类内部抱得越紧越好（类内散度小）</strong>！</p>
   </div>
   <div class="callout callout-math">
-    <div class="callout-title">🟣 Fisher 判别比、广义特征值与两大黄金考点</div>
+    <div class="callout-title">Fisher 判别比、广义特征值与两大黄金考点</div>
     <p>设共有 $K$ 类（样本总均值 $\mathbf{u}$，第 $i$ 类均值 $\mathbf{u}_i$，样本数 $n_i$）：</p>
     <ul>
       <li><strong>类间散度矩阵</strong>：$\mathbf{S}_B = \sum_{i=1}^K n_i(\mathbf{u}_i-\mathbf{u})(\mathbf{u}_i-\mathbf{u})^\top$</li>
@@ -2281,7 +2672,7 @@ body.ppt-docked #back-top {
 
   <!-- BONUS EXTENDED CHOICES -->
   <div class="callout callout-pitfall" style="margin-top:24px;">
-    <div class="callout-title">🌟 拓展加练选择题 (Q16–Q21 · 考纲外同样重要高频考点，不计入 100 分正卷)</div>
+    <div class="callout-title">拓展加练选择题 (Q16–Q21 · 考纲外同样重要高频考点，不计入 100 分正卷)</div>
   </div>
 
   <div class="quiz-card" data-exam-q="16" data-core="false">
@@ -2396,7 +2787,7 @@ body.ppt-docked #back-top {
   </div>
 
   <div class="callout callout-pitfall" style="margin-top:20px;">
-    <div class="callout-title">🌟 拓展加练简答题 (SQ4–SQ6 · Bonus)</div>
+    <div class="callout-title">拓展加练简答题 (SQ4–SQ6 · Bonus)</div>
   </div>
 
   <div class="quiz-card">
@@ -2661,8 +3052,7 @@ body.ppt-docked #back-top {
 </section>
 
       <footer style="margin-top:36px;padding:18px;text-align:center;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);">
-        DS4023 Machine Learning Crash Review &amp; Mock Exam · Visual Theme inspired by Ecco2k (<em>E</em> / <em>PXE</em> / <em>Crest</em>) ·
-        Background portrait: <em>Ecco2K - Houston 2022</em> (CC BY 4.0) &amp; <em>℮</em> mark (Public Domain) via Wikimedia Commons.
+        DS4023 Machine Learning Crash Review &amp; Mock Exam · 2026–2027 Fall (BNBU)
       </footer>
     </div>
   </main>
@@ -2783,32 +3173,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   if (overlay) overlay.addEventListener('click', closeDrawer);
-
-  // Ecco2k Album Theme + Photo Opacity Studio
-  const albumBtns = document.querySelectorAll('.album-btn');
-  const opSlider = document.getElementById('ecco-op-slider');
-  const opVal = document.getElementById('ecco-op-val');
-
-  function applyAlbum(album) {
-    document.body.setAttribute('data-album', album);
-    albumBtns.forEach(b => b.classList.toggle('active', b.dataset.album === album));
-    try { localStorage.setItem('ecco_album_theme', album); } catch (e) {}
-  }
-  function applyOpacity(pct) {
-    const v = Math.max(0, Math.min(45, Number(pct)));
-    document.documentElement.style.setProperty('--ecco-img-opacity', (v / 100).toFixed(2));
-    if (opVal) opVal.textContent = v + '%';
-    try { localStorage.setItem('ecco_bg_opacity', String(v)); } catch (e) {}
-  }
-  albumBtns.forEach(btn => btn.addEventListener('click', () => applyAlbum(btn.dataset.album)));
-  if (opSlider) opSlider.addEventListener('input', () => applyOpacity(opSlider.value));
-
-  try {
-    const savedAlb = localStorage.getItem('ecco_album_theme');
-    if (savedAlb && ['e', 'pxe', 'crest'].includes(savedAlb)) applyAlbum(savedAlb);
-    const savedOp = localStorage.getItem('ecco_bg_opacity');
-    if (savedOp !== null && opSlider) { opSlider.value = savedOp; applyOpacity(savedOp); }
-  } catch (e) {}
 
   // TOC Filter & ScrollSpy
   const searchInput = document.getElementById('toc-search');
